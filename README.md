@@ -165,7 +165,7 @@ are empty. Machines, upgrade levels, stored XP and loot stay saved.
 - Machines: `towers.enabled`, `towers.visual-effects`, `traps.enabled`, `furnaces.enabled`,
   `workstations.brewing-stands`, `workstations.campfires`, `anvils.enabled`, `machine-blueprints.enabled`.
 - Around them: `dashboard.enabled`, `menu.enabled`, `web.enabled`, `client.tower-markers`, `client.portable-tooltips`,
-  `tutorial.enabled`.
+  `rankings.enabled` (the ranking below, 2.45.0), `tutorial.enabled`.
 
 Portable upgrades (a broken machine keeps its levels on the item) and the admin commands have no switch: turning the
 first off would lose the levels of every machine broken meanwhile, and the second is needed to turn things back on.
@@ -175,6 +175,29 @@ first off would lose the levels of every machine broken meanwhile, and the secon
 Namespace `blocks`, listed by `/vadmin placeholders blocks`: `%vystorm_blocks_combos_owned%`, `warp_pads_owned`,
 `warp_pads_max` (`-1` = no limit), `warp_pads_shared`, `towers_owned`, `furnaces_owned`, `combos_total`, `towers_total`,
 `furnaces_total`. Short form in Vystorm texts: `{blocks:towers_owned}`.
+
+## Rankings (2.45.0)
+
+With Vystorm Core 0.67.0 or newer the plugin offers one ranking in its namespace `blocks` (offline owners included,
+only names and numbers, never positions):
+
+| Source id | Counts |
+| --- | --- |
+| `blocks:machines` | Machines a player owns: block combos, attack towers and upgraded furnaces, as the machine dashboard lists them |
+
+Vystorm Boards 1.21.0 or newer shows it on a board; put a text element above as heading:
+
+```yaml
+elements:
+  - {type: text, text: "<gold>Machine builders", x: 16, y: 12, size: 22}
+  - {type: top, source: "blocks:machines", x: 16, y: 48, width: 480, rows: 10, highlight: true}
+```
+
+Placeholders, with `<n>` = 1 to 100: `%vystorm_blocks_top_machines_<n>_name%`, `%vystorm_blocks_top_machines_<n>_value%`
+(formatted in the viewer's language; `_raw` for the plain number, `_uuid` for the UUID), `%vystorm_blocks_rank_machines%`
+and `%vystorm_blocks_value_machines%` for the viewer (`-` if none). Short form in Vystorm texts:
+`{blocks:top_machines:1:name}`, `{blocks:rank_machines}`. `/vadmin placeholders rankings` lists it. Switch:
+`rankings.enabled`. With an older Core the plugin offers no ranking and works as before.
 
 ## For developers
 

@@ -1,3 +1,11 @@
+## 2.45.0-26.2 — 2026-11-22
+
+- New ranking `blocks:machines`: the players who own the most machines, counting block combos, attack towers and upgraded furnaces as the machine dashboard lists them. Vystorm Boards shows it on a board with `{type: top, source: "blocks:machines", rows: 10}`, and the same values are placeholders, for example `%vystorm_blocks_top_machines_1_name%` and `%vystorm_blocks_rank_machines%`. It is counted from the machines the plugin already stores, so offline owners are listed from the first start. Only names and numbers are shown, never positions.
+- The plugin stores machine owners by UUID only, so it looks up an owner's name once, a few per second, when the ranking first lists that owner; until then the first eight characters of the UUID show, as in the tower and furnace messages. Owners who join are known at once. Nothing new is saved.
+- Towers count while `towers.enabled` is on, upgraded furnaces while `furnaces.enabled` is on.
+- Showing the ranking on a board needs Vystorm Core 0.67.0 or newer and Vystorm Boards 1.21.0 or newer. The plugin itself still runs with Vystorm Core 0.65.0 or newer; with an older Core it offers no ranking and everything else works as before.
+- New switch `rankings.enabled`, on by default and listed in `/vadmin features` as "Rankings" in seven languages. Off, or with `blocks.enabled` off, the ranking is not offered; the change applies on `/bi reload` without a restart.
+
 ## 2.44.2-26.2 — 2026-11-20
 
 - Fixed: `/bi status` ended with "Sorter/vacuum/launcher/booster/float lift/heal block/furnaces active" even when some of them were switched off. The status now has a second line that names every switched-off feature ("Switched off: Sorter, Towers") or says that every feature is switched on.

@@ -47,6 +47,8 @@ enum Feature {
     TOWER_MARKERS("client.tower-markers", TOWERS),
     /** Older key that keeps its name; declared as a feature. */
     PORTABLE_TOOLTIPS("client.portable-tooltips", null),
+    /** The ranking blocks:machines in Core's placeholders (2.45.0; needs Core 0.67.0, otherwise nothing is offered). */
+    RANKINGS("rankings.enabled", null),
     /** Read once when the plugin starts. */
     TUTORIAL("tutorial.enabled", null);
 

@@ -1179,6 +1179,7 @@ switch-names:
   web: "Page web"
   tower-markers: "Marqueurs de tours"
   portable-tooltips: "Infobulles des machines portables"
+  rankings: "Classements"
   tutorial: "Tutoriel"
 switches:
   blocks: "Tout le plugin : combos, tours, pièges, fours, établis et enclumes"
@@ -1206,6 +1207,7 @@ switches:
   web: "Page web Blocs et tours"
   tower-markers: "Marqueurs de tours pour le mod client"
   portable-tooltips: "Infobulles des machines portables pour le mod client"
+  rankings: "Classement blocks:machines pour les panneaux et les placeholders (nécessite Vystorm Core 0.67.0)"
   tutorial: "Tutoriel dans le menu principal (redémarrage nécessaire)"
 placeholder:
   combos_owned: "Combos de blocs construits par le joueur"
@@ -1218,3 +1220,7 @@ placeholder:
   towers_total: "Toutes les tours d'attaque du serveur"
   furnaces_total: "Tous les fours améliorés du serveur"
 config-error: "<red>config.yml n'a pas été chargé : erreur YAML à {problem}. Le fichier n'a pas été modifié et les derniers réglages valides restent actifs."
+rankings:
+  machines:
+    label: "Bâtisseurs de machines"
+    description: "Combos de blocs, tours d'attaque et fours améliorés qu'un joueur possède"

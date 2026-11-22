@@ -1141,6 +1141,7 @@ switch-names:
   web: "Webseite"
   tower-markers: "Turmmarkierungen"
   portable-tooltips: "Tooltips tragbarer Maschinen"
+  rankings: "Ranglisten"
   tutorial: "Tutorial"
 switches:
   blocks: "Das ganze Plugin: Kombos, Türme, Fallen, Öfen, Werkstationen und Ambosse"
@@ -1168,6 +1169,7 @@ switches:
   web: "Webseite Blöcke und Türme"
   tower-markers: "Turmmarkierungen für die Client-Mod"
   portable-tooltips: "Tooltips tragbarer Maschinen für die Client-Mod"
+  rankings: "Rangliste blocks:machines für Tafeln und Platzhalter (braucht Vystorm Core 0.67.0)"
   tutorial: "Tutorial im Hauptmenü (braucht einen Neustart)"
 placeholder:
   combos_owned: "Blockkombos, die der Spieler gebaut hat"
@@ -1180,3 +1182,7 @@ placeholder:
   towers_total: "Alle Angriffstürme auf dem Server"
   furnaces_total: "Alle aufgerüsteten Öfen auf dem Server"
 config-error: "<red>config.yml wurde nicht geladen: YAML-Fehler bei {problem}. Die Datei bleibt unverändert, die letzten gültigen Einstellungen bleiben aktiv."
+rankings:
+  machines:
+    label: "Maschinenbauer"
+    description: "Block-Kombos, Angriffstürme und verbesserte Öfen, die einem Spieler gehören"

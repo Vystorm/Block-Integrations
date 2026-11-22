@@ -27,6 +27,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockFadeEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.DoubleChestInventory;
 import org.bukkit.inventory.Inventory;
@@ -216,6 +217,12 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         registerSettings();
         try { registerPlaceholders(core.placeholders()); }
         catch (RuntimeException failure) { getLogger().log(java.util.logging.Level.WARNING, "Placeholders not registered", failure); }
+        for (Player online : Bukkit.getOnlinePlayers()) ownerNames.seen(online.getUniqueId(), online.getName());
+        // owner names for blocks:machines: a few lookups per second, never inside the ranking source
+        core.tasks().of(this, "BlockIntegrations/Rankings").timer(20L, 20L,
+                () -> ownerNames.resolve(4, id -> Bukkit.getOfflinePlayer(id).getName()));
+        rankingsReady = true;
+        applyRankings();
         registerCommands();
         try {
             BlockConfigEditor.register(core.settings().config(), this, lang, this::reloadAll);
@@ -619,6 +626,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             try { core.command().refresh(); }
             catch (RuntimeException failure) { DebugMessages.high("[BlockIntegrations] command lists could not be sent again: " + failure); }
         }
+        if (rankingsReady) applyRankings();   // rankings.enabled applies without a restart
         if (commandSwitches == null) return;
         if (on(Feature.WEB) && web == null) registerWeb();
         else if (!on(Feature.WEB) && web != null) { web.shutdown(); web = null; }
@@ -628,6 +636,60 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     private void registerCommands() {
         commandSwitches = switches == null ? Feature.Switches.without() : switches;
         core.command().register(this, lang, BlockCommands.spec(this));
+    }
+
+    // ---- ranking blocks:machines (2.45.0, Core 0.67.0) ----
+
+    /** Last known names of machine owners (looked up outside the ranking source). */
+    private final OwnerNames ownerNames = new OwnerNames();
+    /** Set once the placeholders are registered at start; reloads before that do not offer the ranking yet. */
+    private boolean rankingsReady, rankingsRefused;
+
+    /** Offers or removes the ranking after the switches were read; nothing at all on a Core older than 0.67.0. */
+    private void applyRankings() {
+        if (core == null) return;
+        Throwable refused = rankings(CoreApi.has("placeholder-rankings"), this, core::placeholders, on(Feature.RANKINGS),
+                this::machineCounts, ownerNames::nameOrShortId, key -> lang == null ? key : lang.ref(key));
+        if (refused != null && !rankingsRefused) {
+            rankingsRefused = true;
+            getLogger().warning("Rankings not offered: " + refused);
+        }
+    }
+
+    /** Machines per owner from the managers' memory: combos, towers (towers.enabled) and upgraded furnaces (furnaces.enabled). */
+    private Map<UUID, Long> machineCounts() {
+        if (!on(Feature.BLOCKS)) return Map.of();
+        List<UUID> combos = comboManager == null ? List.of() : comboManager.allCombos().stream().map(Combo::owner).toList();
+        List<UUID> towers = towerManager == null || !on(Feature.TOWERS) ? List.of() : towerManager.allTowers().stream().map(Tower::owner).toList();
+        List<UUID> furnaces = furnaceManager == null || !on(Feature.FURNACES) ? List.of()
+                : furnaceManager.allFurnaces().stream().map(entry -> entry.getValue().owner()).toList();
+        return machineCounts(combos, towers, furnaces);
+    }
+
+    /** Counts the owners of the given machines (one entry per machine); machines without owner are left out. */
+    @SafeVarargs
+    static Map<UUID, Long> machineCounts(java.util.Collection<UUID>... owners) {
+        Map<UUID, Long> counts = new HashMap<>();
+        for (java.util.Collection<UUID> list : owners)
+            for (UUID owner : list) if (owner != null) counts.merge(owner, 1L, Long::sum);
+        return counts;
+    }
+
+    /**
+     * Declares (or removes) the ranking when Core has rankings. The class naming Core's ranking types is only loaded
+     * inside this check. Returns the refusal (logged once by the caller), null when it worked or there was nothing to do.
+     */
+    static Throwable rankings(boolean coreHasRankings, org.bukkit.plugin.Plugin plugin,
+                              java.util.function.Supplier<Vystorm.vystorm_core._advancedMethods.placeholderHandler.PlaceholderInterface> registry,
+                              boolean on, java.util.function.Supplier<Map<UUID, Long>> counts,
+                              java.util.function.Function<UUID, String> names, java.util.function.UnaryOperator<String> ref) {
+        if (!coreHasRankings) return null;
+        try {
+            BlocksRankings.apply(plugin, registry.get(), on, counts, names, ref);
+            return null;
+        } catch (RuntimeException | LinkageError refused) {
+            return refused;
+        }
     }
 
     /** The namespace {@code blocks}: combos, warp pads, towers and furnaces (server thread; empty while switched off). */
@@ -925,6 +987,11 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 && event.getBlock().getRelative(0, -1, 0).getType() == Material.REDSTONE_BLOCK) {
             event.setCancelled(true);
         }
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        ownerNames.seen(event.getPlayer().getUniqueId(), event.getPlayer().getName());
     }
 
     @EventHandler

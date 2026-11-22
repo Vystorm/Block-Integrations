@@ -1175,6 +1175,7 @@ switch-names:
   web: "Pagina web"
   tower-markers: "Indicatori delle torri"
   portable-tooltips: "Descrizioni delle macchine portatili"
+  rankings: "Classifiche"
   tutorial: "Tutorial"
 switches:
   blocks: "Tutto il plugin: combo, torri, trappole, fornaci, postazioni e incudini"
@@ -1202,6 +1203,7 @@ switches:
   web: "Pagina web Blocchi e torri"
   tower-markers: "Indicatori delle torri per la mod client"
   portable-tooltips: "Descrizioni delle macchine portatili per la mod client"
+  rankings: "Classifica blocks:machines per bacheche e placeholder (richiede Vystorm Core 0.67.0)"
   tutorial: "Tutorial nel menu principale (serve un riavvio)"
 placeholder:
   combos_owned: "Combo di blocchi costruite dal giocatore"
@@ -1214,3 +1216,7 @@ placeholder:
   towers_total: "Tutte le torri d'attacco del server"
   furnaces_total: "Tutte le fornaci potenziate del server"
 config-error: "<red>config.yml non è stato caricato: errore YAML in {problem}. Il file non è stato modificato e restano attive le ultime impostazioni valide."
+rankings:
+  machines:
+    label: "Costruttori di macchine"
+    description: "Combo di blocchi, torri d'attacco e fornaci potenziate di un giocatore"

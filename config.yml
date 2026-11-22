@@ -386,6 +386,13 @@ menu:
 web:
   enabled: true
 
+# Ranking for Vystorm Boards and placeholders: blocks:machines, the machines a player owns (block combos, attack towers
+# and upgraded furnaces, as the machine dashboard lists them; offline owners included, no positions). Needs Vystorm
+# Core 0.67.0 or newer; with an older Core nothing is offered and the rest of the plugin works as before. Off: the
+# ranking is not offered.
+rankings:
+  enabled: true
+
 # Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Needs a server restart to apply.
 tutorial:
   enabled: true

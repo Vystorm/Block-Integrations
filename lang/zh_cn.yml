@@ -1142,6 +1142,7 @@ switch-names:
   web: "网页"
   tower-markers: "塔标记"
   portable-tooltips: "便携机器提示"
+  rankings: "排名"
   tutorial: "教程"
 switches:
   blocks: "整个插件：方块组合、防御塔、陷阱、熔炉、工作台和铁砧"
@@ -1169,6 +1170,7 @@ switches:
   web: "方块与防御塔网页"
   tower-markers: "客户端模组的防御塔标记"
   portable-tooltips: "客户端模组中便携机器的提示"
+  rankings: "用于展板和占位符的排名 blocks:machines（需要 Vystorm Core 0.67.0）"
   tutorial: "主菜单中的教程（需要重启）"
 placeholder:
   combos_owned: "玩家建造的方块组合数"
@@ -1181,3 +1183,7 @@ placeholder:
   towers_total: "服务器上的全部攻击塔"
   furnaces_total: "服务器上的全部升级熔炉"
 config-error: "<red>config.yml 未加载：YAML 错误位于 {problem}。文件未被修改，仍使用上次有效的设置。"
+rankings:
+  machines:
+    label: "机器建造者"
+    description: "玩家拥有的方块组合、攻击塔和升级熔炉"

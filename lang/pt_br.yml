@@ -1161,6 +1161,7 @@ switch-names:
   web: "Página web"
   tower-markers: "Marcadores de torres"
   portable-tooltips: "Dicas de máquinas portáteis"
+  rankings: "Rankings"
   tutorial: "Tutorial"
 switches:
   blocks: "O plugin inteiro: combos, torres, armadilhas, fornalhas, estações e bigornas"
@@ -1188,6 +1189,7 @@ switches:
   web: "Página web Blocos e torres"
   tower-markers: "Marcadores de torres para o mod cliente"
   portable-tooltips: "Dicas de máquinas portáteis para o mod cliente"
+  rankings: "Ranking blocks:machines para painéis e placeholders (requer Vystorm Core 0.67.0)"
   tutorial: "Tutorial no menu principal (precisa reiniciar)"
 placeholder:
   combos_owned: "Combos de blocos que o jogador construiu"
@@ -1200,3 +1202,7 @@ placeholder:
   towers_total: "Todas as torres de ataque do servidor"
   furnaces_total: "Todas as fornalhas melhoradas do servidor"
 config-error: "<red>O config.yml não foi carregado: erro de YAML em {problem}. O arquivo não foi alterado e as últimas configurações válidas continuam ativas."
+rankings:
+  machines:
+    label: "Construtores de máquinas"
+    description: "Combos de blocos, torres de ataque e fornalhas melhoradas de um jogador"
