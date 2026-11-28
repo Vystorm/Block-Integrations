@@ -139,17 +139,28 @@ combos:
     pause-when-full: true
 
   # Lodestone directly on crying obsidian (warp pad). Stand on it and sneak: a menu lists your other
-  # pads (and pads shared with you) in the same world within reach; click one to teleport on top of it.
-  # Share all your pads with a player through Core's player menu or /bi warppads share NAME.
+  # pads, pads shared with you and public pads in the same world within reach; click one to teleport on top of it.
+  # Share all your pads with a player through Core's player menu or /bi warppads share NAME, or share
+  # one pad or all pads in the pad's menu (sneak + right-click the lodestone, Share).
   # RANGE adds distance-per-level blocks of reach, COOLDOWN shortens the wait between two warps.
+  # The pad you stand on sets how far you can travel. Reach = base-distance + level x distance-per-level:
+  # 1500 blocks at level 0, 2350 at level 1 ... 10000 at level 10.
   warp-pad:
     enabled: true
-    base-distance: 256
-    distance-per-level: 128
+    base-distance: 1500
+    distance-per-level: 850
     cooldown-ticks: 100
     # Warp pads per player (0 = unlimited; admins are exempt).
     max-per-player: 10
     play-particles: true
+    # Public pads: the owner (or an admin) makes a pad public in its menu, then everybody who may use warp pads
+    # can travel to it from a pad within reach. Only the owner or an admin can rename, upgrade, break or make it
+    # private again.
+    public:
+      # Off: no pad can be made public and stored public pads count as private (the setting is kept).
+      enabled: true
+      # Public pads per player (-1 = no limit, 0 = none; admins are exempt).
+      max-per-player: 3
 
   # Enchanting table directly on a lapis block (XP collector). Pulls experience orbs within the radius
   # into the block until it is full; the owner takes the XP out in its menu (sneak + right-click).

@@ -3,7 +3,7 @@ permission: blockintegrations.use
 pages:
   - title: 'Start und Übersicht'
     text: |
-      BlockIntegrations baut Funktionen direkt aus Weltblöcken. Die sechs Kombos, Türme und erweiterbaren Öfen funktionieren getrennt voneinander.
+      BlockIntegrations baut Funktionen direkt aus Weltblöcken. Die neun Block-Kombos, Türme und erweiterbaren Öfen funktionieren getrennt voneinander.
 
       1. Stelle die unten beschriebene Struktur vollständig auf.
       2. Nutze den oberen Funktionsblock oder die beschriebene Bewegung.
@@ -14,6 +14,7 @@ pages:
       Alle Upgrade-Menüs haben die Knöpfe „← Zurück“ (zur Übersicht) und „⌂ Hauptmenü“.
   - title: 'Inventar-Sortierer'
     permission: blockintegrations.combos
+    gif: "tutorial/sorter.gif"
     text: |
       Der Sortierer verteilt Gegenstände aus deinem Hauptinventar in vorhandene, passend vorsortierte Kisten.
 
@@ -23,6 +24,7 @@ pages:
       4. Schleiche und rechtsklicke die Platte für Reichweite oder Cooldown. Die Standardreichweite beträgt 10 Blöcke.
   - title: 'Item-Vakuum'
     permission: blockintegrations.combos
+    gif: "tutorial/vacuum.gif"
     text: |
       Das Vakuum zieht herumliegende Gegenstände ein und sortiert sie bevorzugt in Kisten.
 
@@ -32,6 +34,7 @@ pages:
       4. Schleiche und rechtsklicke die Platte für Reichweite oder Cooldown. Standard: 20 Blöcke Radius und 20 Ticks Cooldown.
   - title: 'Launcher und Slimefeld'
     permission: blockintegrations.combos
+    gif: "tutorial/launcher.gif"
     text: |
       Der Richtungslauncher beschleunigt dich in deine Blickrichtung.
 
@@ -41,6 +44,7 @@ pages:
       4. Stärke und Cooldown sind ausbaubar. Standardstärke 1,70 liefert bei waagerechtem Blick etwa 15 Blöcke Reichweite; der Cooldown beträgt 20 Ticks.
   - title: 'Sprint-Booster'
     permission: blockintegrations.combos
+    gif: "tutorial/booster.gif"
     text: |
       Der Booster beschleunigt sprintende Spieler in ihrer tatsächlichen Laufrichtung.
 
@@ -51,6 +55,7 @@ pages:
       Standardwerte sind Stärke 1,15 und 10 Ticks Cooldown. Das Standardprofil verhindert, dass Booster-Eis schmilzt.
   - title: 'Float-Lift und Heilblock'
     permission: blockintegrations.combos
+    gif: "tutorial/float-lift-heal.gif"
     text: |
       Float-Lift und Heilblock sind stationäre Unterstützungsstrukturen.
 
@@ -58,6 +63,36 @@ pages:
       2. Baue Stärke, Schwebedauer oder Cooldown per Schleichen + Rechtsklick aus. Basis: 5 Sekunden Schwebekraft, 60 Ticks Cooldown.
       3. Für den Heilblock: Honigblock direkt auf Redstone setzen.
       4. Er heilt in seiner Aura alle 3 Sekunden. Nach Schaden pausiert die Heilung mindestens 5 Sekunden. Reichweite, Heilmenge und Cooldown sind ausbaubar.
+  - title: "Erntemaschine"
+    permission: blockintegrations.combos
+    gif: "tutorial/harvester.gif"
+    text: |
+      Die Erntemaschine erntet reife Pflanzen um sich herum, pflanzt neu und füllt eine Truhe, die sie berührt.
+
+      1. Setze einen Komposter auf einen Heuballen.
+      2. Stelle eine Truhe direkt an den Komposter oder den Heuballen.
+      3. Alle 10 Sekunden erntet sie reifen Weizen, Karotten, Kartoffeln, Rote Bete, Netherwarzen, Kakao, Melonen, Kürbisse, Zuckerrohr und Bambus im Umkreis von 4 Blöcken und pflanzt neu. Ist die Truhe voll, wartet sie.
+      4. Schleichen + Rechtsklick auf den Komposter: Upgrades (Reichweite, Cooldown) und das Ernteprofil.
+  - title: "Warp-Feld"
+    permission: blockintegrations.combos
+    gif: "tutorial/warp-pad.gif"
+    text: |
+      Warp-Felder bringen dich zu deinen anderen Feldern in derselben Welt.
+
+      1. Setze einen Leitstein auf Weinenden Obsidian. Baue ein zweites Feld an einem anderen Ort.
+      2. Stell dich auf den Leitstein und schleiche: Ein Menü zeigt deine anderen Felder, Felder, die Freunde mit dir teilen, und öffentliche Felder in Reichweite. Klicke eines an, um zu reisen.
+      3. Über dem Ziel müssen zwei Blöcke frei sein. Standard: 1500 Blöcke Reichweite, 5 Sekunden Cooldown.
+      4. Schleichen + Rechtsklick auf den Leitstein: umbenennen, teilen, öffentlich machen oder Reichweite und Cooldown ausbauen. Alle deine Felder teilst du mit /bi warppads share NAME.
+  - title: "XP-Sammler"
+    permission: blockintegrations.combos
+    gif: "tutorial/xp-collector.gif"
+    text: |
+      Der XP-Sammler speichert Erfahrungskugeln, zum Beispiel unter einer Mobfarm.
+
+      1. Setze einen Zaubertisch auf einen Lapislazuliblock.
+      2. Er zieht Kugeln im Umkreis von 6 Blöcken in den Block, bis zu 1500 XP-Punkte. Kugeln bis 3 Blöcke neben einem Spieler bleiben für diesen Spieler liegen.
+      3. Schleichen + Rechtsklick auf den Tisch: 1 Level oder alles entnehmen (Besitzer und Admins). Ein normaler Rechtsklick öffnet weiter den Zaubertisch.
+      4. Upgrades: Reichweite und Kapazität (+1500 pro Stufe). Wird der Tisch abgebaut, fällt die gespeicherte XP als Kugeln heraus.
   - title: 'Kombo-Upgrades und Transport'
     permission: blockintegrations.combos.upgrade
     text: |
@@ -69,6 +104,7 @@ pages:
       4. Baue den Funktionsblock ab: Das gedroppte Item enthält seine Upgrades und übernimmt sie beim erneuten Platzieren.
   - title: 'Türme: Aufbauprinzip'
     permission: blockintegrations.towers
+    gif: "tutorial/tower-parts.gif"
     text: |
       Jeder Turm besteht von oben nach unten aus Kopf, Arbeitsblock und Fundament. Auf Fundamenthöhe stehen zusätzlich vier Ringblöcke kreuzförmig nach Nord, Süd, Ost und West. Der Kopf ist Angriffspunkt, Upgrade-Menü und Lootzugang.
 
@@ -78,6 +114,7 @@ pages:
       4. Mobdrops und Kill-XP des zuletzt treffenden Turms landen in seiner virtuellen Lootkiste.
   - title: 'Türme: Starttypen'
     permission: blockintegrations.towers
+    gif: "tutorial/towers-starter.gif"
     text: |
       Diese günstigen Türme haben keine Upgrades.
 
@@ -86,12 +123,14 @@ pages:
       3. Öffne den Kopf mit Schleichen + Rechtsklick, um die Lootkiste zu leeren.
   - title: 'Türme: Schütze und Kanone'
     permission: blockintegrations.towers
+    gif: "tutorial/towers-archer-cannon.gif"
     text: |
       1. Schützenturm: Skelettschädel → Befiederungstisch → beliebiger voller Kupfer-Baublock; auf Fundamenthöhe vier Steinziegel kreuzförmig. Präzise Angriffe, Basis 4 Schaden, 14 Reichweite, 20 Ticks.
       2. Kanonenturm: Creeperkopf → Werfer → Hochofen; auf Fundamenthöhe vier Obsidianblöcke kreuzförmig. Flächenschaden ohne Blockzerstörung, Basis 8 Schaden, 11 Reichweite, 40 Ticks.
       3. Schleiche und rechtsklicke den Kopf für Loot sowie Schaden-, Reichweiten-, Tempo- und Looting-Upgrades.
   - title: 'Türme: Flamme, Piglin, Drache'
     permission: blockintegrations.towers
+    gif: "tutorial/towers-flame-piglin-dragon.gif"
     text: |
       1. Flammenturm: Witherskelettschädel → Magmablock → Netherziegel; vier polierte Schwarzsteinziegel im Kreuz. Basis 5 Schaden, 10 Reichweite, 24 Ticks; entzündet Ziele 3 Sekunden.
       2. Piglin-Goldturm: Piglinkopf → Schmiedetisch → Goldblock; vier polierte Schwarzsteinziegel. Basis 6 Schaden, 12 Reichweite, 16 Ticks; schneller Präzisionsturm.
@@ -135,6 +174,7 @@ pages:
 
   - title: "Monsterfallen"
     permission: blockintegrations.traps
+    gif: "tutorial/traps.gif"
     text: |
       3×3 bauen: acht Obsidianblöcke als Rahmen. Kern: Kolben zum Werfen, Eisenblock für Stacheln oder Honigblock zum Verlangsamen.
       Knopf auf die Vorderseite eines Obsidianblocks setzen. Kolben und Knopf zeigen in Wirkungsrichtung. Boden, Wände und Decken sind möglich.
@@ -144,6 +184,7 @@ pages:
 
   - title: "Schleuderfallen"
     permission: blockintegrations.traps
+    gif: "tutorial/sling-trap.gif"
     text: |
       Schleuderfalle: Schleimblock im Obsidianrahmen, genau ein Knopf vorne am Rahmen. Boden/Decke schleudern vom Knopf weg; Wände nach vorne und oben.
       Knopf zum Auslösen, Shift + Rechtsklick für Automatik und 10/15 Sekunden Cooldown. Schleuderstärke und Schleuderhöhe stellt der Admin unter Fallen ein.

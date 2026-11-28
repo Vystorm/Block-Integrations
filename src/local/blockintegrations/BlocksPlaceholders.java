@@ -12,7 +12,8 @@ import org.bukkit.plugin.Plugin;
  * <pre>
  * %vystorm_blocks_towers_owned%    {blocks:towers_owned}    attack towers of the player
  * %vystorm_blocks_warp_pads_max%   {blocks:warp_pads_max}   warp pad limit, -1 = none
- * combos_owned, warp_pads_owned, warp_pads_shared, furnaces_owned, combos_total, towers_total, furnaces_total
+ * combos_owned, warp_pads_owned, warp_pads_shared, warp_pads_public (server), furnaces_owned, combos_total, towers_total,
+ * furnaces_total
  * </pre>
  */
 final class BlocksPlaceholders {
@@ -45,6 +46,10 @@ final class BlocksPlaceholders {
         ns.value("warp_pads_shared", describe.apply("placeholder.warp_pads_shared"), viewer -> {
             ComboManager combos = source.on(Feature.WARP_PADS) ? source.combos() : null;
             return combos == null ? "" : combos.warpGuests(viewer.getUniqueId()).size();
+        });
+        ns.global("warp_pads_public", describe.apply("placeholder.warp_pads_public"), () -> {
+            ComboManager combos = source.on(Feature.WARP_PADS_PUBLIC) ? source.combos() : null;
+            return combos == null ? "" : combos.publicWarpPadCount();
         });
         ns.value("towers_owned", describe.apply("placeholder.towers_owned"), viewer -> {
             TowerManager towers = source.on(Feature.TOWERS) ? source.towers() : null;

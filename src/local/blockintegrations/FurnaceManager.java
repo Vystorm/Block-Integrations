@@ -233,6 +233,7 @@ final class FurnaceManager implements Listener {
 
     /* Stage ACT, registered in handleSharedEvents */
     public void onFurnaceInteract(PlayerInteractEvent event) {
+        if (VanillaClicks.leaveToVanilla(event)) return; // sneak + hopper/block in hand: vanilla places it (2.47.0)
         if (!enabled || event.getHand() != EquipmentSlot.HAND
                 || event.getAction() != Action.RIGHT_CLICK_BLOCK
                 || !event.getPlayer().isSneaking() || event.getClickedBlock() == null

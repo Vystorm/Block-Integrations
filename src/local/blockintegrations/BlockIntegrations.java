@@ -130,6 +130,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     private SortSlotLocks sortSlotLocks;
     private SortItemLocks sortItemLocks;
     private ChestPreferences chestPreferences;
+    /** Menu "Chest priorities" (2.47.0); null when Core refused the panel. */
+    private ChestPriorityPanel chestPriorityPanel;
     /** Optional web page (Vystorm Core 0.24.0+ with web enabled); {@code null} without it. */
     private StructureWeb web;
     private MachineDashboard dashboard;
@@ -225,6 +227,12 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         applyRankings();
         registerCommands();
         try {
+            chestPriorityPanel = ChestPriorityPanel.register(this, core);
+        } catch (RuntimeException failure) {
+            chestPriorityPanel = null; // /bi chestpriority still works
+            DebugMessages.high("[BlockIntegrations] Chest priorities menu unavailable: " + failure);
+        }
+        try {
             BlockConfigEditor.register(core.settings().config(), this, lang, this::reloadAll);
             BlockConfigEditor.declareSwitches(core.settings().config(), this, lang);
         } catch (RuntimeException failure) {
@@ -268,6 +276,10 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         }
         if (furnaceManager != null) {
             furnaceManager.shutdown();
+        }
+        if (chestPriorityPanel != null) {
+            try { chestPriorityPanel.close(); } catch (RuntimeException ignored) { /* Core already stopped */ }
+            chestPriorityPanel = null;
         }
         if (core != null) {
             core.gui().unregisterMenus(this);
@@ -431,6 +443,9 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             buttons.add(new DialogButton(lang.component(player, "workstation.guide-title"),
                     (p, r) -> openGuidePage(p, "workstation.guide-title", "blockintegrations.workstations",
                             lang.lines(p, "workstation.guide"))));
+        if (chestPriorityPanel != null && on(Feature.SORT_LOCKS))
+            buttons.add(new DialogButton(lang.component(player, "chest-priority.menu.button"),
+                    lang.component(player, "chest-priority.menu.tooltip"), (p, r) -> openChestPriorities(p)));
         addWebButton(buttons, player, "");
         if (player.hasPermission(ADMIN_PERMISSION))
             buttons.add(new DialogButton(lang.component(player, "guide.settings.label"),
@@ -538,10 +553,12 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .toggle("combos.heal.play-particles")
                 .toggle("combos.heal.play-sound")
                 .toggle("combos.warp-pad.enabled")
-                .integer("combos.warp-pad.base-distance", 8, 10000, 8)
-                .integer("combos.warp-pad.distance-per-level", 0, 2000, 8)
+                .integer("combos.warp-pad.base-distance", 8, 10000, 50)
+                .integer("combos.warp-pad.distance-per-level", 0, 2000, 50)
                 .integer("combos.warp-pad.cooldown-ticks", 0, 1200, 5)
                 .integer("combos.warp-pad.max-per-player", 0, 100, 1)
+                .toggle("combos.warp-pad.public.enabled")
+                .integer("combos.warp-pad.public.max-per-player", -1, 100, 1)
                 .toggle("combos.xp-collector.enabled")
                 .integer("combos.xp-collector.radius", 1, 16, 1)
                 .integer("combos.xp-collector.capacity", 10, 100000, 10)
@@ -613,6 +630,9 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         String problem = YamlCheck.readConfig(plugin, reload);
         // a pasted config from before 2.44.0 with combos.enabled: false keeps the four combos it switched off
         if (problem == null && Feature.migrateComboGate(plugin.getConfig())) plugin.saveConfig();
+        // 2.46.0: old default warp pad distances (256, +128) become 1500, +850 once, with a backup and a console line
+        if (problem == null) WarpPadConfigUpgrade.run(plugin.getDataFolder().toPath(), plugin.getConfig(), plugin.getLogger(),
+                () -> YamlCheck.saveConfig(plugin));
         return problem;
     }
 
@@ -1095,10 +1115,12 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         Location center = copperBlock.getLocation().add(0.5D, 1.0D, 0.5D);
         double radiusSquared = (double) effectiveRadius * effectiveRadius;
         List<Item> droppedItems = new ArrayList<>();
+        // Items lying in a protected area (spawn/safe with building denied) stay unless the plate stands in it.
+        MachineReach reach = new MachineReach(core().area().regions(), copperBlock.getLocation());
         for (org.bukkit.entity.Entity entity : copperBlock.getWorld().getNearbyEntities(
                 center, effectiveRadius, effectiveRadius, effectiveRadius)) {
             if (entity instanceof Item item && item.isValid()
-                    && item.getLocation().distanceSquared(center) <= radiusSquared) {
+                    && item.getLocation().distanceSquared(center) <= radiusSquared && !reach.shut(item.getLocation())) {
                 droppedItems.add(item);
             }
         }
@@ -1310,6 +1332,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         World world = origin.getWorld();
         int radiusSquared = searchRadius * searchRadius;
         Map<String, ChestTarget> uniqueTargets = new HashMap<>();
+        // Chests in a protected area the sorter or vacuum does not stand in are left out (one lookup per chest).
+        MachineReach reach = new MachineReach(core().area().regions(), origin.getLocation());
 
         for (int x = -searchRadius; x <= searchRadius; x++) {
             for (int y = -searchRadius; y <= searchRadius; y++) {
@@ -1326,6 +1350,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
                     Block block = world.getBlockAt(blockX, blockY, blockZ);
                     if (!isAllowedChest(block.getType()) || !(block.getState() instanceof Chest chest)) continue;
+                    if (reach.shut(block.getLocation())) continue;
 
                     // A double chest may resolve its other half; do not let this access load a neighboring chunk.
                     if (!world.isChunkLoaded((blockX - 1) >> 4, blockZ >> 4)
@@ -1346,6 +1371,39 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         List<ChestTarget> targets = new ArrayList<>(uniqueTargets.values());
         targets.sort(Comparator.comparingInt(ChestTarget::distanceSquared).thenComparing(ChestTarget::key));
         return targets;
+    }
+
+    // ---- Chest priorities menu (2.47.0): the same rules as /bi chestpriority, used by ChestPriorityPanel ----------
+
+    /** The player's chest priorities as /bi chestpriority list shows them. */
+    ChestPreferences.Preferences chestPriorities(Player player) {
+        return chestPreferences.read(player.getPersistentDataContainer());
+    }
+
+    void writeChestPriorities(Player player, ChestPreferences.Preferences preferences) {
+        chestPreferences.write(player.getPersistentDataContainer(), preferences);
+    }
+
+    /** A block /bi chestpriority accepts: a chest (trapped chests when configured) in a loaded chunk. */
+    boolean priorityChest(Block block) {
+        return block != null && block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
+                && isAllowedChest(block.getType()) && block.getState() instanceof Chest;
+    }
+
+    /** The loaded block the player looks at within 6 blocks, as /bi chestpriority add uses it. */
+    Block lookedAtBlock(Player player) {
+        return lookedAtLoadedBlock(player);
+    }
+
+    /** False (and the off message sent) while sort-locks.enabled or blocks.enabled is off. */
+    boolean chestPrioritiesOn(Player player) {
+        return !off(player, Feature.SORT_LOCKS);
+    }
+
+    /** Opens the "Chest priorities" menu (screen, client mod or chest); falls back to the command's usage line. */
+    void openChestPriorities(Player player) {
+        if (!chestPrioritiesOn(player)) return;
+        if (chestPriorityPanel == null || !chestPriorityPanel.open(player)) lang.send(player, "chest-priority.usage");
     }
 
     private boolean isAllowedChest(Material material) {

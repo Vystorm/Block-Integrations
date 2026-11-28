@@ -8,7 +8,7 @@ Bei einem unvollständigen Aufbau zeigt Schleichen + Rechtsklick auf den wahrsch
 
 ## Start und Übersicht
 
-Die sechs Kombos, Türme und erweiterbaren Öfen funktionieren unabhängig. Stelle die beschriebene Struktur auf und nutze den Funktionsblock oder die beschriebene Bewegung. Ausbaubare Objekte öffnen ihr Menü mit Schleichen + Rechtsklick; Upgrades kosten echte XP-Punkte. Die Übersicht liegt unter `/vmenu` → **Bauen & Technik** → **Blöcke und Upgrades** (oder `/bi`); im Chat weiterhin `/bi combos`, `/bi towers` und `/bi furnaces`. Jede Anleitung braucht ihre Fachberechtigung. Upgrade-Menüs führen mit „← Zurück“ zur Übersicht und mit „⌂ Hauptmenü“ zu `/vmenu`.
+Die neun Block-Kombos, Türme und erweiterbaren Öfen funktionieren unabhängig. Stelle die beschriebene Struktur auf und nutze den Funktionsblock oder die beschriebene Bewegung. Ausbaubare Objekte öffnen ihr Menü mit Schleichen + Rechtsklick; Upgrades kosten echte XP-Punkte. Die Übersicht liegt unter `/vmenu` → **Bauen & Technik** → **Blöcke und Upgrades** (oder `/bi`); im Chat weiterhin `/bi combos`, `/bi towers` und `/bi furnaces`. Jede Anleitung braucht ihre Fachberechtigung. Upgrade-Menüs führen mit „← Zurück“ zur Übersicht und mit „⌂ Hauptmenü“ zu `/vmenu`.
 
 ## Inventar-Sortierer — `blockintegrations.combos`
 
@@ -31,6 +31,16 @@ Setze Eis, Packeis oder Blaueis direkt auf einen Redstoneblock und sprinte darü
 Float-Lift: Setze weiße Terrakotta auf einen vollen Kupfer-Baublock auf Redstone, springe und berühre die Terrakotta. Er startet senkrecht und gibt Schwebekraft. Schleichen + Rechtsklick baut Stärke, Dauer oder Cooldown aus; Basis: 5 Sekunden und 60 Ticks Cooldown.
 
 Heilblock: Setze einen Honigblock direkt auf Redstone. Er heilt in seiner Aura alle 3 Sekunden. Nach Schaden pausiert die Heilung mindestens 5 Sekunden. Reichweite, Heilmenge und Cooldown sind ausbaubar.
+
+## Erntemaschine, Warp-Feld und XP-Sammler — `blockintegrations.combos`
+
+Erntemaschine: Komposter auf einen Heuballen, eine Truhe direkt daneben. Alle 10 Sekunden werden reife Pflanzen im Umkreis von 4 Blöcken geerntet und neu gepflanzt; ist die Truhe voll, wartet sie. Schleichen + Rechtsklick auf den Komposter: Upgrades und Ernteprofil.
+
+Warp-Feld: Leitstein auf Weinenden Obsidian, ein zweites Feld an einem anderen Ort. Auf den Leitstein stellen und schleichen, dann im Menü ein Ziel anklicken. Über dem Ziel müssen zwei Blöcke frei sein.
+
+XP-Sammler: Zaubertisch auf einen Lapislazuliblock. Er sammelt Erfahrungskugeln im Umkreis von 6 Blöcken (bis 1500 XP-Punkte); Schleichen + Rechtsklick nimmt 1 Level oder alles heraus.
+
+Im Spiel zeigen die Tutorial-Seiten jeden Aufbau zusätzlich als Bild (mit dem Vystorm-Ressourcenpaket).
 
 ## Kombo-Upgrades und Transport — `blockintegrations.combos.upgrade`
 

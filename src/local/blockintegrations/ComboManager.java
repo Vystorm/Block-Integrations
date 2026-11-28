@@ -98,6 +98,10 @@ final class ComboManager implements Listener {
     private int warpBaseDistance;
     private int warpDistancePerLevel;
     private int warpMaxPerPlayer;
+    /** combos.warp-pad.public.enabled (2.46.0); off ignores stored public flags. */
+    private boolean warpPublicOn;
+    /** Public pads per player, -1 = no cap (admins are exempt). */
+    private int warpPublicPerPlayer;
     private boolean warpParticles;
     private boolean xpCollectorsEnabled;
     private int xpBaseCapacity;
@@ -280,6 +284,8 @@ final class ComboManager implements Listener {
         stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::onHealBlockPlace);
         stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockPlace);
         stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockBreak);
+        // 2.46.0: a public warp pad belongs to its owner even though everybody may stand on it
+        stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPublicPadBreak);
     }
 
     /** Stage ADJUST, registered in {@link #handleBlockEvents}. */
@@ -443,6 +449,7 @@ final class ComboManager implements Listener {
 
     /* Stage ACT, registered in handleSharedEvents */
     public void onComboInteract(PlayerInteractEvent event) {
+        if (VanillaClicks.leaveToVanilla(event)) return; // sneak + item in hand: vanilla places/uses it (2.47.0)
         if (!tracking || event.getHand() != EquipmentSlot.HAND
                 || event.getAction() != Action.RIGHT_CLICK_BLOCK
                 || !event.getPlayer().isSneaking() || event.getClickedBlock() == null) {
@@ -600,6 +607,7 @@ final class ComboManager implements Listener {
         Combo combo = validCombo(key);
         if (combo == null) return UpgradeResult.of(UpgradeResult.Outcome.GONE);
         if (!combo.type.supports(upgrade)) return UpgradeResult.of(UpgradeResult.Outcome.UNSUPPORTED);
+        if (!mayUpgradeWarpPad(player, combo)) return UpgradeResult.of(UpgradeResult.Outcome.NO_PERMISSION);
         int currentLevel = combo.level(upgrade);
         if (currentLevel >= maximumLevel) return new UpgradeResult(UpgradeResult.Outcome.MAXED, currentLevel, 0);
         int cost = upgradeCost(upgrade, currentLevel);
@@ -650,8 +658,15 @@ final class ComboManager implements Listener {
             body.add(DialogBody.plainMessage(shown >= maximumLevel
                     ? lang.component(player, "combo.dialog.line-max", "upgrade", upgradeName, "level", shown, "max", maximumLevel, "value", value)
                     : lang.component(player, "combo.dialog.line", "upgrade", upgradeName, "level", shown, "max", maximumLevel, "value", value, "cost", cost)));
-            if (shown < maximumLevel) buttons.add(new DialogButton(lang.component(player, "combo.dialog.button",
-                    "upgrade", upgradeName, "cost", cost), (p, r) -> upgradeCombo(p, key, upgrade, shown, cost)));
+            if (shown < maximumLevel && mayUpgradeWarpPad(player, combo)) {
+                Component label = lang.component(player, "combo.dialog.button", "upgrade", upgradeName, "cost", cost);
+                java.util.function.BiConsumer<Player, Vystorm.vystorm_core.compat.dialog.DialogResponseView> action =
+                        (p, r) -> upgradeCombo(p, key, upgrade, shown, cost);
+                buttons.add(new DialogButton(label, combo.type == ComboType.WARP_PAD && upgrade == ComboUpgrade.RANGE
+                        ? lang.component(player, "combo.warp-pad.dialog.distance-tooltip",
+                                "from", warpReachAt(shown), "to", warpReachAt(shown + 1), "max", warpReachAt(maximumLevel))
+                        : null, action));
+            }
         }
         if (enabled && BlockIntegrations.enabled(plugin, Feature.BLUEPRINTS) && player.hasPermission("blockintegrations.combos.upgrade")) {
             ComboPrint mine = blueprintOf(combo);
@@ -677,9 +692,25 @@ final class ComboManager implements Listener {
         if (combo.type == ComboType.WARP_PAD) {
             body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.dialog.name", "name", warpName(player, combo))));
             body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.dialog.use",
-                    "guests", combo.owner() == null ? 0 : warpGuests(combo.owner()).size())));
-            if (mayManage(player, combo)) buttons.add(new DialogButton(lang.component(player, "combo.warp-pad.dialog.rename"),
-                    lang.component(player, "combo.warp-pad.dialog.rename-tooltip"), (p, r) -> promptRename(p, key)));
+                    "guests", combo.owner() == null ? 0 : warpGuests(combo.owner()).size(), "pad_guests", combo.padGuests().size())));
+            body.add(DialogBody.plainMessage(lang.component(player, !warpPublicOn && combo.publicPad() ? "combo.warp-pad.dialog.public-off"
+                    : isPublic(combo) ? "combo.warp-pad.dialog.public-yes" : "combo.warp-pad.dialog.public-no",
+                    "owner", ownerName(combo.owner()))));
+            if (enabled && !mayUpgradeWarpPad(player, combo))
+                body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.dialog.owner-upgrades")));
+            if (mayManage(player, combo)) {
+                buttons.add(new DialogButton(lang.component(player, "combo.warp-pad.dialog.rename"),
+                        lang.component(player, "combo.warp-pad.dialog.rename-tooltip"), (p, r) -> promptRename(p, key)));
+                if (warpPublicOn || combo.publicPad()) {
+                    boolean makePublic = !combo.publicPad();
+                    buttons.add(new DialogButton(lang.component(player, makePublic ? "combo.warp-pad.dialog.make-public" : "combo.warp-pad.dialog.make-private"),
+                            lang.component(player, makePublic ? "combo.warp-pad.dialog.make-public-tooltip" : "combo.warp-pad.dialog.make-private-tooltip",
+                                    "max", warpPublicPerPlayer < 0 ? "∞" : Integer.toString(warpPublicPerPlayer)),
+                            (p, r) -> openPublicConfirm(p, key, makePublic)));
+                }
+                buttons.add(new DialogButton(lang.component(player, "combo.warp-pad.dialog.share"),
+                        lang.component(player, "combo.warp-pad.dialog.share-tooltip"), (p, r) -> openSharePage(p, key, 0)));
+            }
         }
         if (combo.type == ComboType.XP_COLLECTOR) {
             body.add(DialogBody.plainMessage(lang.component(player, "combo.xp-collector.dialog.stored",
@@ -693,6 +724,10 @@ final class ComboManager implements Listener {
                 body.add(DialogBody.plainMessage(lang.component(player, "combo.xp-collector.dialog.owner-only")));
             }
         }
+        // the player's own chest order for sorters and vacuums (2.47.0; /bi chestpriority as a menu)
+        if ((combo.type == ComboType.SORTER || combo.type == ComboType.VACUUM) && BlockIntegrations.enabled(plugin, Feature.SORT_LOCKS))
+            buttons.add(new DialogButton(lang.component(player, "chest-priority.menu.button"),
+                    lang.component(player, "chest-priority.menu.tooltip"), (p, r) -> plugin.openChestPriorities(p)));
         plugin.addWebButton(buttons, player, "combo/" + key.webId());
         buttons.add(PortableMenuButtons.back(plugin.core(), plugin::openBlockGuideMenu));
         buttons.add(PortableMenuButtons.home(plugin.core()));
@@ -904,9 +939,11 @@ final class ComboManager implements Listener {
         healSound = config.getBoolean("combos.heal.play-sound", true);
 
         warpPadsEnabled = BlockIntegrations.enabled(plugin, Feature.WARP_PADS);
-        warpBaseDistance = Math.max(8, Math.min(100_000, config.getInt("combos.warp-pad.base-distance", 256)));
-        warpDistancePerLevel = Math.max(0, Math.min(10_000, config.getInt("combos.warp-pad.distance-per-level", 128)));
+        warpBaseDistance = Math.max(8, Math.min(100_000, config.getInt("combos.warp-pad.base-distance", WarpPads.DEFAULT_BASE_DISTANCE)));
+        warpDistancePerLevel = Math.max(0, Math.min(10_000, config.getInt("combos.warp-pad.distance-per-level", WarpPads.DEFAULT_DISTANCE_PER_LEVEL)));
         warpMaxPerPlayer = Math.max(0, Math.min(1000, config.getInt("combos.warp-pad.max-per-player", 10)));
+        warpPublicOn = BlockIntegrations.enabled(plugin, Feature.WARP_PADS_PUBLIC);
+        warpPublicPerPlayer = Math.max(-1, Math.min(1000, config.getInt("combos.warp-pad.public.max-per-player", WarpPads.DEFAULT_PUBLIC_PER_PLAYER)));
         warpParticles = config.getBoolean("combos.warp-pad.play-particles", true);
         xpCollectorsEnabled = BlockIntegrations.enabled(plugin, Feature.XP_COLLECTOR);
         xpBaseCapacity = Math.max(10, Math.min(1_000_000, config.getInt("combos.xp-collector.capacity", 1500)));
@@ -1094,10 +1131,21 @@ final class ComboManager implements Listener {
         }
     }
 
-    /** {@code name} (warp pad) and {@code xp} (XP collector) since 2.29.0; {@code null} in older entries. */
-    record ComboRecord(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile) {
+    /**
+     * {@code name} (warp pad) and {@code xp} (XP collector) since 2.29.0; {@code null} in older entries. Since 2.46.0 a
+     * warp pad may carry {@code publicPad} (true or missing) and {@code guests} (players of this pad only, missing when
+     * none): private pads without own guests are written exactly as before, and older versions skip both keys.
+     */
+    record ComboRecord(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile,
+            Boolean publicPad, List<String> guests) {
         ComboRecord {
             levels = levels == null ? Map.of() : Map.copyOf(levels);
+            guests = guests == null || guests.isEmpty() ? null : List.copyOf(guests);
+            publicPad = Boolean.TRUE.equals(publicPad) ? Boolean.TRUE : null;
+        }
+
+        ComboRecord(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile) {
+            this(type, owner, levels, name, xp, harvestProfile, null, null);
         }
 
         ComboRecord(String type, String owner, Map<String, Integer> levels) {
@@ -1138,7 +1186,16 @@ final class ComboManager implements Listener {
                 }
                 Combo loaded = new Combo(key, type, levels, maximumLevel);
                 if (record.owner() != null && !record.owner().isBlank()) loaded.owner(UUID.fromString(record.owner()));
-                if (type == ComboType.WARP_PAD) loaded.name(WarpPads.cleanName(record.name()));
+                if (type == ComboType.WARP_PAD) {
+                    loaded.name(WarpPads.cleanName(record.name()));
+                    loaded.publicPad(Boolean.TRUE.equals(record.publicPad()));
+                    if (record.guests() != null) for (String guest : record.guests()) {
+                        try { if (loaded.padGuests().size() < WarpPads.MAX_GUESTS) loaded.padGuests().add(UUID.fromString(guest)); }
+                        catch (IllegalArgumentException invalid) {
+                            DebugMessages.mid("[BlockIntegrations/ComboManager] Invalid warp pad guest in combos.json: " + saved.getKey());
+                        }
+                    }
+                }
                 if (type == ComboType.XP_COLLECTOR && record.xp() != null) loaded.storedXp(record.xp());
                 if (type == ComboType.HARVESTER) loaded.harvestProfile(HarvestProfile.parse(record.harvestProfile()));
                 combos.put(key, loaded);
@@ -1171,7 +1228,9 @@ final class ComboManager implements Listener {
             records.put(combo.key.serialize(), new ComboRecord(combo.type.configKey,
                     combo.owner() == null ? null : combo.owner().toString(), levels, combo.name(),
                     combo.type == ComboType.XP_COLLECTOR ? Integer.valueOf(combo.storedXp()) : null,
-                    combo.type == ComboType.HARVESTER ? combo.harvestProfile().key : null));
+                    combo.type == ComboType.HARVESTER ? combo.harvestProfile().key : null,
+                    combo.type == ComboType.WARP_PAD && combo.publicPad() ? Boolean.TRUE : null,
+                    combo.type == ComboType.WARP_PAD ? combo.padGuests().stream().map(UUID::toString).toList() : null));
         }
         Map<String, List<String>> access = new java.util.TreeMap<>();
         warpGuests.forEach((owner, guests) -> {
@@ -1396,15 +1455,40 @@ final class ComboManager implements Listener {
         openWarpDialog(player, pad);
     }
 
+    /** Public flag that counts: switch on, flag set, an owner (2.46.0). */
+    boolean isPublic(Combo pad) {
+        return pad.type == ComboType.WARP_PAD && WarpPads.effectivelyPublic(warpPublicOn, pad.publicPad(), pad.owner());
+    }
+
+    private WarpPads.Access access(Player player, Combo pad) {
+        if (pad.type != ComboType.WARP_PAD) return WarpPads.Access.NONE;
+        return WarpPads.access(player.getUniqueId(), pad.owner(), pad.owner() == null ? null : warpGuests.get(pad.owner()),
+                pad.padGuests(), isPublic(pad));
+    }
+
     private boolean mayTravel(Player player, Combo pad) {
-        return WarpPads.mayUse(player.getUniqueId(), pad.owner(), pad.owner() == null ? null : warpGuests.get(pad.owner()));
+        return access(player, pad) != WarpPads.Access.NONE;
+    }
+
+    /** Warp pads with an owner are upgraded by the owner or an admin only (2.46.0); other combos as before. */
+    private boolean mayUpgradeWarpPad(Player player, Combo combo) {
+        return combo.type != ComboType.WARP_PAD || combo.owner() == null || mayManage(player, combo);
     }
 
     private int warpReach(Combo pad) {
-        return WarpPads.reach(warpBaseDistance, warpDistancePerLevel, pad.level(ComboUpgrade.RANGE));
+        return warpReachAt(pad.level(ComboUpgrade.RANGE));
+    }
+
+    private int warpReachAt(int level) {
+        return WarpPads.reach(warpBaseDistance, warpDistancePerLevel, Math.min(level, maximumLevel));
     }
 
     private void openWarpDialog(Player player, Combo source) {
+        openWarpDialog(player, source, 0);
+    }
+
+    /** The travel menu, {@link WarpPads#PAGE_SIZE} destinations per page; public pads carry a marker. */
+    private void openWarpDialog(Player player, Combo source, int requestedPage) {
         Lang lang = plugin.lang();
         if (validCombo(source.key) != source) {
             lang.send(player, "combo.incomplete");
@@ -1415,30 +1499,210 @@ final class ComboManager implements Listener {
             return;
         }
         int reach = warpReach(source);
-        List<Combo> targets = WarpPads.destinations(source.key, combos.values(), c -> c.key,
-                c -> c.type == ComboType.WARP_PAD && mayTravel(player, c), reach);
+        List<WarpPads.Destination<Combo>> targets = WarpPads.travelList(source.key, combos.values(), c -> c.key,
+                c -> access(player, c), reach);
         if (targets.isEmpty()) {
             lang.send(player, "combo.warp-pad.no-destinations", "blocks", reach);
             return;
         }
+        int page = WarpPads.clampPage(requestedPage, targets.size(), WarpPads.PAGE_SIZE);
+        int pages = WarpPads.pages(targets.size(), WarpPads.PAGE_SIZE);
         List<DialogBody> body = new ArrayList<>();
         body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.travel.body",
                 "name", warpName(player, source), "blocks", reach)));
+        if (pages > 1) body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.travel.page",
+                "page", page + 1, "pages", pages, "count", targets.size())));
         List<DialogButton> buttons = new ArrayList<>();
         BlockKey sourceKey = source.key;
-        for (Combo target : targets) {
+        for (WarpPads.Destination<Combo> entry : WarpPads.page(targets, page, WarpPads.PAGE_SIZE)) {
+            Combo target = entry.pad();
             BlockKey targetKey = target.key;
-            String owner = player.getUniqueId().equals(target.owner()) ? lang.plain(player, "combo.warp-pad.travel.own")
-                    : lang.plain(player, "combo.warp-pad.travel.shared", "owner", ownerName(target.owner()));
-            buttons.add(new DialogButton(lang.component(player, "combo.warp-pad.travel.button", "name", warpName(player, target),
-                    "distance", (int) Math.round(WarpPads.distance(sourceKey, targetKey))),
+            String owner = switch (entry.access()) {
+                case OWN -> lang.plain(player, "combo.warp-pad.travel.own");
+                case SHARED_PAD -> lang.plain(player, "combo.warp-pad.travel.shared-pad", "owner", ownerName(target.owner()));
+                case PUBLIC -> lang.plain(player, "combo.warp-pad.travel.public", "owner", ownerName(target.owner()));
+                default -> lang.plain(player, "combo.warp-pad.travel.shared", "owner", ownerName(target.owner()));
+            };
+            buttons.add(new DialogButton(lang.component(player, entry.access() == WarpPads.Access.PUBLIC
+                            ? "combo.warp-pad.travel.button-public" : "combo.warp-pad.travel.button",
+                    "name", warpName(player, target), "distance", (int) Math.round(entry.distance())),
                     lang.component(player, "combo.warp-pad.travel.tooltip", "owner", owner,
-                            "x", targetKey.x(), "y", targetKey.y(), "z", targetKey.z()),
+                            "x", targetKey.x(), "y", targetKey.y(), "z", targetKey.z())
+                            .append(Component.newline()).append(lang.component(player, "combo.warp-pad.travel.reach-note", "blocks", reach)),
                     (p, r) -> warp(p, sourceKey, targetKey)));
         }
+        if (page > 0) buttons.add(new DialogButton(lang.component(player, "dashboard.previous"),
+                (p, r) -> openWarpDialog(p, source, page - 1)));
+        if (page + 1 < pages) buttons.add(new DialogButton(lang.component(player, "dashboard.next"),
+                (p, r) -> openWarpDialog(p, source, page + 1)));
         plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "combo.warp-pad.travel.title"),
                 body, List.of(), buttons, p -> p.isOnline() && validCombo(sourceKey) == source, () -> {},
                 BlockIntegrations.CLOSE_LABEL, 2));
+    }
+
+    // ---- public pads (2.46.0)
+
+    private int publicPadsOf(UUID owner) {
+        if (owner == null) return 0;
+        return (int) combos.values().stream().filter(c -> c.type == ComboType.WARP_PAD && owner.equals(c.owner()) && c.publicPad()).count();
+    }
+
+    /** Public pads on the server that count right now (placeholder warp_pads_public). */
+    int publicWarpPadCount() {
+        return (int) combos.values().stream().filter(this::isPublic).count();
+    }
+
+    private boolean mayManagePad(Player player, BlockKey key, Combo expected) {
+        Combo combo = validCombo(key);
+        return player.isOnline() && combo != null && combo == expected && combo.type == ComboType.WARP_PAD && mayManage(player, combo);
+    }
+
+    /** Confirm page of the public toggle: what it means, then Confirm or Back to the pad menu. */
+    private void openPublicConfirm(Player player, BlockKey key, boolean makePublic) {
+        Lang lang = plugin.lang();
+        Combo combo = validCombo(key);
+        if (combo == null || combo.type != ComboType.WARP_PAD || !mayManage(player, combo)) {
+            lang.send(player, "combo.warp-pad.not-yours");
+            return;
+        }
+        String name = warpName(player, combo);
+        List<DialogBody> body = List.of(DialogBody.plainMessage(lang.component(player,
+                makePublic ? "combo.warp-pad.public.confirm-public" : "combo.warp-pad.public.confirm-private",
+                "name", name, "blocks", warpReach(combo))));
+        List<DialogButton> buttons = List.of(
+                new DialogButton(lang.component(player, makePublic ? "combo.warp-pad.public.confirm-public-button"
+                        : "combo.warp-pad.public.confirm-private-button"), (p, r) -> {
+                    setPadPublic(p, key, makePublic);
+                    Combo after = validCombo(key);
+                    if (after != null) openMenu(p, after);
+                }),
+                PortableMenuButtons.back(plugin.core(), p -> { Combo back = validCombo(key); if (back != null) openMenu(p, back); }));
+        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player,
+                makePublic ? "combo.warp-pad.public.confirm-public-title" : "combo.warp-pad.public.confirm-private-title"),
+                body, List.of(), buttons, p -> mayManagePad(p, key, combo), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
+    }
+
+    /** Owner or admin sets the flag; checks switch, owner and cap again and answers in chat. */
+    WarpPads.PublicResult setPadPublic(Player player, BlockKey key, boolean wanted) {
+        Lang lang = plugin.lang();
+        Combo combo = validCombo(key);
+        if (combo == null || combo.type != ComboType.WARP_PAD) {
+            lang.send(player, "combo.warp-pad.gone");
+            return WarpPads.PublicResult.UNCHANGED;
+        }
+        if (wanted && combo.owner() == null) {
+            lang.send(player, "combo.warp-pad.public.no-owner");
+            return WarpPads.PublicResult.UNCHANGED;
+        }
+        WarpPads.PublicResult result = WarpPads.setPublic(player.getUniqueId().equals(combo.owner()),
+                player.hasPermission(BlockIntegrations.ADMIN_PERMISSION), warpPublicOn, combo.publicPad(), wanted,
+                publicPadsOf(combo.owner()), warpPublicPerPlayer);
+        String name = warpName(player, combo);
+        switch (result) {
+            case MADE_PUBLIC -> { combo.publicPad(true); queueSave(); plugin.structuresChanged(combo.owner()); lang.send(player, "combo.warp-pad.public.now-public", "name", name); }
+            case MADE_PRIVATE -> { combo.publicPad(false); queueSave(); plugin.structuresChanged(combo.owner()); lang.send(player, "combo.warp-pad.public.now-private", "name", name); }
+            case NOT_YOURS -> lang.send(player, "combo.warp-pad.not-yours");
+            case SWITCHED_OFF -> lang.send(player, "combo.warp-pad.public.switched-off");
+            case CAP_REACHED -> lang.send(player, "combo.warp-pad.public.cap", "max", warpPublicPerPlayer);
+            case UNCHANGED -> { }
+        }
+        return result;
+    }
+
+    /** Stage PROTECT: a public pad (lodestone or the crying obsidian under it) is broken only by its owner or an admin. */
+    public void onPublicPadBreak(BlockBreakEvent event) {
+        if (!warpPadsEnabled || !warpPublicOn || event.isCancelled()) return;
+        Block block = event.getBlock();
+        Combo pad = combos.get(BlockKey.of(block));
+        if (pad == null || pad.type != ComboType.WARP_PAD) pad = block.getType() == Material.CRYING_OBSIDIAN
+                ? combos.get(BlockKey.of(block.getRelative(0, 1, 0))) : null;
+        if (pad == null || pad.type != ComboType.WARP_PAD) return;
+        Player player = event.getPlayer();
+        if (WarpPads.mayBreak(player.getUniqueId(), pad.owner(), player.hasPermission(BlockIntegrations.ADMIN_PERMISSION), isPublic(pad))) return;
+        event.setCancelled(true);
+        plugin.lang().send(player, "combo.warp-pad.public.protected", "owner", ownerName(pad.owner()));
+    }
+
+    // ---- share page (2.46.0)
+
+    /** Players and their access: left button this pad only, right button all pads of the owner. */
+    private void openSharePage(Player player, BlockKey key, int requestedPage) {
+        Lang lang = plugin.lang();
+        Combo combo = validCombo(key);
+        if (combo == null || combo.type != ComboType.WARP_PAD || !mayManage(player, combo)) {
+            lang.send(player, "combo.warp-pad.not-yours");
+            return;
+        }
+        if (combo.owner() == null) {
+            lang.send(player, "combo.warp-pad.public.no-owner");
+            return;
+        }
+        UUID owner = combo.owner();
+        Map<UUID, String> online = new java.util.LinkedHashMap<>();
+        for (Player other : Bukkit.getOnlinePlayers()) online.put(other.getUniqueId(), other.getName());
+        List<WarpPads.ShareRow> rows = WarpPads.shareRows(owner, online, warpGuests(owner), combo.padGuests(), ComboManager::storedName);
+        int page = WarpPads.clampPage(requestedPage, rows.size(), WarpPads.SHARE_PAGE_SIZE);
+        int pages = WarpPads.pages(rows.size(), WarpPads.SHARE_PAGE_SIZE);
+        String name = warpName(player, combo);
+        String ownerName = ownerName(owner);
+        List<DialogBody> body = new ArrayList<>();
+        body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.share-page.body", "name", name, "owner", ownerName)));
+        if (rows.isEmpty()) body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.share-page.empty")));
+        if (pages > 1) body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.travel.page",
+                "page", page + 1, "pages", pages, "count", rows.size())));
+        List<DialogButton> buttons = new ArrayList<>();
+        for (WarpPads.ShareRow row : WarpPads.page(rows, page, WarpPads.SHARE_PAGE_SIZE)) {
+            String shown = row.online() ? row.name() : lang.plain(player, "combo.warp-pad.share-page.offline", "player", row.name());
+            UUID guest = row.player();
+            String guestName = row.name();
+            buttons.add(new DialogButton(lang.component(player, row.thisPad() ? "combo.warp-pad.share-page.pad-on" : "combo.warp-pad.share-page.pad-off",
+                    "player", shown),
+                    lang.component(player, row.thisPad() ? "combo.warp-pad.share-page.pad-on-tooltip" : "combo.warp-pad.share-page.pad-off-tooltip",
+                            "player", guestName, "name", name),
+                    (p, r) -> {
+                        if (!mayManagePad(p, key, combo)) { lang.send(p, "combo.warp-pad.not-yours"); return; }
+                        sendPadShareResult(p, guestName, name, sharePad(combo, guest, !combo.padGuests().contains(guest)));
+                        openSharePage(p, key, page);
+                    }));
+            buttons.add(new DialogButton(lang.component(player, row.allPads() ? "combo.warp-pad.share-page.all-on" : "combo.warp-pad.share-page.all-off",
+                    "player", shown),
+                    lang.component(player, row.allPads() ? "combo.warp-pad.share-page.all-on-tooltip" : "combo.warp-pad.share-page.all-off-tooltip",
+                            "player", guestName, "owner", ownerName),
+                    (p, r) -> {
+                        if (!mayManagePad(p, key, combo)) { lang.send(p, "combo.warp-pad.not-yours"); return; }
+                        sendShareResult(p, guestName, shareWarpPads(owner, guest, !warpGuests(owner).contains(guest)));
+                        openSharePage(p, key, page);
+                    }));
+        }
+        if (page > 0) buttons.add(new DialogButton(lang.component(player, "dashboard.previous"), (p, r) -> openSharePage(p, key, page - 1)));
+        if (page + 1 < pages) buttons.add(new DialogButton(lang.component(player, "dashboard.next"), (p, r) -> openSharePage(p, key, page + 1)));
+        buttons.add(PortableMenuButtons.back(plugin.core(), p -> { Combo back = validCombo(key); if (back != null) openMenu(p, back); }));
+        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "combo.warp-pad.share-page.title", "name", name),
+                body, List.of(), buttons, p -> mayManagePad(p, key, combo), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
+    }
+
+    /** Lets {@code guest} travel to this one pad (or takes it back); at most {@link WarpPads#MAX_GUESTS} per pad. */
+    WarpPads.ShareResult sharePad(Combo pad, UUID guest, boolean allow) {
+        if (pad.owner() == null) return WarpPads.ShareResult.UNCHANGED;
+        WarpPads.ShareResult result = WarpPads.share(pad.padGuests(), pad.owner(), guest, allow);
+        if (result == WarpPads.ShareResult.ADDED || result == WarpPads.ShareResult.REMOVED) queueSave();
+        return result;
+    }
+
+    private void sendPadShareResult(Player owner, String guestName, String padName, WarpPads.ShareResult result) {
+        Lang lang = plugin.lang();
+        switch (result) {
+            case ADDED -> lang.send(owner, "combo.warp-pad.share.pad-added", "player", guestName, "name", padName);
+            case REMOVED -> lang.send(owner, "combo.warp-pad.share.pad-removed", "player", guestName, "name", padName);
+            case FULL -> lang.send(owner, "combo.warp-pad.share.pad-full", "max", WarpPads.MAX_GUESTS);
+            case SELF -> lang.send(owner, "combo.warp-pad.share.self");
+            case UNCHANGED -> lang.send(owner, "combo.warp-pad.share.unchanged", "player", guestName);
+        }
+    }
+
+    /** Name the server remembers for an offline player, or null. */
+    private static String storedName(UUID player) {
+        return Bukkit.getOfflinePlayer(player).getName();
     }
 
     private static String ownerName(UUID owner) {
@@ -1606,6 +1870,9 @@ final class ComboManager implements Listener {
                     "blocks", warpReach(pad), "state", lang.plain(player, "combo.warp-pad.state." + state(pad)));
             Location location = ChatLinks.location(pad.key);
             plugin.core().compat().platform().sendMessage(player, location == null ? line : line.append(Component.space()).append(plugin.core().message().chat().location(location)));
+            if (isPublic(pad)) lang.send(player, "combo.warp-pad.list.public");
+            if (!pad.padGuests().isEmpty()) lang.send(player, "combo.warp-pad.list.pad-guests", "players",
+                    String.join(", ", pad.padGuests().stream().map(ComboManager::ownerName).sorted().toList()));
         }
         List<String> guests = warpGuests(player.getUniqueId()).stream().map(ComboManager::ownerName).sorted().toList();
         if (guests.isEmpty()) lang.send(player, "combo.warp-pad.list.no-guests");

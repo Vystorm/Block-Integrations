@@ -64,6 +64,28 @@ sort-locks:
   unlocked: <green>slot Main-inventory {slot} non è più bloccato dalla selezione.
   cleared: <green>Tutte le tue chiusure personali sono state cancellate.
 chest-priority:
+  menu:
+    title: "Priorità dei bauli"
+    button: "Ordine bauli"
+    tooltip: "Quali bauli il tuo smistatore e il tuo aspiratore riempiono per primi"
+    intro: "Il tuo smistatore e il tuo aspiratore riempiono prima questi bauli, in quest'ordine. Il baule di riserva viene per ultimo e prende solo gli oggetti che corrispondono."
+    row: "{number}. {chest}"
+    row-overflow: "Riserva: {chest}"
+    empty: "Ancora nessuna priorità dei bauli."
+    count: "{count} di {max} bauli preferiti"
+    add: "Aggiungi baule"
+    remove: "Rimuovi"
+    remove-confirm: "Rimuovere questo baule dalle tue priorità?"
+    clear: "Svuota tutto"
+    clear-confirm: "Rimuovere tutte le tue priorità dei bauli?"
+    confirm-button: "Sì"
+    chest-remove: "Clic: rimuovi"
+    pick-hint: "Aggiungi baule: cliccalo, poi punta un baule e fai clic sinistro."
+    look-hint: "Aggiungi baule: guarda un baule entro 6 blocchi, poi clicca il pulsante."
+    look-again: "<red>Guarda un baule caricato entro 6 blocchi e clicca di nuovo il pulsante."
+    select-first: "<red>Scegli prima un baule nella lista."
+    pick-title: "Aggiungi un baule alle tue priorità"
+    pick-subtitle: "Punta un baule e fai clic sinistro"
   usage: '<yellow>Utilizzo: /bi chestpriority add|overflow|remove|list|clear. Per add/overflow/remove, guardare un baule caricato
     all''interno 6 blocks.'
   look-at-chest: <red>Guarda un baule caricato entro 6 blocchi prima.
@@ -146,9 +168,20 @@ combo:
     usage: '<yellow>Utilizzo: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Nome: <white>{name}'
-      use: <gray>In piedi sul pad e sgattaiolare per viaggiare. Condividi con <white>{guests}</white> giocatore(i).
+      use: "<gray>Stai sulla piastra e accovacciati per viaggiare. Condivisa con <white>{guests}</white> giocatore(i) per tutte le piastre, <white>{pad_guests}</white> solo per questa piastra."
       rename: Rinomina
       rename-tooltip: Dare a questo pad un nome per il menu di viaggio (solo proprietario)
+      public-yes: "<gray>Pubblica: <green>sì</green>. Chiunque possa usare le piastre di teletrasporto può venire qui."
+      public-no: "<gray>Pubblica: <white>no</white>"
+      public-off: "<gray>Pubblica: <yellow>disattivato su questo server</yellow>. La piastra conta come privata finché l'opzione resta disattivata."
+      owner-upgrades: "<gray>Solo il proprietario o un admin può potenziare questa piastra."
+      make-public: "Rendi pubblica"
+      make-public-tooltip: "Tutti possono viaggiare verso questa piastra. Fino a {max} piastre pubbliche per giocatore."
+      make-private: "Rendi privata"
+      make-private-tooltip: "Solo tu e i giocatori con cui condividi potrete di nuovo venire qui."
+      share: "Condividi"
+      share-tooltip: "Scegli i giocatori che possono viaggiare solo verso questa piastra o verso tutte le tue piastre"
+      distance-tooltip: "Portata {from} → {to} blocchi (livello massimo: {max}). La piastra su cui stai decide quanto lontano puoi viaggiare."
     rename:
       title: Rinominare la guarnizione
       question: 'Nuovo nome (lettere, cifre, spazi):'
@@ -161,6 +194,11 @@ combo:
       tooltip: '{owner} | {x} {y} {z}'
       own: Il tuo pad
       shared: Condividi da {owner}
+      page: "<gray>Pagina {page}/{pages} ({count})"
+      button-public: "[Pubblica] {name} ({distance} m)"
+      shared-pad: "Condivisa da {owner} (questa piastra)"
+      public: "Piastra pubblica di {owner}"
+      reach-note: "Portata della piastra su cui stai: {blocks} blocchi"
     state:
       active: attivo
       incomplete: incompleto
@@ -172,6 +210,8 @@ combo:
       guests: '<gray>Condividi con: <white>{players}'
       no-guests: <gray>Non condiviso con nessuno.
       hint: '<gray>Condividi con un giocatore: sneak + click destro → Cuscinetti, o /bi warppads share NAME.'
+      public: "<gray>  pubblica: tutti possono venire qui"
+      pad-guests: "<gray>  solo questa piastra: <white>{players}"
     share:
       added: <green>{player} può ora utilizzare tutti i cuscinetti di curvatura.
       removed: <yellow>{player} non può più utilizzare i cuscinetti di curvatura.
@@ -179,6 +219,9 @@ combo:
       full: <red>Condividi già i tuoi pad con {max} giocatori.
       self: <red>I tuoi pad sono sempre tuoi.
       unknown: <red>Nessun giocatore di nome {player} ha giocato qui.
+      pad-added: "<green>{player} ora può viaggiare verso {name}."
+      pad-removed: "<yellow>{player} non può più viaggiare verso {name}."
+      pad-full: "<red>Questa piastra è già condivisa con {max} giocatori."
     menu:
       shared: '<light_purple>Rilievi: condivisi'
       not-shared: '<gray>Rilievi: non condivisi'
@@ -188,6 +231,32 @@ combo:
       lore-not-shared: |-
         <gray>Lasciate {player} viaggiare sul vostro pad {pads} curvatura.
         <yellow>Fare clic su: condivisione
+    public:
+      confirm-public-title: "Rendere pubblica la piastra?"
+      confirm-public: "<white>{name}</white> <gray>diventa pubblica: chiunque possa usare le piastre può venire qui da una piastra a portata. Solo tu o un admin potete rinominarla, potenziarla, romperla e renderla di nuovo privata."
+      confirm-public-button: "Rendi pubblica"
+      confirm-private-title: "Rendere privata la piastra?"
+      confirm-private: "<white>{name}</white> <gray>diventa privata: solo tu e i giocatori con cui condividi potete venire qui."
+      confirm-private-button: "Rendi privata"
+      now-public: "<green>{name} ora è pubblica."
+      now-private: "<yellow>{name} è di nuovo privata."
+      switched-off: "<red>Le piastre di teletrasporto pubbliche sono disattivate su questo server."
+      cap: "<red>Hai già {max} piastre pubbliche. <gray>Rendine prima una privata."
+      no-owner: "<red>Questa piastra non ha ancora un proprietario. <gray>Accovacciati + clic destro per prenderla."
+      protected: "<red>Questa piastra pubblica appartiene a {owner}. <gray>Solo il proprietario o un admin può romperla."
+    share-page:
+      title: "Condividi {name}"
+      body: "<gray>Sinistra: può viaggiare solo verso <white>{name}</white>. Destra: tutte le piastre di {owner} (come /bi warppads share). Clicca per cambiare."
+      empty: "<gray>Nessun altro è online e nessuno ha ancora accesso."
+      offline: "{player} (offline)"
+      pad-on: "<green>{player} | questa piastra: sì"
+      pad-off: "<gray>{player} | questa piastra: no"
+      pad-on-tooltip: "{player} può viaggiare verso {name}. Clic: togli l'accesso"
+      pad-off-tooltip: "Clic: {player} può viaggiare solo verso {name}"
+      all-on: "<green>{player} | tutte le piastre: sì"
+      all-off: "<gray>{player} | tutte le piastre: no"
+      all-on-tooltip: "{player} può viaggiare verso tutte le piastre di {owner}. Clic: togli l'accesso"
+      all-off-tooltip: "Clic: {player} può viaggiare verso tutte le piastre di {owner}"
   xp-collector:
     name: XP collezionista
     structure: tavolo incantevole su un blocco lapis
@@ -569,6 +638,12 @@ settings:
     combos-warp-pad-max-per-player:
       label: Cuscinetti per giocatore
       description: 0 = illimitato; gli amministratori sono esenti
+    combos-warp-pad-public-enabled:
+      label: "Piastre pubbliche"
+      description: "I proprietari possono rendere pubblica una piastra; disattivato: le piastre pubbliche contano come private"
+    combos-warp-pad-public-max-per-player:
+      label: "Piastre pubbliche per giocatore"
+      description: "-1 = illimitato, 0 = nessuna; gli amministratori sono esenti"
     combos-warp-pad-play-particles:
       label: Le particelle di calore
       description: Particelle portali quando si diffondono
@@ -1161,6 +1236,7 @@ switch-names:
   heal: "Blocco cura"
   harvester: "Mietitrice"
   warp-pads: "Pedane di teletrasporto"
+  warp-pads-public: "Piastre di teletrasporto pubbliche"
   xp-collector: "Raccoglitore di XP"
   towers: "Torri d'attacco"
   tower-effects: "Effetti delle torri"
@@ -1189,6 +1265,7 @@ switches:
   heal: "Blocco di cura"
   harvester: "Mietitrice che ripianta"
   warp-pads: "Piastre di teletrasporto"
+  warp-pads-public: "I proprietari possono rendere pubbliche le piastre per tutti i giocatori"
   xp-collector: "Raccoglitore di XP"
   towers: "Torri d'attacco"
   tower-effects: "Scie dei colpi ed effetti d'impatto delle torri"
@@ -1210,6 +1287,7 @@ placeholder:
   warp_pads_owned: "Piastre di teletrasporto del giocatore"
   warp_pads_max: "Limite di piastre del giocatore, -1 per nessuno"
   warp_pads_shared: "Giocatori con cui le piastre sono condivise"
+  warp_pads_public: "Piastre di teletrasporto pubbliche sul server"
   towers_owned: "Torri d'attacco del giocatore"
   furnaces_owned: "Fornaci potenziate del giocatore"
   combos_total: "Tutte le combo di blocchi del server"

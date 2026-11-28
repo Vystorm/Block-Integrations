@@ -27,6 +27,8 @@ enum Feature {
     HARVESTER("combos.harvester.enabled", null),
     /** Older key that keeps its name. */
     WARP_PADS("combos.warp-pad.enabled", null),
+    /** Public warp pads (2.46.0). Off: no pad can be made public, stored public flags are ignored (not deleted). */
+    WARP_PADS_PUBLIC("combos.warp-pad.public.enabled", WARP_PADS),
     /** Older key that keeps its name. */
     XP_COLLECTOR("combos.xp-collector.enabled", null),
     TOWERS("towers.enabled", null),

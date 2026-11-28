@@ -64,6 +64,28 @@ sort-locks:
   unlocked: <green>A slot principal {slot} não está mais bloqueada.
   cleared: <green>Todas as suas travas pessoais foram limpas.
 chest-priority:
+  menu:
+    title: "Prioridades de baús"
+    button: "Ordem baús"
+    tooltip: "Quais baús seu separador e seu aspirador enchem primeiro"
+    intro: "Seu separador e seu aspirador enchem estes baús primeiro, nesta ordem. O baú de excesso vem por último e só recebe itens que combinam com ele."
+    row: "{number}. {chest}"
+    row-overflow: "Excesso: {chest}"
+    empty: "Nenhuma prioridade de baú ainda."
+    count: "{count} de {max} baús preferidos"
+    add: "Adicionar baú"
+    remove: "Remover"
+    remove-confirm: "Remover este baú das suas prioridades?"
+    clear: "Limpar tudo"
+    clear-confirm: "Remover todas as suas prioridades de baús?"
+    confirm-button: "Sim"
+    chest-remove: "Clique: remover"
+    pick-hint: "Adicionar baú: clique, depois aponte para um baú e dê um clique esquerdo."
+    look-hint: "Adicionar baú: olhe para um baú a até 6 blocos e clique no botão."
+    look-again: "<red>Olhe para um baú carregado a até 6 blocos e clique no botão de novo."
+    select-first: "<red>Escolha primeiro um baú na lista."
+    pick-title: "Adicionar um baú às suas prioridades"
+    pick-subtitle: "Aponte para um baú e dê um clique esquerdo"
   usage: '<yellow>Uso: /bi chestpriority add|overflow|remove|list|clear. Pelo add/overflow/remove, Olhe para um baú carregado
     dentro 6 blocks.'
   look-at-chest: <red>Olhe para um baú carregado dentro de 6 quarteirões primeiro.
@@ -145,9 +167,20 @@ combo:
     usage: '<yellow>Uso: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Nome: <white>{name}'
-      use: <gray>Fique na almofada e fuja para viajar. Dividido com <white>{guests}</white> Jogador(es).
+      use: "<gray>Fique na placa e agache para viajar. Compartilhada com <white>{guests}</white> jogador(es) para todas as placas, <white>{pad_guests}</white> só para esta placa."
       rename: Renomear
       rename-tooltip: Dê a este bloco um nome para o menu de viagem
+      public-yes: "<gray>Pública: <green>sim</green>. Todos que podem usar placas de teletransporte podem vir para cá."
+      public-no: "<gray>Pública: <white>não</white>"
+      public-off: "<gray>Pública: <yellow>desligado neste servidor</yellow>. A placa conta como privada enquanto a opção estiver desligada."
+      owner-upgrades: "<gray>Só o dono ou um admin pode melhorar esta placa."
+      make-public: "Tornar pública"
+      make-public-tooltip: "Todos podem viajar para esta placa. Até {max} placas públicas por jogador."
+      make-private: "Tornar privada"
+      make-private-tooltip: "Só você e os jogadores com quem você compartilha poderão vir para cá de novo."
+      share: "Compartilhar"
+      share-tooltip: "Escolher jogadores que podem viajar só para esta placa ou para todas as suas placas"
+      distance-tooltip: "Alcance {from} → {to} blocos (nível máximo: {max}). A placa em que você está define até onde você pode viajar."
     rename:
       title: Renomeie a plataforma de dobra
       question: 'Nome novo (cartas, dígitos, espaços):'
@@ -160,6 +193,11 @@ combo:
       tooltip: '{owner} | {x} {y} {z}'
       own: Seu apartamento
       shared: Compartilhado por {owner}
+      page: "<gray>Página {page}/{pages} ({count})"
+      button-public: "[Pública] {name} ({distance} m)"
+      shared-pad: "Compartilhada por {owner} (esta placa)"
+      public: "Placa pública de {owner}"
+      reach-note: "Alcance da placa em que você está: {blocks} blocos"
     state:
       active: ativo
       incomplete: incompleto
@@ -172,6 +210,8 @@ combo:
       no-guests: <gray>Não compartilhado com ninguém.
       hint: '<gray>Compartilhe com um jogador: Sleak + clique com o botão direito → Blocos de dobra, ou /bi warppads share
         NAME.'
+      public: "<gray>  pública: todos podem vir para cá"
+      pad-guests: "<gray>  só esta placa: <white>{players}"
     share:
       added: <green>{player} agora podem usar todas as suas almofadas de dobra.
       removed: <yellow>{player} não podem mais usar suas plataformas de dobra.
@@ -179,6 +219,9 @@ combo:
       full: <red>Você já compartilha suas almofadas com {max} jogadores.
       self: <red>Suas próprias almofadas são sempre suas.
       unknown: <red>Nenhum jogador chamado {player} jogou aqui.
+      pad-added: "<green>{player} agora pode viajar para {name}."
+      pad-removed: "<yellow>{player} não pode mais viajar para {name}."
+      pad-full: "<red>Esta placa já está compartilhada com {max} jogadores."
     menu:
       shared: '<light_purple>Dobradores: compartilhados'
       not-shared: '<gray>Dobradores: não compartilhados'
@@ -188,6 +231,32 @@ combo:
       lore-not-shared: |-
         <gray>Deixe {player} viajar em suas {pads} almofadas de dobra.
         <yellow>Clique: compartilhe
+    public:
+      confirm-public-title: "Tornar a placa pública?"
+      confirm-public: "<white>{name}</white> <gray>fica pública: todos que podem usar placas podem vir para cá de uma placa ao alcance. Só você ou um admin podem renomear, melhorar, quebrar e torná-la privada de novo."
+      confirm-public-button: "Tornar pública"
+      confirm-private-title: "Tornar a placa privada?"
+      confirm-private: "<white>{name}</white> <gray>fica privada: só você e os jogadores com quem você compartilha podem vir para cá."
+      confirm-private-button: "Tornar privada"
+      now-public: "<green>{name} agora é pública."
+      now-private: "<yellow>{name} é privada de novo."
+      switched-off: "<red>As placas de teletransporte públicas estão desligadas neste servidor."
+      cap: "<red>Você já tem {max} placas públicas. <gray>Torne uma privada primeiro."
+      no-owner: "<red>Esta placa ainda não tem dono. <gray>Agache + clique direito nela para assumi-la."
+      protected: "<red>Esta placa pública pertence a {owner}. <gray>Só o dono ou um admin pode quebrá-la."
+    share-page:
+      title: "Compartilhar {name}"
+      body: "<gray>Esquerda: pode viajar só para <white>{name}</white>. Direita: todas as placas de {owner} (o mesmo que /bi warppads share). Clique para trocar."
+      empty: "<gray>Mais ninguém está online e ninguém tem acesso ainda."
+      offline: "{player} (offline)"
+      pad-on: "<green>{player} | esta placa: sim"
+      pad-off: "<gray>{player} | esta placa: não"
+      pad-on-tooltip: "{player} pode viajar para {name}. Clique: tirar o acesso"
+      pad-off-tooltip: "Clique: {player} pode viajar só para {name}"
+      all-on: "<green>{player} | todas as placas: sim"
+      all-off: "<gray>{player} | todas as placas: não"
+      all-on-tooltip: "{player} pode viajar para todas as placas de {owner}. Clique: tirar o acesso"
+      all-off-tooltip: "Clique: {player} pode viajar para todas as placas de {owner}"
   xp-collector:
     name: XP Colecionador
     structure: Mesa encantadora em um bloco de lápis
@@ -563,6 +632,12 @@ settings:
     combos-warp-pad-max-per-player:
       label: Blocos de dobra por jogador
       description: 0 = ilimitado; administradores estão isentos
+    combos-warp-pad-public-enabled:
+      label: "Placas públicas"
+      description: "Donos podem tornar uma placa pública; desligado: placas públicas contam como privadas"
+    combos-warp-pad-public-max-per-player:
+      label: "Placas públicas por jogador"
+      description: "-1 = sem limite, 0 = nenhuma; admins não contam"
     combos-warp-pad-play-particles:
       label: Partículas de dobra
       description: Partículas portais quando dobram
@@ -1147,6 +1222,7 @@ switch-names:
   heal: "Bloco de cura"
   harvester: "Colheitadeira"
   warp-pads: "Plataformas de teleporte"
+  warp-pads-public: "Placas de teletransporte públicas"
   xp-collector: "Coletor de XP"
   towers: "Torres de ataque"
   tower-effects: "Efeitos das torres"
@@ -1175,6 +1251,7 @@ switches:
   heal: "Bloco de cura"
   harvester: "Colheitadeira que replanta"
   warp-pads: "Placas de teletransporte"
+  warp-pads-public: "Donos podem tornar placas públicas para todos os jogadores"
   xp-collector: "Coletor de XP"
   towers: "Torres de ataque"
   tower-effects: "Rastros de tiro e efeitos de impacto das torres"
@@ -1196,6 +1273,7 @@ placeholder:
   warp_pads_owned: "Placas de teletransporte do jogador"
   warp_pads_max: "Limite de placas do jogador, -1 para nenhum"
   warp_pads_shared: "Jogadores com quem as placas são compartilhadas"
+  warp_pads_public: "Placas de teletransporte públicas no servidor"
   towers_owned: "Torres de ataque do jogador"
   furnaces_owned: "Fornalhas melhoradas do jogador"
   combos_total: "Todos os combos de blocos do servidor"

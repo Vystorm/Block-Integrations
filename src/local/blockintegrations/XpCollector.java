@@ -15,7 +15,7 @@ import org.bukkit.entity.Player;
 
 /**
  * Enchanting table on a lapis block: pulls experience orbs around it into the block, up to its capacity. Orbs right
- * next to a player stay for that player, orbs in another city stay where they are. Owners take the XP out in the menu.
+ * next to a player stay for that player, orbs in another city or in a protected area the collector does not stand in stay where they are. Owners take the XP out in the menu.
  */
 final class XpCollector {
     /** Largest orb spawned when a full collector is broken (vanilla merges them further). */
@@ -56,7 +56,9 @@ final class XpCollector {
         if (stored >= capacity) return stored;
         World world = table.getWorld();
         Location center = table.getLocation().add(0.5D, 0.5D, 0.5D);
-        Optional<String> city = core.area().regions().top(center, "city").map(region -> region.id());
+        // Protected areas (spawn/safe with building denied) keep their orbs unless the collector stands in them.
+        MachineReach reach = new MachineReach(core.area().regions(), center);
+        Optional<String> city = reach.city();
         long now = System.currentTimeMillis();
         int before = stored;
         for (ExperienceOrb orb : core.compat().platform().getNearbyEntitiesByType(world, ExperienceOrb.class, center, radius)) {
@@ -65,7 +67,8 @@ final class XpCollector {
             if (BukkitFeatures.deathOrb(orb)) continue;
             Location at = orb.getLocation();
             if (deaths != null && deaths.protects(world.getUID(), at.getX(), at.getY(), at.getZ(), now)) { BukkitFeatures.markDeathOrb(orb); continue; }
-            if (!core.area().regions().top(orb.getLocation(), "city").map(region -> region.id()).equals(city)) continue;
+            var here = reach.at(at);
+            if (!MachineReach.city(here).equals(city) || reach.shut(here)) continue;
             int count = Math.max(1, BukkitFeatures.orbCount(orb));
             int taken = orbsToTake(stored, capacity, orb.getExperience(), count);
             if (taken <= 0) continue;
@@ -74,7 +77,7 @@ final class XpCollector {
             if (taken >= count) orb.remove();
             else BukkitFeatures.orbCount(orb, count - taken);
         }
-        if (stored > before) world.playSound(center, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.25F, 0.7F);
+        if (stored > before) (effects == null ? Particles.NONE : effects).sound(world, center);
         return stored;
     }
 
@@ -98,9 +101,17 @@ final class XpCollector {
         for (int value : spill(total)) world.spawn(at, ExperienceOrb.class, orb -> orb.setExperience(value));
     }
 
-    /** Particle hook so the pull can run without Core in tests. */
+    /** Particle and sound hook so the pull can run without Core or a server registry in tests. */
     interface Particles {
+        /** No particles, the pickup sound only. */
+        Particles NONE = at -> {};
+
         void spawn(Location at);
+
+        /** Once per pull that took something. */
+        default void sound(World world, Location at) {
+            world.playSound(at, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.25F, 0.7F);
+        }
 
         static Particles core(BlockIntegrations plugin) {
             return at -> plugin.core().particle().spawn(org.bukkit.Particle.ENCHANT, at, 6, .2, .2, .2, .5, null);

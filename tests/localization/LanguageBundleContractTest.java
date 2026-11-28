@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 /** Checks packaged translations using the same YAML loader as the server. */
 class LanguageBundleContractTest {
     private static final List<String> LANGUAGES = List.of("fr", "pt_br", "it", "ru");
+    private static final List<String> TUTORIAL_LANGUAGES = List.of("fr", "pt_br", "it", "ru", "zh_cn");
     private static final Pattern TOKENS = Pattern.compile("\\{[^{}\\n]+}|%[A-Za-z_][A-Za-z0-9_:.]*%|(?<![0-9])%(?:\\d+\\$)?[-+0#]*(?:\\d+)?(?:\\.\\d+)?[dsf](?!\\p{L})|<[^>\\n]+>|[&§][0-9a-fk-orA-FK-OR]");
 
     private static Map<String, String> load(String path) throws Exception {
@@ -54,8 +55,8 @@ class LanguageBundleContractTest {
     @Test void givenPackagedLanguages_whenLoaded_thenCompleteAndRuntimeTokensPreserved() throws Exception {
         for (String code : LANGUAGES) compare("lang/en.yml", "lang/" + code + ".yml");
     }
-    @Test void givenEnglishTutorial_whenPackaged_thenAllFourTranslationsArePresent() throws Exception {
+    @Test void givenEnglishTutorial_whenPackaged_thenAllTranslationsArePresent() throws Exception {
         if (getClass().getClassLoader().getResource("tutorial_en.yml") != null)
-            for (String code : LANGUAGES) compare("tutorial_en.yml", "tutorial_" + code + ".yml");
+            for (String code : TUTORIAL_LANGUAGES) compare("tutorial_en.yml", "tutorial_" + code + ".yml");
     }
 }

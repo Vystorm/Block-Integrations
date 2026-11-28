@@ -66,6 +66,8 @@ final class BlockConfigEditor {
             range("combos.warp-pad.distance-per-level", 0, 2000, 1),
             range("combos.warp-pad.cooldown-ticks", 0, 1200, 1),
             range("combos.warp-pad.max-per-player", 0, 100, 1),
+            label("combos.warp-pad.public.enabled"),
+            range("combos.warp-pad.public.max-per-player", -1, 100, 1),
             label("combos.warp-pad.play-particles"),
             label("combos.xp-collector.enabled"),
             range("combos.xp-collector.radius", 1, 16, 1),

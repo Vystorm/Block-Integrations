@@ -86,6 +86,7 @@ final class TrapManager {
     }
     /* Stage ACT, registered in handleSharedEvents */
     public void interact(PlayerInteractEvent event) {
+        if (VanillaClicks.leaveToVanilla(event)) return; // sneak + item in hand: vanilla places/uses it (2.47.0)
         if (!enabled || event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK
                 || event.getClickedBlock() == null || !event.getPlayer().hasPermission(PERMISSION)) return;
         Block clicked = event.getClickedBlock();

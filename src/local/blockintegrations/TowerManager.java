@@ -321,6 +321,7 @@ final class TowerManager implements Listener {
 
     /* Stage ACT, registered in handleSharedEvents */
     public void onTowerInteract(PlayerInteractEvent event) {
+        if (VanillaClicks.leaveToVanilla(event)) return; // sneak + item in hand: vanilla places/uses it (2.47.0)
         if (!enabled || event.getHand() != EquipmentSlot.HAND || !event.getPlayer().isSneaking()
                 || event.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK
                 || event.getClickedBlock() == null

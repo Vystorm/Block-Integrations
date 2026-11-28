@@ -20,7 +20,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Composter on a hay bale: harvests ripe crops around it, replants them with a seed from the harvest (or from its
- * container) and puts the yield into a container touching the composter or hay bale. Stays inside its own city.
+ * container) and puts the yield into a container touching the composter or hay bale. Stays inside its own city and
+ * out of protected areas it does not stand in ({@link MachineReach}).
  */
 final class Harvester {
     static final int MAX_PER_RUN = 64;
@@ -103,8 +104,9 @@ final class Harvester {
         List<ItemStack> yield = new ArrayList<>();
         List<Unseeded> unseeded = new ArrayList<>();
         int harvested = 0;
-        Location origin = composter.getLocation();
-        var city = core.area().regions().top(origin, "city").map(region -> region.id());
+        // Protected areas (spawn/safe with building denied) stay untouched unless the harvester stands in them.
+        MachineReach reach = new MachineReach(core.area().regions(), composter.getLocation());
+        var city = reach.city();
         // Highest first, so upper sugar cane segments go before the ones below them.
         for (int dy = 1; dy >= -2 && harvested < MAX_PER_RUN; dy--) {
             for (int dx = -radius; dx <= radius && harvested < MAX_PER_RUN; dx++) {
@@ -116,7 +118,8 @@ final class Harvester {
                     BlockData data = block.getBlockData();
                     boolean crop = ripe(data);
                     if (!crop && !grownFruit(block) && !upperStalk(block)) continue;
-                    if (!core.area().regions().top(block.getLocation(), "city").map(region -> region.id()).equals(city)) continue;
+                    var here = reach.at(block.getLocation());
+                    if (!MachineReach.city(here).equals(city) || reach.shut(here)) continue;
                     List<ItemStack> drops = new ArrayList<>(block.getDrops());
                     if (crop && takeSeed(drops, seed(data.getMaterial()))) replant(block, data);
                     else if (crop) { block.setType(Material.AIR, true); unseeded.add(new Unseeded(block, data)); }
@@ -143,7 +146,7 @@ final class Harvester {
             var leftover = output == null ? java.util.Map.of(0, item) : output.addItem(item);
             for (ItemStack rest : leftover.values()) world.dropItem(drop, rest);
         }
-        world.playSound(drop, Sound.BLOCK_COMPOSTER_FILL_SUCCESS, .7f, 1.1f);
+        effects.sound(world, drop);
         return harvested;
     }
 
@@ -169,9 +172,14 @@ final class Harvester {
         return null;
     }
 
-    /** Particle hook so the pass can run without Core in tests. */
+    /** Particle and sound hook so the pass can run without Core or a server registry in tests. */
     interface Particles {
         void spawn(Location at);
+
+        /** Once per pass that harvested something. */
+        default void sound(World world, Location at) {
+            world.playSound(at, Sound.BLOCK_COMPOSTER_FILL_SUCCESS, .7f, 1.1f);
+        }
 
         static Particles core(BlockIntegrations plugin) {
             return at -> plugin.core().particle().spawn(Particle.HAPPY_VILLAGER, at, 3, .3, .3, .3, 0, null);

@@ -3,6 +3,7 @@
 BlockIntegrations turns ordinary blocks into small machines. Put a gold pressure plate on copper and you have an inventory sorter. Put a slime block on redstone and it launches you 15 blocks forward. Stack a skeleton skull on a fletching table and you get an archer tower that guards your base and collects the loot. Everything is upgraded with XP points through Core's dialog menus (clickable chat on older servers), no extra items or resource packs needed.
 
 Player guide in game: `/vmenu tutorials` or `/bi` → Blocks & Upgrades. German guide as a file: [TUTORIAL.md](TUTORIAL.md).
+Since 2.47.0 the tutorial pages of the combos, towers and traps show each build as an animated picture next to the text (with the Vystorm resource pack; drawn from the plugin's own build data with `./gradlew guidePictures`, checked byte for byte by the tests).
 
 ## Features
 
@@ -22,11 +23,13 @@ Hold food, torches or a tool and run `/bi sortlock item` to toggle a personal ex
 
 ### Warp pads and XP collector (2.29.0)
 
-**Warp pads** – put a lodestone on crying obsidian. Stand on it and sneak: a menu lists your other warp pads in the same world (nearest first, with name and distance). Click one and you are teleported on top of it. No commands, no coordinates to type.
+**Warp pads** – put a lodestone on crying obsidian. Stand on it and sneak: a menu lists your other warp pads, the pads friends shared with you and public pads in the same world (nearest first, with name and distance, twelve per page). Click one and you are teleported on top of it. No commands, no coordinates to type.
 
 - Name your pads: sneak-right-click the lodestone → *Rename* (owner only). Unnamed pads show their coordinates.
 - Share with friends: sneak-right-click a player → *Warp pads* in Vystorm Core's player menu (Core 0.43.0), or `/bi warppads share NAME`. Shared players can travel on all your pads; one more click takes the access back. `/bi warppads` lists your pads with clickable coordinates and who you share them with.
-- Upgrades (XP, sneak-right-click): **Distance** (256 blocks, +128 per level, 1536 at level 10) and **Cooldown** (5 seconds between warps, shorter per level).
+- Share by click (2.46.0): sneak-right-click your lodestone → *Share*. The page lists the players online and everybody who already has access (offline players by name). Each player has two buttons: **this pad** lets them travel to this one pad only, **all pads** is the same as `/bi warppads share`. Click again to take it back.
+- Public pads (2.46.0): *Make public* in the pad's menu (with a confirm page) lets every player who may use warp pads travel there. Public pads show as "[Public] name" in the travel menu with the owner's name. Only the owner or an admin can rename, upgrade or break a public pad or make it private again. 3 public pads per player by default (`combos.warp-pad.public.max-per-player`, -1 = no limit, admins exempt); `combos.warp-pad.public.enabled: false` turns the feature off and treats public pads as private without deleting the setting.
+- Upgrades (XP, sneak-right-click, owner and admins): **Distance** (1500 blocks, +850 per level, 10,000 at level 10; the pad you stand on decides how far you can travel) and **Cooldown** (5 seconds between warps, shorter per level).
 - Safe arrival: the target chunk is loaded without freezing the server, the pad must still be complete and the two blocks above it free (no lava, fire or walls). Same world only, 10 pads per player by default (admins exempt).
 
 **XP collector** – put an enchanting table on a lapis block. Every half second it pulls experience orbs within 6 blocks into the block, up to 1500 XP points (+1500 per capacity level). Perfect under a mob farm: the XP waits in the block instead of despawning.
@@ -62,7 +65,9 @@ Towers now have distinct muzzle flashes, four-frame shot trails, arcing cannon s
 
 Sneak and right-click the top block to open its upgrade menu. Each path (range, power, cooldown and so on) goes up to level 10. The menu also shows the current radius as a short particle ring, only to you. If a structure is incomplete, the same click tells you which block is missing and where.
 
-Your sorter can skip inventory slots you lock (`/bi sortlock`), and you can give sorter and vacuum a personal chest order with an overflow chest (`/bi chestpriority`).
+Your sorter can skip inventory slots you lock (`/bi sortlock`), and you can give sorter and vacuum a personal chest order with an overflow chest (`/bi chestpriority`, or the *Chest order* button in `/bi menu` and in the sorter's and vacuum's menu: point at a chest and left-click it to add it, with Vystorm Core 0.71.0 or newer).
+
+Protected areas (2.46.0): harvesters, XP collectors, vacuums and sorters do not reach into a Core region of kind `spawn` or `safe` whose `build` flag is denied (such as the areas of Vystorm Protect): no crops harvested, no orbs or dropped items taken, no items put into chests there. A machine that stands inside that same area keeps working there. Traps and towers already stayed out of these areas.
 
 ### Attack towers
 
@@ -144,7 +149,7 @@ German aliases work too (`menue`, `kombos`, `tuerme`, `oefen`, `warpfelder`). Cl
 
 Admins can edit the whole `config.yml` in game with `/vadmin config BlockIntegrations` (Core 0.27, permission `vystorm_core.config.blockintegrations`). The main values are also in the menu under Settings → Server (Basic blocks, Block combos, Attack towers, Upgradable furnaces). Changes apply immediately.
 
-`config.yml` covers radii, cooldowns, launcher and lift strength, the heal block, warp pads (`combos.warp-pad`: `enabled`, `base-distance`, `distance-per-level`, `cooldown-ticks`, `max-per-player`, `play-particles`), the XP collector (`combos.xp-collector`: `enabled`, `radius`, `capacity`, `capacity-per-level`, `player-safe-radius`, `play-particles`), upgrade costs, tower stats per type, `towers.max-per-player`, `towers.pause-when-loot-full` and furnace bonuses.
+`config.yml` covers radii, cooldowns, launcher and lift strength, the heal block, warp pads (`combos.warp-pad`: `enabled`, `base-distance`, `distance-per-level`, `cooldown-ticks`, `max-per-player`, `play-particles`, `public.enabled`, `public.max-per-player`), the XP collector (`combos.xp-collector`: `enabled`, `radius`, `capacity`, `capacity-per-level`, `player-safe-radius`, `play-particles`), upgrade costs, tower stats per type, `towers.max-per-player`, `towers.pause-when-loot-full` and furnace bonuses.
 
 No database is needed. Data is stored as local JSON files in the plugin folder plus block and item data. Old YAML data files from before 2.20.2 are not imported automatically. Don't downgrade the plugin after towers were saved in the newer format.
 
@@ -160,7 +165,7 @@ are empty. Machines, upgrade levels, stored XP and loot stay saved.
 - The whole plugin: `blocks.enabled`.
 - Combos: `sorter.enabled`, `sort-locks.enabled`, `vacuum.enabled`, `launcher.enabled`, `booster.enabled`,
   `float-launcher.enabled`, `combos.heal.enabled`, `combos.harvester.enabled`, `combos.warp-pad.enabled`,
-  `combos.xp-collector.enabled`, and `combos.enabled` for the combo upgrades only. A config from 2.43.0 or older with
+  `combos.warp-pad.public.enabled`, `combos.xp-collector.enabled`, and `combos.enabled` for the combo upgrades only. A config from 2.43.0 or older with
   `combos.enabled: false` keeps the heal block, harvester, warp pads and XP collector off.
 - Machines: `towers.enabled`, `towers.visual-effects`, `traps.enabled`, `furnaces.enabled`,
   `workstations.brewing-stands`, `workstations.campfires`, `anvils.enabled`, `machine-blueprints.enabled`.
@@ -173,7 +178,7 @@ first off would lose the levels of every machine broken meanwhile, and the secon
 ## Placeholders
 
 Namespace `blocks`, listed by `/vadmin placeholders blocks`: `%vystorm_blocks_combos_owned%`, `warp_pads_owned`,
-`warp_pads_max` (`-1` = no limit), `warp_pads_shared`, `towers_owned`, `furnaces_owned`, `combos_total`, `towers_total`,
+`warp_pads_max` (`-1` = no limit), `warp_pads_shared`, `warp_pads_public` (public pads on the server), `towers_owned`, `furnaces_owned`, `combos_total`, `towers_total`,
 `furnaces_total`. Short form in Vystorm texts: `{blocks:towers_owned}`.
 
 ## Rankings (2.45.0)

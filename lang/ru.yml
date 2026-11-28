@@ -65,6 +65,28 @@ sort-locks:
   unlocked: <green>Слот {slot} больше не заблокирован от сортировки.
   cleared: <green>Все ваши личные сортировочные замки были сняты.
 chest-priority:
+  menu:
+    title: "Порядок сундуков"
+    button: "Сундуки"
+    tooltip: "Какие сундуки ваш сортировщик и пылесос заполняют первыми"
+    intro: "Ваш сортировщик и пылесос сначала заполняют эти сундуки, в этом порядке. Сундук для излишков идёт последним и берёт только подходящие предметы."
+    row: "{number}. {chest}"
+    row-overflow: "Излишки: {chest}"
+    empty: "Пока нет порядка сундуков."
+    count: "{count} из {max} избранных сундуков"
+    add: "Добавить"
+    remove: "Убрать"
+    remove-confirm: "Убрать этот сундук из вашего порядка?"
+    clear: "Очистить"
+    clear-confirm: "Убрать все ваши сундуки из порядка?"
+    confirm-button: "Да"
+    chest-remove: "Щелчок: убрать"
+    pick-hint: "Добавить: нажмите, затем наведитесь на сундук и щёлкните левой кнопкой."
+    look-hint: "Добавить: посмотрите на сундук не дальше 6 блоков, затем нажмите кнопку."
+    look-again: "<red>Посмотрите на загруженный сундук не дальше 6 блоков и нажмите кнопку ещё раз."
+    select-first: "<red>Сначала выберите сундук в списке."
+    pick-title: "Добавить сундук в ваш порядок"
+    pick-subtitle: "Наведитесь на сундук и щёлкните левой кнопкой"
   usage: '<yellow>использование: /bi chestpriority add|overflow|remove|list|clear. Для add/overflow/remove, Посмотрите на
     заряженную сундук внутри 6 blocks.'
   look-at-chest: <red>Сначала посмотрите на заряженную сундук в пределах 6 блоков.
@@ -148,9 +170,20 @@ combo:
     usage: '<yellow>использование: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Имя: <white>{name}'
-      use: <gray>Стоять на прокладке и пробираться путешествовать. совместно с <white>{guests}</white> Игрок(ы).
+      use: "<gray>Встаньте на площадку и присядьте, чтобы переместиться. Доступ ко всем площадкам: <white>{guests}</white> игрок(ов), только к этой: <white>{pad_guests}</white>."
       rename: Переименовать
       rename-tooltip: Дайте этой панели имя для меню путешествия (только владелец)
+      public-yes: "<gray>Публичная: <green>да</green>. Сюда может переместиться любой, кому разрешены варп-площадки."
+      public-no: "<gray>Публичная: <white>нет</white>"
+      public-off: "<gray>Публичная: <yellow>отключено на этом сервере</yellow>. Пока опция выключена, площадка считается личной."
+      owner-upgrades: "<gray>Улучшать эту площадку может только владелец или админ."
+      make-public: "Сделать публичной"
+      make-public-tooltip: "Сюда сможет переместиться любой игрок. Не больше {max} публичных площадок на игрока."
+      make-private: "Сделать личной"
+      make-private-tooltip: "Сюда снова смогут попасть только вы и игроки, с которыми вы делитесь."
+      share: "Поделиться"
+      share-tooltip: "Выберите игроков, которым доступна только эта площадка или все ваши площадки"
+      distance-tooltip: "Дальность {from} → {to} блоков (высший уровень: {max}). Дальность перемещения задаёт площадка, на которой вы стоите."
     rename:
       title: Переименовать варп-пад
       question: 'Новое имя (буквы, цифры, пробелы):'
@@ -163,6 +196,11 @@ combo:
       tooltip: '{owner} | {x} {y} {z}'
       own: Твоя подушка
       shared: Доля {owner}
+      page: "<gray>Страница {page}/{pages} ({count})"
+      button-public: "[Публичная] {name} ({distance} м)"
+      shared-pad: "Доступ от {owner} (эта площадка)"
+      public: "Публичная площадка {owner}"
+      reach-note: "Дальность площадки, на которой вы стоите: {blocks} блоков"
     state:
       active: активный
       incomplete: неполный
@@ -174,6 +212,8 @@ combo:
       guests: '<gray>Совместно с: <white>{players}'
       no-guests: <gray>Ни с кем не делился.
       hint: '<gray>Поделиться с игроком: sneak + right-click → Варп-прокладки, или /bi warppads share NAME.'
+      public: "<gray>  публичная: сюда может переместиться любой"
+      pad-guests: "<gray>  только эта площадка: <white>{players}"
     share:
       added: <green>{player} теперь может использовать все ваши варп-прокладки.
       removed: <yellow>{player} больше не может использовать варп-прокладки.
@@ -181,6 +221,9 @@ combo:
       full: <red>Вы уже делитесь своими колодками с {max} игроков.
       self: <red>Ваши собственные подушки всегда ваши.
       unknown: <red>Ни один игрок по имени {player} не играл здесь.
+      pad-added: "<green>{player} теперь может перемещаться на {name}."
+      pad-removed: "<yellow>{player} больше не может перемещаться на {name}."
+      pad-full: "<red>Этой площадкой уже пользуются {max} игроков."
     menu:
       shared: '<light_purple>Warppads: общий'
       not-shared: '<gray>Варп-прокладки: не делятся'
@@ -190,6 +233,32 @@ combo:
       lore-not-shared: |-
         <gray>Позвольте {player} путешествовать на вашей варп-платформе {pads}.
         <yellow>Click: Поделиться
+    public:
+      confirm-public-title: "Сделать площадку публичной?"
+      confirm-public: "<white>{name}</white> <gray>станет публичной: любой, кому разрешены варп-площадки, сможет переместиться сюда с площадки в пределах дальности. Переименовать, улучшить, сломать её и снова сделать личной можете только вы или админ."
+      confirm-public-button: "Сделать публичной"
+      confirm-private-title: "Сделать площадку личной?"
+      confirm-private: "<white>{name}</white> <gray>станет личной: сюда смогут попасть только вы и игроки, с которыми вы делитесь."
+      confirm-private-button: "Сделать личной"
+      now-public: "<green>{name} теперь публичная."
+      now-private: "<yellow>{name} снова личная."
+      switched-off: "<red>Публичные варп-площадки отключены на этом сервере."
+      cap: "<red>У вас уже {max} публичных площадок. <gray>Сначала сделайте одну личной."
+      no-owner: "<red>У этой площадки ещё нет владельца. <gray>Присядьте и нажмите по ней ПКМ, чтобы забрать её."
+      protected: "<red>Эта публичная площадка принадлежит {owner}. <gray>Сломать её может только владелец или админ."
+    share-page:
+      title: "Поделиться: {name}"
+      body: "<gray>Слева: только площадка <white>{name}</white>. Справа: все площадки {owner} (как /bi warppads share). Нажмите, чтобы переключить."
+      empty: "<gray>Больше никого нет в сети, и доступа пока ни у кого нет."
+      offline: "{player} (не в сети)"
+      pad-on: "<green>{player} | эта площадка: да"
+      pad-off: "<gray>{player} | эта площадка: нет"
+      pad-on-tooltip: "{player} может перемещаться на {name}. Нажмите: забрать доступ"
+      pad-off-tooltip: "Нажмите: {player} сможет перемещаться только на {name}"
+      all-on: "<green>{player} | все площадки: да"
+      all-off: "<gray>{player} | все площадки: нет"
+      all-on-tooltip: "{player} может перемещаться на все площадки {owner}. Нажмите: забрать доступ"
+      all-off-tooltip: "Нажмите: {player} сможет перемещаться на все площадки {owner}"
   xp-collector:
     name: XP Коллекционер
     structure: Очаровательный стол на блоке лаписа
@@ -565,6 +634,12 @@ settings:
     combos-warp-pad-max-per-player:
       label: Варп-пады на одного игрока
       description: 0 = неограниченно; администраторы освобождены
+    combos-warp-pad-public-enabled:
+      label: "Публичные площадки"
+      description: "Владельцы могут сделать площадку публичной; выключено: публичные площадки считаются личными"
+    combos-warp-pad-public-max-per-player:
+      label: "Публичных площадок на игрока"
+      description: "-1 = без ограничения, 0 = ни одной; на админов не действует"
     combos-warp-pad-play-particles:
       label: Варповые частицы
       description: Частицы портала при деформации
@@ -1149,6 +1224,7 @@ switch-names:
   heal: "Блок лечения"
   harvester: "Комбайн"
   warp-pads: "Варп-площадки"
+  warp-pads-public: "Публичные варп-площадки"
   xp-collector: "Сборщик опыта"
   towers: "Атакующие башни"
   tower-effects: "Эффекты башен"
@@ -1177,6 +1253,7 @@ switches:
   heal: "Лечебный блок"
   harvester: "Комбайн, который сажает заново"
   warp-pads: "Варп-площадки"
+  warp-pads-public: "Владельцы могут делать варп-площадки публичными для всех игроков"
   xp-collector: "Сборщик опыта"
   towers: "Атакующие башни"
   tower-effects: "Следы выстрелов и эффекты попаданий башен"
@@ -1198,6 +1275,7 @@ placeholder:
   warp_pads_owned: "Варп-площадки игрока"
   warp_pads_max: "Лимит варп-площадок игрока, -1 без лимита"
   warp_pads_shared: "Игроки, с которыми поделены площадки"
+  warp_pads_public: "Публичные варп-площадки на сервере"
   towers_owned: "Атакующие башни игрока"
   furnaces_owned: "Улучшенные печи игрока"
   combos_total: "Все комбо на сервере"

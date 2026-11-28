@@ -31,7 +31,7 @@ import org.mockito.Mockito;
  */
 class SwitchesTest {
     private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
-    private static final List<String> PLACEHOLDERS = List.of("combos_owned", "warp_pads_owned", "warp_pads_max", "warp_pads_shared",
+    private static final List<String> PLACEHOLDERS = List.of("combos_owned", "warp_pads_owned", "warp_pads_max", "warp_pads_shared", "warp_pads_public",
             "towers_owned", "furnaces_owned", "combos_total", "towers_total", "furnaces_total");
     private static final Path OLD = Path.of("tests/resources/config-2.43.yml");
     @TempDir Path dir;
@@ -238,6 +238,7 @@ class SwitchesTest {
         when(combos.warpPadsOwnedBy(viewer.getUniqueId())).thenAnswer(call -> List.of(mock(Combo.class)));
         when(combos.warpGuests(viewer.getUniqueId())).thenReturn(Set.of(UUID.randomUUID(), UUID.randomUUID()));
         when(combos.comboCount()).thenReturn(7);
+        when(combos.publicWarpPadCount()).thenReturn(5);
         TowerManager towers = mock(TowerManager.class);
         when(towers.towersOwnedBy(viewer.getUniqueId())).thenAnswer(call -> List.of(mock(Tower.class)));
         when(towers.towerCount()).thenReturn(4);
@@ -257,6 +258,10 @@ class SwitchesTest {
         assertEquals("1", testing.resolve(viewer, "%vystorm_blocks_towers_owned%"));
         assertEquals("0", testing.resolve(viewer, "%vystorm_blocks_furnaces_owned%"));
         assertEquals("7", testing.resolve(null, "%vystorm_blocks_combos_total%"));
+        assertEquals("5", testing.resolve(null, "{blocks:warp_pads_public}"));
+        off.add(Feature.WARP_PADS_PUBLIC);
+        assertEquals("", testing.resolve(null, "{blocks:warp_pads_public}"), "public pads switched off");
+        off.remove(Feature.WARP_PADS_PUBLIC);
         assertEquals("4", testing.resolve(null, "%vystorm_blocks_towers_total%"));
         assertEquals("9", testing.resolve(null, "%vystorm_blocks_furnaces_total%"));
 

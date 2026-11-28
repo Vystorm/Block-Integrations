@@ -4,7 +4,7 @@ permission: blockintegrations.use
 pages:
 - title: Iniziare
   text: |
-    BlockIntegrations costruisce funzioni direttamente fuori da blocchi mondiali. Le combo a sei blocchi, le torri e i forni aggiornabili funzionano indipendentemente l'uno dall'altro.
+    BlockIntegrations costruisce funzioni direttamente fuori da blocchi mondiali. Le nove combo di blocchi, le torri e i forni aggiornabili funzionano indipendentemente l'uno dall'altro.
 
     1. Costruisci la struttura descritta di seguito completamente.
     2. Utilizzare il blocco funzione superiore o il movimento descritto.
@@ -17,6 +17,7 @@ pages:
     Se una combo o una torre è incompleta, sneak + click destro del mouse sul suo probabile blocco di controllo (with the matching permission) per vedere blocchi mancanti o sbagliati e le loro coordinate. Il controllo legge solo pezzi caricati e non ripara mai nulla.
 - title: Sorter dell'inventario
   permission: blockintegrations.combos
+  gif: "tutorial/sorter.gif"
   text: |
     L'ordinatore sposta gli elementi dal vostro inventario principale nei cofani vicini che contengono già lo stesso articolo.
 
@@ -26,15 +27,17 @@ pages:
     4. Sneak + fare clic con il pulsante destro del mouse sulla piastra per aggiornare l'intervallo o il tempo di recupero. L'intervallo di default è 10 blocchi.
 - title: Articolo vuoto
   permission: blockintegrations.combos
+  gif: "tutorial/vacuum.gif"
   text: |
     Il vuoto tira in oggetti sganciati e preferisce ordinarli in casse.
 
     1. Posizionare una piastra di pressione pesante ponderata (ron) su qualsiasi blocco edificio in rame pieno.
     2. Mettere i pettorali pre-scelti nelle vicinanze se gli articoli dovrebbero finire lì.
-    3. Salta sul piatto. Solo se non c'è alcun torace nell'area di ricerca, gli elementi vanno nel vostro inventario principale.
+    3. Salta sul piatto. Solo se non c'è alcuna cassa nell'area di ricerca, gli elementi vanno nel vostro inventario principale.
     4. Sneak + fare clic con il pulsante destro del mouse sulla piastra per aggiornare l'intervallo o il tempo di recupero. Predefinito: 20 blocchi raggio e 20 zecche tempo di recupero.
 - title: Campo di lancio e slime
   permission: blockintegrations.combos
+  gif: "tutorial/launcher.gif"
   text: |
     Il lanciatore direzionale ti lancia nella direzione che stai cercando.
 
@@ -44,6 +47,7 @@ pages:
     4. Potere e tempo di recupero possono essere aggiornati. Il potere predefinito 1.70 dà circa 15 blocchi quando si guarda orizzontalmente; il tempo di recupero è 20 zecche.
 - title: Sprint booster
   permission: blockintegrations.combos
+  gif: "tutorial/booster.gif"
   text: |
     Il booster accelera i giocatori di sprinting nella direzione in cui sono effettivamente in esecuzione.
 
@@ -54,6 +58,7 @@ pages:
     I predefiniti sono potenza 1.15 e 10 tempi di recupero della zecca. Per impostazione predefinita, il ghiaccio booster non si scioglie.
 - title: Blocco di sollevamento e di guarigione
   permission: blockintegrations.combos
+  gif: "tutorial/float-lift-heal.gif"
   text: |
     L'ascensore galleggiante e il blocco di guarigione sono strutture di supporto stazionarie.
 
@@ -61,6 +66,36 @@ pages:
     2. Potere di aggiornamento, tempo di levitazione o tempo di recupero con sneak + tasto destro del mouse. Base: 5 secondi di Levitazione, 60 zecche tempo di recupero.
     3. Blocco di guarigione: posizionare un blocco di miele direttamente su redstone.
     4. Cura i giocatori nella sua aura ogni 3 secondi. Dopo aver subito danni, la guarigione si ferma per almeno 5 secondi. Gamma, quantità di guarigione e tempo di recupero possono essere aggiornati.
+- title: "Mietitrice"
+  permission: blockintegrations.combos
+  gif: "tutorial/harvester.gif"
+  text: |
+    La mietitrice raccoglie le colture mature intorno a sé, le ripianta e riempie una cassa che la tocca.
+
+    1. Metti una compostiera su una balla di fieno.
+    2. Metti una cassa direttamente accanto alla compostiera o alla balla di fieno.
+    3. Ogni 10 secondi raccoglie grano, carote, patate, barbabietole, verruche del Nether, cacao, angurie, zucche, canna da zucchero e bambù maturi entro 4 blocchi e ripianta. Quando la cassa è piena, aspetta.
+    4. Sneak + clic destro sulla compostiera: potenziamenti (raggio, ricarica) e scelta del profilo di raccolta.
+- title: "Piattaforma di teletrasporto"
+  permission: blockintegrations.combos
+  gif: "tutorial/warp-pad.gif"
+  text: |
+    Le piattaforme di teletrasporto ti portano alle tue altre piattaforme nello stesso mondo.
+
+    1. Metti una magnetite su ossidiana piangente. Costruisci una seconda piattaforma altrove.
+    2. Stai sulla magnetite e accovacciati: un menu elenca le tue altre piattaforme, quelle che gli amici condividono con te e le piattaforme pubbliche in portata. Cliccane una per viaggiare.
+    3. I due blocchi sopra la piattaforma di arrivo devono essere liberi. Predefinito: portata 1500 blocchi, ricarica 5 secondi.
+    4. Sneak + clic destro sulla magnetite: rinomina, condividi, rendi pubblica o potenzia distanza e ricarica. Condividi tutte le tue piattaforme con /bi warppads share NOME.
+- title: "Collettore di XP"
+  permission: blockintegrations.combos
+  gif: "tutorial/xp-collector.gif"
+  text: |
+    Il collettore di XP conserva le sfere di esperienza, per esempio sotto una farm di mostri.
+
+    1. Metti un tavolo da incantesimi su un blocco di lapislazzuli.
+    2. Attira le sfere entro 6 blocchi, fino a 1500 punti XP. Le sfere entro 3 blocchi da un giocatore restano per quel giocatore.
+    3. Sneak + clic destro sul tavolo: prendi 1 livello o tutto (proprietario e admin). Un normale clic destro apre ancora il tavolo da incantesimi.
+    4. Potenziamenti: raggio e capacità (+1500 per livello). Rompendo il tavolo l'XP conservata esce come sfere.
 - title: Aggiornamenti Combo e spostamento
   permission: blockintegrations.combos.upgrade
   text: |
@@ -72,15 +107,17 @@ pages:
     4. Interrompere il blocco funzione: l'elemento caduto mantiene i suoi aggiornamenti e li applica quando posizionato di nuovo.
 - title: 'Torri: come sono costruite'
   permission: blockintegrations.towers
+  gif: "tutorial/tower-parts.gif"
   text: |
     Da cima a fondo, ogni torre è costituita da una testa, un blocco di lavoro e una fondazione. All'altezza della fondazione, quattro blocchi di anello si trovano in una croce a nord, sud, est e ovest. La testa è il punto di attacco, menu di aggiornamento e accesso bottino.
 
     1. Costruisci uno dei tipi esatti qui sotto.
     2. Sneak + fare clic con il pulsante destro del mouse sulla testa per aprire bottino o aggiornamenti.
     3. Le torri attaccano solo creature ostili in pezzi caricati.
-    4. creatura gocce e uccidere XP della torre che ha colpito ultimo andare nel suo torace virtuale bottino.
+    4. I drop dei mostri e l'XP delle uccisioni finiscono nella cassa del bottino virtuale della torre che ha colpito per ultima.
 - title: 'Torri: tipi di avviamento'
   permission: blockintegrations.towers
+  gif: "tutorial/towers-starter.gif"
   text: |
     Queste torri a buon mercato non hanno aggiornamenti.
 
@@ -89,12 +126,14 @@ pages:
     3. Sneak + fare clic con il pulsante destro del mouse sulla testa per svuotare il baule di bottino.
 - title: 'Torri: arciere e cannone'
   permission: blockintegrations.towers
+  gif: "tutorial/towers-archer-cannon.gif"
   text: |
     1. Torre dell'arciere: cranio scheletro → tavolo fletching → qualsiasi blocco edificio in rame pieno; quattro mattoni in pietra in una croce a altezza fondazione. Attacco preciso, base 4 danni, 14 gamma, 20 zecche.
     2. Cannon Tower: testa inquietante → distributore → altoforno; quattro blocchi obsidian in una croce a altezza fondazione. Danni di area senza distruggere blocchi, base 8 danni, 11 gamma, 40 zecche.
     3. Sneak + fare clic con il pulsante destro del mouse sulla testa per bottino e per danni, gamma, velocità e aggiornamenti di saccheggio.
 - title: 'Torri: fuoco, picolino, drago'
   permission: blockintegrations.towers
+  gif: "tutorial/towers-flame-piglin-dragon.gif"
   text: |
     1. Torre di fiamma: teschio con scheletro → blocco magma → nether mattoni; quattro mattoni neri lucidati in una croce. Base 5 danni, 10 gamma, 24 zecche; imposta obiettivi in fuoco per 3 secondi.
     2. Piglin Gold Tower: testa di maiale → tavolo da lavoro → blocco oro; quattro mattoni in pietra nera lucida. Base 6 danni, gamma 12, 16 zecche; torre di precisione veloce.
@@ -104,8 +143,8 @@ pages:
   text: |
     1. Sneak + fare clic con il pulsante destro del mouse sulla testa della torre.
     2. Acquista danni, gamma o velocità fino a livello 10. Looting ha al massimo 3 livelli e può aggiungere oggetti extra per le gocce impilabili adatte.
-    3. "Apri torace bottino" mostra gli articoli; "Scaricare uccidere XP" paga il raccolto XP.
-    4. Quando si rompe la testa della torre, la testa abbandonata mantiene gli aggiornamenti; il contenuto del cofano del bottino è caduto in modo che gli elementi e XP non sono persi.
+    3. "Apri cassa del bottino" mostra gli articoli; "Scaricare uccidere XP" paga il raccolto XP.
+    4. Quando si rompe la testa della torre, la testa abbandonata mantiene gli aggiornamenti; il contenuto della cassa del bottino cade a terra in modo che gli elementi e XP non sono persi.
 - title: Forni aggiornabili
   permission: blockintegrations.furnaces
   text: |
@@ -136,6 +175,7 @@ pages:
     Tempismo di attacco e danni rimangono invariati. Gli amministratori possono disattivare i cosmetici con towers.visual-effects nel config.yml.
 - title: Trappole di mostri
   permission: blockintegrations.traps
+  gif: "tutorial/traps.gif"
   text: |
     Costruire un 3×3 cornice obsidian (eight blocks). Core: pistone da lanciare, blocco di ferro per punte, blocco di miele per rallentare.
     Collegare un pulsante alla parte anteriore di un blocco telaio. Pistone e pulsante nella direzione dell'effetto. Pavimenti, pareti e soffitti lavoro.
@@ -144,6 +184,7 @@ pages:
     Impostazioni del server: /vsettings server → BlockIntegrations → Trappola. Guida completa: /bi traps.
 - title: Trappole per la pesca
   permission: blockintegrations.traps
+  gif: "tutorial/sling-trap.gif"
   text: |
     Sling trap: blocco slime nella cornice obsidian con esattamente un pulsante anteriore. Pavimenti/ceilings fling away dal pulsante; pareti fling in avanti e in alto.
     Premere il tasto per sparare; fare clic su Sneak-right per la modalità automatica e 10/15 secondi di recupero. Gli amministratori configurano la potenza di slittamento e sollevano le impostazioni di Traps.

@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "local.blockintegrations"
-version = "2.45.0-26.2"
+version = "2.47.0-26.2"
 
 val vystormCoreJar = providers.gradleProperty("vystormCoreJar")
     .orElse("libs/Vystorm_Core.jar")
@@ -33,7 +33,7 @@ sourceSets {
         java.setSrcDirs(listOf("src"))
         resources {
             setSrcDirs(listOf("."))
-            include("plugin.yml", "config.yml", "setup.yml", "tutorial.yml", "tutorial_*.yml", "lang/*.yml", "LICENSE")
+            include("plugin.yml", "config.yml", "setup.yml", "tutorial.yml", "tutorial_*.yml", "tutorial/*.gif", "lang/*.yml", "LICENSE")
         }
     }
     test {
@@ -48,6 +48,15 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+// Writes tutorial/*.gif from the code's build data (GuidePictures); GuidePicturesTest checks the checked-in files.
+// Optional: -PpicturePreviews=<folder> also writes every frame as PNG.
+tasks.register<JavaExec>("guidePictures") {
+    description = "Draws the tutorial build pictures (tutorial/*.gif)."
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass = "local.blockintegrations.GuidePicturesGenerator"
+    args = listOfNotNull(projectDir.path, providers.gradleProperty("picturePreviews").orNull)
 }
 
 tasks.processResources {

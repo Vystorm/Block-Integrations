@@ -61,6 +61,46 @@ class StateFileTest {
         assertTrue(loaded.warpAccess().isEmpty());
     }
 
+    /** 2.46.0: public flag and guests of a single pad; a private pad without own guests writes no new keys. */
+    @Test
+    void publicPadsAndPadGuestsRoundTripAndPrivatePadsWriteNoNewKeys() throws Exception {
+        Path file = folder.resolve("combos.json");
+        String owner = "00000000-0000-0000-0000-000000000001", guest = "00000000-0000-0000-0000-000000000002";
+        var state = new ComboManager.CombosState(Map.of(
+                "w:1:2:3", new ComboManager.ComboRecord("warp-pad", owner, Map.of("range", 1, "cooldown", 0), "Market", null, null,
+                        Boolean.TRUE, java.util.List.of(guest)),
+                "w:4:5:6", new ComboManager.ComboRecord("warp-pad", owner, Map.of("range", 0, "cooldown", 0), "Home", null)),
+                Map.of());
+        combos(file).save(state);
+        var loaded = combos(file).load();
+        assertEquals(state, loaded);
+        assertEquals(Boolean.TRUE, loaded.combos().get("w:1:2:3").publicPad());
+        assertEquals(java.util.List.of(guest), loaded.combos().get("w:1:2:3").guests());
+        var data = JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonObject("data").getAsJsonObject("combos");
+        assertTrue(data.getAsJsonObject("w:1:2:3").has("publicPad"));
+        assertTrue(data.getAsJsonObject("w:1:2:3").has("guests"));
+        assertFalse(data.getAsJsonObject("w:4:5:6").has("publicPad"), "private pads look like before");
+        assertFalse(data.getAsJsonObject("w:4:5:6").has("guests"));
+    }
+
+    /** The 2.44.2 record has no publicPad/guests: Gson skips unknown keys, so the released version reads the new file. */
+    record ComboRecord2442(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile) {}
+    record CombosState2442(Map<String, ComboRecord2442> combos, Map<String, java.util.List<String>> warpAccess) {}
+
+    @Test
+    void aFileWrittenByThisVersionStillLoadsInTheOldRecordShape() throws Exception {
+        Path file = folder.resolve("combos.json");
+        String owner = "00000000-0000-0000-0000-000000000001";
+        combos(file).save(new ComboManager.CombosState(Map.of("w:1:2:3", new ComboManager.ComboRecord("warp-pad", owner,
+                Map.of("range", 4), "Market", null, null, Boolean.TRUE, java.util.List.of(owner))), Map.of(owner, java.util.List.of(owner))));
+        var old = new StateFile<>(file, "BlockIntegrations/Test", CombosState2442.class, ComboManager.STATE_SCHEMA,
+                Map.of(), () -> new CombosState2442(Map.of(), Map.of()), AtomicFilesInterface.DEFAULT);
+        CombosState2442 loaded = old.load();
+        assertFalse(old.readOnly(), "no read error");
+        assertEquals("Market", loaded.combos().get("w:1:2:3").name());
+        assertEquals(4, loaded.combos().get("w:1:2:3").levels().get("range"));
+    }
+
     @Test
     void missingFileStartsEmpty() {
         assertTrue(combos(folder.resolve("none.json")).load().combos().isEmpty());

@@ -87,6 +87,17 @@ class BrokenFilesTest {
         assertTrue(YamlConfiguration.loadConfiguration(file.toFile()).contains(Feature.HEAL.path));
     }
 
+    @Test void givenOldDefaultWarpDistances_whenRead_thenTheyAreRaisedOnceWithABackup() throws Exception {
+        Path file = folder.resolve("config.yml");
+        Files.writeString(file, "combos:\n  warp-pad:\n    base-distance: 256\n    distance-per-level: 128\n", StandardCharsets.UTF_8);
+        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)), false));
+        YamlConfiguration saved = YamlConfiguration.loadConfiguration(file.toFile());
+        assertEquals(1500, saved.getInt("combos.warp-pad.base-distance"));
+        assertEquals(850, saved.getInt("combos.warp-pad.distance-per-level"));
+        assertTrue(Files.readString(folder.resolve(WarpPadConfigUpgrade.BACKUP_NAME)).contains("base-distance: 256"));
+        assertTrue(logged.stream().anyMatch(r -> r.getLevel() == Level.INFO && r.getMessage().contains("1500")));
+    }
+
     @Test void givenBrokenYaml_whenDescribed_thenLineColumnAndProblemAreNamed() throws Exception {
         Path file = folder.resolve("x.yml");
         Files.writeString(file, BROKEN, StandardCharsets.UTF_8);

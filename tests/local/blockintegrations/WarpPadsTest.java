@@ -85,8 +85,8 @@ class WarpPadsTest {
         assertEquals(List.of(near, far), WarpPads.destinations(source, pads, key -> key, key -> !key.equals(forbidden), 256));
 
         List<BlockKey> many = new ArrayList<>();
-        for (int i = 1; i <= 40; i++) many.add(new BlockKey(WORLD, i, 64, 0));
-        List<BlockKey> shown = WarpPads.destinations(source, many, key -> key, key -> true, 256);
+        for (int i = 1; i <= WarpPads.MAX_DESTINATIONS + 16; i++) many.add(new BlockKey(WORLD, i, 64, 0));
+        List<BlockKey> shown = WarpPads.destinations(source, many, key -> key, key -> true, 1000);
         assertEquals(WarpPads.MAX_DESTINATIONS, shown.size());
         assertEquals(1, shown.get(0).x());
     }

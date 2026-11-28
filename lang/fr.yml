@@ -65,6 +65,28 @@ sort-locks:
   unlocked: <green>La fente principale de l'inventaire {slot} n'est plus verrouillée lors du tri.
   cleared: <green>Toutes vos serrures à fente de trieur ont été nettoyées.
 chest-priority:
+  menu:
+    title: "Priorités des coffres"
+    button: "Ordre coffres"
+    tooltip: "Les coffres que votre trieur et votre aspirateur remplissent en premier"
+    intro: "Votre trieur et votre aspirateur remplissent ces coffres en premier, dans cet ordre. Le coffre de débordement vient en dernier et ne prend que les objets qui lui correspondent."
+    row: "{number}. {chest}"
+    row-overflow: "Débordement : {chest}"
+    empty: "Aucune priorité de coffre pour l'instant."
+    count: "{count} sur {max} coffres préférés"
+    add: "Ajouter coffre"
+    remove: "Retirer"
+    remove-confirm: "Retirer ce coffre de vos priorités ?"
+    clear: "Tout effacer"
+    clear-confirm: "Retirer toutes vos priorités de coffres ?"
+    confirm-button: "Oui"
+    chest-remove: "Clic : retirer"
+    pick-hint: "Ajouter coffre : cliquez, puis visez un coffre et faites un clic gauche."
+    look-hint: "Ajouter coffre : regardez un coffre à 6 blocs maximum, puis cliquez sur le bouton."
+    look-again: "<red>Regardez un coffre chargé à 6 blocs maximum et cliquez à nouveau sur le bouton."
+    select-first: "<red>Choisissez d'abord un coffre dans la liste."
+    pick-title: "Ajouter un coffre à vos priorités"
+    pick-subtitle: "Visez un coffre et faites un clic gauche"
   usage: '<yellow>Utilisation: /bi chestpriority add|overflow|remove|list|clear. Pour add/overflow/remove, Regardez une poitrine
     chargée dans 6 blocks.'
   look-at-chest: <red>Regardez d'abord une poitrine chargée dans 6 blocs.
@@ -149,9 +171,20 @@ combo:
     usage: '<yellow>Utilisation: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Nom: <white>{name}'
-      use: <gray>Tenez-vous sur le tapis et fauchez-vous pour voyager. Partager avec <white>{guests}</white> joueur(s).
+      use: "<gray>Tenez-vous sur la plaque et accroupissez-vous pour voyager. Partagée avec <white>{guests}</white> joueur(s) pour toutes les plaques, <white>{pad_guests}</white> pour cette plaque seulement."
       rename: Renommer
       rename-tooltip: Donnez à ce pad un nom pour le menu Voyage (propriétaire seulement)
+      public-yes: "<gray>Publique : <green>oui</green>. Tous ceux qui peuvent utiliser les plaques de téléportation peuvent venir ici."
+      public-no: "<gray>Publique : <white>non</white>"
+      public-off: "<gray>Publique : <yellow>désactivé sur ce serveur</yellow>. La plaque compte comme privée tant que l'option reste désactivée."
+      owner-upgrades: "<gray>Seul le propriétaire ou un admin peut améliorer cette plaque."
+      make-public: "Rendre publique"
+      make-public-tooltip: "Tout le monde peut voyager vers cette plaque. Jusqu'à {max} plaques publiques par joueur."
+      make-private: "Rendre privée"
+      make-private-tooltip: "Seuls vous et les joueurs avec qui vous partagez pourront de nouveau venir ici."
+      share: "Partager"
+      share-tooltip: "Choisir les joueurs qui peuvent voyager vers cette plaque seulement ou vers toutes vos plaques"
+      distance-tooltip: "Portée {from} → {to} blocs (niveau maximal : {max}). La plaque sur laquelle vous êtes fixe la distance du voyage."
     rename:
       title: Renommer le tapis de distorsion
       question: 'Nouveau nom (lettres, chiffres, espaces):'
@@ -164,6 +197,11 @@ combo:
       tooltip: '{owner} | {x} {y} {z}'
       own: Votre pad
       shared: Partagé par {owner}
+      page: "<gray>Page {page}/{pages} ({count})"
+      button-public: "[Publique] {name} ({distance} m)"
+      shared-pad: "Partagée par {owner} (cette plaque)"
+      public: "Plaque publique de {owner}"
+      reach-note: "Portée de la plaque sur laquelle vous êtes : {blocks} blocs"
     state:
       active: actif
       incomplete: incomplète
@@ -176,6 +214,8 @@ combo:
       no-guests: <gray>Pas partagé avec personne.
       hint: '<gray>Partager avec un joueur: sneak + droit-cliquez dessus → les coussinets de chaîne, ou /bi warppads share
         NAME.'
+      public: "<gray>  publique : tout le monde peut venir ici"
+      pad-guests: "<gray>  cette plaque seulement : <white>{players}"
     share:
       added: <green>{player} peut maintenant utiliser tous vos tampons de chaîne.
       removed: <yellow>{player} ne peut plus utiliser vos tampons de chaîne.
@@ -183,6 +223,9 @@ combo:
       full: <red>Vous partagez déjà vos pads avec {max} joueurs.
       self: <red>Tes propres coussinets sont toujours à toi.
       unknown: <red>Aucun joueur nommé {player} n'a joué ici.
+      pad-added: "<green>{player} peut maintenant voyager vers {name}."
+      pad-removed: "<yellow>{player} ne peut plus voyager vers {name}."
+      pad-full: "<red>Cette plaque est déjà partagée avec {max} joueurs."
     menu:
       shared: '<light_purple>Plaquettes de distorsion: partagées'
       not-shared: '<gray>Plaquettes de distorsion: non partagées'
@@ -192,6 +235,32 @@ combo:
       lore-not-shared: |-
         <gray>Laissez {player} voyager sur votre tapis de chaîne {pads}.
         <yellow>Cliquez sur: partager
+    public:
+      confirm-public-title: "Rendre la plaque publique ?"
+      confirm-public: "<white>{name}</white> <gray>devient publique : tous ceux qui peuvent utiliser les plaques peuvent venir ici depuis une plaque à portée. Seuls vous ou un admin pouvez la renommer, l'améliorer, la casser et la rendre de nouveau privée."
+      confirm-public-button: "Rendre publique"
+      confirm-private-title: "Rendre la plaque privée ?"
+      confirm-private: "<white>{name}</white> <gray>devient privée : seuls vous et les joueurs avec qui vous partagez peuvent venir ici."
+      confirm-private-button: "Rendre privée"
+      now-public: "<green>{name} est maintenant publique."
+      now-private: "<yellow>{name} est de nouveau privée."
+      switched-off: "<red>Les plaques de téléportation publiques sont désactivées sur ce serveur."
+      cap: "<red>Vous avez déjà {max} plaques publiques. <gray>Rendez-en d'abord une privée."
+      no-owner: "<red>Cette plaque n'a pas encore de propriétaire. <gray>Accroupi + clic droit dessus pour la reprendre."
+      protected: "<red>Cette plaque publique appartient à {owner}. <gray>Seul le propriétaire ou un admin peut la casser."
+    share-page:
+      title: "Partager {name}"
+      body: "<gray>Gauche : peut voyager vers <white>{name}</white> seulement. Droite : toutes les plaques de {owner} (comme /bi warppads share). Cliquez pour changer."
+      empty: "<gray>Personne d'autre n'est en ligne et personne n'a encore accès."
+      offline: "{player} (hors ligne)"
+      pad-on: "<green>{player} | cette plaque : oui"
+      pad-off: "<gray>{player} | cette plaque : non"
+      pad-on-tooltip: "{player} peut voyager vers {name}. Clic : retirer l'accès"
+      pad-off-tooltip: "Clic : {player} peut voyager vers {name} seulement"
+      all-on: "<green>{player} | toutes les plaques : oui"
+      all-off: "<gray>{player} | toutes les plaques : non"
+      all-on-tooltip: "{player} peut voyager vers toutes les plaques de {owner}. Clic : retirer l'accès"
+      all-off-tooltip: "Clic : {player} peut voyager vers toutes les plaques de {owner}"
   xp-collector:
     name: XP Collecteur
     structure: table enchanteresse sur un bloc de lapis
@@ -572,6 +641,12 @@ settings:
     combos-warp-pad-max-per-player:
       label: Plaquettes de distorsion par joueur
       description: 0 = illimité; les administrateurs sont exemptés
+    combos-warp-pad-public-enabled:
+      label: "Plaques publiques"
+      description: "Les propriétaires peuvent rendre une plaque publique ; désactivé : les plaques publiques comptent comme privées"
+    combos-warp-pad-public-max-per-player:
+      label: "Plaques publiques par joueur"
+      description: "-1 = illimité, 0 = aucune ; les administrateurs sont exemptés"
     combos-warp-pad-play-particles:
       label: Particules de distorsion
       description: Particules du portail en cas de déroutement
@@ -1165,6 +1240,7 @@ switch-names:
   heal: "Bloc de soin"
   harvester: "Récolteuse"
   warp-pads: "Plaques de téléportation"
+  warp-pads-public: "Plaques de téléportation publiques"
   xp-collector: "Collecteur d'XP"
   towers: "Tours d'attaque"
   tower-effects: "Effets des tours"
@@ -1193,6 +1269,7 @@ switches:
   heal: "Bloc de soin"
   harvester: "Moissonneuse qui replante"
   warp-pads: "Plaques de téléportation"
+  warp-pads-public: "Les propriétaires peuvent rendre leurs plaques publiques pour tous les joueurs"
   xp-collector: "Collecteur d'XP"
   towers: "Tours d'attaque"
   tower-effects: "Traînées de tir et effets d'impact des tours"
@@ -1214,6 +1291,7 @@ placeholder:
   warp_pads_owned: "Plaques de téléportation du joueur"
   warp_pads_max: "Limite de plaques du joueur, -1 pour aucune"
   warp_pads_shared: "Joueurs avec qui les plaques sont partagées"
+  warp_pads_public: "Plaques de téléportation publiques du serveur"
   towers_owned: "Tours d'attaque du joueur"
   furnaces_owned: "Fours améliorés du joueur"
   combos_total: "Tous les combos de blocs du serveur"

@@ -37,6 +37,24 @@ final class Combo {
         harvestProfile = profile == null ? HarvestProfile.ALL : profile;
     }
 
+    /** Warp pad: the owner made it public (2.46.0); it counts only while the switch is on. */
+    private boolean publicPad;
+    /** Warp pad: players who may travel to this one pad only (2.46.0), next to the owner's guests for all pads. */
+    private final java.util.Set<java.util.UUID> padGuests = new java.util.LinkedHashSet<>();
+
+    boolean publicPad() {
+        return publicPad;
+    }
+
+    void publicPad(boolean publicPad) {
+        this.publicPad = publicPad;
+    }
+
+    /** Mutable: changed through {@link WarpPads#share}. */
+    java.util.Set<java.util.UUID> padGuests() {
+        return padGuests;
+    }
+
     String name() {
         return name;
     }

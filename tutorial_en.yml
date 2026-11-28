@@ -3,7 +3,7 @@ permission: blockintegrations.use
 pages:
   - title: 'Getting started'
     text: |
-      BlockIntegrations builds functions directly out of world blocks. The six block combos, the towers and the upgradable furnaces work independently of each other.
+      BlockIntegrations builds functions directly out of world blocks. The nine block combos, the towers and the upgradable furnaces work independently of each other.
 
       1. Build the structure described below completely.
       2. Use the top function block or the described movement.
@@ -16,6 +16,7 @@ pages:
       If a combo or tower is incomplete, sneak + right-click its likely control block (with the matching permission) to see missing or wrong blocks and their coordinates. The check only reads loaded chunks and never repairs anything.
   - title: 'Inventory sorter'
     permission: blockintegrations.combos
+    gif: "tutorial/sorter.gif"
     text: |
       The sorter moves items from your main inventory into nearby chests that already contain the same item.
 
@@ -25,6 +26,7 @@ pages:
       4. Sneak + right-click the plate to upgrade range or cooldown. The default range is 10 blocks.
   - title: 'Item vacuum'
     permission: blockintegrations.combos
+    gif: "tutorial/vacuum.gif"
     text: |
       The vacuum pulls in dropped items and prefers to sort them into chests.
 
@@ -34,6 +36,7 @@ pages:
       4. Sneak + right-click the plate to upgrade range or cooldown. Default: 20 blocks radius and 20 ticks cooldown.
   - title: 'Launcher and slime field'
     permission: blockintegrations.combos
+    gif: "tutorial/launcher.gif"
     text: |
       The directional launcher throws you in the direction you are looking.
 
@@ -43,6 +46,7 @@ pages:
       4. Power and cooldown can be upgraded. The default power 1.70 gives about 15 blocks when looking horizontally; the cooldown is 20 ticks.
   - title: 'Sprint booster'
     permission: blockintegrations.combos
+    gif: "tutorial/booster.gif"
     text: |
       The booster accelerates sprinting players in the direction they are actually running.
 
@@ -53,6 +57,7 @@ pages:
       Defaults are power 1.15 and a 10 tick cooldown. By default, booster ice does not melt.
   - title: 'Float lift and heal block'
     permission: blockintegrations.combos
+    gif: "tutorial/float-lift-heal.gif"
     text: |
       The float lift and the heal block are stationary support structures.
 
@@ -60,6 +65,36 @@ pages:
       2. Upgrade power, levitation time or cooldown with sneak + right-click. Base: 5 seconds of Levitation, 60 ticks cooldown.
       3. Heal block: place a honey block directly on redstone.
       4. It heals players in its aura every 3 seconds. After taking damage, healing pauses for at least 5 seconds. Range, healing amount and cooldown can be upgraded.
+  - title: "Harvester"
+    permission: blockintegrations.combos
+    gif: "tutorial/harvester.gif"
+    text: |
+      The harvester picks ripe crops around it, replants them and fills a chest that touches it.
+
+      1. Place a composter on a hay bale.
+      2. Put a chest directly against the composter or the hay bale.
+      3. Every 10 seconds it harvests ripe wheat, carrots, potatoes, beetroot, nether wart, cocoa, melons, pumpkins, sugar cane and bamboo within 4 blocks and replants. While the chest is full, it waits.
+      4. Sneak + right-click the composter for its upgrades (range, cooldown) and to choose a harvest profile.
+  - title: "Warp pad"
+    permission: blockintegrations.combos
+    gif: "tutorial/warp-pad.gif"
+    text: |
+      Warp pads take you to your other pads in the same world.
+
+      1. Place a lodestone on crying obsidian. Build a second pad somewhere else.
+      2. Stand on the lodestone and sneak: a menu lists your other pads, pads friends shared with you and public pads within reach. Click one to travel.
+      3. The two blocks above the target pad must be free. Default reach: 1500 blocks; cooldown: 5 seconds.
+      4. Sneak + right-click the lodestone to rename, share or make it public, or to upgrade distance and cooldown. Share all your pads with /bi warppads share NAME.
+  - title: "XP collector"
+    permission: blockintegrations.combos
+    gif: "tutorial/xp-collector.gif"
+    text: |
+      The XP collector stores experience orbs, for example under a mob farm.
+
+      1. Place an enchanting table on a lapis block.
+      2. It pulls orbs within 6 blocks into the block, up to 1500 XP points. Orbs within 3 blocks of a player stay for that player.
+      3. Sneak + right-click the table to take 1 level or everything (owner and admins). A normal right-click still opens the enchanting table.
+      4. Upgrades: range and capacity (+1500 per level). Breaking the table spills the stored XP as orbs.
   - title: 'Combo upgrades and moving'
     permission: blockintegrations.combos.upgrade
     text: |
@@ -71,6 +106,7 @@ pages:
       4. Break the function block: the dropped item keeps its upgrades and applies them when placed again.
   - title: 'Towers: how they are built'
     permission: blockintegrations.towers
+    gif: "tutorial/tower-parts.gif"
     text: |
       From top to bottom, every tower consists of a head, a work block and a foundation. At foundation height, four ring blocks stand in a cross to the north, south, east and west. The head is the attack point, upgrade menu and loot access.
 
@@ -80,6 +116,7 @@ pages:
       4. Mob drops and kill XP of the tower that hit last go into its virtual loot chest.
   - title: 'Towers: starter types'
     permission: blockintegrations.towers
+    gif: "tutorial/towers-starter.gif"
     text: |
       These cheap towers have no upgrades.
 
@@ -88,12 +125,14 @@ pages:
       3. Sneak + right-click the head to empty the loot chest.
   - title: 'Towers: archer and cannon'
     permission: blockintegrations.towers
+    gif: "tutorial/towers-archer-cannon.gif"
     text: |
       1. Archer Tower: skeleton skull → fletching table → any full copper building block; four stone bricks in a cross at foundation height. Precise attacks, base 4 damage, 14 range, 20 ticks.
       2. Cannon Tower: creeper head → dispenser → blast furnace; four obsidian blocks in a cross at foundation height. Area damage without destroying blocks, base 8 damage, 11 range, 40 ticks.
       3. Sneak + right-click the head for loot and for damage, range, speed and looting upgrades.
   - title: 'Towers: flame, piglin, dragon'
     permission: blockintegrations.towers
+    gif: "tutorial/towers-flame-piglin-dragon.gif"
     text: |
       1. Flame Tower: wither skeleton skull → magma block → nether bricks; four polished blackstone bricks in a cross. Base 5 damage, 10 range, 24 ticks; sets targets on fire for 3 seconds.
       2. Piglin Gold Tower: piglin head → smithing table → gold block; four polished blackstone bricks. Base 6 damage, 12 range, 16 ticks; fast precision tower.
@@ -137,6 +176,7 @@ pages:
 
   - title: "Monster traps"
     permission: blockintegrations.traps
+    gif: "tutorial/traps.gif"
     text: |
       Build a 3×3 obsidian frame (eight blocks). Core: piston to throw, iron block for spikes, honey block to slow.
       Attach a button to the front of a frame block. Piston and button point in the effect direction. Floors, walls and ceilings work.
@@ -146,6 +186,7 @@ pages:
 
   - title: "Sling traps"
     permission: blockintegrations.traps
+    gif: "tutorial/sling-trap.gif"
     text: |
       Sling trap: slime block in the obsidian frame with exactly one front button. Floors/ceilings fling away from the button; walls fling forward and upward.
       Press the button to fire; sneak-right-click for automatic mode and 10/15 seconds cooldown. Admins configure sling power and lift in Traps settings.
