@@ -3,7 +3,7 @@ permission: blockintegrations.use
 pages:
   - title: 'Getting started'
     text: |
-      BlockIntegrations builds functions directly out of world blocks. The nine block combos, the towers and the upgradable furnaces work independently of each other.
+      BlockIntegrations builds functions directly out of world blocks. The twelve block combos, the towers and the upgradable furnaces work independently of each other.
 
       1. Build the structure described below completely.
       2. Use the top function block or the described movement.
@@ -16,7 +16,7 @@ pages:
       If a combo or tower is incomplete, sneak + right-click its likely control block (with the matching permission) to see missing or wrong blocks and their coordinates. The check only reads loaded chunks and never repairs anything.
   - title: 'Inventory sorter'
     permission: blockintegrations.combos
-    gif: "tutorial/sorter.gif"
+    gif: "tutorial/key/sorter.gif"
     text: |
       The sorter moves items from your main inventory into nearby chests that already contain the same item.
 
@@ -26,7 +26,7 @@ pages:
       4. Sneak + right-click the plate to upgrade range or cooldown. The default range is 10 blocks.
   - title: 'Item vacuum'
     permission: blockintegrations.combos
-    gif: "tutorial/vacuum.gif"
+    gif: "tutorial/key/vacuum.gif"
     text: |
       The vacuum pulls in dropped items and prefers to sort them into chests.
 
@@ -34,9 +34,10 @@ pages:
       2. Put pre-sorted chests nearby if the items should end up there.
       3. Jump onto the plate. Only if there is no chest at all in the search area, the items go into your main inventory.
       4. Sneak + right-click the plate to upgrade range or cooldown. Default: 20 blocks radius and 20 ticks cooldown.
+      5. Owner: sneak + right-click the plate and choose "Automatic: turn on". The vacuum then collects matching dropped items into chests by itself (every 5 seconds by default), never into an inventory.
   - title: 'Launcher and slime field'
     permission: blockintegrations.combos
-    gif: "tutorial/launcher.gif"
+    gif: "tutorial/key/launcher.gif"
     text: |
       The directional launcher throws you in the direction you are looking.
 
@@ -46,7 +47,7 @@ pages:
       4. Power and cooldown can be upgraded. The default power 1.70 gives about 15 blocks when looking horizontally; the cooldown is 20 ticks.
   - title: 'Sprint booster'
     permission: blockintegrations.combos
-    gif: "tutorial/booster.gif"
+    gif: "tutorial/key/booster.gif"
     text: |
       The booster accelerates sprinting players in the direction they are actually running.
 
@@ -57,27 +58,28 @@ pages:
       Defaults are power 1.15 and a 10 tick cooldown. By default, booster ice does not melt.
   - title: 'Float lift and heal block'
     permission: blockintegrations.combos
-    gif: "tutorial/float-lift-heal.gif"
+    gif: "tutorial/key/float-lift-heal.gif"
     text: |
       The float lift and the heal block are stationary support structures.
 
-      1. Float lift: place white terracotta on a full copper building block on redstone, jump and touch the terracotta. It launches you straight up and gives Levitation.
+      1. Float lift: place white terracotta on a full copper building block (or a chain) on redstone, jump and touch the terracotta. It launches you straight up and gives Levitation.
       2. Upgrade power, levitation time or cooldown with sneak + right-click. Base: 5 seconds of Levitation, 60 ticks cooldown.
       3. Heal block: place a honey block directly on redstone.
       4. It heals players in its aura every 3 seconds. After taking damage, healing pauses for at least 5 seconds. Range, healing amount and cooldown can be upgraded.
   - title: "Harvester"
     permission: blockintegrations.combos
-    gif: "tutorial/harvester.gif"
+    gif: "tutorial/key/harvester.gif"
     text: |
       The harvester picks ripe crops around it, replants them and fills a chest that touches it.
 
       1. Place a composter on a hay bale.
-      2. Put a chest directly against the composter or the hay bale.
-      3. Every 10 seconds it harvests ripe wheat, carrots, potatoes, beetroot, nether wart, cocoa, melons, pumpkins, sugar cane and bamboo within 4 blocks and replants. While the chest is full, it waits.
+      2. Optional: put a chest directly against the composter or the hay bale. It fills first; without a chest, or while it is full, the harvester's own storage takes the yield (27 slots by default).
+      3. Every 10 seconds it harvests ripe wheat, carrots, potatoes, beetroot, nether wart, cocoa, melons, pumpkins, sugar cane and bamboo within 4 blocks and replants. It waits only while the chest and its storage are both full.
       4. Sneak + right-click the composter for its upgrades (range, cooldown) and to choose a harvest profile.
+      5. Right-click the composter with an empty hand (or Storage in its menu) to open the storage. A hopper touching the composter or the hay bale empties it; breaking the composter drops what it holds.
   - title: "Warp pad"
     permission: blockintegrations.combos
-    gif: "tutorial/warp-pad.gif"
+    gif: "tutorial/key/warp-pad.gif"
     text: |
       Warp pads take you to your other pads in the same world.
 
@@ -87,7 +89,7 @@ pages:
       4. Sneak + right-click the lodestone to rename, share or make it public, or to upgrade distance and cooldown. Share all your pads with /bi warppads share NAME.
   - title: "XP collector"
     permission: blockintegrations.combos
-    gif: "tutorial/xp-collector.gif"
+    gif: "tutorial/key/xp-collector.gif"
     text: |
       The XP collector stores experience orbs, for example under a mob farm.
 
@@ -95,6 +97,61 @@ pages:
       2. It pulls orbs within 6 blocks into the block, up to 1500 XP points. Orbs within 3 blocks of a player stay for that player.
       3. Sneak + right-click the table to take 1 level or everything (owner and admins). A normal right-click still opens the enchanting table.
       4. Upgrades: range and capacity (+1500 per level). Breaking the table spills the stored XP as orbs.
+  - title: "Chunk loader"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      The chunk loader burns XP to keep chunks loaded, also while you are offline and after a restart.
+
+      1. Place a respawn anchor on crying obsidian (an anchor with charges is not accepted, and a loader can never be charged). Sneak + right-click the anchor with an empty hand for its menu.
+      2. Fuel is XP: put items in that the XP burner accepts (coal, charcoal, wood, ores, ingots, gems ...) or let a hopper point into the anchor; they count exactly as much XP as in the burner. You can also put XP from your own bar in. Nothing comes back out.
+      3. One coal holds one chunk for one minute. Range: 1×1 at first; the Range upgrade unlocks 3×3 and 5×5, which use 9 and 25 times as much. Efficiency lowers the use, Capacity raises the XP store. Switch it off to save XP.
+      4. In held chunks blocks, hoppers, furnaces and entities keep working. Natural mob spawning and spawners still need a real player nearby; on some servers crops grow only near players too.
+      5. Player mode (expensive unlock, 10 times the XP): hostile mobs spawn at dark spots in the held chunks as if a player stood there, up to a cap. Never inside a mega torch or a protected area.
+      6. Out of XP, it lets the chunks go and your dashboard warns you if you watch it. Breaking the anchor drops the items and the stored XP. At most 2 per player.
+  - title: "XP burner"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      The XP burner turns items into stored experience.
+
+      1. Place a grindstone on a lapis block. A normal right-click still opens the grindstone.
+      2. Sneak + right-click it with an empty hand, click Input and put items in, or let a hopper point into it.
+      3. It burns them one after another into XP points in the block. Bulk blocks and crops give very little (a stack of cobblestone is about 1 point), ores, ingots and gems more; enchanted items a little extra. Full shulker boxes and bundles are refused.
+      4. Take 1 level or everything in the menu (owner and admins). When the store is full it pauses.
+      5. Upgrades: Parallel (more items per cycle), Speed (shorter cycle) and Capacity. Breaking it drops the items and spills the XP.
+  - title: "Mega torch"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      The mega torch keeps natural hostile mob spawns away from your base.
+
+      1. Stack two diamond blocks, put a cauldron on top and fill it with a lava bucket.
+      2. No hostile mob spawns naturally within 32 blocks around it (and 32 blocks up and down). The Range upgrade adds 4 blocks per level, up to 64.
+      3. It works only while the cauldron holds lava. Empty it or break a diamond block and it stops at once; with lava back it works again with its upgrades. Only you, admins and players who may build there can take or change the lava.
+      4. Spawners, raids, patrols, trial spawners, spawn eggs, commands and passive animals are not affected, and mobs that walk in stay.
+      5. Sneak + right-click the cauldron with an empty hand to see the radius and the upgrades. At most 3 per player.
+  - title: "Chain Lift (items)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      The chain lift carries items straight up, for example from a farm into a storage room above.
+
+      1. Put a barrel down and stand a column of chains on it (up to 64). Put a chest, barrel or hopper directly above the top chain.
+      2. Items in the barrel (put in by hand or by a hopper) travel up the chains into the container on top, 8 per trip at first. Higher columns take a little longer.
+      3. Only what fits at the top leaves the barrel; the rest waits. Break a chain and the items on their way come back into the barrel.
+      4. Upgrades: items per trip and speed. Sneak + right-click the lowest chain with an empty hand for the menu.
+      5. This is not the float lift for players: that one is white terracotta on copper (or a chain) on redstone.
+  - title: "Mob Gripper"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      The mob gripper slowly pulls hostile mobs toward itself, for example into the killing spot of a farm.
+
+      1. Place a lightning rod on a lodestone. The lightning rod keeps its vanilla job.
+      2. Once a second it pushes hostile mobs within 12 blocks gently toward itself (Range up to 24, Strength upgrade). It does not teleport and hardly lifts mobs, so walls and floors still hold them.
+      3. Never players, villagers, traders, pets, named mobs, bosses, mobs in a vehicle or on a lead, and never mobs inside a protected area.
+      4. It works only while a player is within 64 blocks. At most 2 per player.
   - title: 'Combo upgrades and moving'
     permission: blockintegrations.combos.upgrade
     text: |
@@ -106,7 +163,7 @@ pages:
       4. Break the function block: the dropped item keeps its upgrades and applies them when placed again.
   - title: 'Towers: how they are built'
     permission: blockintegrations.towers
-    gif: "tutorial/tower-parts.gif"
+    gif: "tutorial/key/tower-parts.gif"
     text: |
       From top to bottom, every tower consists of a head, a work block and a foundation. At foundation height, four ring blocks stand in a cross to the north, south, east and west. The head is the attack point, upgrade menu and loot access.
 
@@ -116,7 +173,7 @@ pages:
       4. Mob drops and kill XP of the tower that hit last go into its virtual loot chest.
   - title: 'Towers: starter types'
     permission: blockintegrations.towers
-    gif: "tutorial/towers-starter.gif"
+    gif: "tutorial/key/towers-starter.gif"
     text: |
       These cheap towers have no upgrades.
 
@@ -125,14 +182,14 @@ pages:
       3. Sneak + right-click the head to empty the loot chest.
   - title: 'Towers: archer and cannon'
     permission: blockintegrations.towers
-    gif: "tutorial/towers-archer-cannon.gif"
+    gif: "tutorial/key/towers-archer-cannon.gif"
     text: |
       1. Archer Tower: skeleton skull → fletching table → any full copper building block; four stone bricks in a cross at foundation height. Precise attacks, base 4 damage, 14 range, 20 ticks.
       2. Cannon Tower: creeper head → dispenser → blast furnace; four obsidian blocks in a cross at foundation height. Area damage without destroying blocks, base 8 damage, 11 range, 40 ticks.
       3. Sneak + right-click the head for loot and for damage, range, speed and looting upgrades.
   - title: 'Towers: flame, piglin, dragon'
     permission: blockintegrations.towers
-    gif: "tutorial/towers-flame-piglin-dragon.gif"
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
     text: |
       1. Flame Tower: wither skeleton skull → magma block → nether bricks; four polished blackstone bricks in a cross. Base 5 damage, 10 range, 24 ticks; sets targets on fire for 3 seconds.
       2. Piglin Gold Tower: piglin head → smithing table → gold block; four polished blackstone bricks. Base 6 damage, 12 range, 16 ticks; fast precision tower.
@@ -176,7 +233,7 @@ pages:
 
   - title: "Monster traps"
     permission: blockintegrations.traps
-    gif: "tutorial/traps.gif"
+    gif: "tutorial/key/traps.gif"
     text: |
       Build a 3×3 obsidian frame (eight blocks). Core: piston to throw, iron block for spikes, honey block to slow.
       Attach a button to the front of a frame block. Piston and button point in the effect direction. Floors, walls and ceilings work.
@@ -186,7 +243,7 @@ pages:
 
   - title: "Sling traps"
     permission: blockintegrations.traps
-    gif: "tutorial/sling-trap.gif"
+    gif: "tutorial/key/sling-trap.gif"
     text: |
       Sling trap: slime block in the obsidian frame with exactly one front button. Floors/ceilings fling away from the button; walls fling forward and upward.
       Press the button to fire; sneak-right-click for automatic mode and 10/15 seconds cooldown. Admins configure sling power and lift in Traps settings.
@@ -208,3 +265,12 @@ pages:
     text: |
       Extra effect: 5 ranks at 1% each, maximum 5%. Strength: 10 ranks at 10% chance each for +1 effect level, maximum 100%. Duration: 10 ranks at 25s each, maximum +250s; instant effects stay instant.
       Base prices times new rank squared: extra 5000, strength 10000, duration 1000 XP points. One roll per finished bottle, including failed rolls. Extra: random positive level I effect for 30s plus duration bonus.
+
+  - title: 'Grenades'
+    permission: blockintegrations.grenade.use
+    text: |
+      Put one TNT in the middle of the crafting grid and eight of the same item around it: you get one grenade. Throw them with right-click like a snowball; dispensers shoot them too. Grenades hurt nobody.
+      Fill grenade (dirt, sand, stone, deepslate or grass block): pours 32 blocks like loose earth. A hole is filled up to its rim, flat ground rises as a low mound, at the foot of a slope the material leans against it. Grass grenades put grass on top.
+      Dig grenade (flint): takes up to 32 blocks of natural ground, highest first, so a knoll is flattened. The blocks drop where it lands.
+      Growth grenade (bone meal): crops, saplings and grass within 5 blocks grow. Seed grenade (wheat seeds, carrots, potatoes or beetroot seeds): plants on up to 16 empty farmland blocks. Light grenade (torches): puts up to 8 torches on dark spots, spread out.
+      Grenades only change what you could build there yourself, and never protected spawn areas.

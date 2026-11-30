@@ -1,5 +1,8 @@
 package local.blockintegrations;
 
+import local.blockintegrations.PluginFlags.Key;
+import static local.blockintegrations.BlockIntegrations.flags;
+
 import Vystorm.vystorm_core.schedule.TaskGroup;
 import Vystorm.vystorm_core._uiMethods.autoGui.GuiCallbacks;
 import Vystorm.vystorm_core.lang.Lang;
@@ -182,6 +185,7 @@ final class TowerManager implements Listener {
         lines.add(lang.component(viewer, "tower.guide.intro"));
         for (TowerType type : TowerType.values()) {
             lines.add(structureLine(viewer, type));
+            lines.add(GuideLegend.line(lang, viewer, GuideLegend.of(type)));
         }
         lines.add(lang.component(viewer, "tower.guide.levels", "max", maximumUpgradeLevel,
                 "looting", maximumLevel(TowerUpgrade.LOOTING)));
@@ -224,8 +228,18 @@ final class TowerManager implements Listener {
      */
     void handleBlockEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
         stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBreakOthers);
+        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::checkHeadPlacement);
         stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockPlace);
         stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockBreak);
+    }
+
+    private void checkHeadPlacement(BlockPlaceEvent event) {
+        if (!enabled || event instanceof BuildProbeEvent || flags(plugin) == PluginFlags.NONE) return;
+        Block head = event.getBlockPlaced();
+        if (!TowerType.isCore(head.getType())) return;
+        var portable = plugin.portableBlocks().read(event.getItemInHand());
+        if ((portable != null && portable.kind().equals("tower") || TowerType.detect(head) != null)
+                && !flags(plugin).tell(Key.TOWERS, event.getPlayer(), head.getLocation())) event.setCancelled(true);
     }
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
@@ -300,6 +314,7 @@ final class TowerManager implements Listener {
         TowerType type = TowerType.byConfigKey(state.type());
         if (type == null || core.getType() != type.core) return null;
         BlockKey key = BlockKey.of(core);
+        if (!flags(plugin).allowed(Key.TOWERS, core.getLocation())) return null;
         Map<String, Integer> levels = state.levels();
         Tower restored = new Tower(key, type, levels.getOrDefault("damage", 0),
                 levels.getOrDefault("range", 0), levels.getOrDefault("speed", 0),
@@ -497,6 +512,7 @@ final class TowerManager implements Listener {
             if (towerTick < tower.nextAttackTick) {
                 continue;
             }
+            if (!flags(plugin).allowed(Key.TOWERS, core.getLocation())) continue;
             if (pauseWhenLootFull && TowerLootCapacity.isFull(currentLoot(tower))) {
                 notifyLootFull(tower);
                 continue;
@@ -1561,6 +1577,7 @@ final class TowerManager implements Listener {
         if (existing != null && existing.type == detected) {
             return existing;
         }
+        if (!flags(plugin).allowed(Key.TOWERS, core.getLocation())) return null;
         UUID owner = placer != null ? placer : recentPlacers.get(key);
         if (owner != null) {
             Player builder = Bukkit.getPlayer(owner);

@@ -1,5 +1,8 @@
 package local.blockintegrations;
 
+import local.blockintegrations.PluginFlags.Key;
+import static local.blockintegrations.BlockIntegrations.flags;
+
 
 import Vystorm.vystorm_core.compat.dialog.DialogButton;
 import Vystorm.vystorm_core.compat.dialog.DialogRequest;
@@ -152,7 +155,7 @@ final class WorkstationManager implements Listener {
     private int price(String upgrade, int current) { return WorkstationStats.cost(current, potionCosts.getOrDefault(upgrade, baseCost)); }
 
     private int activeLevel(Block block, String upgrade) {
-        if (!enabled(block.getType())) return 0;
+        if (!enabled(block.getType()) || !flags(plugin).allowed(Key.WORKSTATIONS, block.getLocation())) return 0;
         TileState tile = state(block);
         return tile == null || owner(tile) == null ? 0 : level(tile, upgrade);
     }

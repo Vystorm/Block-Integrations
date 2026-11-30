@@ -22,7 +22,7 @@ class BlockConfigEditorTest {
         YamlConfiguration config = resource("config.yml");
         List<YamlConfiguration> langs = List.of(resource("lang/de.yml"), resource("lang/en.yml"));
         assertFalse(BlockConfigEditor.ENTRIES.isEmpty());
-        for (BlockConfigEditor.Entry entry : BlockConfigEditor.ENTRIES) {
+        for (BlockConfigEditor.Entry entry : BlockConfigEditor.all()) {
             String path = entry.path();
             assertTrue(config.contains(path), "missing in config.yml: " + path);
             assertFalse(config.isConfigurationSection(path), "not a value: " + path);

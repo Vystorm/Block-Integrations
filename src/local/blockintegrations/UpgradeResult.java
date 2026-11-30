@@ -10,6 +10,8 @@ record UpgradeResult(Outcome outcome, int level, int cost) {
         NO_PERMISSION,
         /** Not the owner (and not allowed to manage others). */
         DENIED,
+        /** Core has already shown the area denial to the player. */
+        AREA_DENIED,
         /** Structure missing, incomplete or its chunk is not loaded. */
         GONE,
         /** Starter tower: no upgrade paths. */

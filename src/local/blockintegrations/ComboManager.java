@@ -1,5 +1,8 @@
 package local.blockintegrations;
 
+import local.blockintegrations.PluginFlags.Key;
+import static local.blockintegrations.BlockIntegrations.flags;
+
 import Vystorm.vystorm_core.schedule.TaskGroup;
 import Vystorm.vystorm_core.compat.dialog.DialogButton;
 import Vystorm.vystorm_core.compat.dialog.DialogRequest;
@@ -47,7 +50,10 @@ import net.kyori.adventure.text.Component;
 import Vystorm.vystorm_core.lang.Lang;
 
 final class ComboManager implements Listener {
-    void registerStorageDiagnostics() { store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin); }
+    void registerStorageDiagnostics() {
+        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin);
+        fuelMachines.registerDiagnostics();
+    }
 
     private final BlockIntegrations plugin;
     /** {@code combos.json} as Core VersionedStore (atomic writes, schema envelope). */
@@ -109,11 +115,59 @@ final class ComboManager implements Listener {
     private double xpPlayerSafeRadius;
     private boolean xpParticles;
 
+    /** The harvesters' own inventories (2.49.0) and their file {@code harvester-storage.json}. */
+    private final HarvesterStorage storage;
+    private final StateFile<HarvesterStorage.State> storageFile;
+    private boolean storageSaveQueued;
+    private long storageRevision, storageWritten;
+    private BukkitTask drainTask;
+    /** Rotating start of the hopper pass, so a long list is served fairly within its per-run bound. */
+    private int drainCursor;
+    /** Hopper steps of harvester storages since start (for /bi status). */
+    private long hopperMoves;
+    /** Automatic item vacuums (2.49.0). */
+    private final VacuumAutomation automation;
+
     ComboManager(BlockIntegrations plugin) {
         this.plugin = plugin;
         this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/ComboManager");
         this.store = new StateFile<>(new File(plugin.getDataFolder(), "combos.json").toPath(), "BlockIntegrations/ComboManager",
                 CombosState.class, STATE_SCHEMA, Map.of(), CombosState::empty, plugin.core().data().files());
+        this.storageFile = new StateFile<>(new File(plugin.getDataFolder(), "harvester-storage.json").toPath(), "BlockIntegrations/ComboManager",
+                HarvesterStorage.State.class, HarvesterStorage.STATE_SCHEMA, Map.of(), HarvesterStorage.State::empty, plugin.core().data().files());
+        this.storage = new HarvesterStorage(new HarvesterStorage.Inventories() {
+            @Override public org.bukkit.inventory.Inventory create(org.bukkit.inventory.InventoryHolder holder, int size, String title,
+                    Vystorm.vystorm_core._uiMethods.autoGui.GuiCallbacks callbacks) {
+                return plugin.core().gui().createInventory(plugin, holder, null, size, title, callbacks);
+            }
+
+            @Override public void release(org.bukkit.inventory.Inventory inventory) {
+                plugin.core().gui().releaseInventory(inventory);
+            }
+        }, this::mayUseStorage, this::queueStorageSave, HarvesterStorage.DEFAULT_SLOTS);
+        this.automation = new VacuumAutomation(plugin, this);
+        this.fuelMachines = new FuelMachines(plugin, this, tasks);
+        this.liftGripper = new LiftGripper(plugin, this, tasks);
+    }
+
+    /** Chain lift for items and mob gripper (2.51.0). */
+    private final LiftGripper liftGripper;
+
+    LiftGripper liftGripper() {
+        return liftGripper;
+    }
+
+    List<Combo> newCombos() {
+        List<Combo> out = new ArrayList<>();
+        for (Combo combo : combos.values()) if (combo.type.liftOrGripper()) out.add(combo);
+        return out;
+    }
+
+    /** Chunk loader, XP burner and mega torch (2.51.0). */
+    private final FuelMachines fuelMachines;
+
+    FuelMachines fuelMachines() {
+        return fuelMachines;
     }
 
     /**
@@ -128,26 +182,40 @@ final class ComboManager implements Listener {
     void start() {
         loadSettings();
         loadCombos();
+        loadStorage();
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
         startHealTask();
         startHarvestTask();
         startXpTask();
+        automation.start(tasks);
+        fuelMachines.start();
+        liftGripper.start();
     }
 
     void shutdown() {
         tasks.close();
+        fuelMachines.shutdown();
+        liftGripper.shutdown();
         healTask = null;
+        // viewers are closed first, so nothing they hold on the cursor is counted twice; then written at once
+        storage.closeAll();
+        saveStorage(false);
         saveCombos();
     }
 
     void reloadSettings() {
+        // a new storage size applies to inventories created from now on: the open ones are closed and kept as stored
+        storage.closeAll();
         loadSettings();
         validateLoadedCombos();
         startHealTask();
         startHarvestTask();
         startXpTask();
+        automation.reload(tasks);
+        fuelMachines.reload();
+        liftGripper.reload();
     }
 
     /** Warp pads and XP collectors are not registered while their switch is off (as before 2.44.0). */
@@ -171,12 +239,107 @@ final class ComboManager implements Listener {
             case HARVESTER -> harvesterEnabled;
             case WARP_PAD -> warpPadsEnabled;
             case XP_COLLECTOR -> xpCollectorsEnabled;
+            case CHUNK_LOADER, XP_BURNER, MEGA_TORCH -> fuelMachines.featureOn(type);
+            case ITEM_LIFT, MOB_GRIPPER -> liftGripper.featureOn(type);
         };
     }
 
     /** Combos whose menu holds more than upgrades (profiles, rename, stored XP): it opens without combos.enabled too. */
     static boolean ownMenu(ComboType type) {
-        return type == ComboType.HARVESTER || type == ComboType.WARP_PAD || type == ComboType.XP_COLLECTOR;
+        return type == ComboType.HARVESTER || type == ComboType.WARP_PAD || type == ComboType.XP_COLLECTOR || type.fuelMachine() || type == ComboType.ITEM_LIFT;
+    }
+
+    /** Highest level of an upgrade path for a combo type (the fuel machines cap some paths, 2.51.0). */
+    int maxLevel(ComboType type, ComboUpgrade upgrade) {
+        if (type.liftOrGripper()) return liftGripper.levelCap(type, upgrade, maximumLevel);
+        return type.fuelMachine() ? fuelMachines.levelCap(type, upgrade, maximumLevel) : maximumLevel;
+    }
+
+    /** XP price of the next level; the chunk loader's player mode has its own price (2.51.0). */
+    int upgradeCost(ComboType type, ComboUpgrade upgrade, int currentLevel) {
+        int special = type.fuelMachine() ? fuelMachines.specialCost(type, upgrade) : -1;
+        return special >= 0 ? special : upgradeCost(upgrade, currentLevel);
+    }
+
+    // ---- small accessors for FuelMachines (2.51.0)
+
+    List<Combo> fuelCombos() {
+        List<Combo> out = new ArrayList<>();
+        for (Combo combo : combos.values()) if (combo.type.fuelMachine()) out.add(combo);
+        return out;
+    }
+
+    Combo valid(BlockKey key) {
+        return validCombo(key);
+    }
+
+    boolean manages(Player player, Combo combo) {
+        return mayManage(player, combo);
+    }
+
+    void reopen(Player player, BlockKey key) {
+        Combo combo = validCombo(key);
+        if (combo != null && player.isOnline()) openMenu(player, combo);
+    }
+
+    /** The level that counts now: 0 while combos.enabled (upgrades) is off. */
+    int effectiveLevel(Combo combo, ComboUpgrade upgrade) {
+        return enabled && combo.type.supports(upgrade) ? Math.min(combo.level(upgrade), maxLevel(combo.type, upgrade)) : 0;
+    }
+
+    long cooldownFor(ComboType type, int level, long baseTicks) {
+        return ComboScaling.cooldown(baseTicks, level, cooldownReductionPerLevel, minimumCooldownTicks);
+    }
+
+    long countOwned(UUID owner, ComboType type) {
+        return combos.values().stream().filter(c -> c.type == type && owner.equals(c.owner())).count();
+    }
+
+    /** Test hook ({@link FuelMachinesDebug}): recognise a combo built with setblock and give it an owner. */
+    Combo debugRecognize(Block control, UUID owner) {
+        if (FuelMachines.formingProblem(ComboType.detect(control), control) != null) return null;
+        Combo combo = recognize(control);
+        if (combo != null && owner != null) combo.owner(owner);
+        saveCombos();
+        return combo;
+    }
+
+    /**
+     * A player completed a combo without placing a block (2.51.0: lava poured into the cauldron of a mega torch). Same
+     * rules as a placement: limit, owner, chat line. A torch that already exists keeps its owner and upgrades.
+     */
+    void playerFormed(Player player, Block control) {
+        if (!tracking) return;
+        ComboType detected = ComboType.detect(control);
+        if (detected == null || !typeEnabled(detected)) return;
+        BlockKey key = BlockKey.of(control);
+        boolean created = !combos.containsKey(key);
+        if (created && (detected.fuelMachine() && fuelMachines.limitReached(player, detected) || detected.liftOrGripper() && liftGripper.limitReached(player, detected))) {
+            plugin.lang().send(player, "fuel-machines.limit", "name", plugin.lang().plain(player, detected.nameKey()), "max", detected.liftOrGripper() ? liftGripper.limit(detected) : fuelMachines.limit(detected));
+            return;
+        }
+        Combo recognized = recognize(control);
+        if (recognized == null) return;
+        if (recognized.owner() == null) {
+            recognized.owner(player.getUniqueId());
+            queueSave();
+            plugin.structuresChanged(player.getUniqueId());
+        }
+        if (created && featureOn(detected)) {
+            Lang lang = plugin.lang();
+            plugin.core().compat().platform().sendMessage(player, lang.component(player, "combo.recognized", "name", lang.plain(player, detected.nameKey()))
+                    .append(plugin.core().message().chat().button(lang.plain(player, "chat.upgrades"), lang.plain(player, "chat.upgrades-hover"),
+                            p -> openComboFromChat(p, key))));
+        }
+    }
+
+    void debugSave() {
+        saveCombos();
+    }
+
+    /** As {@link #ownMenu}, and the vacuum while automatic mode may be switched (2.49.0). */
+    private boolean hasOwnMenu(ComboType type) {
+        return ownMenu(type) || type == ComboType.VACUUM && automation.on();
     }
 
     int maximumLevel() {
@@ -219,6 +382,7 @@ final class ComboManager implements Listener {
         for (ComboType type : ComboType.values()) {
             lines.add(lang.component(viewer, "combo.guide.structure", "name", name(viewer, type),
                     "structure", lang.component(viewer, "combo." + type.configKey + ".structure")));
+            lines.add(GuideLegend.line(lang, viewer, GuideLegend.of(type)));
         }
         lines.add(lang.component(viewer, "combo.guide.paths", "max", maximumLevel));
         lines.add(lang.component(viewer, "combo.guide.float"));
@@ -226,6 +390,10 @@ final class ComboManager implements Listener {
                 "seconds", decimal(viewer, healDamageCooldownTicks / 20.0D), "distance", healMinimumDistance));
         if (warpPadsEnabled) lines.add(lang.component(viewer, "combo.guide.warp"));
         if (xpCollectorsEnabled) lines.add(lang.component(viewer, "combo.guide.xp"));
+        if (harvesterEnabled && storage.enabled()) lines.add(lang.component(viewer, "combo.guide.harvester-storage", "slots", storage.slots()));
+        if (automation.on()) lines.add(lang.component(viewer, "combo.guide.vacuum-automatic",
+                "seconds", decimal(viewer, automation.intervalTicks() / 20.0D),
+                "max", automation.maxPerPlayer() <= 0 ? "∞" : Integer.toString(automation.maxPerPlayer())));
         return lines;
     }
 
@@ -291,11 +459,27 @@ final class ComboManager implements Listener {
     /** Stage ADJUST, registered in {@link #handleBlockEvents}. */
     public void onHealBlockPlace(BlockPlaceEvent event) {
         if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (tracking && flags(plugin) != PluginFlags.NONE) {
+            Block placed = event.getBlockPlaced();
+            for (int up = 0; up <= 2; up++) {
+                Block control = up == 0 ? placed : placed.getRelative(0, up, 0);
+                ComboType type = ComboType.detect(control);
+                if (type != null && up < type.height && typeEnabled(type) && !flags(plugin).tell(Key.COMBOS, event.getPlayer(), control.getLocation())) {
+                    event.setCancelled(true);
+                    return;
+                }
+            }
+            PortableBlockData.State portable = plugin.portableBlocks().read(event.getItemInHand());
+            if (portable != null && portable.kind().equals("combo") && !flags(plugin).tell(Key.COMBOS, event.getPlayer(), placed.getLocation())) {
+                event.setCancelled(true);
+                return;
+            }
+        }
         if (!healEnabled) {
             return;
         }
         Block control = completedHealControl(event.getBlockPlaced());
-        if (control == null || !hasNearbyHealBlock(control)) {
+        if (control == null || !flags(plugin).allowed(Key.HEAL_BLOCK, control.getLocation()) || !hasNearbyHealBlock(control)) {
             return;
         }
         event.setCancelled(true);
@@ -341,6 +525,12 @@ final class ComboManager implements Listener {
                     plugin.lang().send(player, "combo.warp-pad.limit", "max", warpMaxPerPlayer);
                     return;
                 }
+                if (created && player != null && (detected.fuelMachine() && fuelMachines.limitReached(player, detected) || detected.liftOrGripper() && liftGripper.limitReached(player, detected))) {
+                    plugin.lang().send(player, "fuel-machines.limit", "name", plugin.lang().plain(player, detected.nameKey()),
+                            "max", detected.liftOrGripper() ? liftGripper.limit(detected) : fuelMachines.limit(detected));
+                    return;
+                }
+                if (created && player != null && detected.fuelMachine() && fuelMachines.refuseForming(player, detected, candidate)) return;
                 Combo recognized = recognize(candidate);
                 if (recognized != null && recognized.owner() == null && player != null) {
                     // Built (or moved here) by this player: he owns it on the web page.
@@ -349,7 +539,7 @@ final class ComboManager implements Listener {
                     plugin.structuresChanged(playerId);
                 }
                 // announced only while the combo works and its menu has something to offer
-                if (created && player != null && featureOn(detected) && (enabled || ownMenu(detected))) {
+                if (created && player != null && featureOn(detected) && (enabled || hasOwnMenu(detected))) {
                     Lang lang = plugin.lang();
                     plugin.core().compat().platform().sendMessage(player, lang.component(player, "combo.recognized",
                                     "name", lang.plain(player, detected.nameKey()))
@@ -370,7 +560,7 @@ final class ComboManager implements Listener {
         if (broken == null) return;
         tasks.now(() -> {
             if (!event.isCancelled() && combos.remove(key, broken)) {
-                spillStoredXp(broken);
+                spillContents(broken);
                 queueSave();
                 plugin.structuresChanged(broken.owner());
             }
@@ -396,7 +586,7 @@ final class ComboManager implements Listener {
         }
         // BlockDropItemEvent confirms the block was broken, even if another plugin suppresses its drop.
         if (combos.remove(key, combo)) {
-            spillStoredXp(combo);
+            spillContents(combo);
             queueSave();
             plugin.structuresChanged(combo.owner());
         }
@@ -450,6 +640,7 @@ final class ComboManager implements Listener {
     /* Stage ACT, registered in handleSharedEvents */
     public void onComboInteract(PlayerInteractEvent event) {
         if (VanillaClicks.leaveToVanilla(event)) return; // sneak + item in hand: vanilla places/uses it (2.47.0)
+        if (tryOpenStorageClick(event)) return;
         if (!tracking || event.getHand() != EquipmentSlot.HAND
                 || event.getAction() != Action.RIGHT_CLICK_BLOCK
                 || !event.getPlayer().isSneaking() || event.getClickedBlock() == null) {
@@ -475,7 +666,7 @@ final class ComboManager implements Listener {
         }
         if (detected == null || !typeEnabled(detected)) return;
         // its own switch off, or combos.enabled off and the menu would only hold upgrades: the click stays vanilla
-        if (!featureOn(detected) || !enabled && !ownMenu(detected)) return;
+        if (!featureOn(detected) || !enabled && !hasOwnMenu(detected)) return;
         if (!player.hasPermission("blockintegrations.combos")) {
             if (registered != null || detected != ComboType.BOOSTER && !commonControl(detected)) {
                 event.setCancelled(true);
@@ -498,11 +689,19 @@ final class ComboManager implements Listener {
             sendMachineDiagnostic(player, detected, MachineDiagnostics.combo(detected, control));
             return;
         }
+        if (registered == null && !flags(plugin).tell(Key.COMBOS, player, control.getLocation())) return;
+        if (detected == ComboType.XP_BURNER && !flags(plugin).tell(Key.XP_BURNER, player, control.getLocation())) return;
         event.setCancelled(true);
         if (registered == null && detected == ComboType.WARP_PAD && warpLimitReached(player)) {
             plugin.lang().send(player, "combo.warp-pad.limit", "max", warpMaxPerPlayer);
             return;
         }
+        if (registered == null && (detected.fuelMachine() && fuelMachines.limitReached(player, detected) || detected.liftOrGripper() && liftGripper.limitReached(player, detected))) {
+            plugin.lang().send(player, "fuel-machines.limit", "name", plugin.lang().plain(player, detected.nameKey()),
+                    "max", detected.liftOrGripper() ? liftGripper.limit(detected) : fuelMachines.limit(detected));
+            return;
+        }
+        if (registered == null && detected.fuelMachine() && fuelMachines.refuseForming(player, detected, control)) return;
         Combo combo = recognize(control);
         if (combo != null && combo.owner() == null && !BuildProbeEvent.mayBuild(player, control)) {
             // Ownerless (built before 2.20.0, or an XP collector built before 2.29.0): only someone who could have built
@@ -553,6 +752,14 @@ final class ComboManager implements Listener {
             }
             case HARVESTER -> {
                 radius = range(control, ComboType.HARVESTER, plugin.comboBaseRange(ComboType.HARVESTER));
+                center = control.getLocation().add(0.5D, 0.5D, 0.5D);
+            }
+            case MOB_GRIPPER -> {
+                radius = liftGripper.gripperRadiusOf(combo);
+                center = control.getLocation().add(0.5D, 0.5D, 0.5D);
+            }
+            case MEGA_TORCH -> {
+                radius = fuelMachines.torchRadiusOf(combo);
                 center = control.getLocation().add(0.5D, 0.5D, 0.5D);
             }
             case SORTER, VACUUM -> {
@@ -606,11 +813,12 @@ final class ComboManager implements Listener {
             return UpgradeResult.of(UpgradeResult.Outcome.NO_PERMISSION);
         Combo combo = validCombo(key);
         if (combo == null) return UpgradeResult.of(UpgradeResult.Outcome.GONE);
+        if (!flags(plugin).tell(Key.COMBOS, player, key)) return UpgradeResult.of(UpgradeResult.Outcome.AREA_DENIED);
         if (!combo.type.supports(upgrade)) return UpgradeResult.of(UpgradeResult.Outcome.UNSUPPORTED);
         if (!mayUpgradeWarpPad(player, combo)) return UpgradeResult.of(UpgradeResult.Outcome.NO_PERMISSION);
         int currentLevel = combo.level(upgrade);
-        if (currentLevel >= maximumLevel) return new UpgradeResult(UpgradeResult.Outcome.MAXED, currentLevel, 0);
-        int cost = upgradeCost(upgrade, currentLevel);
+        if (currentLevel >= maxLevel(combo.type, upgrade)) return new UpgradeResult(UpgradeResult.Outcome.MAXED, currentLevel, 0);
+        int cost = upgradeCost(combo.type, upgrade, currentLevel);
         if (expectedLevel >= 0 && (currentLevel != expectedLevel || cost != expectedCost))
             return new UpgradeResult(UpgradeResult.Outcome.CHANGED, currentLevel, cost);
         if (!takeExperience(player, cost)) return new UpgradeResult(UpgradeResult.Outcome.NEED_XP, currentLevel, cost);
@@ -638,7 +846,7 @@ final class ComboManager implements Listener {
             plugin.lang().send(player, "combo.incomplete");
             return;
         }
-        if (!featureOn(combo.type) || !enabled && !ownMenu(combo.type)) { plugin.lang().send(player, "feature-off"); return; }
+        if (!featureOn(combo.type) || !enabled && !hasOwnMenu(combo.type)) { plugin.lang().send(player, "feature-off"); return; }
         if (ChatLinks.near(plugin, player, key, "chat.too-far.combo")) openMenu(player, combo);
     }
 
@@ -652,13 +860,15 @@ final class ComboManager implements Listener {
         body.add(DialogBody.plainMessage(lang.component(player, "combo.dialog.header", "name", title, "max", maximumLevel)));
         if (slimeField) body.add(DialogBody.plainMessage(lang.component(player, "combo.slime-field.info")));
         if (enabled) for (ComboUpgrade upgrade : ComboUpgrade.values()) if (combo.type.supports(upgrade)) { // combos.enabled: upgrades
-            int shown = combo.level(upgrade); int cost = shown >= maximumLevel ? 0 : upgradeCost(upgrade, shown);
+            int top = maxLevel(combo.type, upgrade);
+            if (top <= 0) continue; // a path this server's settings leave without levels (2.51.0)
+            int shown = Math.min(combo.level(upgrade), top); int cost = shown >= top ? 0 : upgradeCost(combo.type, upgrade, shown);
             String upgradeName = lang.plain(player, combo.type.upgradeNameKey(upgrade));
             String value = upgradeValue(player, combo.type, upgrade, shown);
-            body.add(DialogBody.plainMessage(shown >= maximumLevel
-                    ? lang.component(player, "combo.dialog.line-max", "upgrade", upgradeName, "level", shown, "max", maximumLevel, "value", value)
-                    : lang.component(player, "combo.dialog.line", "upgrade", upgradeName, "level", shown, "max", maximumLevel, "value", value, "cost", cost)));
-            if (shown < maximumLevel && mayUpgradeWarpPad(player, combo)) {
+            body.add(DialogBody.plainMessage(shown >= top
+                    ? lang.component(player, "combo.dialog.line-max", "upgrade", upgradeName, "level", shown, "max", top, "value", value)
+                    : lang.component(player, "combo.dialog.line", "upgrade", upgradeName, "level", shown, "max", top, "value", value, "cost", cost)));
+            if (shown < top && mayUpgradeWarpPad(player, combo)) {
                 Component label = lang.component(player, "combo.dialog.button", "upgrade", upgradeName, "cost", cost);
                 java.util.function.BiConsumer<Player, Vystorm.vystorm_core.compat.dialog.DialogResponseView> action =
                         (p, r) -> upgradeCombo(p, key, upgrade, shown, cost);
@@ -676,8 +886,10 @@ final class ComboManager implements Listener {
             if (print != null && print.type() == combo.type) {
                 List<ComboUpgrade> steps = MachineBlueprints.steps(print.levels(), mine.levels());
                 boolean profile = combo.type == ComboType.HARVESTER && print.profile() != combo.harvestProfile() && mayManage(player, combo);
-                if (!steps.isEmpty() || profile) {
-                    long total = MachineBlueprints.cost(steps, mine.levels(), this::upgradeCost);
+                boolean automatic = combo.type == ComboType.VACUUM && print.automatic() != combo.automatic() && mayManage(player, combo)
+                        && automation.on();
+                if (!steps.isEmpty() || profile || automatic) {
+                    long total = MachineBlueprints.cost(steps, mine.levels(), (u, l) -> upgradeCost(combo.type, u, l));
                     buttons.add(new DialogButton(lang.component(player, "blueprint.apply", "steps", steps.size(), "cost", total),
                             lang.component(player, "blueprint.apply-hover"), (p, r) -> applyBlueprint(p, key)));
                 }
@@ -688,7 +900,18 @@ final class ComboManager implements Listener {
                     "profile", lang.plain(player, combo.harvestProfile().nameKey()))));
             if (mayManage(player, combo)) buttons.add(new DialogButton(lang.component(player, "harvest-profile.open"),
                     (p, r) -> openHarvestProfiles(p, combo)));
+            // 2.49.0: the harvester's own inventory, first in the menu
+            if (storage.enabled() || storage.hasItems(key)) {
+                int used = storage.used(key), slots = storage.sizeFor(key);
+                body.add(DialogBody.plainMessage(lang.component(player, "harvester-storage.line", "used", used, "slots", slots)));
+                if (mayOpenStorage(player, combo))
+                    buttons.add(0, new DialogButton(lang.component(player, "harvester-storage.button", "used", used, "slots", slots),
+                            lang.component(player, "harvester-storage.button-tooltip"), (p, r) -> openStorage(p, key)));
+            }
         }
+        if (combo.type == ComboType.VACUUM) addAutomaticLines(player, combo, body, buttons);
+        if (combo.type.fuelMachine()) fuelMachines.addMenu(player, combo, body, buttons);
+        if (combo.type.liftOrGripper()) liftGripper.addMenu(player, combo, body, buttons);
         if (combo.type == ComboType.WARP_PAD) {
             body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.dialog.name", "name", warpName(player, combo))));
             body.add(DialogBody.plainMessage(lang.component(player, "combo.warp-pad.dialog.use",
@@ -797,6 +1020,8 @@ final class ComboManager implements Listener {
 
     private String upgradeValue(String viewer, ComboType type, ComboUpgrade upgrade, int level) {
         Lang lang = plugin.lang();
+        if (type.fuelMachine()) return fuelMachines.upgradeValue(viewer, type, upgrade, level);
+        if (type.liftOrGripper()) return liftGripper.upgradeValue(viewer, type, upgrade, level);
         if (type == ComboType.WARP_PAD && upgrade == ComboUpgrade.RANGE)
             return lang.plain(viewer, "combo.value.blocks", "blocks", WarpPads.reach(warpBaseDistance, warpDistancePerLevel, level));
         if (type == ComboType.XP_COLLECTOR && upgrade == ComboUpgrade.POWER)
@@ -835,7 +1060,7 @@ final class ComboManager implements Listener {
         if (detected == null) {
             if (existing != null && !existing.type.isControl(control.getType())) {
                 combos.remove(key);
-                spillStoredXp(existing);
+                spillContents(existing);
                 queueSave();
                 plugin.structuresChanged(existing.owner());
             }
@@ -858,7 +1083,7 @@ final class ComboManager implements Listener {
         if (combo == null || control == null || ComboType.detect(control) != combo.type) {
             if (combo != null && control != null && !combo.type.isControl(control.getType())) {
                 combos.remove(key);
-                spillStoredXp(combo);
+                spillContents(combo);
                 queueSave();
                 plugin.structuresChanged(combo.owner());
             }
@@ -882,7 +1107,7 @@ final class ComboManager implements Listener {
         boolean changed = combos.entrySet().removeIf(entry -> {
             Block control = loadedControl(entry.getKey());
             boolean gone = control != null && !entry.getValue().type.isControl(control.getType());
-            if (gone) spillStoredXp(entry.getValue());
+            if (gone) spillContents(entry.getValue());
             return gone;
         });
         if (changed) {
@@ -904,6 +1129,9 @@ final class ComboManager implements Listener {
         tracking = BlockIntegrations.enabled(plugin, Feature.BLOCKS);
         healEnabled = BlockIntegrations.enabled(plugin, Feature.HEAL);
         harvesterEnabled = BlockIntegrations.enabled(plugin, Feature.HARVESTER);
+        storage.slots(config.getInt("combos.harvester.storage-slots", HarvesterStorage.DEFAULT_SLOTS));
+        if (plugin.lang() != null) storage.title(plugin.lang().text(Bukkit.getConsoleSender(), "harvester-storage.title", "name",
+                plugin.lang().plain(Bukkit.getConsoleSender(), ComboType.HARVESTER.nameKey())));
         maximumLevel = Math.max(1, Math.min(10,
                 config.getInt("combos.upgrades.maximum-level", 10)));
         rangeBlocksPerLevel = Math.max(0, Math.min(5,
@@ -967,22 +1195,38 @@ final class ComboManager implements Listener {
             harvestTask.cancel();
             harvestTask = null;
         }
+        if (drainTask != null) {
+            drainTask.cancel();
+            drainTask = null;
+        }
         nextHarvest.clear();
-        if (harvesterEnabled) harvestTask = tasks.timer(40L, 20L, this::harvestCrops);
+        if (harvesterEnabled) {
+            harvestTask = tasks.timer(40L, 20L, this::harvestCrops);
+            drainTask = tasks.timer(HOPPER_PERIOD_TICKS, HOPPER_PERIOD_TICKS, this::drainStorages);
+        }
     }
 
     /** Composter harvesters: one pass per combo whenever its (upgradable) cooldown has passed. */
     private void harvestCrops() {
         for (Combo combo : List.copyOf(combos.values())) {
-            if (combo.type != ComboType.HARVESTER || combo.harvestProfile() == HarvestProfile.PAUSED) continue;
+            if (combo.type != ComboType.HARVESTER) continue;
             Block control = loadedControl(combo.key);
+            // composter blown up or pushed away (no break event): forget the machine and drop its storage at once
+            if (control != null && !ComboType.HARVESTER.isControl(control.getType())) {
+                validCombo(combo.key);
+                continue;
+            }
+            if (combo.harvestProfile() == HarvestProfile.PAUSED) continue;
             if (control == null || !ComboType.HARVESTER.matches(control)) continue;
             long now = control.getWorld().getGameTime();
             Long due = nextHarvest.get(combo.key);
             if (due != null && now < due) continue;
+            if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) continue;
             nextHarvest.put(combo.key, now + cooldown(control, ComboType.HARVESTER, plugin.comboBaseCooldown(ComboType.HARVESTER)));
-            Harvester.run(plugin.core(), control, range(control, ComboType.HARVESTER, plugin.comboBaseRange(ComboType.HARVESTER)),
-                    plugin.harvestParticles(), plugin.harvestPauseWhenFull(), combo.harvestProfile(), Harvester.Particles.core(plugin));
+            org.bukkit.inventory.Inventory own = storage.forHarvest(combo.key);
+            int harvested = Harvester.run(plugin.core(), control, range(control, ComboType.HARVESTER, plugin.comboBaseRange(ComboType.HARVESTER)),
+                    plugin.harvestParticles(), plugin.harvestPauseWhenFull(), combo.harvestProfile(), Harvester.Particles.core(plugin), own);
+            if (harvested > 0 && own != null) queueStorageSave();
         }
         nextHarvest.keySet().retainAll(combos.keySet());
     }
@@ -1056,7 +1300,7 @@ final class ComboManager implements Listener {
             double distanceSquared = player.getLocation().distanceSquared(
                     control.getLocation().add(0.5D, 1.0D, 0.5D));
             if (distanceSquared <= (double) radius * radius
-                    && distanceSquared < closestDistanceSquared) {
+                    && distanceSquared < closestDistanceSquared && flags(plugin).allowed(Key.HEAL_BLOCK, control.getLocation())) {
                 closest = control;
                 closestDistanceSquared = distanceSquared;
             }
@@ -1137,11 +1381,18 @@ final class ComboManager implements Listener {
      * none): private pads without own guests are written exactly as before, and older versions skip both keys.
      */
     record ComboRecord(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile,
-            Boolean publicPad, List<String> guests) {
+            Boolean publicPad, List<String> guests, Boolean automatic) {
+        /** {@code automatic} (2.49.0): a vacuum in automatic mode carries {@code true}, every other entry leaves it out. */
         ComboRecord {
             levels = levels == null ? Map.of() : Map.copyOf(levels);
             guests = guests == null || guests.isEmpty() ? null : List.copyOf(guests);
             publicPad = Boolean.TRUE.equals(publicPad) ? Boolean.TRUE : null;
+            automatic = Boolean.TRUE.equals(automatic) ? Boolean.TRUE : null;
+        }
+
+        ComboRecord(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile,
+                Boolean publicPad, List<String> guests) {
+            this(type, owner, levels, name, xp, harvestProfile, publicPad, guests, null);
         }
 
         ComboRecord(String type, String owner, Map<String, Integer> levels, String name, Integer xp, String harvestProfile) {
@@ -1198,6 +1449,7 @@ final class ComboManager implements Listener {
                 }
                 if (type == ComboType.XP_COLLECTOR && record.xp() != null) loaded.storedXp(record.xp());
                 if (type == ComboType.HARVESTER) loaded.harvestProfile(HarvestProfile.parse(record.harvestProfile()));
+                if (type == ComboType.VACUUM) loaded.automatic(Boolean.TRUE.equals(record.automatic()));
                 combos.put(key, loaded);
             } catch (RuntimeException exception) {
                 DebugMessages.mid("[BlockIntegrations/ComboManager] Invalid combination entry in combos.json: " + saved.getKey());
@@ -1230,7 +1482,8 @@ final class ComboManager implements Listener {
                     combo.type == ComboType.XP_COLLECTOR ? Integer.valueOf(combo.storedXp()) : null,
                     combo.type == ComboType.HARVESTER ? combo.harvestProfile().key : null,
                     combo.type == ComboType.WARP_PAD && combo.publicPad() ? Boolean.TRUE : null,
-                    combo.type == ComboType.WARP_PAD ? combo.padGuests().stream().map(UUID::toString).toList() : null));
+                    combo.type == ComboType.WARP_PAD ? combo.padGuests().stream().map(UUID::toString).toList() : null,
+                    combo.type == ComboType.VACUUM && combo.automatic() ? Boolean.TRUE : null));
         }
         Map<String, List<String>> access = new java.util.TreeMap<>();
         warpGuests.forEach((owner, guests) -> {
@@ -1260,8 +1513,16 @@ final class ComboManager implements Listener {
         };
     }
 
-    /** A saved machine blueprint: the combo type, its upgrade levels and (harvesters) the harvest profile. */
-    record ComboPrint(ComboType type, EnumMap<ComboUpgrade, Integer> levels, HarvestProfile profile) {}
+    /**
+     * A saved machine blueprint: the combo type, its upgrade levels, (harvesters) the harvest profile and (vacuums, 2.49.0)
+     * the automatic mode. Applying it switches automatic mode only within the same rules as the menu button (owner or
+     * admin, switch on, per-player limit). The harvester storage is contents, not setup, and is never copied.
+     */
+    record ComboPrint(ComboType type, EnumMap<ComboUpgrade, Integer> levels, HarvestProfile profile, boolean automatic) {
+        ComboPrint(ComboType type, EnumMap<ComboUpgrade, Integer> levels, HarvestProfile profile) {
+            this(type, levels, profile, false);
+        }
+    }
 
     /** Blueprints saved per player this server session (machine blueprints). */
     private final Map<UUID, ComboPrint> blueprints = new java.util.concurrent.ConcurrentHashMap<>();
@@ -1269,7 +1530,7 @@ final class ComboManager implements Listener {
     private static ComboPrint blueprintOf(Combo combo) {
         EnumMap<ComboUpgrade, Integer> levels = new EnumMap<>(ComboUpgrade.class);
         for (ComboUpgrade upgrade : ComboUpgrade.values()) if (combo.type.supports(upgrade)) levels.put(upgrade, combo.level(upgrade));
-        return new ComboPrint(combo.type, levels, combo.harvestProfile());
+        return new ComboPrint(combo.type, levels, combo.harvestProfile(), combo.type == ComboType.VACUUM && combo.automatic());
     }
 
     /** Raises this combo to the player's blueprint, one paid upgrade at a time, and copies the harvest profile. */
@@ -1278,6 +1539,7 @@ final class ComboManager implements Listener {
         ComboPrint print = blueprints.get(player.getUniqueId());
         Combo combo = validCombo(key);
         if (print == null || combo == null || print.type() != combo.type) { lang.send(player, "combo.incomplete"); return; }
+        if (!flags(plugin).tell(Key.COMBOS, player, key)) return;
         int done = 0; long spent = 0; UpgradeResult last = null;
         for (ComboUpgrade step : MachineBlueprints.steps(print.levels(), blueprintOf(combo).levels())) {
             last = applyUpgrade(player, key, step, -1, 0, false);
@@ -1288,6 +1550,8 @@ final class ComboManager implements Listener {
             combo.harvestProfile(print.profile());
             queueSave();
         }
+        if (combo.type == ComboType.VACUUM && mayManage(player, combo) && automation.on() && combo.automatic() != print.automatic())
+            setAutomatic(player, key, print.automatic());
         if (done > 0) player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.7F, 1.35F);
         if (last == null || last.done()) lang.send(player, "blueprint.applied", "steps", done, "cost", spent);
         else if (last.outcome() == UpgradeResult.Outcome.NEED_XP) lang.send(player, "blueprint.partial", "steps", done, "cost", spent, "need", last.cost());
@@ -1303,7 +1567,7 @@ final class ComboManager implements Listener {
 
     /** Lodestones and enchanting tables are everyday blocks: no diagnostic without a second structural clue. */
     private static boolean commonControl(ComboType type) {
-        return type == ComboType.WARP_PAD || type == ComboType.XP_COLLECTOR;
+        return type == ComboType.WARP_PAD || type == ComboType.XP_COLLECTOR || type.fuelMachine() || type.liftOrGripper();
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -1328,6 +1592,7 @@ final class ComboManager implements Listener {
             if (combo.type != ComboType.XP_COLLECTOR) continue;
             Block control = loadedControl(combo.key);
             if (control == null || !ComboType.XP_COLLECTOR.matches(control)) continue;
+            if (!flags(plugin).allowed(Key.XP_COLLECTOR, control.getLocation())) continue;
             int before = combo.storedXp();
             int after = XpCollector.run(plugin.core(), control, range(control, ComboType.XP_COLLECTOR, plugin.comboBaseRange(ComboType.XP_COLLECTOR)),
                     before, xpCapacity(combo), xpPlayerSafeRadius, deathOrbs, effects);
@@ -1356,8 +1621,318 @@ final class ComboManager implements Listener {
         Bukkit.getScheduler().runTask(plugin, () -> BukkitFeatures.markDeathOrbs(at));
     }
 
-    /** A collector that is gone spills what it held on top of its block (nothing is lost). */
-    private void spillStoredXp(Combo combo) {
+    // ---------------------------------------------------------------------------------------------
+    // Harvester storage (2.49.0)
+
+    /** Harvesters handled per hopper pass; the start rotates, so every harvester gets its turn. */
+    static final int DRAIN_PER_RUN = 64;
+    /** Vanilla hoppers move one item every 8 game ticks. */
+    static final long HOPPER_PERIOD_TICKS = 8L;
+    /** A viewer farther away than this from the composter can no longer move items (as with a chest). */
+    static final double STORAGE_REACH = 10.0D;
+
+    HarvesterStorage storage() {
+        return storage;
+    }
+
+    VacuumAutomation automation() {
+        return automation;
+    }
+
+    long hopperMoves() {
+        return hopperMoves;
+    }
+
+    /**
+     * Plain right-click with an empty hand on a harvester's composter opens its storage. Vanilla gives that click no
+     * meaning except on a full composter (it hands out bone meal), which stays vanilla; with an item in hand the click
+     * composts as before, and sneaking keeps the upgrade menu.
+     */
+    private boolean tryOpenStorageClick(PlayerInteractEvent event) {
+        if (!tracking || !harvesterEnabled || event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK) return false;
+        Player player = event.getPlayer();
+        Block block = event.getClickedBlock();
+        if (block == null || player.isSneaking() || !VanillaClicks.empty(event.getItem()) || block.getType() != Material.COMPOSTER) return false;
+        if (block.getBlockData() instanceof org.bukkit.block.data.Levelled level && level.getLevel() >= level.getMaximumLevel()) return false;
+        Combo combo = combos.get(BlockKey.of(block));
+        if (combo == null || combo.type != ComboType.HARVESTER || !player.hasPermission("blockintegrations.combos")) return false;
+        if (!storage.enabled() && !storage.hasItems(combo.key)) return false;
+        if (!flags(plugin).tell(Key.HARVESTER, player, block.getLocation())) return false;
+        event.setCancelled(true);
+        openStorage(player, combo.key);
+        return true;
+    }
+
+    /** Owner, admin, or a player the owner shares all warp pads with (the plugin's one owner-wide share list). */
+    boolean mayOpenStorage(Player player, Combo combo) {
+        return player.hasPermission("blockintegrations.combos") && combo.type == ComboType.HARVESTER
+                && HarvesterStorage.mayOpen(player.getUniqueId(), player.hasPermission(BlockIntegrations.ADMIN_PERMISSION), combo.owner(),
+                combo.owner() == null ? java.util.Set.of() : warpGuests(combo.owner()));
+    }
+
+    /** Checked on every click and drag in the open storage: still allowed, still a harvester, still close by. */
+    private boolean mayUseStorage(Player player, BlockKey key) {
+        Combo combo = combos.get(key);
+        if (combo == null || !player.isOnline() || !mayOpenStorage(player, combo)) return false;
+        Location at = player.getLocation();
+        if (at.getWorld() == null || !key.worldId().equals(at.getWorld().getUID())) return false;
+        return distanceSquared(key, at.getX(), at.getY(), at.getZ()) <= STORAGE_REACH * STORAGE_REACH
+                && flags(plugin).allowed(Key.HARVESTER, key);
+    }
+
+    /** Opens the shared storage inventory after checking machine, rights and distance. */
+    void openStorage(Player player, BlockKey key) {
+        Lang lang = plugin.lang();
+        Combo combo = validCombo(key);
+        if (combo == null || combo.type != ComboType.HARVESTER || !harvesterEnabled) {
+            lang.send(player, "harvester-storage.unavailable");
+            return;
+        }
+        if (!flags(plugin).tell(Key.HARVESTER, player, key)) return;
+        if (!mayOpenStorage(player, combo)) {
+            lang.send(player, "harvester-storage.no-access", "owner", ownerName(combo.owner()));
+            return;
+        }
+        if (!ChatLinks.near(plugin, player, key, "chat.too-far.combo")) return;
+        if (storage.inventory(key) == null) {
+            lang.send(player, "harvester-storage.unavailable");
+            return;
+        }
+        tasks.now(() -> {
+            if (!player.isOnline() || validCombo(key) != combo || !mayOpenStorage(player, combo)) return;
+            org.bukkit.inventory.Inventory inventory = storage.inventory(key);
+            if (inventory == null) return;
+            org.bukkit.inventory.InventoryView view = player.openInventory(inventory);
+            if (view == null) return;
+            try {
+                PlatformAccess.title(view, lang.text(player, "harvester-storage.title", "name", name(player, ComboType.HARVESTER)));
+            } catch (RuntimeException unsupported) {
+                // the title stays in the server default language
+            }
+        });
+    }
+
+    /** A harvester waits (dashboard "output full"): pausing is on and neither the touching container nor its storage has a free slot. */
+    boolean harvesterWaiting(Combo combo, Block control) {
+        if (!plugin.harvestPauseWhenFull()) return false;
+        org.bukkit.inventory.Inventory output = Harvester.container(plugin.core(), control);
+        if (output == null && !storage.enabled()) return false;
+        boolean outputFull = output == null || Harvester.noFreeSlot(output.getStorageContents());
+        return outputFull && storage.full(combo.key);
+    }
+
+    private HarvesterStorage.Codec codec() {
+        var encoder = plugin.core().data().dataEncoder();
+        return new HarvesterStorage.Codec() {
+            @Override public String encode(ItemStack item) { return encoder.encodeItem(item); }
+            @Override public ItemStack decode(String text) { return encoder.decodeItem(text); }
+        };
+    }
+
+    private void loadStorage() {
+        java.util.Set<BlockKey> harvesters = new java.util.HashSet<>();
+        for (Combo combo : combos.values()) if (combo.type == ComboType.HARVESTER) harvesters.add(combo.key);
+        int orphans = storage.load(storageFile.load(), codec(), harvesters);
+        if (orphans > 0) plugin.getLogger().warning(orphans + " item stack(s) in harvester-storage.json belong to harvesters that no longer exist"
+                + " (broken while an older version ran); they are left out.");
+    }
+
+    /** Batched: a click, a close or a harvest pass saves within two seconds; the file is written off the server thread. */
+    private void queueStorageSave() {
+        if (storageSaveQueued || !plugin.isEnabled()) return;
+        storageSaveQueued = true;
+        tasks.later(40L, () -> {
+            storageSaveQueued = false;
+            saveStorage(true);
+        });
+    }
+
+    /** Snapshot on the server thread (items are encoded here), the write itself asynchronously or at once. */
+    private void saveStorage(boolean async) {
+        HarvesterStorage.State state = storage.snapshot(codec());
+        long revision = ++storageRevision;
+        if (async && plugin.isEnabled()) tasks.async(() -> writeStorage(revision, state));
+        else writeStorage(revision, state);
+    }
+
+    /** An older snapshot written late never replaces a newer one (the shutdown snapshot is always the newest). */
+    private synchronized void writeStorage(long revision, HarvesterStorage.State state) {
+        if (revision <= storageWritten) return;
+        storageWritten = revision;
+        storageFile.save(state);
+    }
+
+    /** The harvester is gone: its storage is closed for every viewer and drops at the composter, exactly once. */
+    private void spillStorage(Combo combo) {
+        if (combo.type != ComboType.HARVESTER) return;
+        Block control = loadedControl(combo.key);
+        if (control == null) return; // stays stored until the next start reports it
+        List<ItemStack> items = storage.takeAll(combo.key);
+        if (items.isEmpty()) return;
+        Location at = control.getLocation().add(0.5D, 0.5D, 0.5D);
+        for (ItemStack item : items) control.getWorld().dropItemNaturally(at, item);
+        DebugMessages.low("[ComboManager] Harvester removed, dropped " + items.size() + " stored stack(s)");
+    }
+
+    /** Every 8 ticks: a hopper touching a harvester takes one item out of its storage, as from a chest above it. */
+    private void drainStorages() {
+        if (!harvesterEnabled || !tracking) return;
+        List<BlockKey> keys = storage.keysWithItems();
+        if (keys.isEmpty()) return;
+        int count = keys.size(), limit = Math.min(count, DRAIN_PER_RUN), start = Math.floorMod(drainCursor, count);
+        drainCursor = start + limit;
+        boolean moved = false;
+        for (int i = 0; i < limit; i++) {
+            Combo combo = combos.get(keys.get((start + i) % count));
+            if (combo == null || combo.type != ComboType.HARVESTER) continue;
+            Block control = loadedControl(combo.key);
+            if (control == null || !ComboType.HARVESTER.matches(control)) continue;
+            if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) continue;
+            moved |= drainInto(combo, control);
+        }
+        if (moved) queueStorageSave();
+    }
+
+    /**
+     * One item into each unlocked hopper beside the composter or beside/below the hay bale. A hopper in a protected
+     * area the harvester does not stand in, in another city, or where the city plugin denies the owner containers gets
+     * nothing. A powered hopper is locked, as in vanilla.
+     */
+    private boolean drainInto(Combo combo, Block control) {
+        MachineReach reach = null;
+        boolean moved = false;
+        for (Block spot : Harvester.hopperSpots(control)) {
+            if (!spot.getWorld().isChunkLoaded(spot.getX() >> 4, spot.getZ() >> 4) || spot.getType() != Material.HOPPER) continue;
+            if (spot.isBlockPowered() || spot.isBlockIndirectlyPowered()) continue;
+            if (!(plugin.core().compat().platform().getState(spot, false) instanceof org.bukkit.block.Hopper hopper)) continue;
+            if (reach == null) reach = new MachineReach(plugin.core().area().regions(), control.getLocation());
+            var here = reach.at(spot.getLocation());
+            if (!MachineReach.city(here).equals(reach.city()) || reach.shut(here)) continue;
+            if (combo.owner() != null && !ChestAccess.cityAllows(combo.owner(), spot.getLocation())) continue;
+            org.bukkit.inventory.Inventory source = storage.inventory(combo.key);
+            if (source == null) return moved;
+            if (Harvester.pullOne(source, hopper.getInventory(), item -> true)) {
+                hopperMoves++;
+                moved = true;
+            }
+        }
+        return moved;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Automatic item vacuum (2.49.0)
+
+    /** Vacuums switched to automatic (the automation keeps its own schedule). */
+    List<Combo> automaticVacuums() {
+        List<Combo> out = new ArrayList<>();
+        for (Combo combo : combos.values()) if (combo.type == ComboType.VACUUM && combo.automatic()) out.add(combo);
+        return out;
+    }
+
+    /** The loaded block at a key, or null (never loads a chunk). */
+    Block loadedBlock(BlockKey key) {
+        return loadedControl(key);
+    }
+
+    long automaticCount(UUID owner) {
+        if (owner == null) return 0;
+        return combos.values().stream().filter(c -> c.type == ComboType.VACUUM && c.automatic() && owner.equals(c.owner())).count();
+    }
+
+    /**
+     * Owner or admin switches a vacuum's automatic mode; checks the switch, the machine and the per-player limit again.
+     * Answers only refusals in chat; the menu shows the new state.
+     */
+    boolean setAutomatic(Player player, BlockKey key, boolean on) {
+        Lang lang = plugin.lang();
+        Combo combo = validCombo(key);
+        if (combo == null || combo.type != ComboType.VACUUM) {
+            lang.send(player, "combo.incomplete");
+            return false;
+        }
+        if (!mayManage(player, combo)) {
+            lang.send(player, "vacuum-auto.owner-only");
+            return false;
+        }
+        if (combo.automatic() == on) return true;
+        if (on && !automation.on()) {
+            lang.send(player, "feature-off");
+            return false;
+        }
+        if (on && combo.owner() == null) {
+            // an automatic run acts for the owner (city rights, chest order): an ownerless vacuum is claimed first
+            lang.send(player, "vacuum-auto.no-owner");
+            return false;
+        }
+        if (on && automation.limitReached(player.hasPermission(BlockIntegrations.ADMIN_PERMISSION), automaticCount(combo.owner()))) {
+            lang.send(player, "vacuum-auto.limit", "max", automation.maxPerPlayer());
+            return false;
+        }
+        combo.automatic(on);
+        automation.changed();
+        queueSave();
+        plugin.structuresChanged(combo.owner());
+        return true;
+    }
+
+    /** Menu lines of a vacuum's automatic mode. */
+    private void addAutomaticLines(Player player, Combo combo, List<DialogBody> body, List<DialogButton> buttons) {
+        Lang lang = plugin.lang();
+        if (!automation.on()) {
+            if (combo.automatic()) body.add(DialogBody.plainMessage(lang.component(player, "vacuum-auto.line-disabled")));
+            return;
+        }
+        String seconds = decimal(player, automation.intervalTicks() / 20.0D);
+        body.add(DialogBody.plainMessage(lang.component(player, combo.automatic() ? "vacuum-auto.line-on" : "vacuum-auto.line-off",
+                "seconds", seconds)));
+        if (combo.automatic()) body.add(DialogBody.plainMessage(lastRunLine(player, combo)));
+        if (!mayManage(player, combo)) {
+            body.add(DialogBody.plainMessage(lang.component(player, "vacuum-auto.owner-only")));
+            return;
+        }
+        boolean turnOn = !combo.automatic();
+        BlockKey key = combo.key;
+        buttons.add(0, new DialogButton(lang.component(player, turnOn ? "vacuum-auto.turn-on" : "vacuum-auto.turn-off"),
+                lang.component(player, "vacuum-auto.tooltip", "seconds", seconds,
+                        "max", automation.maxPerPlayer() <= 0 ? "∞" : Integer.toString(automation.maxPerPlayer())),
+                (p, r) -> {
+                    setAutomatic(p, key, turnOn);
+                    Combo after = validCombo(key);
+                    if (after != null) openMenu(p, after);
+                }));
+    }
+
+    /** "Last automatic run: 3 s ago, 12 items" or "none yet" (also for the dashboard). */
+    Component lastRunLine(CommandSender viewer, Combo combo) {
+        Lang lang = plugin.lang();
+        if (combo.lastAutoRun() < 0) return lang.component(viewer, "vacuum-auto.never");
+        Block control = loadedControl(combo.key);
+        long now = control == null ? combo.lastAutoRun() : control.getWorld().getGameTime();
+        long ago = Math.max(0L, (now - combo.lastAutoRun()) / 20L);
+        return lang.component(viewer, "vacuum-auto.last", "ago", ago, "moved", combo.lastAutoMoved());
+    }
+
+    /** Extra dashboard detail lines: storage use of a harvester, the automatic state of a vacuum. */
+    List<Component> dashboardLines(Player viewer, Combo combo) {
+        Lang lang = plugin.lang();
+        List<Component> lines = new ArrayList<>();
+        if (combo.type == ComboType.HARVESTER && (storage.enabled() || storage.hasItems(combo.key)))
+            lines.add(lang.component(viewer, "harvester-storage.line", "used", storage.used(combo.key), "slots", storage.sizeFor(combo.key)));
+        if (combo.type == ComboType.VACUUM && combo.automatic()) {
+            lines.add(lang.component(viewer, automation.on() ? "vacuum-auto.line-on" : "vacuum-auto.line-disabled",
+                    "seconds", decimal(viewer, automation.intervalTicks() / 20.0D)));
+            if (automation.on()) lines.add(lastRunLine(viewer, combo));
+        }
+        if (combo.type.fuelMachine()) lines.addAll(fuelMachines.dashboardLines(viewer, combo));
+        if (combo.type.liftOrGripper()) lines.addAll(liftGripper.dashboardLines(viewer, combo));
+        return lines;
+    }
+
+    /** A machine that is gone spills what it held on top of its block (nothing is lost): XP and the harvester storage. */
+    private void spillContents(Combo combo) {
+        spillStorage(combo);
+        if (combo.type.fuelMachine()) fuelMachines.removed(combo, loadedControl(combo.key));
+        if (combo.type.liftOrGripper()) liftGripper.removed(combo);
         if (combo.type != ComboType.XP_COLLECTOR || combo.storedXp() <= 0) return;
         Block control = loadedControl(combo.key);
         int stored = combo.storedXp();
@@ -1374,6 +1949,7 @@ final class ComboManager implements Listener {
             plugin.lang().send(player, "combo.incomplete");
             return;
         }
+        if (!flags(plugin).tell(Key.XP_COLLECTOR, player, key)) return;
         if (!mayManage(player, combo)) {
             plugin.lang().send(player, "combo.xp-collector.owner-only");
             return;
@@ -1451,6 +2027,7 @@ final class ComboManager implements Listener {
         long now = plugin.core().compat().platform().getCurrentTick();
         Long next = nextWarpPrompt.get(player.getUniqueId());
         if (next != null && now < next) return;
+        if (!flags(plugin).allowed(Key.WARP_PADS, player, below.getLocation())) return;
         nextWarpPrompt.put(player.getUniqueId(), now + 20L);
         openWarpDialog(player, pad);
     }
@@ -1744,8 +2321,8 @@ final class ComboManager implements Listener {
             return;
         }
         Block sourceBlock = loadedControl(sourceKey);
-        long cooldown = sourceBlock == null ? plugin.comboBaseCooldown(ComboType.WARP_PAD)
-                : cooldown(sourceBlock, ComboType.WARP_PAD, plugin.comboBaseCooldown(ComboType.WARP_PAD));
+        if (sourceBlock == null || !flags(plugin).tell(Key.WARP_PADS, player, sourceBlock.getLocation())) return;
+        long cooldown = cooldown(sourceBlock, ComboType.WARP_PAD, plugin.comboBaseCooldown(ComboType.WARP_PAD));
         nextWarp.put(player.getUniqueId(), now + cooldown);
         UUID playerId = player.getUniqueId();
         plugin.core().compat().platform().getChunkAtAsync(world, targetKey.chunkX(), targetKey.chunkZ()).thenAccept(chunk -> {
@@ -1781,6 +2358,11 @@ final class ComboManager implements Listener {
         if (!WarpPads.standingOn(player.getLocation(), sourceKey)) {
             nextWarp.remove(playerId);
             lang.send(player, "combo.warp-pad.stand-on-pad");
+            return;
+        }
+        Block sourceBlock = loadedControl(sourceKey);
+        if (sourceBlock == null || !flags(plugin).allowed(Key.WARP_PADS, player, sourceBlock.getLocation())) {
+            nextWarp.remove(playerId);
             return;
         }
         Location from = player.getLocation();
@@ -1937,14 +2519,21 @@ final class ComboManager implements Listener {
         com.google.gson.JsonArray upgrades = new com.google.gson.JsonArray();
         for (ComboUpgrade upgrade : ComboUpgrade.values()) {
             if (!combo.type.supports(upgrade)) continue;
-            int level = combo.level(upgrade);
-            boolean maxed = level >= maximumLevel;
-            upgrades.add(WebJson.upgrade(upgrade.configKey, lang.plain(language, combo.type.upgradeNameKey(upgrade)), level, maximumLevel,
+            int top = maxLevel(combo.type, upgrade);
+            if (top <= 0) continue;
+            int level = Math.min(combo.level(upgrade), top);
+            boolean maxed = level >= top;
+            upgrades.add(WebJson.upgrade(upgrade.configKey, lang.plain(language, combo.type.upgradeNameKey(upgrade)), level, top,
                     upgradeValue(language, combo.type, upgrade, level),
                     maxed ? null : upgradeValue(language, combo.type, upgrade, level + 1),
-                    maxed ? null : upgradeCost(upgrade, level)));
+                    maxed ? null : upgradeCost(combo.type, upgrade, level)));
         }
         json.add("upgrades", upgrades);
+        if (combo.type == ComboType.HARVESTER && (storage.enabled() || storage.hasItems(combo.key))) {
+            json.addProperty("storageUsed", storage.used(combo.key));
+            json.addProperty("storageSlots", storage.sizeFor(combo.key));
+        }
+        if (combo.type == ComboType.VACUUM) json.addProperty("automatic", combo.automatic() && automation.on());
         return json;
     }
 
@@ -1980,11 +2569,13 @@ final class ComboManager implements Listener {
             com.google.gson.JsonArray upgrades = new com.google.gson.JsonArray();
             for (ComboUpgrade upgrade : ComboUpgrade.values()) {
                 if (!type.supports(upgrade)) continue;
+                int top = maxLevel(type, upgrade);
+                if (top <= 0) continue;
                 com.google.gson.JsonArray rows = new com.google.gson.JsonArray();
-                for (int level = 0; level <= maximumLevel; level++)
+                for (int level = 0; level <= top; level++)
                     rows.add(WebJson.levelRow(level, upgradeValue(language, type, upgrade, level),
-                            level >= maximumLevel ? null : upgradeCost(upgrade, level)));
-                upgrades.add(WebJson.upgradeTable(upgrade.configKey, lang.plain(language, type.upgradeNameKey(upgrade)), maximumLevel, rows));
+                            level >= top ? null : upgradeCost(type, upgrade, level)));
+                upgrades.add(WebJson.upgradeTable(upgrade.configKey, lang.plain(language, type.upgradeNameKey(upgrade)), top, rows));
             }
             json.add("upgrades", upgrades);
             types.add(json);
@@ -1999,8 +2590,40 @@ final class ComboManager implements Listener {
                 "seconds", decimal(language, healDamageCooldownTicks / 20.0D), "distance", healMinimumDistance));
         if (warpPadsEnabled) notes.add(lang.plain(language, "combo.guide.warp"));
         if (xpCollectorsEnabled) notes.add(lang.plain(language, "combo.guide.xp"));
+        if (harvesterEnabled && harvesterNote(language) != null) notes.add(harvesterNote(language));
+        if (vacuumNote(language) != null) notes.add(vacuumNote(language));
         guide.add("notes", WebJson.strings(notes));
         return guide;
+    }
+
+    /** The note of the building guide that belongs to one combo type (2.48.0 picture guide), or null. */
+    String guideNote(String language, ComboType type) {
+        Lang lang = plugin.lang();
+        return switch (type) {
+            case LAUNCHER -> lang.plain(language, "combo.slime-field.info");
+            case FLOAT_LAUNCHER -> lang.plain(language, "combo.guide.float");
+            case HEAL -> lang.plain(language, "combo.guide.heal",
+                    "seconds", decimal(language, healDamageCooldownTicks / 20.0D), "distance", healMinimumDistance);
+            case WARP_PAD -> lang.plain(language, "combo.guide.warp");
+            case XP_COLLECTOR -> lang.plain(language, "combo.guide.xp");
+            case HARVESTER -> harvesterNote(language);
+            case VACUUM -> vacuumNote(language);
+            case CHUNK_LOADER, XP_BURNER, MEGA_TORCH -> fuelMachines.guideNote(language, type);
+            case ITEM_LIFT, MOB_GRIPPER -> liftGripper.guideNote(language, type);
+            default -> null;
+        };
+    }
+
+    /** The harvester's storage with this server's size (2.49.0), or null while storage-slots is 0. */
+    private String harvesterNote(String language) {
+        return storage.enabled() ? plugin.lang().plain(language, "combo.guide.harvester-storage", "slots", storage.slots()) : null;
+    }
+
+    /** Automatic vacuums with this server's interval and limit (2.49.0), or null while switched off. */
+    private String vacuumNote(String language) {
+        if (!automation.on()) return null;
+        return plugin.lang().plain(language, "combo.guide.vacuum-automatic", "seconds", decimal(language, automation.intervalTicks() / 20.0D),
+                "max", automation.maxPerPlayer() <= 0 ? "∞" : Integer.toString(automation.maxPerPlayer()));
     }
 
     private String decimal(String language, double value) {

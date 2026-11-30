@@ -15,7 +15,17 @@ final class FloatLauncherStructure {
 
     static boolean matches(Material top, Material middle, Material bottom) {
         return top == Material.WHITE_TERRACOTTA
-                && CopperMaterials.isFullBuildingBlock(middle)
+                && (CopperMaterials.isFullBuildingBlock(middle) || chainVariant && Chains.is(middle))
                 && bottom == Material.REDSTONE_BLOCK;
+    }
+
+    /**
+     * 2.51.0, owner wish "for the lift, chains": a chain may stand in for the copper block of the float lift
+     * ({@code float-launcher.chain-variant}, on by default). Same lift, same upgrades; only the middle block differs.
+     */
+    static boolean chainVariant = true;
+
+    static boolean chainVariant(Material middle) {
+        return Chains.is(middle);
     }
 }

@@ -20,8 +20,9 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Composter on a hay bale: harvests ripe crops around it, replants them with a seed from the harvest (or from its
- * container) and puts the yield into a container touching the composter or hay bale. Stays inside its own city and
- * out of protected areas it does not stand in ({@link MachineReach}).
+ * container or storage) and puts the yield into a container touching the composter or hay bale, then into its own
+ * storage (2.49.0, {@link HarvesterStorage}). Stays inside its own city and out of protected areas it does not stand
+ * in ({@link MachineReach}).
  */
 final class Harvester {
     static final int MAX_PER_RUN = 64;
@@ -97,10 +98,20 @@ final class Harvester {
      * Main thread only.
      */
     static int run(API core, Block composter, int radius, boolean particles, boolean pauseWhenFull, HarvestProfile profile, Particles effects) {
+        return run(core, composter, radius, particles, pauseWhenFull, profile, effects, null);
+    }
+
+    /**
+     * As above with the harvester's own inventory (2.49.0, null = none): the yield goes into the touching container
+     * first, then into {@code storage}, and only the rest drops on top. With {@code pauseWhenFull} the pass waits only
+     * when both have no free slot.
+     */
+    static int run(API core, Block composter, int radius, boolean particles, boolean pauseWhenFull, HarvestProfile profile, Particles effects,
+            Inventory storage) {
         if (profile == HarvestProfile.PAUSED) return 0;
         World world = composter.getWorld();
         Inventory output = container(core, composter);
-        if (pauseWhenFull && output != null && noFreeSlot(output.getStorageContents())) return -1;
+        if (pauseWhenFull && waiting(output, storage)) return -1;
         List<ItemStack> yield = new ArrayList<>();
         List<Unseeded> unseeded = new ArrayList<>();
         int harvested = 0;
@@ -134,20 +145,81 @@ final class Harvester {
         // A crop whose own drops had no seed (wheat sometimes) takes one from this pass's yield or the container.
         for (Unseeded open : unseeded) {
             Material seed = seed(open.ripe().getMaterial());
-            if (seed != null && (takeSeed(yield, seed) || output != null && output.containsAtLeast(new ItemStack(seed), 1)
-                    && output.removeItem(new ItemStack(seed)).isEmpty())) {
+            if (seed != null && (takeSeed(yield, seed) || takeOne(output, seed) || takeOne(storage, seed))) {
                 // Replant from the old block data so a cocoa pod keeps facing its log.
                 if (open.block().getType().isAir()) replant(open.block(), open.ripe());
             }
         }
         Location drop = composter.getLocation().add(.5, 1.1, .5);
-        for (ItemStack item : yield) {
-            if (item.getAmount() <= 0) continue;
-            var leftover = output == null ? java.util.Map.of(0, item) : output.addItem(item);
-            for (ItemStack rest : leftover.values()) world.dropItem(drop, rest);
-        }
+        for (ItemStack rest : deliver(yield, output, storage)) world.dropItem(drop, rest);
         effects.sound(world, drop);
         return harvested;
+    }
+
+    /** Waits: every place the yield could go has no free slot; with neither a container nor a storage it never waits. */
+    static boolean waiting(Inventory output, Inventory storage) {
+        if (output == null && storage == null) return false;
+        return (output == null || noFreeSlot(output.getStorageContents())) && (storage == null || noFreeSlot(storage.getStorageContents()));
+    }
+
+    /** Touching container first, then the harvester's own inventory; returns what fits in neither (to be dropped). */
+    static List<ItemStack> deliver(List<ItemStack> yield, Inventory output, Inventory storage) {
+        List<ItemStack> rest = new ArrayList<>();
+        for (ItemStack item : yield) {
+            if (item == null || item.getAmount() <= 0) continue;
+            java.util.Collection<ItemStack> left = output == null ? List.of(item) : output.addItem(item).values();
+            if (storage != null && !left.isEmpty()) {
+                List<ItemStack> next = new ArrayList<>();
+                for (ItemStack piece : left) next.addAll(storage.addItem(piece).values());
+                left = next;
+            }
+            for (ItemStack piece : left) if (piece != null && piece.getAmount() > 0) rest.add(piece);
+        }
+        return rest;
+    }
+
+    /** Removes one {@code seed} item from an inventory; false when there is none (or no inventory). */
+    private static boolean takeOne(Inventory inventory, Material seed) {
+        if (inventory == null) return false;
+        ItemStack one = new ItemStack(seed);
+        return inventory.containsAtLeast(one, 1) && inventory.removeItem(one).isEmpty();
+    }
+
+    /**
+     * One hopper step (2.49.0): moves a single item from the harvester's storage into {@code hopper}, slot by slot as a
+     * vanilla hopper pulls from a chest; {@code allow} may refuse a candidate (another plugin cancelled the move).
+     * Returns whether an item moved.
+     */
+    static boolean pullOne(Inventory storage, Inventory hopper, java.util.function.Predicate<ItemStack> allow) {
+        ItemStack[] contents = storage.getContents();
+        for (int slot = 0; slot < contents.length; slot++) {
+            ItemStack item = contents[slot];
+            if (HarvesterStorage.empty(item)) continue;
+            ItemStack one = item.clone();
+            one.setAmount(1);
+            if (!allow.test(one)) continue;
+            if (!hopper.addItem(one).isEmpty()) continue;
+            if (item.getAmount() <= 1) storage.setItem(slot, null);
+            else {
+                item.setAmount(item.getAmount() - 1);
+                storage.setItem(slot, item);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /** Hoppers touching the harvester: beside the composter, beside or below the hay bale (where containers count). */
+    static List<Block> hopperSpots(Block composter) {
+        List<Block> spots = new ArrayList<>();
+        Block hay = composter.getRelative(BlockFace.DOWN);
+        for (Block base : new Block[] {composter, hay}) {
+            for (BlockFace face : SIDES) {
+                if (base == composter && face == BlockFace.DOWN) continue;
+                spots.add(base.getRelative(face));
+            }
+        }
+        return spots;
     }
 
     private record Unseeded(Block block, BlockData ripe) {

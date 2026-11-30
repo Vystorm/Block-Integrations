@@ -4,8 +4,44 @@ BlockIntegrations turns ordinary blocks into small machines. Put a gold pressure
 
 Player guide in game: `/vmenu tutorials` or `/bi` → Blocks & Upgrades. German guide as a file: [TUTORIAL.md](TUTORIAL.md).
 Since 2.47.0 the tutorial pages of the combos, towers and traps show each build as an animated picture next to the text (with the Vystorm resource pack; drawn from the plugin's own build data with `./gradlew guidePictures`, checked byte for byte by the tests).
+Since 2.48.0 `/bi menu` opens the building guide as a Vystorm screen with the same pictures beside the text, blocks and upgrade costs of each build; without the resource pack (or on Spigot and Paper 1.20.6) the dialog guide opens as before, with a button to the tutorial.
 
 ## Features
+
+### Chunk loader, XP burner, mega torch, chain lift and mob gripper (2.51.0)
+
+**Chunk loader** – a respawn anchor on crying obsidian. It burns XP: items in its fuel slots (menu, or a hopper pointing into it) count as much XP as in the XP burner, and the owner can put XP from his bar in. One coal holds one chunk for one minute; with the Range upgrade it holds 3×3 or 5×5 chunks (9 or 25 times the use), also while you are offline and after a restart. Efficiency saves up to 40 %, Capacity raises the XP store. Blocks, hoppers, furnaces and entities keep working in held chunks; natural mob spawning and spawners need a real player nearby, and on Paper 1.20.6 crops grow only near a player. The expensive **player mode** spawns hostile mobs in the held chunks as if a player stood there, at 10 times the use. The anchor can never be charged. 2 loaders per player, 200 chunks on the server.
+
+**XP burner** – a grindstone on a lapis block. Items you put in burn into stored XP points (`xp-burner.values`: tiny amounts for bulk blocks and crops, more for ores, ingots and gems, never more than smelting gives); take the XP out in its menu. Upgrades: Parallel, Speed and Capacity.
+
+**Chain lift (items)** – chains standing on a barrel with a container on top: items in the barrel travel up the chains into it, a few per trip, only what fits at the top. Not the float lift for players, which now also accepts a chain instead of its copper block.
+
+**Mob gripper** – a lightning rod on a lodestone pulls hostile mobs within 12 blocks gently toward itself, never players, villagers, pets, named mobs or bosses.
+
+**Mega torch** – a cauldron of lava on two diamond blocks. No natural hostile mob spawns within 32 blocks (up to 64 with Range) while the lava is there. Spawners, raids, patrols, spawn eggs, commands and animals are not affected. 3 per player.
+
+### Grenades (2.50.0)
+
+Throwable grenades change the ground where they land. Craft one TNT in the middle with eight of the same item around
+it (one grenade per craft, `yield`) and throw them with right-click like a snowball; dispensers shoot them too. They hurt nobody.
+
+| Grenade | Recipe (8 around the TNT) | What it does where it lands |
+|---|---|---|
+| Fill grenade | dirt, sand, stone, deepslate or grass block | Pours 32 blocks within 4 blocks like loose earth: fills a hole up to its rim, raises flat ground as a low mound, leans against a slope at its foot. Grass grenades put grass on top. |
+| Dig grenade | flint | Takes up to 32 blocks of natural ground, highest first: flattens a knoll, never more than one block below the ground around it. Drops at the landing point. |
+| Growth grenade | bone meal | 24 bone-meal steps within 5 blocks: crops, saplings, a few grass blocks (grass and flowers grow around them), bare dirt next to grass turns green. |
+| Seed grenade | wheat seeds, carrots, potatoes or beetroot seeds | Plants that crop on up to 16 empty farmland blocks within 5 blocks. |
+| Light grenade | torches | Puts up to 8 torches on dark floor spots within 8 blocks, spread out. |
+
+Every changed block passes the same build check as the machines (the thrower counts as the player), never inside Core
+spawn/safe regions with build denied; a dispenser's grenade only works where no Core region denies building. Fill
+blocks never float, sand never falls, nothing goes under a roof the grenade did not land under. With the Vystorm
+resource pack each grenade has its own small item model made only from Minecraft's own textures; without it (and on
+Paper 1.20.6) it looks like a snowball with a coloured name. All numbers are in `config.yml` under `grenades:`.
+
+On purpose a fill grenade made of 8 blocks places up to 32 (4x): it saves carrying and shoveling. Lower
+`grenades.fill.blocks` if that is too generous for your server. What a grenade cannot place is given back as items,
+never more than the 8 items it was made of (the unplaced share of them), so grenades cannot be used to copy blocks.
 
 ### Harvester profiles (2.33.0)
 
@@ -54,12 +90,12 @@ Towers now have distinct muzzle flashes, four-frame shot trails, arcing cannon s
 | Structure | How to build | What it does |
 |---|---|---|
 | Inventory Sorter | light (gold) pressure plate on a copper block | Jump on it and items from your main inventory go into chests within 10 blocks that already hold the same item. Hotbar and armour stay put. |
-| Item Vacuum | heavy (iron) pressure plate on a copper block | Pulls dropped items within 20 blocks into matching chests, or into your inventory if there is no chest. |
+| Item Vacuum | heavy (iron) pressure plate on a copper block | Pulls dropped items within 20 blocks into matching chests, or into your inventory if there is no chest. Its owner can switch it to Automatic in its menu: it then collects into matching chests by itself every 5 seconds (2.49.0). |
 | Directional Launcher | slime block on a redstone block | Launches you about 15 blocks in the direction you look. A 3x3 slime field with redstone under the centre works too. |
 | Sprint Booster | ice, packed ice or blue ice on a redstone block | Speed boost while sprinting. The ice doesn't melt. |
 | Float Lift | white terracotta on copper on redstone | Jump against it and you float straight up with Levitation for 5 seconds. |
 | Heal Block | honey block on a redstone block | Heals players within 3 blocks by half a heart every 3 seconds, pausing 5 seconds after damage. At level 10: 3 hearts in a 13-block aura. |
-| Harvester | composter on a hay bale | Every 10 seconds harvests ripe crops (wheat, carrots, potatoes, beetroot, nether wart, cocoa pods), melons, pumpkins and upper sugar cane/bamboo within 4 blocks, replants and fills a chest touching the composter or hay bale. Pauses while that chest has no free slot. |
+| Harvester | composter on a hay bale | Every 10 seconds harvests ripe crops (wheat, carrots, potatoes, beetroot, nether wart, cocoa pods), melons, pumpkins and upper sugar cane/bamboo within 4 blocks, replants and fills a chest touching the composter or hay bale, then its own 27-slot storage (right-click the composter with an empty hand; a touching hopper empties it). Pauses while both have no free slot. |
 | Warp Pad | lodestone on crying obsidian | Stand on it and sneak, pick another of your (or a friend's shared) pads in the same world and teleport there. |
 | XP Collector | enchanting table on a lapis block | Pulls experience orbs within 6 blocks into the block; the owner takes the XP out in its menu. |
 
@@ -103,6 +139,17 @@ Break the main block (combo top, tower head, furnace) and it keeps its upgrade l
 - With Vystorm Core's web platform there is a "Blocks & Towers" page (`/bi web`) listing your structures, with upgrades, tower loot and a building guide.
 - Seven languages (English, German, French, Italian, Brazilian Portuguese, Russian, Simplified Chinese), per player.
 
+## Area flags
+
+With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins → BlockIntegrations** in Protect's area menu. Each flag can turn off a feature enabled in the server config. Machines use their control block's location. Warp pads use the departure pad. Grenades check the throwing location and the blocks they change.
+
+| Feature | Flag IDs |
+|---|---|
+| Building and travel | `combos`, `launcher`, `booster`, `float-lift`, `warp-pads` |
+| Machine effects | `sorter`, `vacuum`, `heal-block`, `harvester`, `xp-collector`, `chunk-loader`, `xp-burner`, `mega-torch`, `item-lift`, `mob-gripper` |
+| Towers, traps and grenades | `towers`, `traps`, `grenades` |
+| Upgraded vanilla blocks | `furnace-upgrades`, `workstations`, `anvils` |
+
 ## Installation
 
 Use **Vystorm Core 0.65.0 or newer** (placeholders). The optional client mod has separate version requirements.
@@ -140,6 +187,7 @@ Changes: [CHANGELOG.md](CHANGELOG.md).
 | `blockintegrations.towers`, `.towers.upgrade` | everyone | Build and use, upgrade towers |
 | `blockintegrations.furnaces`, `.furnaces.upgrade` | everyone | Own, upgrade furnaces |
 | `blockintegrations.furnaces.manage-others` | OP | Manage other players' furnaces |
+| `blockintegrations.grenade.use`, `.grenade.craft` | everyone | Throw, craft grenades |
 | `blockintegrations.admin` | OP | Status, reload, all towers, server settings |
 | `blockintegrations.*` | OP | Everything |
 
@@ -171,6 +219,8 @@ are empty. Machines, upgrade levels, stored XP and loot stay saved.
   `workstations.brewing-stands`, `workstations.campfires`, `anvils.enabled`, `machine-blueprints.enabled`.
 - Around them: `dashboard.enabled`, `menu.enabled`, `web.enabled`, `client.tower-markers`, `client.portable-tooltips`,
   `rankings.enabled` (the ranking below, 2.45.0), `tutorial.enabled`.
+- Grenades (2.50.0): `grenades.enabled`, `grenades.fill.enabled`, `grenades.dig.enabled`, `grenades.growth.enabled`,
+  `grenades.seeds.enabled`, `grenades.light.enabled`.
 
 Portable upgrades (a broken machine keeps its levels on the item) and the admin commands have no switch: turning the
 first off would lose the levels of every machine broken meanwhile, and the second is needed to turn things back on.

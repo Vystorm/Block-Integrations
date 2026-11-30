@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "local.blockintegrations"
-version = "2.47.0-26.2"
+version = "2.52.1-26.2"
 
 val vystormCoreJar = providers.gradleProperty("vystormCoreJar")
     .orElse("libs/Vystorm_Core.jar")
@@ -33,7 +33,7 @@ sourceSets {
         java.setSrcDirs(listOf("src"))
         resources {
             setSrcDirs(listOf("."))
-            include("plugin.yml", "config.yml", "setup.yml", "tutorial.yml", "tutorial_*.yml", "tutorial/*.gif", "lang/*.yml", "LICENSE")
+            include("plugin.yml", "config.yml", "setup.yml", "tutorial.yml", "tutorial_*.yml", "tutorial/*.gif", "tutorial/key/*.gif", "lang/*.yml", "LICENSE")
         }
     }
     test {

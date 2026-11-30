@@ -1,5 +1,8 @@
 package local.blockintegrations;
 
+import local.blockintegrations.PluginFlags.Key;
+import static local.blockintegrations.BlockIntegrations.flags;
+
 import Vystorm.vystorm_core.schedule.TaskGroup;
 import Vystorm.vystorm_core.region.RegionService;
 import Vystorm.vystorm_core.compat.dialog.DialogButton;
@@ -91,7 +94,7 @@ final class TrapManager {
                 || event.getClickedBlock() == null || !event.getPlayer().hasPermission(PERMISSION)) return;
         Block clicked = event.getClickedBlock();
         TrapStructure.Shape shape = TrapStructure.isButton(clicked) ? TrapStructure.fromButton(clicked) : null;
-        if (shape == null) return;
+        if (shape == null || !flags(plugin).tell(Key.TRAPS, event.getPlayer(), shape.core().getLocation())) return;
         event.setCancelled(true);
         Player player = event.getPlayer();
         BlockKey key = BlockKey.of(shape.core());
@@ -165,6 +168,7 @@ final class TrapManager {
             if (!entry.automatic()) continue;
             var shape = TrapStructure.detect(core, entry.facing());
             if (shape == null || shape.type() != entry.type()) continue;
+            if (!flags(plugin).allowed(Key.TRAPS, core.getLocation())) continue;
             fire(pair.getKey(), entry, shape, now, false);
         }
     }
@@ -241,6 +245,6 @@ final class TrapManager {
     // The trap actuator stays a block; redstone must not move terrain or reset its cooldown.
     /* Stage ADJUST, registered in handleSharedEvents */
     public void piston(BlockPistonExtendEvent event) {
-        if (traps.containsKey(BlockKey.of(event.getBlock()))) event.setCancelled(true);
+        if (traps.containsKey(BlockKey.of(event.getBlock())) && flags(plugin).allowed(Key.TRAPS, event.getBlock().getLocation())) event.setCancelled(true);
     }
 }

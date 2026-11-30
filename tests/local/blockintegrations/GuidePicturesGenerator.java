@@ -19,8 +19,10 @@ public final class GuidePicturesGenerator {
         Path root = Path.of(args.length > 0 ? args[0] : ".");
         Path previews = args.length > 1 ? Path.of(args[1]) : null;
         long total = 0;
-        for (GuidePictures.Picture picture : GuidePictures.all()) {
-            List<GuidePictures.Frame> frames = GuidePictures.frames(picture);
+        List<GuidePictures.Picture> pictures = new java.util.ArrayList<>(GuidePictures.all());
+        pictures.addAll(GuideKey.all());
+        for (GuidePictures.Picture picture : pictures) {
+            List<GuidePictures.Frame> frames = GuidePicturesTest.framesOf(picture);
             byte[] gif = GifWriter.write(frames, GuidePictures.WIDTH, GuidePictures.HEIGHT);
             Path file = root.resolve(picture.file());
             Files.createDirectories(file.getParent());
@@ -29,7 +31,7 @@ public final class GuidePicturesGenerator {
             System.out.printf("%-40s %3d frames %7d bytes%n", picture.file(), frames.size(), gif.length);
             if (previews != null) {
                 Files.createDirectories(previews);
-                String base = file.getFileName().toString().replace(".gif", "");
+                String base = (picture.file().startsWith("tutorial/key/") ? "key-" : "") + file.getFileName().toString().replace(".gif", "");
                 for (int i = 0; i < frames.size(); i++)
                     javax.imageio.ImageIO.write(image(frames.get(i).pixels()), "png", previews.resolve(base + "-" + i + ".png").toFile());
             }

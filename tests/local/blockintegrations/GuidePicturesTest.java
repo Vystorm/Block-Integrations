@@ -41,22 +41,36 @@ import org.junit.jupiter.api.Test;
 class GuidePicturesTest {
     private static final String REGENERATE = " (run ./gradlew guidePictures and look at the pictures)";
 
+    /** The plain pictures of the guide screen and their keyed copies for the tutorial pages (2.52.0, {@link GuideKey}). */
+    static List<GuidePictures.Picture> everyPicture() {
+        List<GuidePictures.Picture> all = new ArrayList<>(GuidePictures.all());
+        all.addAll(GuideKey.all());
+        return all;
+    }
+
+    /** The frames of a plain or keyed picture. */
+    static List<GuidePictures.Frame> framesOf(GuidePictures.Picture picture) {
+        if (!picture.file().startsWith("tutorial/key/")) return GuidePictures.frames(picture);
+        String plain = picture.file().replace("tutorial/key/", "tutorial/");
+        return GuideKey.frames(GuidePictures.all().stream().filter(p -> p.file().equals(plain)).findFirst().orElseThrow());
+    }
+
     @Test
     void shippedGifsAreExactlyWhatTheCodeDraws() throws Exception {
-        for (GuidePictures.Picture picture : GuidePictures.all()) {
+        for (GuidePictures.Picture picture : everyPicture()) {
             Path file = Path.of(picture.file());
             assertTrue(Files.isRegularFile(file), picture.file() + " missing" + REGENERATE);
-            byte[] expected = GifWriter.write(GuidePictures.frames(picture), GuidePictures.WIDTH, GuidePictures.HEIGHT);
+            byte[] expected = GifWriter.write(framesOf(picture), GuidePictures.WIDTH, GuidePictures.HEIGHT);
             assertArrayEquals(expected, Files.readAllBytes(file), picture.file() + " is not what the code draws" + REGENERATE);
         }
     }
 
     @Test
     void noStrayPictureFilesAndAllSmall() throws Exception {
-        Set<String> drawn = GuidePictures.all().stream().map(GuidePictures.Picture::file).collect(Collectors.toCollection(TreeSet::new));
+        Set<String> drawn = everyPicture().stream().map(GuidePictures.Picture::file).collect(Collectors.toCollection(TreeSet::new));
         Set<String> shipped;
-        try (Stream<Path> files = Files.list(Path.of("tutorial"))) {
-            shipped = files.map(p -> "tutorial/" + p.getFileName()).collect(Collectors.toCollection(TreeSet::new));
+        try (Stream<Path> files = Files.walk(Path.of("tutorial"))) {
+            shipped = files.filter(Files::isRegularFile).map(p -> p.toString().replace(java.io.File.separatorChar, '/')).collect(Collectors.toCollection(TreeSet::new));
         }
         assertEquals(drawn, shipped);
         long total = 0;
@@ -66,8 +80,8 @@ class GuidePicturesTest {
 
     @Test
     void coreReadsEveryGifAsExactlyTheDrawnMapColours() throws Exception {
-        for (GuidePictures.Picture picture : GuidePictures.all()) {
-            List<GuidePictures.Frame> drawn = GuidePictures.frames(picture);
+        for (GuidePictures.Picture picture : everyPicture()) {
+            List<GuidePictures.Frame> drawn = framesOf(picture);
             byte[] gif = GifWriter.write(drawn, GuidePictures.WIDTH, GuidePictures.HEIGHT);
             List<Integer> delays = new ArrayList<>();
             List<BufferedImage> frames = MapImages.gifFrames(new ByteArrayInputStream(gif), 200, delays);
@@ -92,8 +106,8 @@ class GuidePicturesTest {
     @Test
     void everyColourOfThePicturesComesBackFromCoreUnchanged() {
         Set<Integer> used = new TreeSet<>();
-        for (GuidePictures.Picture picture : GuidePictures.all())
-            for (GuidePictures.Frame frame : GuidePictures.frames(picture))
+        for (GuidePictures.Picture picture : everyPicture())
+            for (GuidePictures.Frame frame : framesOf(picture))
                 for (byte b : frame.pixels()) used.add(b & 0xFF);
         List<String> changed = new ArrayList<>();
         for (int b : used) {
@@ -271,7 +285,7 @@ class GuidePicturesTest {
                 assertTrue(!text.contains("six") && !text.contains("sechs"), file + " still says six combos");
         }
         Set<String> referenced = reference.stream().filter(g -> !g.equals("null")).collect(Collectors.toCollection(TreeSet::new));
-        Set<String> drawn = GuidePictures.all().stream().map(GuidePictures.Picture::file).collect(Collectors.toCollection(TreeSet::new));
-        assertEquals(drawn, referenced, "every picture is on a page and every page picture exists");
+        Set<String> drawn = GuideKey.all().stream().map(GuidePictures.Picture::file).collect(Collectors.toCollection(TreeSet::new));
+        assertEquals(drawn, referenced, "every keyed picture is on a page and every page picture exists (the tutorial shows the copies with the key)");
     }
 }

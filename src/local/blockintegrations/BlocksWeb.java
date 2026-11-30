@@ -297,6 +297,8 @@ final class BlocksWeb implements StructureWeb {
                 }
             }
             switch (result.outcome()) {
+                case AREA_DENIED -> throw WebException.forbidden(lang.plain(language,
+                        "furnace".equals(kind) ? "area-flag.furnace-upgrades-desc" : "area-flag.combos-desc"));
                 case DENIED -> throw WebException.forbidden(lang.plain(language, "web.error.not-yours"));
                 case UNSUPPORTED -> throw WebException.badRequest(lang.plain(language, "web.error.bad-request"));
                 case MAXED -> throw WebException.conflict(lang.plain(language, "upgrade.maxed"));

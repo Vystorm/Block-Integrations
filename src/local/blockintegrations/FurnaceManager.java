@@ -1,5 +1,8 @@
 package local.blockintegrations;
 
+import local.blockintegrations.PluginFlags.Key;
+import static local.blockintegrations.BlockIntegrations.flags;
+
 
 import Vystorm.vystorm_core.schedule.TaskGroup;
 import Vystorm.vystorm_core.lang.Lang;
@@ -240,6 +243,7 @@ final class FurnaceManager implements Listener {
                 || !isFurnace(event.getClickedBlock().getType())) {
             return;
         }
+        if (!flags(plugin).tell(Key.FURNACE_UPGRADES, event.getPlayer(), event.getClickedBlock().getLocation())) return;
         event.setCancelled(true);
         Player player = event.getPlayer();
         if (!player.hasPermission("blockintegrations.furnaces")) {
@@ -524,6 +528,7 @@ final class FurnaceManager implements Listener {
                 && !player.hasPermission("blockintegrations.furnaces.manage-others")) {
             return UpgradeResult.of(UpgradeResult.Outcome.DENIED);
         }
+        if (!flags(plugin).tell(Key.FURNACE_UPGRADES, player, furnace.getLocation())) return UpgradeResult.of(UpgradeResult.Outcome.AREA_DENIED);
         int current = level(furnace, upgrade);
         if (current >= maximumLevel(upgrade)) return new UpgradeResult(UpgradeResult.Outcome.MAXED, current, 0);
         int cost = upgradeCost(upgrade, current);
@@ -646,7 +651,7 @@ final class FurnaceManager implements Listener {
     }
 
     private Furnace managedFurnace(Block block) {
-        if (!enabled) {
+        if (!enabled || !flags(plugin).allowed(Key.FURNACE_UPGRADES, block.getLocation())) {
             return null;
         }
         Furnace furnace = furnace(block);
@@ -721,6 +726,7 @@ final class FurnaceManager implements Listener {
         EnumMap<FurnaceUpgrade, Integer> print = blueprints.get(player.getUniqueId());
         Furnace furnace = loadedFurnace(key);
         if (print == null || furnace == null) { lang.send(player, "furnace.gone"); return; }
+        if (!flags(plugin).tell(Key.FURNACE_UPGRADES, player, furnace.getLocation())) return;
         int done = 0; long spent = 0; UpgradeResult last = null;
         for (FurnaceUpgrade step : MachineBlueprints.steps(print, blueprintLevels(furnace))) {
             last = applyUpgrade(player, key, step, -1, 0, false);

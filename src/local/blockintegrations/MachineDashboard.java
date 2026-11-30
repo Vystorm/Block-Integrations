@@ -51,8 +51,17 @@ final class MachineDashboard {
                 if (combo.harvestProfile() == HarvestProfile.PAUSED) return "paused";
                 for (int[] offset : new int[][] {{1,0},{-1,0},{0,1},{0,-1}})
                     if (!world.isChunkLoaded((key.x() + offset[0]) >> 4, (key.z() + offset[1]) >> 4)) return "unloaded";
-                var output = Harvester.container(plugin.core(), block);
-                if (plugin.harvestPauseWhenFull() && output != null && Harvester.noFreeSlot(output.getStorageContents())) return "output";
+                // 2.49.0: waits only when the touching container and the harvester's own storage are both full
+                if (plugin.comboManager().harvesterWaiting(combo, block)) return "output";
+            }
+            // 2.51.0: a chunk loader or torch without fuel, a paused loader, a full XP burner
+            if (combo.type.liftOrGripper()) {
+                String liftState = plugin.comboManager().liftGripper().dashboardState(combo);
+                if (liftState != null) return liftState;
+            }
+            if (combo.type.fuelMachine()) {
+                String fuelState = plugin.comboManager().fuelMachines().dashboardState(combo);
+                if (fuelState != null) return fuelState;
             }
             return "ready";
         }
@@ -96,11 +105,16 @@ final class MachineDashboard {
     private void detail(Player p, Machine machine) {
         if (!p.hasPermission(BlockCommands.USE) || !machines(p).contains(machine)) return;
         var lang = plugin.lang(); String status = state(machine);
+        List<DialogBody> body = new ArrayList<>();
+        body.add(DialogBody.plainMessage(lang.component(p, "dashboard.detail", "name", lang.component(p, machine.nameKey()),
+                "world", Optional.ofNullable(Bukkit.getWorld(machine.key().worldId())).map(World::getName).orElse(machine.key().worldId().toString()),
+                "x", machine.key().x(), "y", machine.key().y(), "z", machine.key().z(), "state", lang.component(p, "dashboard.state-" + status))));
+        body.add(DialogBody.plainMessage(lang.component(p, "dashboard.hint-" + status)));
+        // 2.49.0: storage use of a harvester, last automatic run of a vacuum
+        Combo combo = machine.kind().equals("combo") ? plugin.comboManager().combo(machine.key()) : null;
+        if (combo != null) for (Component line : plugin.comboManager().dashboardLines(p, combo)) body.add(DialogBody.plainMessage(line));
         plugin.core().dialogs().open(plugin, p, new DialogRequest(lang.component(p, "dashboard.title"),
-                List.of(DialogBody.plainMessage(lang.component(p, "dashboard.detail", "name", lang.component(p, machine.nameKey()),
-                        "world", Optional.ofNullable(Bukkit.getWorld(machine.key().worldId())).map(World::getName).orElse(machine.key().worldId().toString()),
-                        "x", machine.key().x(), "y", machine.key().y(), "z", machine.key().z(), "state", lang.component(p, "dashboard.state-" + status))),
-                        DialogBody.plainMessage(lang.component(p, "dashboard.hint-" + status))), List.of(),
+                body, List.of(),
                 detailButtons(p, machine),
                 viewer -> viewer.isOnline() && viewer.hasPermission(BlockCommands.USE), () -> {}));
     }

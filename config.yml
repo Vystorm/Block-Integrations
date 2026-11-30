@@ -46,6 +46,22 @@ vacuum:
   cooldown-ticks: 20
   messages:
     show-when-nothing-moved: true
+  # Automatic mode (2.49.0): the owner switches a vacuum to "Automatic" in its menu (sneak + right-click the plate);
+  # it then collects matching dropped items in its radius by itself, into the same chests as a jump on the plate
+  # (chest order, protected areas and city rules unchanged), never into a player's inventory and without chat lines.
+  # Each vacuum is off until its owner switches it on.
+  automatic:
+    # Automatic vacuums. Off: no vacuum runs by itself; the owners' choices stay saved.
+    enabled: true
+    # Time between two runs of one vacuum (20 = 1 second is the minimum; 100 = every 5 seconds).
+    interval-ticks: 100
+    # Automatic vacuums per player (admins are exempt); 0 = no limit.
+    max-per-player: 5
+    # 0 = run whenever the vacuum's chunk is loaded (the owner may be offline); above 0 = only while some player is
+    # within this many blocks.
+    player-distance: 0
+    # Main-thread time all automatic vacuums together may use per tick; vacuums over it wait for the next tick.
+    max-millis-per-tick: 2.0
 
 # Slime block on a redstone block (directional launcher):
 # optional: horizontal 3x3 slime field with redstone only under the centre.
@@ -80,6 +96,8 @@ float-launcher:
   levitation-amplifier: 0
   cooldown-ticks: 60
   play-sound: true
+  # 2.51.0: a chain may stand in for the copper block (terracotta on a chain on redstone), the same float lift.
+  chain-variant: true
 
 # Permanent upgrades for all block combos (combos.enabled; since 2.44.0 it switches only the upgrades, every combo has
 # its own switch). Off: no upgrade menu, and bought levels have no effect but stay saved. The menu opens with sneak +
@@ -125,8 +143,10 @@ combos:
   # Composter directly on a hay bale (harvester). Harvests ripe crops (wheat, carrots, potatoes,
   # beetroot, nether wart, cocoa pods), stem-grown melons/pumpkins and upper sugar cane/bamboo within the radius,
   # from one block above to two below the composter. Crops are replanted with a seed from the harvest
-  # or from the container; the yield goes into a chest/barrel touching the composter or hay bale
-  # (otherwise it drops on top). At most 64 blocks per pass; never outside the composter's city.
+  # or from the container; the yield goes into a chest/barrel touching the composter or hay bale first, then into
+  # the harvester's own storage (right-click the composter with an empty hand), and only the rest drops on top.
+  # A hopper touching the composter or hay bale empties the storage at hopper speed.
+  # At most 64 blocks per pass; never outside the composter's city.
   # RANGE adds blocks per level, COOLDOWN shortens the time between passes.
   harvester:
     # The harvester. Off: no harvest passes; profiles stay saved.
@@ -134,9 +154,12 @@ combos:
     radius: 4
     cooldown-ticks: 200
     play-particles: true
-    # Skip passes while the touching container has no free slot, so ripe crops wait on the field
-    # instead of piling up as dropped items. Without a container the yield still drops on top.
+    # Skip passes while the touching container and the harvester's storage have no free slot, so ripe crops wait
+    # on the field instead of piling up as dropped items. With no container and no storage the yield drops on top.
     pause-when-full: true
+    # Slots of the harvester's own storage (2.49.0): 0 = none (as before 2.49.0), otherwise 9 to 54 in rows of 9.
+    # Lowering it never deletes items: a storage keeps the rows it already uses.
+    storage-slots: 27
 
   # Lodestone directly on crying obsidian (warp pad). Stand on it and sneak: a menu lists your other
   # pads, pads shared with you and public pads in the same world within reach; click one to teleport on top of it.
@@ -407,3 +430,355 @@ rankings:
 # Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Needs a server restart to apply.
 tutorial:
   enabled: true
+
+# Building guide (/bi menu) on Vystorm screens (2.52.0). picture-style: map = the animated flat-colour picture on map
+# tiles with a legend beside it (default); displays = EXPERIMENTAL: the build is shown as small real blocks (block
+# displays the client draws with its own textures, only for the viewer) in front of the picture area, built up step by
+# step. Falls back to the map picture when the screen cannot show maps (floating screens, no resource pack).
+guide:
+  picture-style: map
+  # 2.52.1: draw the map pictures with the real block textures. No Minecraft files come with the plugin: the textures
+  # are read from plugins/BlockIntegrations/textures.zip (your own copy: assets/minecraft/blockstates, models/block and
+  # textures/block from a Minecraft client jar), or from Vystorm Snapshot's textures.zip when Snapshot is installed, or
+  # downloaded below. Without textures the pictures keep their flat colours. false: always flat colours.
+  textures: true
+  # Let the plugin build textures.zip itself from Mojang's files. Nothing is ever downloaded unless BOTH keys below are
+  # true, and nothing is downloaded while Vystorm Snapshot's textures.zip is there. A textures.zip you put there
+  # yourself is never touched.
+  vanilla-textures:
+    # true: download the block textures from Mojang when textures.zip is missing, and again when the server's
+    # Minecraft version changes. Also needs accept-download.
+    download: false
+    # Setting this to true means you, the server owner, accept the Minecraft EULA (https://www.minecraft.net/eula).
+    # The plugin then downloads Mojang's client jar for this Minecraft version once to this server (into
+    # plugins/BlockIntegrations/cache/), keeps only the block textures, block models and blockstates in textures.zip,
+    # and deletes the jar again. Mojang's files stay on this server.
+    accept-download: false
+    # auto: the server's own Minecraft version. Or a version from Mojang's list (for example 26.2), or latest-release
+    # for Mojang's newest release. With auto, a version Mojang does not list is reported and nothing is downloaded.
+    version: auto
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Fuel machines (2.51.0): chunk loader, XP burner and mega torch. Built like the other block combos (sneak + right-click
+# the top block for the menu); upgrades use the combo upgrade prices unless a key below sets its own.
+
+# Respawn anchor directly on crying obsidian (chunk loader). It burns XP: items in its fuel slots (menu or a hopper
+# pointing into the anchor) are worth exactly what the XP burner gives for them (xp-burner.values, same refusals), and
+# the owner can also put XP from his own bar in (no way back out; broken, the stored XP drops as orbs). While XP is
+# left it keeps a square of chunks loaded with plugin chunk tickets, also while the owner is offline and after a
+# restart (tickets come back a few per tick). Use = xp-per-chunk-minute x chunks x efficiency: with the defaults one
+# coal (0.1 XP) holds one chunk for one minute, a 3x3 square needs 9 coal a minute. The anchor can never be charged
+# while it is a loader, and a charged anchor does not become one. RANGE unlocks 3x3 (level 1) and 5x5 (level 2), POWER
+# (Efficiency) lowers the use, DURATION unlocks the player mode, COOLDOWN (Capacity) raises the XP store. Chunks in a protected spawn/safe area the loader does not
+# stand in, and (checked when the owner sets the range) chunks where the owner may not build, are left out.
+# What a held chunk does: blocks, hoppers, furnaces and entities tick there. Natural mob spawning and spawners need a
+# real player nearby; on Paper 1.20.6 random ticks (crop growth) need a player within 128 blocks too, on 26.x they
+# also run in held chunks.
+chunk-loader:
+  enabled: true
+  # Chunk loaders per player (0 = unlimited; admins are exempt).
+  max-per-player: 2
+  # Largest square side in chunks (odd: 1, 3, 5, 7, 9).
+  max-range: 5
+  # Chunks all loaders together may hold on the whole server.
+  server-chunk-cap: 200
+  # New chunk tickets per game tick (each one loads its chunk at once).
+  tickets-per-tick: 2
+  # Fuel slots of a loader (9 to 54 in rows of 9; 0 = no new items can be put in).
+  fuel-slots: 9
+  # XP points one held chunk uses per minute (0.1 = one coal).
+  xp-per-chunk-minute: 0.1
+  # XP the loader can store at level 0 and per Capacity level.
+  capacity: 100
+  capacity-per-level: 100
+  # Efficiency: fuel use drops by this much per level, never below efficiency-floor (0.6 = 60 %).
+  efficiency-per-level: 0.04
+  efficiency-floor: 0.6
+  play-particles: true
+  # Player mode: the loader runs its own small spawn pass for hostile mobs in the chunks it holds, as if a player stood
+  # there (the server itself spawns natural mobs only around real players). Off by default per loader; the owner
+  # switches it in the menu after buying the unlock. Spawned mobs do not despawn while the mode runs and get the normal
+  # despawn rules back when it ends. Never inside a mega torch, a protected spawn/safe area or near a real player.
+  player-mode:
+    enabled: true
+    # Fuel use multiplier while the mode is on.
+    fuel-factor: 10
+    # XP price of the one-time unlock (the DURATION upgrade of the chunk loader).
+    unlock-cost: 3000
+    # Loaders in player mode per player (0 = unlimited; admins are exempt) and on the whole server (0 = unlimited).
+    max-per-player: 1
+    server-cap: 10
+    # Hostile mobs the held area may hold: per held chunk, and never more than max-mobs per loader.
+    mobs-per-chunk: 3
+    max-mobs: 24
+    # One pass every interval-ticks: up to attempts-per-pass random spots, at most spawns-per-pass mobs.
+    interval-ticks: 40
+    attempts-per-pass: 6
+    spawns-per-pass: 2
+    # Mobs and weights per dimension (normal, nether, the_end). Own default list, no biome variants.
+    mobs:
+      normal:
+        zombie: 100
+        skeleton: 100
+        spider: 100
+        creeper: 100
+        enderman: 10
+        witch: 5
+      nether:
+        zombified_piglin: 100
+        magma_cube: 15
+      the_end:
+        enderman: 100
+
+# Grindstone directly on a lapis block (XP burner). Its table below is also the fuel of the chunk loader. Put items in (menu or a hopper pointing into the grindstone): it burns
+# them one after another into XP points stored in the block; the owner takes the XP out in the menu. Values are XP points
+# per item and deliberately low, so cobblestone or crop farms do not become XP farms (fractions add up). Items not
+# listed are refused (default-value 0), as are containers and bundles with something inside. POWER (Parallel) burns
+# more items per cycle, COOLDOWN (Speed) shortens the cycle, DURATION (Capacity) raises the store. Full store = pause.
+xp-burner:
+  enabled: true
+  input-slots: 9
+  cycle-ticks: 40
+  # Items per cycle at level 0 and per Parallel level.
+  parallel: 1
+  parallel-per-level: 1
+  # Stored XP points at level 0 and per Capacity level.
+  capacity: 1000
+  capacity-per-level: 1000
+  # XP for items that are not listed (0 = refuse them).
+  default-value: 0.0
+  # Extra XP per enchantment level on an item, at most enchantment-bonus-max per item.
+  enchantment-bonus-per-level: 0.25
+  enchantment-bonus-max: 3.0
+  play-particles: true
+  values:
+    cobblestone: 0.02
+    stone: 0.02
+    cobbled_deepslate: 0.02
+    deepslate: 0.02
+    andesite: 0.02
+    diorite: 0.02
+    granite: 0.02
+    tuff: 0.02
+    netherrack: 0.02
+    dirt: 0.02
+    sand: 0.02
+    red_sand: 0.02
+    gravel: 0.02
+    cactus: 0.02
+    sugar_cane: 0.02
+    carrot: 0.02
+    potato: 0.02
+    beetroot: 0.02
+    wheat: 0.03
+    pumpkin: 0.03
+    melon_slice: 0.01
+    kelp: 0.01
+    bamboo: 0.005
+    "*_log": 0.05
+    "*_planks": 0.01
+    rotten_flesh: 0.05
+    bone: 0.05
+    string: 0.05
+    spider_eye: 0.05
+    gunpowder: 0.08
+    ender_pearl: 0.3
+    blaze_rod: 0.3
+    coal: 0.1
+    charcoal: 0.1
+    coal_block: 0.9
+    dried_kelp_block: 0.04
+    blaze_powder: 0.15
+    "*_wood": 0.05
+    "*_stem": 0.05
+    "*_hyphae": 0.05
+    stick: 0.005
+    redstone_block: 1.8
+    lapis_block: 1.35
+    iron_block: 4.5
+    gold_block: 6.3
+    diamond_block: 7.2
+    emerald_block: 7.2
+    amethyst_shard: 0.1
+    lapis_lazuli: 0.15
+    quartz: 0.15
+    redstone: 0.2
+    copper_ingot: 0.4
+    raw_copper: 0.4
+    iron_ingot: 0.5
+    raw_iron: 0.5
+    gold_ingot: 0.7
+    raw_gold: 0.7
+    diamond: 0.8
+    emerald: 0.8
+    netherite_scrap: 1.5
+
+# A cauldron filled with lava on two stacked diamond blocks (mega torch). Keeps natural hostile spawns away in an upright
+# cylinder: radius blocks around it and radius blocks up and down. Spawners, raids, patrols, trial spawners, spawn
+# eggs, commands, breeding and other plugins' spawns are not touched; nor are passive animals unless block-animals is on.
+# It does not reach into a protected spawn/safe area it does not stand in. RANGE adds radius-per-level blocks. It works
+# only while the cauldron holds lava and both diamond blocks are there; emptied, filled with water or powder snow, or
+# with a diamond block gone, it stops at once and keeps its owner and upgrades until lava is back. Only the owner, an
+# admin or a player who may build there can change the lava.
+mega-torch:
+  enabled: true
+  radius: 32
+  radius-per-level: 4
+  max-radius: 64
+  # Mega torches per player (0 = unlimited; admins are exempt).
+  max-per-player: 3
+  # On: the torch burns XP like the chunk loader (items in its fuel slots, xp-burner values) and works only while it has some.
+  needs-fuel: false
+  xp-per-minute: 0.1
+  block-animals: false
+  # Spawn reasons that count as natural (Bukkit names).
+  spawn-reasons:
+    - NATURAL
+    - JOCKEY
+
+# Chain lift for items (2.51.0): a column of chains standing on a barrel (the lowest chain is the machine). Items in the
+# barrel (put in by hand or a hopper) travel up the chains into the first container above the top chain (chest, barrel,
+# hopper ...); they never fly around as items. Only as many as fit at the top leave the barrel; the rest waits. A broken
+# chain or barrel sends travelling items back into the barrel (or drops them there). Nothing goes into a container in a
+# protected area or another city, or where the city plugin denies the owner. Not the float lift (players): different
+# names in all texts. POWER = items per trip, COOLDOWN = speed (trip interval and climbing time).
+item-lift:
+  enabled: true
+  # Chains at most (longer columns are not used beyond this height).
+  max-height: 64
+  # Items per trip at level 0 and per level (at most 64).
+  items-per-trip: 8
+  items-per-level: 8
+  # Ticks between two trips and climbing time per chain at level 0.
+  trip-ticks: 20
+  ticks-per-block: 2
+  # Chain lifts per player (0 = unlimited; admins are exempt).
+  max-per-player: 10
+  play-particles: true
+
+# Mob gripper (2.51.0): a lightning rod on a lodestone. Once a second it looks for mobs in its radius and pushes them toward
+# itself four times a second (strength per push; no teleport; the upward push is capped so mobs are not lifted through floors). Only hostile mobs unless
+# pull-animals is on; never players, villagers, traders, pets, named mobs, bosses, mobs in a vehicle or on a lead, and
+# never mobs in a protected spawn/safe area it does not stand in. RANGE = radius, POWER = strength.
+mob-gripper:
+  enabled: true
+  radius: 12
+  radius-per-level: 2
+  max-radius: 24
+  strength: 0.2
+  strength-per-level: 0.02
+  max-upward: 0.1
+  pull-animals: false
+  # Grippers per player (0 = unlimited; admins are exempt).
+  max-per-player: 2
+  # Works only while a player is within this many blocks (0 = always, also with nobody online).
+  player-distance: 64
+
+# Throwable grenades (2.50.0): snowballs that change the ground where they land. Crafted from one TNT in the middle and
+# eight of the same item around it, 1 per craft (yield). Thrown with right-click like a snowball, dispensers shoot
+# them too. They hurt nobody and break nothing but what they are meant to; every block they change passes the same
+# build check the machines use for the thrower (a dispenser's grenade only works where no Core region denies
+# building), and never inside Core spawn/safe regions with build denied. Permissions: blockintegrations.grenade.use
+# (throw) and blockintegrations.grenade.craft (craft), everyone by default. Off: grenades cannot be crafted or thrown;
+# grenades already in inventories stay and work again when switched back on.
+grenades:
+  enabled: true
+  # Landed grenades handled per server tick at most; the rest wait for the next tick.
+  max-per-tick: 4
+  # Item models for Vystorm Core's resource pack (a small block with a TNT band; only vanilla textures are referenced).
+  # Without the pack, on Paper 1.20.6 or with this off, grenades look like snowballs with a coloured name.
+  # Needs a server restart to apply.
+  pack-models: true
+  # Fill grenades (dirt, sand, stone, deepslate, grass; recipe: TNT and 8 of that block). Pour their blocks like loose
+  # material: holes fill first up to their rim, flat ground rises as a mound, a slope is raised at its foot. Grass
+  # grenades pour dirt with a grass block on top of each column. Blocks that find no room drop as items.
+  fill:
+    enabled: true
+    yield: 1
+    # Blocks one grenade places. 32 from a recipe of 8 blocks is a deliberate 4x; lower it if that is too generous.
+    blocks: 32
+    radius: 4
+    # Highest the pile may rise above the surrounding ground.
+    max-rise: 3
+    # Blocks that found no room (or were refused by protection) are given back at the impact, never more than the 8
+    # blocks the grenade was made of: the unplaced share of 8 (16 of 32 unplaced: 4 back; nothing placed: 8 back).
+    drop-leftovers: true
+  # Dig grenade (recipe: TNT and 8 flint). Takes natural ground blocks, highest first, and flattens a knoll toward the
+  # ground around it (never deeper than one block below it); on flat ground it digs a shallow bowl. The blocks drop at
+  # the impact as normal drops.
+  dig:
+    enabled: true
+    yield: 1
+    blocks: 32
+    radius: 4
+    # Ores are left in place unless this is true.
+    ores: false
+    # The blocks a dig grenade may take; everything else (built blocks, containers, machines, bedrock, liquids) stays.
+    materials:
+      - DIRT
+      - GRASS_BLOCK
+      - COARSE_DIRT
+      - ROOTED_DIRT
+      - PODZOL
+      - MYCELIUM
+      - DIRT_PATH
+      - MUD
+      - CLAY
+      - MOSS_BLOCK
+      - SAND
+      - RED_SAND
+      - GRAVEL
+      - SANDSTONE
+      - RED_SANDSTONE
+      - STONE
+      - GRANITE
+      - DIORITE
+      - ANDESITE
+      - TUFF
+      - CALCITE
+      - DRIPSTONE_BLOCK
+      - DEEPSLATE
+      - NETHERRACK
+      - SOUL_SAND
+      - SOUL_SOIL
+      - END_STONE
+      - SNOW_BLOCK
+      - POWDER_SNOW
+      - TERRACOTTA
+      - WHITE_TERRACOTTA
+      - ORANGE_TERRACOTTA
+      - YELLOW_TERRACOTTA
+      - BROWN_TERRACOTTA
+      - RED_TERRACOTTA
+      - LIGHT_GRAY_TERRACOTTA
+  # Growth grenade (recipe: TNT and 8 bone meal). One bone-meal step for every crop and sapling nearby, bone meal on a
+  # few grass blocks (vanilla grows grass and flowers around them) and bare dirt next to grass turns to grass by chance.
+  growth:
+    enabled: true
+    yield: 1
+    radius: 5
+    # Bone-meal steps and dirt changes one grenade gives in total.
+    applications: 24
+    # Grass blocks that get bone meal (at least 4 blocks apart).
+    grass-spots: 3
+    dirt-to-grass-chance: 0.3
+  # Seed grenades (recipe: TNT and 8 wheat seeds, carrots, potatoes or beetroot seeds). Plant that crop on empty
+  # farmland nearby, nearest first.
+  seeds:
+    enabled: true
+    yield: 1
+    radius: 5
+    plants: 16
+  # Light grenade (recipe: TNT and 8 torches). Puts torches on dark floor spots around the impact, spread out so they
+  # light the area instead of standing in a cluster.
+  light:
+    enabled: true
+    yield: 1
+    radius: 8
+    torches: 8
+    # Only spots with a block light below this get a torch.
+    light-below: 8
+    # Fewest blocks between two torches of one grenade.
+    spacing: 4
+    # Torches that found no spot drop at the impact (the unplaced share of the 8 torches it was made of).
+    drop-leftovers: true

@@ -57,19 +57,45 @@ final class BukkitFeatures {
         try{return chunk.getTileEntities(block->block.getType()==Material.FURNACE||block.getType()==Material.BLAST_FURNACE||block.getType()==Material.SMOKER,false);}
         catch(NoSuchMethodError missing){return Arrays.stream(chunk.getTileEntities()).filter(Furnace.class::isInstance).toList();}
     }
-    static void openAnvil(Player player,Location at,String title) {
-        try{player.openAnvil(at,false);}catch(NoSuchMethodError missing){
-            try{
-                Class<?> menu=Class.forName("org.bukkit.inventory.MenuType"),typed=Class.forName("org.bukkit.inventory.MenuType$Typed");
-                Object builder=typed.getMethod("builder").invoke(menu.getField("ANVIL").get(null));
-                Class<?> locationBuilder=Class.forName("org.bukkit.inventory.view.builder.LocationInventoryViewBuilder");
-                locationBuilder.getMethod("title",String.class).invoke(builder,title);
-                locationBuilder.getMethod("location",Location.class).invoke(builder,at);
-                locationBuilder.getMethod("checkReachable",boolean.class).invoke(builder,true);
-                InventoryView view=(InventoryView)Class.forName("org.bukkit.inventory.view.builder.InventoryViewBuilder").getMethod("build",HumanEntity.class).invoke(builder,player);
-                player.openInventory(view);
-            }catch(ReflectiveOperationException failure){throw unavailable(failure);}
-        }
+    /** Chests and trapped chests of a loaded chunk; Paper filters without snapshots, elsewhere all block entities are read (2.49.0). */
+    static Collection<BlockState> chestStates(Chunk chunk) {
+        try{return chunk.getTileEntities(block->block.getType()==Material.CHEST||block.getType()==Material.TRAPPED_CHEST,false);}
+        catch(NoSuchMethodError missing){return Arrays.stream(chunk.getTileEntities()).filter(org.bukkit.block.Chest.class::isInstance).toList();}
+    }
+    /** Builds a location-bound anvil view, or returns null when the server has no menu-type builder (1.20.6). */
+    interface AnvilViews { InventoryView build(Player player,Location at,String title) throws ReflectiveOperationException; }
+    static AnvilViews anvilViews=BukkitFeatures::builtAnvil;
+    /**
+     * Opens the vanilla anvil screen of the anvil block at {@code at}, so the game wears that block and the plugin finds
+     * its upgrades by the view's location. CraftBukkit's {@code openAnvil(at, false)} opens only for
+     * {@link Material#ANVIL} and silently returns null for a chipped or damaged anvil (2.51.1): those open through the
+     * menu-type builder, which reads the real block and keeps the game's reach check. Paper 1.20.6 has no builder; there
+     * the view opens without the game's reach check and the caller closes it when the player walks away.
+     *
+     * @param title screen title for Spigot, whose builder needs one; Paper keeps the game's own title
+     * @return true when the player now has the anvil screen open
+     */
+    static boolean openAnvil(Player player,Location at,String title) {
+        Material type=at.getBlock().getType();
+        if(type==Material.ANVIL)try{if(player.openAnvil(at,false)!=null)return true;}catch(NoSuchMethodError missing){}
+        if(!AnvilRules.supports(type))return false;
+        try{
+            InventoryView view=anvilViews.build(player,at,title);
+            if(view!=null){player.openInventory(view);return true;}
+        }catch(ReflectiveOperationException failure){throw unavailable(failure);}
+        // Only servers without the builder get here (Paper 1.20.6); Spigot 26.x has no openAnvil(Location,boolean) at all.
+        try{return player.openAnvil(at,true)!=null;}catch(NoSuchMethodError missing){return false;}
+    }
+    private static InventoryView builtAnvil(Player player,Location at,String title) throws ReflectiveOperationException {
+        Class<?> menu;
+        try{menu=Class.forName("org.bukkit.inventory.MenuType");}catch(ClassNotFoundException absent){return null;}
+        Class<?> typed=Class.forName("org.bukkit.inventory.MenuType$Typed");
+        Object builder=typed.getMethod("builder").invoke(menu.getField("ANVIL").get(null));
+        Class<?> locationBuilder=Class.forName("org.bukkit.inventory.view.builder.LocationInventoryViewBuilder");
+        try{locationBuilder.getMethod("title",String.class).invoke(builder,title);}catch(NoSuchMethodException paperTakesComponents){}
+        locationBuilder.getMethod("location",Location.class).invoke(builder,at);
+        locationBuilder.getMethod("checkReachable",boolean.class).invoke(builder,true);
+        return (InventoryView)Class.forName("org.bukkit.inventory.view.builder.InventoryViewBuilder").getMethod("build",HumanEntity.class).invoke(builder,player);
     }
     private static Object call(Object target,String name)throws ReflectiveOperationException {
         for(Class<?> type=target.getClass();type!=null;type=type.getSuperclass())try{Method method=type.getDeclaredMethod(name);method.setAccessible(true);return method.invoke(target);}catch(NoSuchMethodException absent){}

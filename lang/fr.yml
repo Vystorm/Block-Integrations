@@ -27,6 +27,46 @@ guide:
   settings:
     label: ⚙ Paramètres du serveur
     tooltip: Radis, lanceurs, combos, tours et fours (admin)
+  pictures-note: "Images de construction : /bi menu montre chaque construction en image animée tant que le pack de ressources Vystorm est chargé (écrans Vystorm). Elles sont aussi dans le tutoriel : /vmenu → Tutorials → BlockIntegrations. Sans le pack, ce guide texte s'affiche."
+  pictures-screen:
+    label: "Guide de construction illustré"
+    tooltip: "Retour au guide avec les images de construction animées"
+  tutorial:
+    label: "Tutoriel illustré"
+    tooltip: "Ouvre le tutoriel BlockIntegrations de Core (/vmenu → Tutorials) : chaque construction en image animée"
+    unavailable: "<red>Le tutoriel ne t'est pas accessible."
+  screen:
+    title: "Blocs et améliorations · Guide de construction"
+    close: "Fermer"
+    back: "Retour"
+    more: "Plus d'options"
+    up: "Haut"
+    down: "Bas"
+    picture-pinned-only: "Les images demandent le pack de ressources Vystorm et les écrans fixes (/screen settings)."
+    tower-parts: "Comment une tour est construite"
+    upgrade: "{name} : {from} → {to} ({max} niveaux), XP par niveau : {costs}"
+    group-other: "Fours et postes de travail"
+    picture-number: "Sur l'image : numéro {number}"
+  legend:
+    title: "Blocs"
+    title-number: "Blocs du numéro {number}"
+    more: "+{count} de plus"
+    line: "Blocs : {blocks}"
+    label:
+      any-copper: "N'importe quel bloc de cuivre plein"
+      copper-or-chain: "Bloc de cuivre ou chaîne"
+      any-ice: "N'importe quelle glace"
+      anchor-uncharged: "Ancre de réapparition (non chargée)"
+      lava-cauldron: "Chaudron de lave"
+      any-chain: "N'importe quelle chaîne"
+      any-container: "N'importe quel conteneur (coffre, tonneau…)"
+      any-button: "N'importe quel bouton"
+    note:
+      optional: "champ optionnel"
+      head: "tête"
+      pedestal: "socle"
+      foundation: "fondation"
+      ring: "anneau"
 status:
   line: "<green>BlockIntegrations <gray>- Tours : <white>{towers} <gray>| Attaques : <white>{attacks} <gray>| Cycles : <white>{cycles} <gray>| Tour max : <white>{tower_max} <gray>| Four max : <white>{furnace_max} <gray>| Combos : <white>{combos} <gray>| Combo max : <white>{combo_max}"
   switches-on: "<gray>Toutes les fonctions sont activées."
@@ -37,6 +77,8 @@ status:
   towers-hover: 'Cliquez sur: liste toutes les tours avec leur emplacement'
   settings-button: Paramètres du serveur
   settings-hover: 'Cliquez sur : ouvrir les paramètres'
+  vacuum-auto: "<gray>Aspirateurs automatiques : <white>{active}</white> actifs, {runs} passages, {moved} objets déplacés, {deferred} reportés au tick suivant, {skipped} ignorés (non chargés ou personne à proximité), {average} µs par passage (max {max} µs)"
+  harvester-storage: "<gray>Stockages des Harvester : <white>{moves}</white> objets pris par des entonnoirs"
 chat:
   upgrades: Améliorations
   upgrades-hover: 'Cliquez sur : ouvrir les mises à jour'
@@ -143,7 +185,7 @@ combo:
     structure: glace, banquise ou glace bleue sur un bloc de pierre rouge
   float-launcher:
     name: Soulève-fuite
-    structure: terre cuite blanche sur un bloc de construction en cuivre sur un bloc de pierre rouge
+    structure: "terre cuite blanche sur un bloc de construction en cuivre ou une chaîne sur un bloc de pierre rouge"
   heal:
     name: Bloc de guérison
     structure: Bloc de miel sur un bloc de pierre rouge
@@ -288,6 +330,14 @@ combo:
       pads avec des amis via le menu joueur ou /bi warppads.'
     xp: '<gray>XP collector: collectionne des orbes qu''aucun joueur n''est à côté; prenez le XP dans son menu. La briser
       déverse le XP stocké.'
+    harvester-storage: "<gray>Harvester : un coffre adjacent se remplit d'abord, puis son propre stockage de <white>{slots}</white> emplacements (clic droit sur le composteur main vide, ou le bouton Stockage de son menu). Un entonnoir contre le composteur ou la botte de foin le vide. Il n'attend que si les deux sont pleins ; le casser fait tomber le stockage."
+    vacuum-automatic: "<gray>Aspirateur d'objets : son propriétaire peut le passer en Automatique dans son menu ; il ramasse alors toutes les <white>{seconds}</white> s les objets au sol correspondants dans des coffres, jamais dans un inventaire (jusqu'à {max} par joueur)."
+    chunk-loader: "<gray>Chargeur de chunks : il brûle de l'XP (objets dans ses emplacements de combustible, valant autant que dans le brûleur d'XP, ou XP de votre barre) et garde de 1×1 jusqu'à {side}×{side} chunks chargés tant qu'il reste de l'XP, même si personne n'est en ligne. Un charbon tient un chunk pendant une minute. Maximum {max} par joueur."
+    xp-burner: "<gray>Brûleur d'XP : les objets que vous y mettez brûlent en XP stockée, lentement pour les blocs en vrac et les cultures ; récupérez l'XP dans son menu."
+    mega-torch: "<gray>Méga-torche : aucune apparition naturelle de monstres hostiles dans un rayon de {radius} blocs (jusqu'à {max} avec des améliorations). Les spawners, les raids et les œufs d'apparition fonctionnent toujours."
+    mega-torch-fuel: "<gray>Méga-torche : tant qu'elle a du combustible, aucune apparition naturelle de monstres hostiles dans un rayon de {radius} blocs (jusqu'à {max} avec des améliorations). Les spawners, les raids et les œufs d'apparition fonctionnent toujours."
+    item-lift: "<gray>Ascenseur à chaînes (objets) : posez des chaînes sur un tonneau et mettez un coffre, un tonneau ou un entonnoir au sommet ; les objets du tonneau montent le long des chaînes jusque dedans (jusqu'à {max} chaînes). Ce n'est pas l'ascenseur flottant pour les joueurs."
+    mob-gripper: "<gray>Agrippeur de monstres : attire lentement vers lui les monstres hostiles dans un rayon de {radius} blocs (jusqu'à {max} avec des améliorations). Jamais les joueurs, villageois, animaux apprivoisés, monstres nommés ni boss."
   heal-too-close: '<red>Le prochain bloc de guérison est trop proche. <gray>Distance minimale: <white>{distance} blocs<gray>.'
   claimed: <gray>Ce bloc combo n'avait pas encore de propriétaire et vous appartient maintenant (il est listé sur votre page
     web).
@@ -311,6 +361,29 @@ combo:
     velocity: Vitesse {value}
     seconds: '{value} secondes'
     xp: '{points} XP points'
+    chunks: "{side}×{side} chunks"
+    fuel-percent: "{percent} % de consommation de combustible"
+    unlocked: "débloqué"
+    locked: "verrouillé"
+    items: "{items} objets par cycle"
+    items-trip: "{items} objets par trajet"
+    lift-speed: "un trajet toutes les {seconds} s, {block} s par chaîne"
+    pull: "{value} d'attraction par seconde"
+  chunk-loader:
+    name: "Chargeur de chunks"
+    structure: "ancre de réapparition sur de l'obsidienne pleureuse"
+  xp-burner:
+    name: "Brûleur d'XP"
+    structure: "meule sur un bloc de lapis-lazuli"
+  mega-torch:
+    name: "Méga-torche"
+    structure: "chaudron rempli de lave sur deux blocs de diamant"
+  item-lift:
+    name: "Ascenseur à chaînes (objets)"
+    structure: "chaînes posées sur un tonneau, un conteneur au sommet"
+  mob-gripper:
+    name: "Agrippeur de monstres"
+    structure: "paratonnerre sur une magnétite"
 combo-upgrade:
   range: Portée
   power: Puissance
@@ -318,6 +391,12 @@ combo-upgrade:
   cooldown: Délai de récupération
   distance: Distance
   capacity: Capacité
+  efficiency: "Efficacité"
+  player-mode: "Mode joueur"
+  parallel: "Parallèle"
+  speed: "Vitesse"
+  items-per-trip: "Objets par trajet"
+  strength: "Force"
 tower:
   zombie-starter:
     name: La Tour de Garde des zombies
@@ -493,7 +572,41 @@ settings:
       title: Pièges
       header: 'BlockIntegrations: Pièges'
       description: Activer les pièges, les défauts, lancer la puissance et les dommages
+    fuel-machines:
+      title: "Machines à combustible"
+      header: "BlockIntegrations : machines à combustible"
+      description: "Chargeur de chunks, brûleur d'XP et méga-torche"
   option:
+    grenades-max-per-tick:
+      label: "Grenades par tick"
+      description: "Nombre maximal de grenades traitées par tick ; les autres attendent le tick suivant."
+    grenades-fill-blocks:
+      label: "Blocs de la grenade de remblai"
+      description: "Blocs posés par une grenade de remblai."
+    grenades-fill-radius:
+      label: "Rayon de la grenade de remblai"
+      description: "Distance sur laquelle une grenade de remblai verse ses blocs."
+    grenades-fill-max-rise:
+      label: "Hauteur de la grenade de remblai"
+      description: "Hauteur maximale du tas au-dessus du sol alentour."
+    grenades-dig-blocks:
+      label: "Blocs de la grenade de terrassement"
+      description: "Blocs retirés par une grenade de terrassement."
+    grenades-dig-radius:
+      label: "Rayon de la grenade de terrassement"
+      description: "Distance sur laquelle une grenade de terrassement retire des blocs."
+    grenades-growth-applications:
+      label: "Doses de la grenade de croissance"
+      description: "Doses de poudre d'os et changements de terre d'une grenade de croissance."
+    grenades-seeds-plants:
+      label: "Cultures de la grenade à graines"
+      description: "Cultures plantées par une grenade à graines."
+    grenades-light-torches:
+      label: "Torches de la grenade lumineuse"
+      description: "Torches posées par une grenade lumineuse."
+    grenades-light-light-below:
+      label: "Obscurité de la grenade lumineuse"
+      description: "Seuls les endroits avec une lumière de bloc inférieure reçoivent une torche."
     workstations-extra-base-xp-cost:
       label: 'Prix de base de la mise à niveau de potion: extra'
       description: XP points multipliés par un nouveau rang carré.
@@ -723,6 +836,183 @@ settings:
     furnaces-xp-boost-per-level:
       label: XP boost par niveau
       description: Plus de fours et de compétences XP (0.20 = +20 %)
+    vacuum-automatic-interval-ticks:
+      label: "Aspirateur automatique : intervalle"
+      description: "Ticks entre deux passages d'un aspirateur automatique (20 = 1 seconde, le minimum)"
+    vacuum-automatic-max-per-player:
+      label: "Aspirateurs automatiques par joueur"
+      description: "Combien d'aspirateurs un joueur peut passer en automatique ; les admins sont exemptés ; 0 = pas de limite"
+    vacuum-automatic-player-distance:
+      label: "Aspirateur automatique : distance du joueur"
+      description: "0 = fonctionne tant que le chunk est chargé ; sinon seulement si un joueur est à moins de ce nombre de blocs"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Aspirateur automatique : temps par tick"
+      description: "Millisecondes que tous les aspirateurs automatiques peuvent utiliser ensemble par tick ; le reste attend le tick suivant"
+    combos-harvester-storage-slots:
+      label: "Emplacements de stockage du Harvester"
+      description: "Taille du stockage propre de chaque Harvester (0 = aucun, 9 à 54) ; réduire ne supprime jamais d'objets"
+    fuel-slots:
+      label: "Emplacements de combustible"
+      description: "Emplacements de l'inventaire de combustible d'une machine (0 = aucun)"
+    chunk-loader-enabled:
+      label: "Chargeurs de chunks"
+      description: "Une ancre de réapparition sur de l'obsidienne pleureuse garde des chunks chargés tant que le combustible brûle"
+    chunk-loader-max-per-player:
+      label: "Chargeurs de chunks par joueur"
+      description: "0 = illimité ; les admins sont exemptés"
+    chunk-loader-max-range:
+      label: "Portée maximale"
+      description: "Côté du carré en chunks (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunks sur le serveur"
+      description: "Chunks que tous les chargeurs ensemble peuvent garder"
+    chunk-loader-tickets-per-tick:
+      label: "Nouveaux chunks par tick"
+      description: "Tickets de chunk ajoutés par tick de jeu (chacun charge son chunk)"
+    chunk-loader-efficiency-per-level:
+      label: "Efficacité par niveau"
+      description: "Moins de consommation de combustible par niveau d'Efficacité"
+    chunk-loader-efficiency-floor:
+      label: "Consommation minimale"
+      description: "L'efficacité ne fait jamais descendre la consommation sous cette part"
+    chunk-loader-play-particles:
+      label: "Particules du chargeur de chunks"
+      description: "Particules de portail au-dessus des chargeurs actifs"
+    chunk-loader-player-mode-enabled:
+      label: "Mode joueur"
+      description: "Les chargeurs peuvent faire apparaître des monstres hostiles dans leurs chunks comme si un joueur s'y trouvait"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Facteur de combustible du mode joueur"
+      description: "Multiplicateur de consommation tant que le mode joueur est activé"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Prix du mode joueur"
+      description: "Points d'XP pour le déblocage unique"
+    chunk-loader-player-mode-max-per-player:
+      label: "Chargeurs en mode joueur par joueur"
+      description: "0 = illimité ; les admins sont exemptés"
+    chunk-loader-player-mode-server-cap:
+      label: "Chargeurs en mode joueur sur le serveur"
+      description: "0 = illimité"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Monstres par chunk gardé"
+      description: "Monstres hostiles que la zone gardée peut contenir par chunk"
+    chunk-loader-player-mode-max-mobs:
+      label: "Monstres par chargeur"
+      description: "Plafond strict de monstres hostiles dans la zone d'un chargeur"
+    xp-burner-enabled:
+      label: "Brûleurs d'XP"
+      description: "Une meule sur un bloc de lapis-lazuli brûle des objets en XP"
+    xp-burner-input-slots:
+      label: "Emplacements d'entrée du brûleur"
+      description: "Emplacements de l'inventaire d'entrée (0 = aucun)"
+    xp-burner-cycle-ticks:
+      label: "Cycle de combustion"
+      description: "Ticks entre deux cycles au niveau 0"
+    xp-burner-capacity:
+      label: "Capacité du brûleur"
+      description: "Points d'XP stockés au niveau 0"
+    xp-burner-capacity-per-level:
+      label: "Capacité par niveau"
+      description: "Points d'XP supplémentaires par niveau de Capacité"
+    xp-burner-default-value:
+      label: "XP pour les objets non listés"
+      description: "0 = les objets absents du tableau sont refusés"
+    xp-burner-play-particles:
+      label: "Particules du brûleur"
+      description: "Particules et un son pendant qu'il brûle"
+    mega-torch-enabled:
+      label: "Méga-torches"
+      description: "Un chaudron de lave sur des blocs de diamant empêche l'apparition naturelle de monstres hostiles"
+    mega-torch-radius:
+      label: "Rayon de la torche"
+      description: "Blocs au niveau 0"
+    mega-torch-radius-per-level:
+      label: "Rayon par niveau"
+      description: "Blocs supplémentaires par niveau de Portée"
+    mega-torch-max-radius:
+      label: "Rayon maximal de la torche"
+      description: "Les améliorations de Portée s'arrêtent ici"
+    mega-torch-max-per-player:
+      label: "Méga-torches par joueur"
+      description: "0 = illimité ; les admins sont exemptés"
+    mega-torch-needs-fuel:
+      label: "La torche a besoin de combustible"
+      description: "Activé : la torche brûle du combustible et ne fonctionne que tant qu'elle en a"
+    mega-torch-block-animals:
+      label: "La torche bloque les animaux"
+      description: "Empêche aussi l'apparition naturelle d'animaux"
+    chunk-loader-fuel-slots:
+      label: "Emplacements de combustible du chargeur"
+      description: "Emplacements pour les objets à brûler (0 = aucun)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP par chunk et par minute"
+      description: "XP qu'un chunk maintenu consomme par minute (0,1 = un charbon)"
+    chunk-loader-capacity:
+      label: "Réserve d'XP du chargeur"
+      description: "Points d'XP qu'un chargeur contient au niveau 0"
+    chunk-loader-capacity-per-level:
+      label: "Réserve par niveau"
+      description: "Points d'XP supplémentaires par niveau de Capacité"
+    mega-torch-xp-per-minute:
+      label: "XP de la torche par minute"
+      description: "XP qu'une torche avec « La torche a besoin de combustible » consomme par minute"
+    float-launcher-chain-variant:
+      label: "Ascenseur flottant avec une chaîne"
+      description: "Une chaîne peut remplacer le bloc de cuivre de l'ascenseur flottant"
+    item-lift-enabled:
+      label: "Ascenseurs à chaînes (objets)"
+      description: "Tonneau, colonne de chaînes et conteneur au sommet font monter les objets"
+    item-lift-max-height:
+      label: "Hauteur de l'ascenseur à chaînes"
+      description: "Nombre maximal de chaînes d'un ascenseur"
+    item-lift-items-per-trip:
+      label: "Objets par trajet"
+      description: "Objets transportés par un trajet au niveau 0"
+    item-lift-items-per-level:
+      label: "Objets par niveau"
+      description: "Objets en plus par trajet et par niveau (64 au maximum)"
+    item-lift-trip-ticks:
+      label: "Intervalle des trajets"
+      description: "Ticks entre deux trajets au niveau 0"
+    item-lift-ticks-per-block:
+      label: "Temps de montée"
+      description: "Ticks par chaîne au niveau 0"
+    item-lift-max-per-player:
+      label: "Ascenseurs à chaînes par joueur"
+      description: "0 = illimité ; les admins sont exemptés"
+    item-lift-play-particles:
+      label: "Particules de l'ascenseur à chaînes"
+      description: "De petites particules montent le long de la chaîne"
+    mob-gripper-enabled:
+      label: "Agrippeurs de monstres"
+      description: "Un paratonnerre sur une magnétite attire les monstres hostiles"
+    mob-gripper-radius:
+      label: "Rayon de l'agrippeur"
+      description: "Blocs au niveau 0"
+    mob-gripper-radius-per-level:
+      label: "Rayon par niveau"
+      description: "Blocs supplémentaires par niveau de Portée"
+    mob-gripper-max-radius:
+      label: "Rayon maximal de l'agrippeur"
+      description: "Les améliorations de Portée s'arrêtent ici"
+    mob-gripper-strength:
+      label: "Force d'attraction"
+      description: "Poussée par seconde au niveau 0"
+    mob-gripper-strength-per-level:
+      label: "Force par niveau"
+      description: "Poussée supplémentaire par niveau de Force"
+    mob-gripper-max-upward:
+      label: "Attraction vers le haut"
+      description: "Poussée maximale vers le haut, pour que les monstres ne soient pas soulevés"
+    mob-gripper-pull-animals:
+      label: "L'agrippeur attire les animaux"
+      description: "Attire aussi les animaux passifs"
+    mob-gripper-max-per-player:
+      label: "Agrippeurs par joueur"
+      description: "0 = illimité ; les admins sont exemptés"
+    mob-gripper-player-distance:
+      label: "Distance joueur de l'agrippeur"
+      description: "Ne fonctionne qu'avec un joueur aussi proche (0 = toujours)"
 web:
   module:
     title: Blocs et tours
@@ -763,20 +1053,22 @@ web:
     combo:
       sorter: 'Sautez sur l''assiette : les articles de votre inventaire principal entrent dans les coffres voisins qui contiennent
         déjà le même article.'
-      vacuum: 'Sautez sur l''assiette : les articles déposés à proximité entrent dans les coffres correspondants, ou dans
-        votre inventaire quand aucune poitrine n''est proche.'
+      vacuum: "Sautez sur la plaque : les objets au sol à proximité vont dans les coffres correspondants, ou dans votre inventaire s'il n'y a pas de coffre. Réglé sur Automatique par son propriétaire, il ramasse tout seul dans les coffres correspondants."
       launcher: Sautez sur le bloc slime pour être lancé dans la direction que vous cherchez.
       booster: Sprinter sur la glace pour une explosion de vitesse.
       float-launcher: Atterrir sur la terre cuite pour flotter vers le haut avec la Levitation.
       heal: Lentement guérit les joueurs à l'intérieur de son aura après qu'ils n'ont pas pris de dommages pendant un certain
         temps.
-      harvester: Récolte du blé mûr, des carottes, des pommes de terre, de la betterave, de la verrue, du cacao, des melons,
-        des citrouilles, de la canne à sucre et du bambou autour, replante et remplit une poitrine touchante. Attend tant
-        que la poitrine est pleine.
+      harvester: "Récolte le blé mûr, les carottes, les pommes de terre, les betteraves, les verrues du Nether, le cacao, les melons, les citrouilles, la canne à sucre et le bambou autour de lui et replante. La récolte remplit d'abord un coffre adjacent, puis son propre stockage ; il n'attend que si les deux sont pleins."
       warp-pad: 'Levez-vous et fauchez-vous : choisissez un de vos autres coussinets (ou un coussin qu''un ami partage avec
         vous) dans le même monde et téléportez-vous là.'
       xp-collector: Tire l'expérience des orbes autour dans le bloc jusqu'à ce qu'il soit plein. Le propriétaire prend le
         XP dans son menu.
+      chunk-loader: "Brûle de l'XP pour garder un carré de chunks chargé (1×1, 3×3 ou 5×5), même quand le propriétaire est hors ligne : les objets dans ses emplacements valent autant d'XP que dans le brûleur d'XP, et le propriétaire peut y verser de l'XP de sa barre. Un charbon tient un chunk pendant une minute. Les blocs, entonnoirs, fours et entités continuent de fonctionner ; l'apparition naturelle de monstres et les spawners ont toujours besoin d'un vrai joueur à proximité, sauf si le coûteux mode joueur est activé."
+      xp-burner: "Brûle les objets qu'on y met en points d'XP stockés, un peu par objet : les blocs en vrac et les cultures en donnent très peu, les objets de valeur davantage. Le propriétaire récupère l'XP dans son menu."
+      mega-torch: "Un chaudron de lave sur deux blocs de diamant empêche l'apparition naturelle de monstres hostiles dans un grand rayon autour de lui, tant que la lave est là. Les spawners, raids, patrouilles, œufs d'apparition et animaux ne sont pas concernés."
+      item-lift: "Transporte des objets d'un tonneau le long d'une colonne de chaînes jusque dans le conteneur au sommet, quelques-uns à la fois, sans entités d'objets. Seul ce qui tient en haut quitte le tonneau."
+      mob-gripper: "Attire doucement vers lui les monstres hostiles de son rayon, par exemple vers le point d'élimination d'une ferme. Les joueurs, villageois, animaux apprivoisés, monstres nommés et boss ne sont jamais attirés."
     furnace:
       speed: Temps de fusion plus court.
       fuel: Chaque élément combustible brûle plus longtemps.
@@ -825,8 +1117,7 @@ web:
     truncated: Seuls les {limit} premiers sont listés.
     in-game-hint: Sneak + clic droit sur une structure dans le jeu pour toutes les options (tirer XP, coffre à butin).
     focus: Ouvert depuis le jeu
-    guide-intro: Comment construire chaque structure, ce qu'elle fait et ce que les mises à niveau coûtent. Toutes les valeurs
-      suivent les paramètres de ce serveur.
+    guide-intro: "Comment construire chaque structure, ce qu'elle fait et ce que les mises à niveau coûtent. Toutes les valeurs suivent les paramètres de ce serveur. Images animées : en jeu avec /bi menu (pack de ressources Vystorm) et dans /vmenu → Tutorials → BlockIntegrations."
     guide-base: 'Valeurs de base : {damage} dégâts · {range} blocs · toutes les {ticks} tiques'
     guide-no-upgrades: Pas de mises à niveau (tour de démarrage pas cher).
     guide-blocks: Blocs
@@ -1210,7 +1501,7 @@ dashboard:
   hint-unloaded: "Visitez la zone ; le tableau ne charge aucun chunk."
   hint-incomplete: "Réparez la structure originale."
   hint-paused: "Vérifiez le profil de récolte ou les réglages de tour."
-  hint-output: "Videz le conteneur de sortie ou la case de résultat."
+  hint-output: "Videz le conteneur de sortie, le stockage du Harvester ou la case de résultat."
   hint-ready: "Structure prête ; activation ou cible adaptée encore nécessaire."
   hint-idle: "Ajoutez une entrée compatible."
   hint-running: "Le traitement avance."
@@ -1229,6 +1520,12 @@ blueprint:
 feature-off: "<red>Cette fonctionnalité est désactivée sur ce serveur."
 feature-needs: "<red>Cela nécessite « {name} » ({switch}), qui est désactivé sur ce serveur."
 switch-names:
+  grenades: "Grenades"
+  grenades-fill: "Grenades de remblai"
+  grenades-dig: "Grenade de terrassement"
+  grenades-growth: "Grenade de croissance"
+  grenades-seeds: "Grenades à graines"
+  grenades-light: "Grenade lumineuse"
   blocks: "BlockIntegrations"
   sorter: "Trieur d'inventaire"
   sort-locks: "Verrous de tri et ordre des coffres"
@@ -1257,7 +1554,20 @@ switch-names:
   portable-tooltips: "Infobulles des machines portables"
   rankings: "Classements"
   tutorial: "Tutoriel"
+  vacuum-auto: "Aspirateur automatique"
+  chunk-loader: "Chargeur de chunks"
+  chunk-loader-player-mode: "Mode joueur du chargeur de chunks"
+  xp-burner: "Brûleur d'XP"
+  mega-torch: "Méga-torche"
+  item-lift: "Ascenseur à chaînes (objets)"
+  mob-gripper: "Agrippeur de monstres"
 switches:
+  grenades: "Grenades à lancer qui remblaient, creusent, font pousser, plantent ou éclairent à l'impact"
+  grenades-fill: "Les grenades de remblai versent terre, sable, pierre, ardoise des abîmes ou herbe"
+  grenades-dig: "La grenade de terrassement aplanit une butte de sol naturel"
+  grenades-growth: "La grenade de croissance donne de la poudre d'os aux cultures, pousses et à l'herbe proches"
+  grenades-seeds: "Les grenades à graines plantent des cultures sur la terre labourée libre"
+  grenades-light: "La grenade lumineuse pose des torches aux endroits sombres"
   blocks: "Tout le plugin : combos, tours, pièges, fours, établis et enclumes"
   sorter: "Trieur d'inventaire sur la plaque de pression en or"
   sort-locks: "Verrous de tri et ordre personnel des coffres"
@@ -1286,6 +1596,13 @@ switches:
   portable-tooltips: "Infobulles des machines portables pour le mod client"
   rankings: "Classement blocks:machines pour les panneaux et les placeholders (nécessite Vystorm Core 0.67.0)"
   tutorial: "Tutoriel dans le menu principal (redémarrage nécessaire)"
+  vacuum-auto: "Les aspirateurs réglés sur Automatique par leur propriétaire ramassent les objets au sol tout seuls"
+  chunk-loader: "Chargeur de chunks sur l'ancre de réapparition"
+  chunk-loader-player-mode: "Mode joueur du chargeur de chunks (propre passe d'apparition, plus de combustible)"
+  xp-burner: "Brûleur d'XP sur la meule"
+  mega-torch: "Méga-torche sur le chaudron de lave"
+  item-lift: "Ascenseur à chaînes qui monte des objets le long d'une colonne de chaînes"
+  mob-gripper: "Agrippeur de monstres sur le paratonnerre"
 placeholder:
   combos_owned: "Combos de blocs construits par le joueur"
   warp_pads_owned: "Plaques de téléportation du joueur"
@@ -1302,3 +1619,172 @@ rankings:
   machines:
     label: "Bâtisseurs de machines"
     description: "Combos de blocs, tours d'attaque et fours améliorés qu'un joueur possède"
+harvester-storage:
+  title: "Stockage : {name}"
+  line: "<gray>Stockage : <white>{used}/{slots}</white> emplacements occupés"
+  button: "📦 Stockage ({used}/{slots})"
+  button-tooltip: "Ouvre ce que cette machine a stocké. Aussi : clic droit sur le composteur, main vide."
+  no-access: "<red>Seuls {owner}, les admins et les joueurs avec qui {owner} partage tous ses pads de téléportation peuvent ouvrir le stockage de cette machine."
+  unavailable: "<red>Cette machine est incomplète ou désactivée ; son stockage ne peut pas être ouvert."
+vacuum-auto:
+  line-on: "<gray>Automatique : <green>activé</green> · ramasse toutes les <white>{seconds}</white> s"
+  line-off: "<gray>Automatique : <white>désactivé</white> (ramasserait toutes les {seconds} s)"
+  line-disabled: "<gray>Le mode automatique est désactivé sur ce serveur ; le réglage reste enregistré."
+  last: "<gray>Dernier passage automatique : il y a <white>{ago}</white> s, <white>{moved}</white> objet(s) déplacé(s)"
+  never: "<gray>Aucun passage automatique pour l'instant."
+  turn-on: "⚙ Activer le mode automatique"
+  turn-off: "⚙ Désactiver le mode automatique"
+  tooltip: "Automatique : ramasse toutes les {seconds} s les objets au sol correspondants dans les coffres qui contiennent déjà le même objet, même en votre absence. Jamais dans votre inventaire. Jusqu'à {max} par joueur."
+  limit: "<red>Vous avez déjà <white>{max}</white> aspirateurs automatiques. <gray>Désactivez-en un d'abord."
+  owner-only: "<gray>Seul le propriétaire ou un admin peut changer le mode automatique."
+  no-owner: "<red>Cet aspirateur n'a pas encore de propriétaire. <gray>Quelqu'un qui peut construire ici le revendique d'abord (accroupi + clic droit)."
+fuel-machines:
+  fuel-title: "Combustible"
+  input-title: "Entrée du brûleur d'XP"
+  owner-only: "<gray>Seul le propriétaire (et les joueurs avec qui il partage tous ses warp pads) peut l'utiliser."
+  limit: "<red>Vous en avez déjà le maximum ({name} : {max}). <gray>Cassez-en un d'abord."
+  fuel-button: "Combustible ({used}/{slots} emplacements)"
+  fuel-tooltip: "Mettez-y les objets que le brûleur d'XP accepte (charbon, bois, minerais, lingots ...) : ils brûlent en XP pour le chargeur. Un entonnoir pointé vers le bloc le remplit aussi."
+  fuel-line: "<gray>Combustible : <white>{time}</white> restant pour {chunks} chunk(s) · en combustion : {burning} · {used}/{slots} emplacements"
+  nothing: "rien"
+  time-none: "aucun"
+  time-hours: "{hours} h {minutes} min"
+  time-minutes: "{minutes} min {seconds} s"
+  status: "<gray>Machines à combustible : {chunks}/{cap} chunks gardés par des chargeurs, {pending} en attente · {torches} méga-torches, {blocked} apparitions évitées · le mode joueur a fait apparaître {spawned}"
+chunk-loader:
+  status:
+    idle: "<gray>Pas encore démarré."
+    switched-off: "<red>Les chargeurs de chunks sont désactivés sur ce serveur."
+    incomplete: "<red>Incomplet : l'ancre de réapparition a besoin d'obsidienne pleureuse en dessous."
+    no-owner: "<red>Pas encore de propriétaire : Sneak + clic droit une fois pour le prendre."
+    paused: "<yellow>Éteint : ne garde aucun chunk."
+    fuel: "<red>Plus d'XP : ne garde aucun chunk."
+    capped: "<yellow>Garde {held} chunks sur {wanted} : la limite du serveur pour les chunks chargés est atteinte."
+    starting: "<yellow>Démarrage : chargement de {held} chunk(s)…"
+    running: "<green>Garde {held} chunk(s) chargé(s)."
+    charged: "<red>Ancre chargée : videz-la d'abord ; aucun chunk n'est maintenu."
+  ticking-note: "<gray>Les blocs, entonnoirs, fours et entités continuent de fonctionner dans les chunks gardés. L'apparition naturelle de monstres et les spawners ont besoin d'un vrai joueur à proximité (ou du mode joueur)."
+  range-button: "Portée : {side}×{side} (suivante : {next}×{next})"
+  range-tooltip: "Jusqu'à {max}×{max} chunks avec votre niveau de Portée. Plus de chunks consomment plus de combustible (3×3 = 9 fois)."
+  turn-on: "Allumer"
+  turn-off: "Éteindre"
+  skipped: "<yellow>{count} chunk(s) sont exclus : vous n'avez pas le droit de construire là (zone protégée ou terrain de quelqu'un d'autre)."
+  player-mode:
+    line-on: "<light_purple>Le mode joueur est activé : des monstres apparaissent dans les chunks gardés comme si un joueur s'y trouvait ({factor}× de combustible)."
+    line-off: "<gray>Le mode joueur est désactivé."
+    turn-on: "Mode joueur : activer"
+    turn-off: "Mode joueur : désactiver"
+    tooltip: "Des monstres hostiles apparaissent dans les chunks gardés aux endroits sombres, comme si un joueur s'y trouvait, jusqu'à un plafond. Consomme {factor} fois plus de combustible. Les cultures et les spawners ne sont pas concernés. Maximum {max} par joueur."
+    limit: "<red>Vous faites déjà fonctionner {max} chargeur(s) en mode joueur."
+    server-cap: "<red>Le serveur fait déjà fonctionner {max} chargeurs en mode joueur."
+  charged: "<red>L'ancre de réapparition est encore chargée et pourrait exploser. Videz-la ou replacez-la avant qu'elle devienne un chargeur de chunks."
+  no-charge: "<red>Un chargeur de chunks ne peut pas être chargé avec de la pierre lumineuse."
+  xp-line: "<gray>Réserve d'XP : <white>{xp}</white> / {capacity} points"
+  deposit-level: "Verser 1 niveau"
+  deposit-all: "Verser tout mon XP"
+  deposit-tooltip: "Transfère de l'XP de votre propre barre vers le chargeur. Elle n'y est que brûlée ; impossible de la reprendre (si le chargeur est cassé, il la lâche sous forme d'orbes)."
+  deposit-none: "<red>Vous n'avez pas d'XP à verser."
+  deposit-full: "<yellow>La réserve d'XP du chargeur est pleine."
+  deposited: "<green>Vous avez versé <white>{points}</white> points d'XP. <gray>Stocké : {stored}."
+xp-burner:
+  stored: "<gray>Stocké : <white>{stored}</white> / {capacity} points d'XP <dark_gray>({fraction})"
+  rate: "<gray>Brûle {items} objet(s) toutes les {seconds} s · entrée {used}/{slots} emplacements"
+  full: "<yellow>Plein : il fait une pause jusqu'à ce que vous retiriez de l'XP."
+  input-button: "Entrée ({used}/{slots} emplacements)"
+  input-tooltip: "Mettez-y les objets à brûler. Un entonnoir pointé vers la meule la remplit aussi. Les objets qui ne donnent pas d'XP ne sont pas brûlés."
+mega-torch:
+  active: "<green>Active : aucune apparition naturelle de monstres hostiles dans un rayon de {radius} blocs."
+  inactive: "<red>Inactive (rayon {radius} blocs)."
+  note: "<gray>Les spawners, raids, patrouilles, spawners d'épreuve, œufs d'apparition, commandes et apparitions d'autres plugins ne sont pas bloqués."
+  lava-protected: "<red>Cette lave appartient à une méga-torche. <gray>Seul son propriétaire ou quelqu'un qui peut construire ici peut la modifier."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Grenade de remblai (terre)"
+    fill-sand: "<!italic><#e3d28f>Grenade de remblai (sable)"
+    fill-stone: "<!italic><#a0a0a0>Grenade de remblai (pierre)"
+    fill-deepslate: "<!italic><#6b6b78>Grenade de remblai (ardoise des abîmes)"
+    fill-grass: "<!italic><#6fb33e>Grenade de remblai (herbe)"
+    dig: "<!italic><#c98a4b>Grenade de terrassement"
+    growth: "<!italic><#9be36f>Grenade de croissance"
+    seed-wheat: "<!italic><#e8c84a>Grenade à graines de blé"
+    seed-carrot: "<!italic><#f08a24>Grenade à carottes"
+    seed-potato: "<!italic><#c9a35a>Grenade à pommes de terre"
+    seed-beetroot: "<!italic><#c0304a>Grenade à graines de betterave"
+    light: "<!italic><#ffd75a>Grenade lumineuse"
+  lore:
+    fill:
+      - "<!italic><gray>Lancez-la : verse {blocks} blocs dans un rayon de {radius} blocs."
+      - "<!italic><gray>Remplit d'abord les trous, puis surélève le sol."
+    dig:
+      - "<!italic><gray>Lancez-la : retire jusqu'à {blocks} blocs de sol naturel dans un rayon de {radius} blocs."
+      - "<!italic><gray>Aplanit les buttes ; les blocs tombent à l'impact."
+    growth:
+      - "<!italic><gray>Lancez-la : {blocks} doses de poudre d'os dans un rayon de {radius} blocs."
+      - "<!italic><gray>Cultures, pousses et herbe grandissent."
+    seeds:
+      - "<!italic><gray>Lancez-la : plante jusqu'à {blocks} cultures sur la terre labourée libre"
+      - "<!italic><gray>dans un rayon de {radius} blocs."
+    light:
+      - "<!italic><gray>Lancez-la : jusqu'à {blocks} torches sur les endroits sombres"
+      - "<!italic><gray>dans un rayon de {radius} blocs."
+  no-permission: "<red>Vous ne pouvez pas lancer de grenades."
+
+item-lift:
+  status:
+    idle: "<gray>Pas encore démarré."
+    switched-off: "<red>Les ascenseurs à chaînes sont désactivés sur ce serveur."
+    incomplete: "<red>Incomplet : la chaîne du bas doit reposer sur un tonneau."
+    no-target: "<red>Aucun conteneur au-dessus de la chaîne du haut (coffre, tonneau, entonnoir ...)."
+    denied: "<red>Le tonneau ou le conteneur du haut se trouve dans une zone protégée ou à un endroit que le propriétaire n'a pas le droit d'utiliser."
+    waiting: "<gray>En attente d'objets dans le tonneau. Chaînes : {height}."
+    full: "<yellow>Le conteneur du haut est plein : les objets attendent dans le tonneau."
+    running: "<green>En marche : {height} chaînes, {moving} trajet(s) en cours, {delivered} objets livrés."
+  note: "<gray>Les objets du tonneau (à la main ou par entonnoir) montent jusqu'au conteneur au-dessus de la chaîne du haut, {max} chaînes au maximum. Casser une chaîne renvoie les objets en route dans le tonneau."
+mob-gripper:
+  line: "<gray>Attire une fois par seconde les monstres hostiles dans un rayon de <white>{radius}</white> blocs (seulement si un joueur se trouve à moins de {distance} blocs ; 0 = toujours)."
+  note: "<gray>Jamais les joueurs, villageois, marchands, animaux apprivoisés, monstres nommés, boss, monstres dans un véhicule ou tenus en laisse, ni hors des zones protégées."
+
+area-flag:
+  combos: "Combinaisons de blocs"
+  combos-desc: "Les joueurs ne peuvent plus assembler ni améliorer les combinaisons de blocs."
+  sorter: "Plaques de tri"
+  sorter-desc: "Les plaques de tri laissent les inventaires intacts."
+  vacuum: "Aspirateurs à objets"
+  vacuum-desc: "Les plaques aspirantes et les aspirateurs automatiques laissent les objets au sol."
+  launcher: "Propulseurs"
+  launcher-desc: "Les propulseurs ne projettent plus les joueurs vers l’avant."
+  booster: "Accélérateurs"
+  booster-desc: "Les accélérateurs ne donnent plus d’élan aux joueurs qui sprintent."
+  float-lift: "Ascenseurs à lévitation"
+  float-lift-desc: "Ces ascenseurs ne soulèvent plus les joueurs."
+  heal-block: "Blocs de soin"
+  heal-block-desc: "Les blocs de soin ne soignent plus les joueurs proches."
+  harvester: "Moissonneuses"
+  harvester-desc: "Les moissonneuses cessent de récolter et de replanter."
+  warp-pads: "Plaques de téléportation"
+  warp-pads-desc: "Les joueurs ne peuvent plus partir d’une plaque située ici."
+  xp-collector: "Collecteurs d’expérience"
+  xp-collector-desc: "Les collecteurs ne ramassent plus les orbes d’expérience."
+  chunk-loader: "Chargeurs de tronçons"
+  chunk-loader-desc: "Les chargeurs libèrent leurs tronçons et cessent de consommer du combustible."
+  xp-burner: "Brûleurs d’expérience"
+  xp-burner-desc: "Les brûleurs ne transforment plus les objets en expérience."
+  mega-torch: "Méga-torches"
+  mega-torch-desc: "Les méga-torches n’empêchent plus les créatures d’apparaître à proximité."
+  item-lift: "Monte-charges"
+  item-lift-desc: "Les monte-charges ne transportent plus les objets le long des chaînes."
+  mob-gripper: "Grappins à créatures"
+  mob-gripper-desc: "Les grappins n’attirent plus les créatures proches."
+  towers: "Tours"
+  towers-desc: "Aucune nouvelle tour ne peut être assemblée et les tours existantes cessent de tirer."
+  traps: "Pièges"
+  traps-desc: "Les pièges ne réagissent plus aux boutons ni aux cibles proches."
+  furnace-upgrades: "Améliorations des fours"
+  furnace-upgrades-desc: "Les fours perdent leurs bonus de cuisson."
+  workstations: "Bonus des postes de travail"
+  workstations-desc: "Les alambics et les feux de camp perdent leurs bonus d’amélioration."
+  anvils: "Règles des enclumes"
+  anvils-desc: "Les joueurs utilisent les règles normales des enclumes."
+  grenades: "Grenades"
+  grenades-desc: "Les joueurs ne peuvent pas lancer de grenades ici et les grenades ne peuvent pas y modifier de blocs."

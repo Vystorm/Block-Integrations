@@ -8,7 +8,7 @@ Bei einem unvollständigen Aufbau zeigt Schleichen + Rechtsklick auf den wahrsch
 
 ## Start und Übersicht
 
-Die neun Block-Kombos, Türme und erweiterbaren Öfen funktionieren unabhängig. Stelle die beschriebene Struktur auf und nutze den Funktionsblock oder die beschriebene Bewegung. Ausbaubare Objekte öffnen ihr Menü mit Schleichen + Rechtsklick; Upgrades kosten echte XP-Punkte. Die Übersicht liegt unter `/vmenu` → **Bauen & Technik** → **Blöcke und Upgrades** (oder `/bi`); im Chat weiterhin `/bi combos`, `/bi towers` und `/bi furnaces`. Jede Anleitung braucht ihre Fachberechtigung. Upgrade-Menüs führen mit „← Zurück“ zur Übersicht und mit „⌂ Hauptmenü“ zu `/vmenu`.
+Die zwölf Block-Kombos, Türme und erweiterbaren Öfen funktionieren unabhängig. Stelle die beschriebene Struktur auf und nutze den Funktionsblock oder die beschriebene Bewegung. Ausbaubare Objekte öffnen ihr Menü mit Schleichen + Rechtsklick; Upgrades kosten echte XP-Punkte. Die Übersicht liegt unter `/vmenu` → **Bauen & Technik** → **Blöcke und Upgrades** (oder `/bi`); im Chat weiterhin `/bi combos`, `/bi towers` und `/bi furnaces`. Jede Anleitung braucht ihre Fachberechtigung. Upgrade-Menüs führen mit „← Zurück“ zur Übersicht und mit „⌂ Hauptmenü“ zu `/vmenu`.
 
 ## Inventar-Sortierer — `blockintegrations.combos`
 
@@ -81,3 +81,15 @@ Das Menü zeigt zusätzlich beobachtete Schmelzvorgänge, verbrauchte Brennstoff
 Schleichen + Rechtsklick auf Braustand, Lagerfeuer oder Seelenlagerfeuer oeffnet das Upgrade-Menue. Braustaende bekommen je Stufe +12% Tempo und +10% Brennstoffleistung; Lagerfeuer +12% Tempo und +2,5 Prozentpunkte Chance auf ein Extra-Item. Standard: zehn Stufen, Kosten je naechster Stufe 100 * Stufe zum Quadrat in XP-Punkten. Nur Besitzer oder Administratoren koennen Upgrades kaufen, innerhalb von acht Bloecken. Normale Benutzung bleibt offen. Passende Blockdrops behalten Besitzer und Upgrades; Lagerfeuer benoetigen Behutsamkeit. Anleitung: /bi workstations. Einstellungen: workstations in config.yml oder im Core-Konfigurationseditor.
 
 Alle Turmtypen erhalten eigene Abschuss- und Trefferpartikel mit kurzen Animationen. Kanonen haben eine gebogene Spur, Kanonen- und Flammentreffer wachsende Ringe. Trefferpartikel erscheinen nur bei wirklichem Lebens- oder Absorptionsschaden. Angriffstempo und Schaden bleiben unveraendert. Abschaltbar mit towers.visual-effects. Die Effekte nutzen das gemeinsame Partikellimit und die Animationsplanung des Core.
+
+## Granaten (2.50.0) — `blockintegrations.grenade.use`, `blockintegrations.grenade.craft`
+
+Lege ein TNT in die Mitte der Werkbank und acht gleiche Items darum: das gibt eine Granate. Wirf sie mit Rechtsklick wie einen Schneeball (gleiche Flugbahn, gleicher Klang); Werfer schießen sie auch. Granaten verletzen und stoßen niemanden.
+
+- **Füllgranate** (Erde, Sand, Stein, Tiefenschiefer oder Grasblock): schüttet 32 Blöcke im Umkreis von 4 Blöcken wie lose Erde. Ein Loch wird zuerst gefüllt, bis zum Rand; ebener Boden wird als flacher Hügel mit Stufen von einem Block angehoben; am Fuß eines Hangs lehnt sich das Material an und hebt den Hangfuß an. Trifft sie eine Wand, schüttet sie davor. Jeder Block liegt auf festem Grund, Sand fällt nicht, nichts schwebt. Der Haufen steigt höchstens 3 Blöcke über den Boden ringsum. Gras-Granaten schütten Erde mit einem Grasblock obenauf. Was keinen Platz findet, kommt am Aufschlag als Item zurück, aber nie mehr als die 8 Blöcke, aus denen die Granate gemacht ist (der nicht gesetzte Anteil davon).
+- **Grabgranate** (Feuerstein): nimmt bis zu 32 Blöcke natürlichen Boden, immer die höchsten zuerst, und ebnet so einen Hügel ein; auf ebenem Boden gräbt sie nur eine flache Mulde, nie tiefer als einen Block unter dem Boden ringsum. Gebaute Blöcke, Behälter, Maschinen, Grundgestein, Flüssigkeiten und (ohne `grenades.dig.ores`) Erze bleiben. Die Blöcke fallen am Aufschlag heraus.
+- **Wachstumsgranate** (Knochenmehl): ein Knochenmehl-Schritt für jede Feldfrucht und jeden Setzling im Umkreis von 5 Blöcken, Knochenmehl auf bis zu 3 Grasblöcke (Gras und Blumen wachsen darum), nackte Erde neben Gras wird mit etwas Glück zu Gras; zusammen 24 pro Granate.
+- **Saatgranate** (Weizensamen, Karotten, Kartoffeln oder Rote-Bete-Samen): pflanzt auf bis zu 16 freie Ackerland-Blöcke im Umkreis von 5 Blöcken.
+- **Lichtgranate** (Fackeln): setzt bis zu 8 Fackeln verteilt an dunkle Bodenstellen im Umkreis von 8 Blöcken.
+
+Granaten verändern nur, was der Werfer dort selbst bauen dürfte, und nie Core-Bereiche der Art Spawn oder Safe mit verbotenem Bauen. Eine Granate aus einem Werfer wirkt nur, wo kein Core-Bereich das Bauen verbietet. Mit dem Vystorm-Ressourcenpaket hat jede Granate ein eigenes kleines Modell aus Minecrafts eigenen Texturen; ohne Paket sieht sie aus wie ein Schneeball mit farbigem Namen. Schalter: `grenades.enabled` und je Art `grenades.fill|dig|growth|seeds|light.enabled`; alle Zahlen unter `grenades:` in der `config.yml`.

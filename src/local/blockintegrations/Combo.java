@@ -37,6 +37,33 @@ final class Combo {
         harvestProfile = profile == null ? HarvestProfile.ALL : profile;
     }
 
+    /** Item vacuum: the owner switched it to automatic (2.49.0); it runs only while vacuum.automatic.enabled is on. */
+    private boolean automatic;
+    /** Item vacuum: game time of the last automatic run ({@code -1} = none this server session) and what it moved. */
+    private long lastAutoRun = -1L;
+    private int lastAutoMoved;
+
+    boolean automatic() {
+        return automatic;
+    }
+
+    void automatic(boolean automatic) {
+        this.automatic = automatic;
+    }
+
+    long lastAutoRun() {
+        return lastAutoRun;
+    }
+
+    int lastAutoMoved() {
+        return lastAutoMoved;
+    }
+
+    void autoRan(long gameTime, int moved) {
+        lastAutoRun = gameTime;
+        lastAutoMoved = Math.max(0, moved);
+    }
+
     /** Warp pad: the owner made it public (2.46.0); it counts only while the switch is on. */
     private boolean publicPad;
     /** Warp pad: players who may travel to this one pad only (2.46.0), next to the owner's guests for all pads. */

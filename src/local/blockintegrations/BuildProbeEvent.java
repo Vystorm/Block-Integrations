@@ -14,14 +14,18 @@ import org.bukkit.inventory.ItemStack;
  * when the player may not build at that spot. Nothing is placed. BlockIntegrations' own place listeners ignore it.
  */
 final class BuildProbeEvent extends BlockPlaceEvent {
-    private BuildProbeEvent(Block block, Player player) {
-        super(block, block.getState(), block.getRelative(BlockFace.DOWN),
-                new ItemStack(block.getType().isItem() ? block.getType() : Material.STONE), player, true, EquipmentSlot.HAND);
+    private BuildProbeEvent(Block block, Player player, Material placed) {
+        super(block, block.getState(), block.getRelative(BlockFace.DOWN), new ItemStack(placed), player, true, EquipmentSlot.HAND);
     }
 
     /** Whether {@code player} could build at {@code block}. Main thread only. */
     static boolean mayBuild(Player player, Block block) {
-        BuildProbeEvent probe = new BuildProbeEvent(block, player);
+        return mayBuild(player, block, block.getType().isItem() ?block.getType() : Material.STONE);
+    }
+
+    /** Whether {@code player} could place {@code placed} at {@code block} (2.50.0, grenades). Main thread only. */
+    static boolean mayBuild(Player player, Block block, Material placed) {
+        BuildProbeEvent probe = new BuildProbeEvent(block, player, placed);
         Bukkit.getPluginManager().callEvent(probe);
         return !probe.isCancelled() && probe.canBuild();
     }

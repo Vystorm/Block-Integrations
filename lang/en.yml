@@ -32,6 +32,46 @@ guide:
   settings:
     label: "⚙ Server settings"
     tooltip: "Radii, launchers, combos, towers and furnaces (admin)"
+  pictures-note: "Build pictures: /bi menu shows every build as an animated picture while the Vystorm resource pack is loaded (Vystorm screens). They are also in the tutorial: /vmenu → Tutorials → BlockIntegrations. Without the pack you get this text guide."
+  pictures-screen:
+    label: "Building guide with pictures"
+    tooltip: "Back to the guide screen with the animated build pictures"
+  tutorial:
+    label: "Tutorial with pictures"
+    tooltip: "Opens Core's BlockIntegrations tutorial (/vmenu → Tutorials): every build as an animated picture"
+    unavailable: "<red>The tutorial is not available to you."
+  screen:
+    title: "Blocks & Upgrades · Building guide"
+    close: "Close"
+    back: "Back"
+    more: "More options"
+    up: "Up"
+    down: "Down"
+    picture-pinned-only: "Build pictures need the Vystorm resource pack and pinned screens (/screen settings)."
+    tower-parts: "How a tower is built"
+    upgrade: "{name}: {from} → {to} ({max} levels), XP per level: {costs}"
+    group-other: "Furnaces & workstations"
+    picture-number: "In the picture: number {number}"
+  legend:
+    title: "Blocks"
+    title-number: "Blocks of number {number}"
+    more: "+{count} more"
+    line: "Blocks: {blocks}"
+    label:
+      any-copper: "Any full copper block"
+      copper-or-chain: "Copper block or chain"
+      any-ice: "Any ice"
+      anchor-uncharged: "Respawn Anchor (uncharged)"
+      lava-cauldron: "Cauldron with lava"
+      any-chain: "Any chain"
+      any-container: "Any container (chest, barrel…)"
+      any-button: "Any button"
+    note:
+      optional: "optional field"
+      head: "head"
+      pedestal: "pedestal"
+      foundation: "foundation"
+      ring: "ring"
 
 status:
   line: "<green>BlockIntegrations <gray>- Towers: <white>{towers} <gray>| Attacks: <white>{attacks} <gray>| Cycles: <white>{cycles} <gray>| Tower max: <white>{tower_max} <gray>| Furnace max: <white>{furnace_max} <gray>| Combos: <white>{combos} <gray>| Combo max: <white>{combo_max}"
@@ -43,6 +83,8 @@ status:
   towers-hover: "Click: list all towers with their location"
   settings-button: "Server settings"
   settings-hover: "Click: open the settings"
+  vacuum-auto: "<gray>Automatic vacuums: <white>{active}</white> on, {runs} runs, {moved} items moved, {deferred} waited for the next tick, {skipped} skipped (unloaded or nobody near), {average} µs per run (max {max} µs)"
+  harvester-storage: "<gray>Harvester storages: <white>{moves}</white> items taken by hoppers"
 
 chat:
   upgrades: "Upgrades"
@@ -153,7 +195,7 @@ combo:
     structure: "ice, packed ice or blue ice on a redstone block"
   float-launcher:
     name: "Float Lift"
-    structure: "white terracotta on a copper building block on a redstone block"
+    structure: "white terracotta on a full copper block or a chain, on a redstone block"
   heal:
     name: "Heal Block"
     structure: "honey block on a redstone block"
@@ -286,6 +328,14 @@ combo:
     heal: "<gray>The heal block slowly heals players inside its aura. After taking damage it waits {seconds} seconds; minimum distance: <white>{distance} blocks<gray>."
     warp: "<gray>Warp pad: stand on the lodestone and sneak to pick a destination. Share your pads with friends through the player menu or /bi warppads."
     xp: "<gray>XP collector: collects orbs that no player is standing next to; take the XP in its menu. Breaking it spills the stored XP."
+    harvester-storage: "<gray>Harvester: a touching chest fills first, then its own storage of <white>{slots}</white> slots (right-click the composter with an empty hand, or the Storage button in its menu). A hopper touching the composter or hay bale empties it. It waits only when both are full; breaking it drops the storage."
+    vacuum-automatic: "<gray>Item vacuum: its owner can switch it to Automatic in its menu; it then collects matching dropped items every <white>{seconds}</white> s into chests, never into an inventory (up to {max} per player)."
+    chunk-loader: "<gray>Chunk loader: it burns XP (items in its fuel slots, worth what the XP burner gives, or XP from your bar) and keeps 1×1 up to {side}×{side} chunks loaded while XP is left, also with nobody online. One coal holds one chunk for a minute. At most {max} per player."
+    xp-burner: "<gray>XP burner: items you put in burn into stored XP, slowly for bulk blocks and crops; take the XP in its menu."
+    mega-torch: "<gray>Mega torch: no natural hostile mob spawns within {radius} blocks (up to {max} with upgrades). Spawners, raids and spawn eggs still work."
+    mega-torch-fuel: "<gray>Mega torch: while it has fuel, no natural hostile mob spawns within {radius} blocks (up to {max} with upgrades). Spawners, raids and spawn eggs still work."
+    item-lift: "<gray>Chain lift (items): stand chains on a barrel and put a chest, barrel or hopper on top; items in the barrel travel up the chains into it (up to {max} chains). Not the float lift for players."
+    mob-gripper: "<gray>Mob gripper: pulls hostile mobs within {radius} blocks (up to {max} with upgrades) slowly toward itself. Never players, villagers, pets, named mobs or bosses."
   heal-too-close: "<red>The next heal block is too close. <gray>Minimum distance: <white>{distance} blocks<gray>."
   claimed: "<gray>This block combo had no owner yet and now belongs to you (it is listed on your web page)."
   claim-denied: "<gray>This block combo has no owner yet. Only someone who may build here can take it over; until then only admins can take XP out or rename it."
@@ -307,6 +357,29 @@ combo:
     velocity: "{value} velocity"
     seconds: "{value} seconds"
     xp: "{points} XP points"
+    chunks: "{side}×{side} chunks"
+    fuel-percent: "{percent} % fuel use"
+    unlocked: "unlocked"
+    locked: "locked"
+    items: "{items} items per cycle"
+    items-trip: "{items} items per trip"
+    lift-speed: "a trip every {seconds} s, {block} s per chain"
+    pull: "{value} pull per second"
+  chunk-loader:
+    name: "Chunk Loader"
+    structure: "respawn anchor on crying obsidian"
+  xp-burner:
+    name: "XP Burner"
+    structure: "grindstone on a lapis block"
+  mega-torch:
+    name: "Mega Torch"
+    structure: "a cauldron filled with lava on two diamond blocks"
+  item-lift:
+    name: "Chain Lift (items)"
+    structure: "chains standing on a barrel, a container on top"
+  mob-gripper:
+    name: "Mob Gripper"
+    structure: "lightning rod on a lodestone"
 
 combo-upgrade:
   range: "Range"
@@ -315,6 +388,12 @@ combo-upgrade:
   cooldown: "Cooldown"
   distance: "Distance"
   capacity: "Capacity"
+  efficiency: "Efficiency"
+  player-mode: "Player mode"
+  parallel: "Parallel"
+  speed: "Speed"
+  items-per-trip: "Items per trip"
+  strength: "Strength"
 
 tower:
   zombie-starter:
@@ -482,7 +561,41 @@ settings:
       title: "Traps"
       header: "BlockIntegrations: Traps"
       description: "Enable traps, defaults, throw power and damage"
+    fuel-machines:
+      title: "Fuel machines"
+      header: "BlockIntegrations: Fuel machines"
+      description: "Chunk loader, XP burner and mega torch"
   option:
+    grenades-max-per-tick:
+      label: "Grenades per tick"
+      description: "Landed grenades handled per server tick at most; the rest wait for the next tick."
+    grenades-fill-blocks:
+      label: "Fill grenade blocks"
+      description: "Blocks one fill grenade places."
+    grenades-fill-radius:
+      label: "Fill grenade radius"
+      description: "How far a fill grenade pours its blocks."
+    grenades-fill-max-rise:
+      label: "Fill grenade height"
+      description: "Highest the pile may rise above the ground around it."
+    grenades-dig-blocks:
+      label: "Dig grenade blocks"
+      description: "Blocks one dig grenade takes."
+    grenades-dig-radius:
+      label: "Dig grenade radius"
+      description: "How far a dig grenade takes blocks."
+    grenades-growth-applications:
+      label: "Growth grenade steps"
+      description: "Bone-meal steps and dirt changes one growth grenade gives."
+    grenades-seeds-plants:
+      label: "Seed grenade crops"
+      description: "Crops one seed grenade plants."
+    grenades-light-torches:
+      label: "Light grenade torches"
+      description: "Torches one light grenade places."
+    grenades-light-light-below:
+      label: "Light grenade darkness"
+      description: "Only spots with a block light below this get a torch."
     workstations-extra-base-xp-cost:
       label: "Potion upgrade base price: extra"
       description: "XP points multiplied by new rank squared."
@@ -711,6 +824,183 @@ settings:
     furnaces-xp-boost-per-level:
       label: "XP boost per level"
       description: "More furnace and skill XP (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "Automatic vacuum: interval"
+      description: "Ticks between two runs of one automatic vacuum (20 = 1 second, the minimum)"
+    vacuum-automatic-max-per-player:
+      label: "Automatic vacuums per player"
+      description: "How many vacuums one player may switch to automatic; admins are exempt; 0 = no limit"
+    vacuum-automatic-player-distance:
+      label: "Automatic vacuum: player distance"
+      description: "0 = run whenever the chunk is loaded; otherwise only while a player is within this many blocks"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Automatic vacuum: time per tick"
+      description: "Milliseconds all automatic vacuums together may use per tick; the rest wait for the next tick"
+    combos-harvester-storage-slots:
+      label: "Harvester storage slots"
+      description: "Size of each harvester's own storage (0 = none, 9 to 54); lowering it never deletes items"
+    fuel-slots:
+      label: "Fuel slots"
+      description: "Slots of a machine's fuel inventory (0 = none)"
+    chunk-loader-enabled:
+      label: "Chunk loaders"
+      description: "Respawn anchor on crying obsidian keeps chunks loaded while fuel burns"
+    chunk-loader-max-per-player:
+      label: "Chunk loaders per player"
+      description: "0 = unlimited; admins are exempt"
+    chunk-loader-max-range:
+      label: "Largest range"
+      description: "Square side in chunks (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunks on the server"
+      description: "Chunks all loaders together may hold"
+    chunk-loader-tickets-per-tick:
+      label: "New chunks per tick"
+      description: "Chunk tickets added per game tick (each loads its chunk)"
+    chunk-loader-efficiency-per-level:
+      label: "Efficiency per level"
+      description: "Less fuel use per Efficiency level"
+    chunk-loader-efficiency-floor:
+      label: "Lowest fuel use"
+      description: "Efficiency never lowers the use below this share"
+    chunk-loader-play-particles:
+      label: "Chunk loader particles"
+      description: "Portal particles over running loaders"
+    chunk-loader-player-mode-enabled:
+      label: "Player mode"
+      description: "Loaders may spawn hostile mobs in their chunks as if a player stood there"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Player mode fuel factor"
+      description: "Fuel use multiplier while player mode is on"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Player mode price"
+      description: "XP points for the one-time unlock"
+    chunk-loader-player-mode-max-per-player:
+      label: "Player mode loaders per player"
+      description: "0 = unlimited; admins are exempt"
+    chunk-loader-player-mode-server-cap:
+      label: "Player mode loaders on the server"
+      description: "0 = unlimited"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Mobs per held chunk"
+      description: "Hostile mobs the held area may hold per chunk"
+    chunk-loader-player-mode-max-mobs:
+      label: "Mobs per loader"
+      description: "Hard cap of hostile mobs in a loader's area"
+    xp-burner-enabled:
+      label: "XP burners"
+      description: "Grindstone on a lapis block burns items into XP"
+    xp-burner-input-slots:
+      label: "Burner input slots"
+      description: "Slots of the input inventory (0 = none)"
+    xp-burner-cycle-ticks:
+      label: "Burn cycle"
+      description: "Ticks between two cycles at level 0"
+    xp-burner-capacity:
+      label: "Burner capacity"
+      description: "Stored XP points at level 0"
+    xp-burner-capacity-per-level:
+      label: "Capacity per level"
+      description: "Extra XP points per Capacity level"
+    xp-burner-default-value:
+      label: "XP for unlisted items"
+      description: "0 = items that are not in the table are refused"
+    xp-burner-play-particles:
+      label: "Burner particles"
+      description: "Particles and a sound while it burns"
+    mega-torch-enabled:
+      label: "Mega torches"
+      description: "Cauldron of lava on diamond blocks keeps natural hostile spawns away"
+    mega-torch-radius:
+      label: "Torch radius"
+      description: "Blocks at level 0"
+    mega-torch-radius-per-level:
+      label: "Radius per level"
+      description: "Extra blocks per Range level"
+    mega-torch-max-radius:
+      label: "Largest torch radius"
+      description: "Range upgrades stop here"
+    mega-torch-max-per-player:
+      label: "Mega torches per player"
+      description: "0 = unlimited; admins are exempt"
+    mega-torch-needs-fuel:
+      label: "Torch needs fuel"
+      description: "On: the torch burns fuel and works only while it has some"
+    mega-torch-block-animals:
+      label: "Torch blocks animals"
+      description: "Also keep natural animal spawns away"
+    chunk-loader-fuel-slots:
+      label: "Loader fuel slots"
+      description: "Slots for items to burn (0 = none)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP per chunk and minute"
+      description: "XP one held chunk uses per minute (0.1 = one coal)"
+    chunk-loader-capacity:
+      label: "Loader XP store"
+      description: "XP points a loader holds at level 0"
+    chunk-loader-capacity-per-level:
+      label: "Store per level"
+      description: "Extra XP points per Capacity level"
+    mega-torch-xp-per-minute:
+      label: "Torch XP per minute"
+      description: "XP a torch with needs-fuel uses per minute"
+    float-launcher-chain-variant:
+      label: "Float lift with a chain"
+      description: "A chain may replace the copper block of the float lift"
+    item-lift-enabled:
+      label: "Chain lifts (items)"
+      description: "Barrel, chain column and a container on top carry items up"
+    item-lift-max-height:
+      label: "Chain lift height"
+      description: "Most chains a lift uses"
+    item-lift-items-per-trip:
+      label: "Items per trip"
+      description: "Items one trip carries at level 0"
+    item-lift-items-per-level:
+      label: "Items per level"
+      description: "Extra items per trip and level (at most 64)"
+    item-lift-trip-ticks:
+      label: "Trip interval"
+      description: "Ticks between two trips at level 0"
+    item-lift-ticks-per-block:
+      label: "Climbing time"
+      description: "Ticks per chain at level 0"
+    item-lift-max-per-player:
+      label: "Chain lifts per player"
+      description: "0 = unlimited; admins are exempt"
+    item-lift-play-particles:
+      label: "Chain lift particles"
+      description: "Small particles climb the chain"
+    mob-gripper-enabled:
+      label: "Mob grippers"
+      description: "Lightning rod on a lodestone pulls hostile mobs"
+    mob-gripper-radius:
+      label: "Gripper radius"
+      description: "Blocks at level 0"
+    mob-gripper-radius-per-level:
+      label: "Radius per level"
+      description: "Extra blocks per Range level"
+    mob-gripper-max-radius:
+      label: "Largest gripper radius"
+      description: "Range upgrades stop here"
+    mob-gripper-strength:
+      label: "Pull strength"
+      description: "Push per second at level 0"
+    mob-gripper-strength-per-level:
+      label: "Strength per level"
+      description: "Extra push per Strength level"
+    mob-gripper-max-upward:
+      label: "Upward pull"
+      description: "Most upward push, so mobs are not lifted"
+    mob-gripper-pull-animals:
+      label: "Gripper pulls animals"
+      description: "Also pull passive animals"
+    mob-gripper-max-per-player:
+      label: "Grippers per player"
+      description: "0 = unlimited; admins are exempt"
+    mob-gripper-player-distance:
+      label: "Gripper player distance"
+      description: "Works only with a player this close (0 = always)"
 
 web:
   module:
@@ -750,14 +1040,19 @@ web:
       limit: "Each player can own at most {max} towers."
     combo:
       sorter: "Jump onto the plate: items from your main inventory go into nearby chests that already contain the same item."
-      vacuum: "Jump onto the plate: dropped items nearby go into matching chests, or into your inventory when no chest is near."
+      vacuum: "Jump onto the plate: dropped items nearby go into matching chests, or into your inventory when no chest is near. Switched to Automatic by its owner, it collects into matching chests by itself."
       launcher: "Jump on the slime block to be launched in the direction you are looking."
       booster: "Sprint over the ice for a burst of speed."
       float-launcher: "Land on the terracotta to float upwards with Levitation."
       heal: "Slowly heals players inside its aura after they have not taken damage for a while."
-      harvester: "Harvests ripe wheat, carrots, potatoes, beetroot, nether wart, cocoa, melons, pumpkins, sugar cane and bamboo around it, replants and fills a touching chest. Waits while that chest is full."
+      harvester: "Harvests ripe wheat, carrots, potatoes, beetroot, nether wart, cocoa, melons, pumpkins, sugar cane and bamboo around it and replants. The yield fills a touching chest first, then the harvester's own storage; it waits only when both are full."
       warp-pad: "Stand on it and sneak: pick one of your other pads (or a pad a friend shared with you) in the same world and teleport there."
       xp-collector: "Pulls experience orbs around it into the block until it is full. The owner takes the XP out in its menu."
+      chunk-loader: "Burns XP to keep a square of chunks loaded (1×1, 3×3 or 5×5), also while the owner is offline: items in its slots count as much XP as in the XP burner, and the owner can put XP from his bar in. One coal holds one chunk for a minute. Blocks, hoppers, furnaces and entities keep working there; natural mob spawning and spawners still need a real player nearby unless the expensive player mode is on."
+      xp-burner: "Burns the items put into it into stored XP points, a little per item: bulk blocks and crops give very little, valuables more. The owner takes the XP out in its menu."
+      mega-torch: "A cauldron of lava on two diamond blocks keeps natural hostile mob spawns away in a large radius around it, as long as the lava is there. Spawners, raids, patrols, spawn eggs and animals are not affected."
+      item-lift: "Carries items from a barrel up a column of chains into the container on top, a few at a time, without item entities. Only what fits at the top leaves the barrel."
+      mob-gripper: "Pulls hostile mobs in its radius gently toward itself, for example into a killing spot of a farm. Players, villagers, pets, named mobs and bosses are never pulled."
     furnace:
       speed: "Shorter smelting time."
       fuel: "Each fuel item burns longer."
@@ -805,7 +1100,7 @@ web:
     truncated: "Only the first {limit} are listed."
     in-game-hint: "Sneak + right-click a structure in game for all options (withdraw XP, loot chest)."
     focus: "Opened from the game"
-    guide-intro: "How to build every structure, what it does and what the upgrades cost. All values follow this server's settings."
+    guide-intro: "How to build every structure, what it does and what the upgrades cost. All values follow this server's settings. Animated build pictures: in game with /bi menu (Vystorm resource pack) and in /vmenu → Tutorials → BlockIntegrations."
     guide-base: "Base values: {damage} damage · {range} blocks · every {ticks} ticks"
     guide-no-upgrades: "No upgrades (cheap starter tower)."
     guide-blocks: "Blocks"
@@ -1173,7 +1468,7 @@ dashboard:
   hint-unloaded: "Visit the area; the dashboard never loads chunks."
   hint-incomplete: "Repair the original machine structure."
   hint-paused: "Check the harvest profile or tower redstone/target controls."
-  hint-output: "Empty the output container or result slot."
+  hint-output: "Empty the output container, the harvester's storage or the result slot."
   hint-ready: "The structure is ready; activation or a matching target may still be required."
   hint-idle: "Add a compatible input item."
   hint-running: "Processing is advancing."
@@ -1192,6 +1487,12 @@ blueprint:
 feature-off: "<red>This feature is switched off on this server."
 feature-needs: "<red>This needs “{name}” ({switch}), which is switched off on this server."
 switch-names:
+  grenades: "Grenades"
+  grenades-fill: "Fill grenades"
+  grenades-dig: "Dig grenade"
+  grenades-growth: "Growth grenade"
+  grenades-seeds: "Seed grenades"
+  grenades-light: "Light grenade"
   blocks: "BlockIntegrations"
   sorter: "Inventory sorter"
   sort-locks: "Sort locks and chest order"
@@ -1220,7 +1521,20 @@ switch-names:
   portable-tooltips: "Portable machine tooltips"
   rankings: "Rankings"
   tutorial: "Tutorial"
+  vacuum-auto: "Automatic vacuum"
+  chunk-loader: "Chunk loader"
+  chunk-loader-player-mode: "Chunk loader player mode"
+  xp-burner: "XP burner"
+  mega-torch: "Mega torch"
+  item-lift: "Chain lift (items)"
+  mob-gripper: "Mob gripper"
 switches:
+  grenades: "Throwable grenades that fill, dig, grow, plant or light where they land"
+  grenades-fill: "Fill grenades pour dirt, sand, stone, deepslate or grass where they land"
+  grenades-dig: "Dig grenade flattens a knoll of natural ground"
+  grenades-growth: "Growth grenade gives bone meal to crops, saplings and grass nearby"
+  grenades-seeds: "Seed grenades plant crops on empty farmland"
+  grenades-light: "Light grenade puts torches on dark spots"
   blocks: "The whole plugin: combos, towers, traps, furnaces, workstations and anvils"
   sorter: "Inventory sorter on the gold pressure plate"
   sort-locks: "Sort locks and personal chest order"
@@ -1249,6 +1563,13 @@ switches:
   portable-tooltips: "Tooltips of portable machines for the client mod"
   rankings: "Ranking blocks:machines for boards and placeholders (needs Vystorm Core 0.67.0)"
   tutorial: "Tutorial in the main menu (needs a restart)"
+  vacuum-auto: "Vacuums whose owner chose Automatic collect dropped items by themselves"
+  chunk-loader: "Chunk loader on the respawn anchor"
+  chunk-loader-player-mode: "Player mode of the chunk loader (own spawn pass, more fuel)"
+  xp-burner: "XP burner on the grindstone"
+  mega-torch: "Mega torch on the lava cauldron"
+  item-lift: "Chain lift that carries items up a chain column"
+  mob-gripper: "Mob gripper on the lightning rod"
 placeholder:
   combos_owned: "Block combos the player built"
   warp_pads_owned: "Warp pads the player owns"
@@ -1265,3 +1586,172 @@ rankings:
   machines:
     label: "Machine builders"
     description: "Block combos, attack towers and upgraded furnaces a player owns"
+harvester-storage:
+  title: "{name} storage"
+  line: "<gray>Storage: <white>{used}/{slots}</white> slots used"
+  button: "📦 Storage ({used}/{slots})"
+  button-tooltip: "Open what this harvester stored. Also: right-click the composter with an empty hand."
+  no-access: "<red>Only {owner}, admins and players {owner} shares all warp pads with can open this harvester's storage."
+  unavailable: "<red>This harvester is incomplete or switched off, so its storage cannot be opened."
+vacuum-auto:
+  line-on: "<gray>Automatic: <green>on</green> · collects every <white>{seconds}</white> s"
+  line-off: "<gray>Automatic: <white>off</white> (would collect every {seconds} s)"
+  line-disabled: "<gray>Automatic mode is switched off on this server; the setting stays saved."
+  last: "<gray>Last automatic run: <white>{ago}</white> s ago, <white>{moved}</white> item(s) moved"
+  never: "<gray>No automatic run yet."
+  turn-on: "⚙ Automatic: turn on"
+  turn-off: "⚙ Automatic: turn off"
+  tooltip: "Automatic: collects matching dropped items every {seconds} s into chests that already hold the same item, also while you are away. Never into your inventory. Up to {max} per player."
+  limit: "<red>You already run <white>{max}</white> automatic vacuums. <gray>Turn one off first."
+  owner-only: "<gray>Only the owner or an admin can switch automatic mode."
+  no-owner: "<red>This vacuum has no owner yet. <gray>Someone who may build here claims it first with sneak + right-click."
+fuel-machines:
+  fuel-title: "Fuel"
+  input-title: "XP burner input"
+  owner-only: "<gray>Only the owner (and players the owner shares all warp pads with) can use this."
+  limit: "<red>You already have the most of these ({name}: {max}). <gray>Break one first."
+  fuel-button: "Fuel ({used}/{slots} slots)"
+  fuel-tooltip: "Put items in that the XP burner accepts (coal, wood, ores, ingots ...): they burn into XP for the loader. A hopper pointing into the block fills it too."
+  fuel-line: "<gray>Fuel: <white>{time}</white> left at {chunks} chunk(s) · burning: {burning} · {used}/{slots} slots"
+  nothing: "nothing"
+  time-none: "none"
+  time-hours: "{hours} h {minutes} min"
+  time-minutes: "{minutes} min {seconds} s"
+  status: "<gray>Fuel machines: {chunks}/{cap} chunks held by loaders, {pending} waiting · {torches} mega torches, {blocked} spawns kept away · player mode spawned {spawned}"
+chunk-loader:
+  status:
+    idle: "<gray>Not started yet."
+    switched-off: "<red>Chunk loaders are switched off on this server."
+    incomplete: "<red>Incomplete: the respawn anchor needs crying obsidian below it."
+    no-owner: "<red>No owner yet: sneak + right-click it once to take it over."
+    paused: "<yellow>Switched off: holds no chunks."
+    fuel: "<red>Out of XP: holds no chunks."
+    capped: "<yellow>Holds {held} of {wanted} chunks: the server limit for loaded chunks is reached."
+    starting: "<yellow>Starting: loading {held} chunk(s)…"
+    running: "<green>Holds {held} chunk(s) loaded."
+    charged: "<red>Charged anchor: empty it first; holds no chunks."
+  ticking-note: "<gray>Blocks, hoppers, furnaces and entities keep working in held chunks. Natural mob spawns and spawners need a real player nearby (or the player mode)."
+  range-button: "Range: {side}×{side} (next: {next}×{next})"
+  range-tooltip: "Up to {max}×{max} chunks with your Range level. More chunks use more fuel (3×3 = 9 times)."
+  turn-on: "Switch on"
+  turn-off: "Switch off"
+  skipped: "<yellow>{count} chunk(s) are left out: you may not build there (protected area or someone else's claim)."
+  player-mode:
+    line-on: "<light_purple>Player mode is on: mobs spawn in the held chunks as if a player stood here ({factor}× fuel)."
+    line-off: "<gray>Player mode is off."
+    turn-on: "Player mode: turn on"
+    turn-off: "Player mode: turn off"
+    tooltip: "Hostile mobs spawn in the held chunks at dark spots as if a player stood here, up to a cap. Uses {factor} times the fuel. Crops and spawners are not affected. At most {max} per player."
+    limit: "<red>You already run {max} loader(s) in player mode."
+    server-cap: "<red>The server already runs {max} loaders in player mode."
+  charged: "<red>The respawn anchor still holds a charge: it could explode. Use it up or break and replace it before it becomes a chunk loader."
+  no-charge: "<red>A chunk loader cannot be charged with glowstone."
+  xp-line: "<gray>XP store: <white>{xp}</white> / {capacity} points"
+  deposit-level: "Put 1 level in"
+  deposit-all: "Put all my XP in"
+  deposit-tooltip: "Moves XP from your own bar into the loader. It only burns there; there is no way to take it back out (broken, the loader drops it as orbs)."
+  deposit-none: "<red>You have no XP to put in."
+  deposit-full: "<yellow>The loader's XP store is full."
+  deposited: "<green>You put <white>{points}</white> XP points in. <gray>Stored: {stored}."
+xp-burner:
+  stored: "<gray>Stored: <white>{stored}</white> / {capacity} XP points <dark_gray>({fraction})"
+  rate: "<gray>Burns {items} item(s) every {seconds} s · input {used}/{slots} slots"
+  full: "<yellow>Full: it pauses until you take XP out."
+  input-button: "Input ({used}/{slots} slots)"
+  input-tooltip: "Put the items to burn in. A hopper pointing into the grindstone fills it too. Items that give no XP are not burned."
+mega-torch:
+  active: "<green>Active: no natural hostile spawns within {radius} blocks."
+  inactive: "<red>Inactive (radius {radius} blocks)."
+  note: "<gray>Spawners, raids, patrols, trial spawners, spawn eggs, commands and other plugins' spawns are not blocked."
+  lava-protected: "<red>This lava belongs to a mega torch. <gray>Only its owner or someone who may build here can change it."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Dirt Fill Grenade"
+    fill-sand: "<!italic><#e3d28f>Sand Fill Grenade"
+    fill-stone: "<!italic><#a0a0a0>Stone Fill Grenade"
+    fill-deepslate: "<!italic><#6b6b78>Deepslate Fill Grenade"
+    fill-grass: "<!italic><#6fb33e>Grass Fill Grenade"
+    dig: "<!italic><#c98a4b>Dig Grenade"
+    growth: "<!italic><#9be36f>Growth Grenade"
+    seed-wheat: "<!italic><#e8c84a>Wheat Seed Grenade"
+    seed-carrot: "<!italic><#f08a24>Carrot Seed Grenade"
+    seed-potato: "<!italic><#c9a35a>Potato Seed Grenade"
+    seed-beetroot: "<!italic><#c0304a>Beetroot Seed Grenade"
+    light: "<!italic><#ffd75a>Light Grenade"
+  lore:
+    fill:
+      - "<!italic><gray>Throw it: pours {blocks} blocks within {radius} blocks."
+      - "<!italic><gray>Fills holes first, then raises the ground."
+    dig:
+      - "<!italic><gray>Throw it: takes up to {blocks} blocks of natural ground within {radius} blocks."
+      - "<!italic><gray>Flattens knolls; the blocks drop where it lands."
+    growth:
+      - "<!italic><gray>Throw it: {blocks} bone-meal steps within {radius} blocks."
+      - "<!italic><gray>Crops, saplings and grass grow."
+    seeds:
+      - "<!italic><gray>Throw it: plants up to {blocks} crops on empty farmland"
+      - "<!italic><gray>within {radius} blocks."
+    light:
+      - "<!italic><gray>Throw it: up to {blocks} torches on dark spots"
+      - "<!italic><gray>within {radius} blocks."
+  no-permission: "<red>You may not throw grenades."
+
+item-lift:
+  status:
+    idle: "<gray>Not started yet."
+    switched-off: "<red>Chain lifts are switched off on this server."
+    incomplete: "<red>Incomplete: the lowest chain must stand on a barrel."
+    no-target: "<red>No container above the top chain (chest, barrel, hopper ...)."
+    denied: "<red>The barrel or the container on top is in a protected area or a place the owner may not use."
+    waiting: "<gray>Waiting for items in the barrel. Chains: {height}."
+    full: "<yellow>The container on top is full: items wait in the barrel."
+    running: "<green>Running: {height} chains, {moving} trip(s) on the way, {delivered} items delivered."
+  note: "<gray>Items in the barrel (by hand or hopper) travel up to the container above the top chain, at most {max} chains. Breaking a chain sends travelling items back into the barrel."
+mob-gripper:
+  line: "<gray>Pulls hostile mobs within <white>{radius}</white> blocks toward itself once a second (only while a player is within {distance} blocks; 0 = always)."
+  note: "<gray>Never players, villagers, traders, pets, named mobs, bosses, mobs in a vehicle or on a lead, and never out of protected areas."
+
+area-flag:
+  combos: "Block combos"
+  combos-desc: "Players cannot complete block combos or buy combo upgrades."
+  sorter: "Sorter plates"
+  sorter-desc: "Sorter plates leave inventories untouched."
+  vacuum: "Item vacuums"
+  vacuum-desc: "Vacuum plates and automatic vacuums leave dropped items on the ground."
+  launcher: "Jump launchers"
+  launcher-desc: "Launcher blocks no longer propel players forward."
+  booster: "Ground boosters"
+  booster-desc: "Booster blocks no longer accelerate sprinting players."
+  float-lift: "Float lifts"
+  float-lift-desc: "Float lifts no longer lift players into the air."
+  heal-block: "Heal blocks"
+  heal-block-desc: "Heal blocks stop healing nearby players."
+  harvester: "Harvesters"
+  harvester-desc: "Harvesters stop harvesting and replanting crops."
+  warp-pads: "Warp pads"
+  warp-pads-desc: "Players cannot start a trip from a warp pad here."
+  xp-collector: "XP collectors"
+  xp-collector-desc: "Collectors stop gathering experience orbs."
+  chunk-loader: "Chunk loaders"
+  chunk-loader-desc: "Chunk loaders release their chunks and stop spending fuel."
+  xp-burner: "XP burners"
+  xp-burner-desc: "XP burners stop converting items into experience."
+  mega-torch: "Mega torches"
+  mega-torch-desc: "Mega torches stop preventing nearby spawns."
+  item-lift: "Item lifts"
+  item-lift-desc: "Item lifts stop moving items up chains."
+  mob-gripper: "Mob grippers"
+  mob-gripper-desc: "Mob grippers stop pulling nearby creatures."
+  towers: "Towers"
+  towers-desc: "New towers cannot form and existing towers stop shooting."
+  traps: "Traps"
+  traps-desc: "Traps stop reacting to buttons and nearby targets."
+  furnace-upgrades: "Furnace upgrades"
+  furnace-upgrades-desc: "Furnaces lose their smelting bonuses."
+  workstations: "Workstation bonuses"
+  workstations-desc: "Brewing stands and campfires lose their upgrade bonuses."
+  anvils: "Anvil rules"
+  anvils-desc: "Players use the standard anvil rules."
+  grenades: "Grenades"
+  grenades-desc: "Players cannot throw grenades here and grenade impacts cannot change blocks here."

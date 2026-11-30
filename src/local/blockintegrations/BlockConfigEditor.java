@@ -30,6 +30,16 @@ final class BlockConfigEditor {
             range("traps.sling-power", 0.5, 3.0, 0.1),
             range("traps.sling-lift", 0.2, 2.0, 0.1),
             range("traps.spike-damage", 0, 40, 0.5),
+            range("grenades.max-per-tick", 1, 64, 1),
+            range("grenades.fill.blocks", 1, 256, 1),
+            range("grenades.fill.radius", 1, 8, 1),
+            range("grenades.fill.max-rise", 1, 8, 1),
+            range("grenades.dig.blocks", 1, 256, 1),
+            range("grenades.dig.radius", 1, 8, 1),
+            range("grenades.growth.applications", 1, 256, 1),
+            range("grenades.seeds.plants", 1, 256, 1),
+            range("grenades.light.torches", 1, 64, 1),
+            range("grenades.light.light-below", 1, 15, 1),
             range("radius", 1, 32, 1),
             range("cooldown-ticks", 0, 200, 1),
             label("include-trapped-chests"),
@@ -37,6 +47,11 @@ final class BlockConfigEditor {
             range("vacuum.radius", 1, 32, 1),
             range("vacuum.cooldown-ticks", 0, 200, 1),
             label("vacuum.messages.show-when-nothing-moved"),
+            range("vacuum.automatic.interval-ticks", 20, 12000, 1),
+            range("vacuum.automatic.max-per-player", 0, 1000, 1),
+            range("vacuum.automatic.player-distance", 0, 256, 1),
+            range("vacuum.automatic.max-millis-per-tick", 0.1, 20.0, 0.1),
+            range("combos.harvester.storage-slots", 0, 54, 9),
             range("launcher.velocity", 0.1, 4.0, 0.01),
             range("launcher.minimum-upward-velocity", 0.0, 2.0, 0.01),
             range("launcher.cooldown-ticks", 0, 200, 1),
@@ -94,6 +109,73 @@ final class BlockConfigEditor {
             range("furnaces.bonus-yield-chance-per-level", 0.0, 1.0, 0.001),
             range("furnaces.xp-boost-per-level", 0.0, 2.0, 0.01));
 
+    /** 2.51.0: the fuel machines; also their settings section (BlockIntegrations.registerFuelMachineSettings). */
+    static final List<Entry> FUEL_ENTRIES = List.of(
+            label("chunk-loader.enabled"),
+            range("chunk-loader.max-per-player", 0, 100, 1),
+            range("chunk-loader.max-range", 1, 9, 2),
+            range("chunk-loader.server-chunk-cap", 0, 10000, 10),
+            range("chunk-loader.tickets-per-tick", 1, 64, 1),
+            range("chunk-loader.fuel-slots", 0, 54, 9),
+            range("chunk-loader.xp-per-chunk-minute", 0.01, 10.0, 0.01),
+            range("chunk-loader.capacity", 1, 1000000, 1),
+            range("chunk-loader.capacity-per-level", 0, 1000000, 1),
+            range("chunk-loader.efficiency-per-level", 0.0, 0.1, 0.01),
+            range("chunk-loader.efficiency-floor", 0.1, 1.0, 0.05),
+            label("chunk-loader.play-particles"),
+            label("chunk-loader.player-mode.enabled"),
+            range("chunk-loader.player-mode.fuel-factor", 1, 100, 1),
+            range("chunk-loader.player-mode.unlock-cost", 0, 100000, 100),
+            range("chunk-loader.player-mode.max-per-player", 0, 100, 1),
+            range("chunk-loader.player-mode.server-cap", 0, 1000, 1),
+            range("chunk-loader.player-mode.mobs-per-chunk", 0, 16, 1),
+            range("chunk-loader.player-mode.max-mobs", 0, 200, 1),
+            label("xp-burner.enabled"),
+            range("xp-burner.input-slots", 0, 54, 9),
+            range("xp-burner.cycle-ticks", 1, 1200, 1),
+            range("xp-burner.capacity", 10, 1000000, 10),
+            range("xp-burner.capacity-per-level", 0, 1000000, 10),
+            range("xp-burner.default-value", 0.0, 10.0, 0.01),
+            label("xp-burner.play-particles"),
+            label("mega-torch.enabled"),
+            range("mega-torch.radius", 1, 128, 1),
+            range("mega-torch.radius-per-level", 0, 32, 1),
+            range("mega-torch.max-radius", 1, 128, 1),
+            range("mega-torch.max-per-player", 0, 100, 1),
+            label("mega-torch.needs-fuel"),
+            range("mega-torch.xp-per-minute", 0.01, 10.0, 0.01),
+            label("mega-torch.block-animals"));
+
+    /** 2.51.0: chain lift, mob gripper and the float lift chain variant (config editor only; the settings page is full). */
+    static final List<Entry> LIFT_ENTRIES = List.of(
+            label("float-launcher.chain-variant"),
+            label("item-lift.enabled"),
+            range("item-lift.max-height", 1, 256, 1),
+            range("item-lift.items-per-trip", 1, 64, 1),
+            range("item-lift.items-per-level", 0, 64, 1),
+            range("item-lift.trip-ticks", 1, 1200, 1),
+            range("item-lift.ticks-per-block", 0, 100, 1),
+            range("item-lift.max-per-player", 0, 1000, 1),
+            label("item-lift.play-particles"),
+            label("mob-gripper.enabled"),
+            range("mob-gripper.radius", 1, 64, 1),
+            range("mob-gripper.radius-per-level", 0, 16, 1),
+            range("mob-gripper.max-radius", 1, 64, 1),
+            range("mob-gripper.strength", 0.01, 2.0, 0.01),
+            range("mob-gripper.strength-per-level", 0.0, 1.0, 0.01),
+            range("mob-gripper.max-upward", 0.0, 1.0, 0.01),
+            label("mob-gripper.pull-animals"),
+            range("mob-gripper.max-per-player", 0, 100, 1),
+            range("mob-gripper.player-distance", 0, 512, 1));
+
+    /** Every labelled key of the config editor. */
+    static List<Entry> all() {
+        List<Entry> all = new java.util.ArrayList<>(ENTRIES);
+        all.addAll(FUEL_ENTRIES);
+        all.addAll(LIFT_ENTRIES);
+        return all;
+    }
+
     private BlockConfigEditor() {}
 
     private static Entry range(String path, double min, double max, double step) { return new Entry(path, min, max, step); }
@@ -119,7 +201,7 @@ final class BlockConfigEditor {
 
     static void register(ConfigEditorInterface config, Plugin plugin, Lang lang, Runnable reload) {
         config.register(plugin, "config.yml", reload);
-        for (Entry entry : ENTRIES) {
+        for (Entry entry : all()) {
             config.label(plugin, entry.path(), lang.ref(labelKey(entry.path())), lang.ref(descriptionKey(entry.path())));
             if (entry.ranged()) config.range(plugin, entry.path(), entry.min(), entry.max(), entry.step());
         }

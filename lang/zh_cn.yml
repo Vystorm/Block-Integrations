@@ -32,6 +32,46 @@ guide:
   settings:
     label: "⚙ 服务器设置"
     tooltip: "半径、弹射器、组合、攻击塔和熔炉（管理员）"
+  pictures-note: "建造图片：加载 Vystorm 资源包（Vystorm 屏幕）时，/bi menu 会以动画图片展示每种建造方式。教程中也有这些图片：/vmenu → Tutorials → BlockIntegrations。没有资源包时显示此文字指南。"
+  pictures-screen:
+    label: "带图片的建造指南"
+    tooltip: "返回带动画建造图片的指南"
+  tutorial:
+    label: "带图片的教程"
+    tooltip: "打开 Core 的 BlockIntegrations 教程（/vmenu → Tutorials）：每种建造方式都有动画图片"
+    unavailable: "<red>你无法使用该教程。"
+  screen:
+    title: "方块与升级 · 建造指南"
+    close: "关闭"
+    back: "返回"
+    more: "更多选项"
+    up: "上移"
+    down: "下移"
+    picture-pinned-only: "建造图片需要 Vystorm 资源包和固定屏幕（/screen settings）。"
+    tower-parts: "攻击塔的结构"
+    upgrade: "{name}：{from} → {to}（{max} 级），每级经验：{costs}"
+    group-other: "熔炉与工作方块"
+    picture-number: "图片中：第 {number} 个"
+  legend:
+    title: "方块"
+    title-number: "第 {number} 个的方块"
+    more: "还有 {count} 种"
+    line: "方块：{blocks}"
+    label:
+      any-copper: "任意完整铜块"
+      copper-or-chain: "铜块或锁链"
+      any-ice: "任意冰"
+      anchor-uncharged: "重生锚（未充能）"
+      lava-cauldron: "装有熔岩的炼药锅"
+      any-chain: "任意锁链"
+      any-container: "任意容器（箱子、木桶……）"
+      any-button: "任意按钮"
+    note:
+      optional: "可选区域"
+      head: "头部"
+      pedestal: "底座"
+      foundation: "地基"
+      ring: "环"
 
 status:
   line: "<green>BlockIntegrations <gray>- 攻击塔：<white>{towers} <gray>| 攻击：<white>{attacks} <gray>| 周期：<white>{cycles} <gray>| 塔上限：<white>{tower_max} <gray>| 熔炉上限：<white>{furnace_max} <gray>| 组合：<white>{combos} <gray>| 组合上限：<white>{combo_max}"
@@ -43,6 +83,8 @@ status:
   towers-hover: "点击：列出所有攻击塔及其位置"
   settings-button: "服务器设置"
   settings-hover: "点击：打开设置"
+  vacuum-auto: "<gray>自动吸收器：<white>{active}</white> 个开启，运行 {runs} 次，移动 {moved} 个物品，{deferred} 次推迟到下一刻，跳过 {skipped} 次（未加载或附近无人），每次 {average} 微秒（最多 {max} 微秒）"
+  harvester-storage: "<gray>收割机仓库：漏斗已取出 <white>{moves}</white> 个物品"
 
 chat:
   upgrades: "升级"
@@ -153,7 +195,7 @@ combo:
     structure: "红石块上放冰、浮冰或蓝冰"
   float-launcher:
     name: "飘浮升降台"
-    structure: "红石块上放铜质建筑方块，再在其上放白色陶瓦"
+    structure: "红石块上放铜质建筑方块或锁链，再在其上放白色陶瓦"
   heal:
     name: "治疗方块"
     structure: "红石块上放蜂蜜块"
@@ -286,6 +328,14 @@ combo:
     heal: "<gray>治疗方块会缓慢治疗其光环内的玩家。受到伤害后需等待 {seconds} 秒；最小间距：<white>{distance} 格<gray>。"
     warp: "<gray>传送台：站在磁石上潜行即可选择目的地。可通过玩家菜单或 /bi warppads 与朋友共享你的传送台。"
     xp: "<gray>经验收集器：收集附近没有玩家的经验球；在其菜单中取出经验。破坏它会洒出储存的经验。"
+    harvester-storage: "<gray>收割机：先装满相邻的箱子，再装入自己 <white>{slots}</white> 格的仓库（空手右键堆肥桶，或菜单里的仓库按钮）。贴着堆肥桶或干草块的漏斗会把它取空。只有两者都满时才会等待；破坏它会掉出仓库里的物品。"
+    vacuum-automatic: "<gray>物品吸收器：主人可在菜单中切换为自动；之后每 <white>{seconds}</white> 秒把匹配的掉落物收进箱子，从不放进物品栏（每位玩家最多 {max} 个）。"
+    chunk-loader: "<gray>区块加载器：它燃烧经验（燃料格里的物品，价值与经验燃烧器相同，或你经验条里的经验），只要还有经验，就让 1×1 到 {side}×{side} 个区块保持加载，即使无人在线。一块煤炭可让一个区块保持一分钟。每位玩家最多 {max} 个。"
+    xp-burner: "<gray>经验燃烧器：放进去的物品会烧成储存的经验，大宗方块和农作物很慢；在它的菜单里取走经验。"
+    mega-torch: "<gray>巨型火把：{radius} 格范围内不会自然生成敌对生物（升级后最多 {max} 格）。刷怪笼、袭击和刷怪蛋仍然有效。"
+    mega-torch-fuel: "<gray>巨型火把：有燃料时，{radius} 格范围内不会自然生成敌对生物（升级后最多 {max} 格）。刷怪笼、袭击和刷怪蛋仍然有效。"
+    item-lift: "<gray>锁链升降机（物品）：在木桶上立起锁链，顶部放箱子、木桶或漏斗；木桶里的物品会沿锁链向上送进去（最多 {max} 条锁链）。这不是给玩家用的漂浮升降台。"
+    mob-gripper: "<gray>生物抓取器：把 {radius} 格范围内的敌对生物（升级后最多 {max} 格）缓慢拉向自己。不会拉玩家、村民、宠物、被命名的生物或 Boss。"
   heal-too-close: "<red>最近的治疗方块太近了。<gray>最小间距：<white>{distance} 格<gray>。"
   claimed: "<gray>这个方块组合之前没有主人，现在归你所有（已列在你的网页上）。"
   claim-denied: "<gray>这个方块组合还没有主人。只有可以在此建造的玩家才能接管它；在此之前只有管理员可以取出经验或重命名。"
@@ -307,6 +357,29 @@ combo:
     velocity: "{value} 速度"
     seconds: "{value} 秒"
     xp: "{points} 点经验值"
+    chunks: "{side}×{side} 个区块"
+    fuel-percent: "燃料消耗 {percent} %"
+    unlocked: "已解锁"
+    locked: "未解锁"
+    items: "每周期 {items} 个物品"
+    items-trip: "每趟 {items} 个物品"
+    lift-speed: "每 {seconds} 秒一趟，每条锁链 {block} 秒"
+    pull: "每秒 {value} 拉力"
+  chunk-loader:
+    name: "区块加载器"
+    structure: "重生锚放在哭泣的黑曜石上"
+  xp-burner:
+    name: "经验燃烧器"
+    structure: "砂轮放在青金石块上"
+  mega-torch:
+    name: "巨型火把"
+    structure: "两个钻石块上放一个装满岩浆的炼药锅"
+  item-lift:
+    name: "锁链升降机（物品）"
+    structure: "木桶上立着锁链，顶部放一个容器"
+  mob-gripper:
+    name: "生物抓取器"
+    structure: "磁石上放避雷针"
 
 combo-upgrade:
   range: "范围"
@@ -315,6 +388,12 @@ combo-upgrade:
   cooldown: "冷却时间"
   distance: "距离"
   capacity: "容量"
+  efficiency: "效率"
+  player-mode: "玩家模式"
+  parallel: "并行"
+  speed: "速度"
+  items-per-trip: "每趟物品数"
+  strength: "力度"
 
 tower:
   zombie-starter:
@@ -482,7 +561,41 @@ settings:
       title: "陷阱"
       header: "BlockIntegrations：陷阱"
       description: "启用陷阱、默认值、投掷力度和伤害"
+    fuel-machines:
+      title: "燃料机器"
+      header: "BlockIntegrations：燃料机器"
+      description: "区块加载器、经验燃烧器和巨型火把"
   option:
+    grenades-max-per-tick:
+      label: "每刻手雷数"
+      description: "每个服务器刻最多处理的落地手雷数；其余等待下一刻。"
+    grenades-fill-blocks:
+      label: "填充手雷方块数"
+      description: "一枚填充手雷放置的方块数。"
+    grenades-fill-radius:
+      label: "填充手雷半径"
+      description: "填充手雷倾倒方块的范围。"
+    grenades-fill-max-rise:
+      label: "填充手雷高度"
+      description: "堆积高出周围地面的最大高度。"
+    grenades-dig-blocks:
+      label: "挖掘手雷方块数"
+      description: "一枚挖掘手雷移除的方块数。"
+    grenades-dig-radius:
+      label: "挖掘手雷半径"
+      description: "挖掘手雷移除方块的范围。"
+    grenades-growth-applications:
+      label: "生长手雷次数"
+      description: "一枚生长手雷施加的骨粉次数和泥土转换次数。"
+    grenades-seeds-plants:
+      label: "种子手雷作物数"
+      description: "一枚种子手雷种下的作物数。"
+    grenades-light-torches:
+      label: "照明手雷火把数"
+      description: "一枚照明手雷放置的火把数。"
+    grenades-light-light-below:
+      label: "照明手雷亮度阈值"
+      description: "只有方块光照低于此值的位置才会放火把。"
     workstations-extra-base-xp-cost:
       label: "药水升级基础价格：额外效果"
       description: "经验值乘以新等级的平方。"
@@ -711,6 +824,183 @@ settings:
     furnaces-xp-boost-per-level:
       label: "每级经验加成"
       description: "更多熔炉经验和技能经验（0.20 = +20 %）"
+    vacuum-automatic-interval-ticks:
+      label: "自动吸收器：间隔"
+      description: "自动吸收器两次运行之间的刻数（20 = 1 秒，最小值）"
+    vacuum-automatic-max-per-player:
+      label: "每位玩家的自动吸收器"
+      description: "一名玩家最多可设为自动的吸收器数量；管理员不受限；0 = 不限"
+    vacuum-automatic-player-distance:
+      label: "自动吸收器：玩家距离"
+      description: "0 = 区块加载时就运行；否则仅当有玩家在此方块数以内时运行"
+    vacuum-automatic-max-millis-per-tick:
+      label: "自动吸收器：每刻时间"
+      description: "所有自动吸收器每刻合计可用的毫秒数；超出的等到下一刻"
+    combos-harvester-storage-slots:
+      label: "收割机仓库格数"
+      description: "每台收割机自己仓库的大小（0 = 无，9 到 54）；调小不会删除物品"
+    fuel-slots:
+      label: "燃料格数"
+      description: "机器燃料物品栏的格数（0 = 没有）"
+    chunk-loader-enabled:
+      label: "区块加载器"
+      description: "哭泣的黑曜石上的重生锚在燃料燃烧期间保持区块加载"
+    chunk-loader-max-per-player:
+      label: "每位玩家的区块加载器数"
+      description: "0 = 不限；管理员不受限制"
+    chunk-loader-max-range:
+      label: "最大范围"
+      description: "正方形边长，单位为区块（1、3、5 ...）"
+    chunk-loader-server-chunk-cap:
+      label: "服务器上的区块数"
+      description: "所有加载器合计最多可保持的区块数"
+    chunk-loader-tickets-per-tick:
+      label: "每刻新增区块"
+      description: "每游戏刻新增的区块票据数（每张加载一个区块）"
+    chunk-loader-efficiency-per-level:
+      label: "每级效率"
+      description: "每级效率减少的燃料消耗"
+    chunk-loader-efficiency-floor:
+      label: "最低燃料消耗"
+      description: "效率不会把消耗降到这个比例以下"
+    chunk-loader-play-particles:
+      label: "区块加载器粒子"
+      description: "运行中的加载器上方显示传送门粒子"
+    chunk-loader-player-mode-enabled:
+      label: "玩家模式"
+      description: "加载器可在其区块内生成敌对生物，就像有玩家站在那里一样"
+    chunk-loader-player-mode-fuel-factor:
+      label: "玩家模式燃料倍数"
+      description: "玩家模式开启时的燃料消耗倍数"
+    chunk-loader-player-mode-unlock-cost:
+      label: "玩家模式价格"
+      description: "一次性解锁所需的经验点数"
+    chunk-loader-player-mode-max-per-player:
+      label: "每位玩家的玩家模式加载器数"
+      description: "0 = 不限；管理员不受限制"
+    chunk-loader-player-mode-server-cap:
+      label: "服务器上的玩家模式加载器数"
+      description: "0 = 不限"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "每个被保持区块的生物数"
+      description: "被保持区域每个区块最多容纳的敌对生物数"
+    chunk-loader-player-mode-max-mobs:
+      label: "每个加载器的生物数"
+      description: "单个加载器区域内敌对生物的硬性上限"
+    xp-burner-enabled:
+      label: "经验燃烧器"
+      description: "青金石块上的砂轮把物品烧成经验"
+    xp-burner-input-slots:
+      label: "燃烧器输入格数"
+      description: "输入物品栏的格数（0 = 没有）"
+    xp-burner-cycle-ticks:
+      label: "燃烧周期"
+      description: "0 级时两个周期之间的刻数"
+    xp-burner-capacity:
+      label: "燃烧器容量"
+      description: "0 级时可储存的经验点数"
+    xp-burner-capacity-per-level:
+      label: "每级容量"
+      description: "每级容量增加的经验点数"
+    xp-burner-default-value:
+      label: "未列出物品的经验"
+      description: "0 = 不在表中的物品会被拒绝"
+    xp-burner-play-particles:
+      label: "燃烧器粒子"
+      description: "燃烧时显示粒子并播放声音"
+    mega-torch-enabled:
+      label: "巨型火把"
+      description: "钻石块上的岩浆炼药锅可阻止自然生成的敌对生物"
+    mega-torch-radius:
+      label: "火把半径"
+      description: "0 级时的格数"
+    mega-torch-radius-per-level:
+      label: "每级半径"
+      description: "每级范围增加的格数"
+    mega-torch-max-radius:
+      label: "最大火把半径"
+      description: "范围升级到此为止"
+    mega-torch-max-per-player:
+      label: "每位玩家的巨型火把数"
+      description: "0 = 不限；管理员不受限制"
+    mega-torch-needs-fuel:
+      label: "火把需要燃料"
+      description: "开启：火把消耗燃料，且只在有燃料时生效"
+    mega-torch-block-animals:
+      label: "火把阻止动物"
+      description: "同时阻止自然生成的动物"
+    chunk-loader-fuel-slots:
+      label: "加载器燃料格"
+      description: "用于放入待燃烧物品的格数（0 = 无）"
+    chunk-loader-xp-per-chunk-minute:
+      label: "每区块每分钟经验"
+      description: "一个被保持的区块每分钟消耗的经验（0.1 = 一块煤炭）"
+    chunk-loader-capacity:
+      label: "加载器经验储备"
+      description: "加载器在 0 级时可容纳的经验点数"
+    chunk-loader-capacity-per-level:
+      label: "每级储备"
+      description: "每个容量等级额外增加的经验点数"
+    mega-torch-xp-per-minute:
+      label: "火把每分钟经验"
+      description: "开启“火把需要燃料”时，一个火把每分钟消耗的经验"
+    float-launcher-chain-variant:
+      label: "带锁链的漂浮升降台"
+      description: "可以用锁链代替漂浮升降台的铜块"
+    item-lift-enabled:
+      label: "锁链升降机（物品）"
+      description: "木桶、锁链柱和顶部的容器可以把物品运上去"
+    item-lift-max-height:
+      label: "锁链升降机高度"
+      description: "一台升降机最多使用的锁链数"
+    item-lift-items-per-trip:
+      label: "每趟物品数"
+      description: "0 级时每趟运送的物品数"
+    item-lift-items-per-level:
+      label: "每级物品数"
+      description: "每级每趟额外运送的物品数（最多 64）"
+    item-lift-trip-ticks:
+      label: "运送间隔"
+      description: "0 级时两趟之间的刻数"
+    item-lift-ticks-per-block:
+      label: "攀升时间"
+      description: "0 级时每条锁链所需的刻数"
+    item-lift-max-per-player:
+      label: "每位玩家的锁链升降机数"
+      description: "0 = 不限；管理员不受限制"
+    item-lift-play-particles:
+      label: "锁链升降机粒子"
+      description: "小粒子沿锁链向上攀升"
+    mob-gripper-enabled:
+      label: "生物抓取器"
+      description: "磁石上的避雷针会拉动敌对生物"
+    mob-gripper-radius:
+      label: "抓取器半径"
+      description: "0 级时的格数"
+    mob-gripper-radius-per-level:
+      label: "每级半径"
+      description: "每个范围等级额外增加的格数"
+    mob-gripper-max-radius:
+      label: "抓取器最大半径"
+      description: "范围升级到此为止"
+    mob-gripper-strength:
+      label: "拉力强度"
+      description: "0 级时每秒的推力"
+    mob-gripper-strength-per-level:
+      label: "每级强度"
+      description: "每个力度等级额外增加的推力"
+    mob-gripper-max-upward:
+      label: "向上拉力"
+      description: "最大向上推力，避免生物被抬起"
+    mob-gripper-pull-animals:
+      label: "抓取器拉动动物"
+      description: "同时拉动被动动物"
+    mob-gripper-max-per-player:
+      label: "每位玩家的抓取器数"
+      description: "0 = 不限；管理员不受限制"
+    mob-gripper-player-distance:
+      label: "抓取器玩家距离"
+      description: "只有玩家在这个范围内才生效（0 = 始终）"
 
 web:
   module:
@@ -750,14 +1040,19 @@ web:
       limit: "每名玩家最多可拥有 {max} 座攻击塔。"
     combo:
       sorter: "跳上压力板：主物品栏中的物品会放入附近已含有相同物品的箱子。"
-      vacuum: "跳上压力板：附近的掉落物会放入匹配的箱子；附近没有箱子时放入你的物品栏。"
+      vacuum: "跳上压力板：附近的掉落物会放入匹配的箱子；附近没有箱子时放入你的物品栏。主人设为自动后，它会自行收进匹配的箱子。"
       launcher: "跳上黏液块，即可朝你看的方向弹射出去。"
       booster: "在冰上疾跑可获得一阵加速。"
       float-launcher: "落在陶瓦上，即可借助飘浮效果向上飘起。"
       heal: "玩家一段时间未受伤害后，会缓慢治疗其光环内的玩家。"
-      harvester: "收割周围成熟的小麦、胡萝卜、马铃薯、甜菜根、下界疣、可可豆、西瓜、南瓜、甘蔗和竹子，自动补种并装入相邻的箱子。该箱子满时会等待。"
+      harvester: "收割周围成熟的小麦、胡萝卜、马铃薯、甜菜根、下界疣、可可豆、西瓜、南瓜、甘蔗和竹子并自动补种。收获先装入相邻的箱子，再装入收割机自己的仓库；只有两者都满时才会等待。"
       warp-pad: "站在上面潜行：在同一世界中选择你的其他传送台（或朋友与你共享的传送台）并传送过去。"
       xp-collector: "将周围的经验球吸入方块，直到装满。主人可在其菜单中取出经验。"
+      chunk-loader: "燃烧经验来让一片方形区块保持加载（1×1、3×3 或 5×5），主人离线时也一样：它格子里的物品折合的经验与经验燃烧器相同，主人还可以放入自己经验条里的经验。一块煤炭可让一个区块保持一分钟。那里的方块、漏斗、熔炉和实体照常工作；自然生成生物和刷怪笼仍然需要附近有真实玩家，除非开启了昂贵的玩家模式。"
+      xp-burner: "把放进去的物品烧成储存的经验点数，每个物品给一点：大宗方块和农作物给得很少，贵重物品给得更多。主人在它的菜单里取走经验。"
+      mega-torch: "两个钻石块上放一个装岩浆的炼药锅，只要岩浆还在，就能在周围很大的范围内阻止自然生成的敌对生物。刷怪笼、袭击、巡逻队、刷怪蛋和动物不受影响。"
+      item-lift: "把木桶里的物品沿锁链柱送进顶部的容器，每次几个，不产生掉落物实体。只有顶部放得下的物品才会离开木桶。"
+      mob-gripper: "把半径内的敌对生物轻轻拉向自己，例如拉进农场的击杀点。玩家、村民、宠物、被命名的生物和 Boss 永远不会被拉动。"
     furnace:
       speed: "缩短冶炼时间。"
       fuel: "每个燃料燃烧更久。"
@@ -805,7 +1100,7 @@ web:
     truncated: "仅列出前 {limit} 项。"
     in-game-hint: "在游戏中潜行并右键结构可使用全部选项（提取经验、战利品箱）。"
     focus: "从游戏中打开"
-    guide-intro: "每种结构的建造方法、作用以及升级费用。所有数值均遵循本服务器的设置。"
+    guide-intro: "每种结构的建造方法、作用以及升级费用。所有数值均遵循本服务器的设置。动画建造图片：游戏内使用 /bi menu（Vystorm 资源包），或在 /vmenu → Tutorials → BlockIntegrations 中查看。"
     guide-base: "基础数值：{damage} 伤害 · {range} 格 · 每 {ticks} 刻"
     guide-no-upgrades: "无升级（廉价入门塔）。"
     guide-blocks: "方块"
@@ -1173,7 +1468,7 @@ dashboard:
   hint-unloaded: "请前往该区域；面板不会加载区块。"
   hint-incomplete: "请修复原有机器结构。"
   hint-paused: "检查收获模式或塔的红石与目标设置。"
-  hint-output: "清空输出容器或结果槽。"
+  hint-output: "清空输出容器、收割机仓库或结果槽。"
   hint-ready: "结构已就绪；可能仍需激活或匹配的目标。"
   hint-idle: "放入兼容的输入物品。"
   hint-running: "处理正在进行。"
@@ -1192,6 +1487,12 @@ blueprint:
 feature-off: "<red>此功能在本服务器上已关闭。"
 feature-needs: "<red>这需要 “{name}”（{switch}），但它已在本服务器上关闭。"
 switch-names:
+  grenades: "手雷"
+  grenades-fill: "填充手雷"
+  grenades-dig: "挖掘手雷"
+  grenades-growth: "生长手雷"
+  grenades-seeds: "种子手雷"
+  grenades-light: "照明手雷"
   blocks: "BlockIntegrations"
   sorter: "背包整理器"
   sort-locks: "整理锁和箱子顺序"
@@ -1220,7 +1521,20 @@ switch-names:
   portable-tooltips: "便携机器提示"
   rankings: "排名"
   tutorial: "教程"
+  vacuum-auto: "自动物品吸收器"
+  chunk-loader: "区块加载器"
+  chunk-loader-player-mode: "区块加载器玩家模式"
+  xp-burner: "经验燃烧器"
+  mega-torch: "巨型火把"
+  item-lift: "锁链升降机（物品）"
+  mob-gripper: "生物抓取器"
 switches:
+  grenades: "落地后填充、挖掘、催生、种植或照明的投掷手雷"
+  grenades-fill: "填充手雷倾倒泥土、沙子、石头、深板岩或草方块"
+  grenades-dig: "挖掘手雷铲平天然地面的小土丘"
+  grenades-growth: "生长手雷为附近的作物、树苗和草施加骨粉"
+  grenades-seeds: "种子手雷在空的耕地上种植作物"
+  grenades-light: "照明手雷在黑暗处放置火把"
   blocks: "整个插件：方块组合、防御塔、陷阱、熔炉、工作台和铁砧"
   sorter: "金压力板上的背包整理器"
   sort-locks: "整理锁定和个人箱子顺序"
@@ -1249,6 +1563,13 @@ switches:
   portable-tooltips: "客户端模组中便携机器的提示"
   rankings: "用于展板和占位符的排名 blocks:machines（需要 Vystorm Core 0.67.0）"
   tutorial: "主菜单中的教程（需要重启）"
+  vacuum-auto: "主人设为自动的物品吸收器会自行收集掉落物"
+  chunk-loader: "重生锚上的区块加载器"
+  chunk-loader-player-mode: "区块加载器的玩家模式（独立的生成判定，更耗燃料）"
+  xp-burner: "砂轮上的经验燃烧器"
+  mega-torch: "岩浆炼药锅上的巨型火把"
+  item-lift: "沿锁链柱运送物品的锁链升降机"
+  mob-gripper: "避雷针上的生物抓取器"
 placeholder:
   combos_owned: "玩家建造的方块组合数"
   warp_pads_owned: "玩家拥有的传送台数"
@@ -1265,3 +1586,172 @@ rankings:
   machines:
     label: "机器建造者"
     description: "玩家拥有的方块组合、攻击塔和升级熔炉"
+harvester-storage:
+  title: "{name}仓库"
+  line: "<gray>仓库：已用 <white>{used}/{slots}</white> 格"
+  button: "📦 仓库（{used}/{slots}）"
+  button-tooltip: "打开这台收割机储存的物品。也可以空手右键堆肥桶。"
+  no-access: "<red>只有 {owner}、管理员以及 {owner} 共享了全部传送台的玩家才能打开这台收割机的仓库。"
+  unavailable: "<red>这台收割机不完整或已关闭，无法打开仓库。"
+vacuum-auto:
+  line-on: "<gray>自动：<green>开启</green> · 每 <white>{seconds}</white> 秒收集一次"
+  line-off: "<gray>自动：<white>关闭</white>（开启后每 {seconds} 秒收集一次）"
+  line-disabled: "<gray>本服务器已关闭自动模式；设置仍会保存。"
+  last: "<gray>上次自动收集：<white>{ago}</white> 秒前，移动了 <white>{moved}</white> 个物品"
+  never: "<gray>还没有自动收集过。"
+  turn-on: "⚙ 开启自动"
+  turn-off: "⚙ 关闭自动"
+  tooltip: "自动：每 {seconds} 秒把匹配的掉落物收进已有相同物品的箱子，你不在时也会运行。从不放进你的物品栏。每位玩家最多 {max} 个。"
+  limit: "<red>你已经有 <white>{max}</white> 个自动吸收器。<gray>请先关闭一个。"
+  owner-only: "<gray>只有主人或管理员可以切换自动模式。"
+  no-owner: "<red>这个吸收器还没有主人。<gray>可以在这里建造的人需先潜行 + 右键认领。"
+fuel-machines:
+  fuel-title: "燃料"
+  input-title: "经验燃烧器输入"
+  owner-only: "<gray>只有主人（以及主人共享了全部传送台的玩家）可以使用。"
+  limit: "<red>你已经拥有最大数量的此类机器（{name}：{max}）。<gray>请先破坏一个。"
+  fuel-button: "燃料（{used}/{slots} 格）"
+  fuel-tooltip: "放入经验燃烧器接受的物品（煤炭、木头、矿石、锭等）：它们会燃烧成经验供加载器使用。对准该方块的漏斗也会往里填充。"
+  fuel-line: "<gray>燃料：{chunks} 个区块还可维持 <white>{time}</white> · 正在燃烧：{burning} · {used}/{slots} 格"
+  nothing: "无"
+  time-none: "无"
+  time-hours: "{hours} 小时 {minutes} 分钟"
+  time-minutes: "{minutes} 分钟 {seconds} 秒"
+  status: "<gray>燃料机器：加载器保持着 {chunks}/{cap} 个区块，{pending} 个在排队 · {torches} 个巨型火把，已阻止 {blocked} 次生成 · 玩家模式已生成 {spawned} 个"
+chunk-loader:
+  status:
+    idle: "<gray>尚未启动。"
+    switched-off: "<red>此服务器已关闭区块加载器。"
+    incomplete: "<red>不完整：重生锚下方需要哭泣的黑曜石。"
+    no-owner: "<red>还没有主人：潜行 + 右键一次即可接管。"
+    paused: "<yellow>已关闭：不保持任何区块。"
+    fuel: "<red>经验耗尽：不保持任何区块。"
+    capped: "<yellow>保持着 {held}/{wanted} 个区块：已达到服务器的区块加载上限。"
+    starting: "<yellow>启动中：正在加载 {held} 个区块…"
+    running: "<green>保持着 {held} 个区块加载。"
+    charged: "<red>重生锚已充能：请先清空；不保持任何区块。"
+  ticking-note: "<gray>被保持的区块内，方块、漏斗、熔炉和实体照常工作。自然生成生物和刷怪笼需要附近有真实玩家（或开启玩家模式）。"
+  range-button: "范围：{side}×{side}（下一级：{next}×{next}）"
+  range-tooltip: "以你的范围等级最多可达 {max}×{max} 个区块。区块越多，燃料消耗越大（3×3 = 9 倍）。"
+  turn-on: "开启"
+  turn-off: "关闭"
+  skipped: "<yellow>有 {count} 个区块被排除：你不能在那里建造（受保护区域或他人的领地）。"
+  player-mode:
+    line-on: "<light_purple>玩家模式已开启：被保持的区块内会生成生物，就像有玩家站在这里一样（燃料 {factor}×）。"
+    line-off: "<gray>玩家模式已关闭。"
+    turn-on: "玩家模式：开启"
+    turn-off: "玩家模式：关闭"
+    tooltip: "敌对生物会在被保持区块的黑暗处生成，就像有玩家站在那里一样，直到上限。燃料消耗为 {factor} 倍。农作物和刷怪笼不受影响。每位玩家最多 {max} 个。"
+    limit: "<red>你已经运行着 {max} 个玩家模式的加载器。"
+    server-cap: "<red>服务器已经运行着 {max} 个玩家模式的加载器。"
+  charged: "<red>重生锚仍有充能，可能会爆炸。请先用掉充能或重新放置，再让它成为区块加载器。"
+  no-charge: "<red>区块加载器不能用荧石充能。"
+  xp-line: "<gray>经验储备：<white>{xp}</white> / {capacity} 点"
+  deposit-level: "放入 1 级"
+  deposit-all: "放入我的全部经验"
+  deposit-tooltip: "把你自己经验条里的经验转入加载器。经验只会在那里被燃烧，无法取回（加载器被破坏时会以经验球掉落）。"
+  deposit-none: "<red>你没有可放入的经验。"
+  deposit-full: "<yellow>加载器的经验储备已满。"
+  deposited: "<green>你放入了 <white>{points}</white> 点经验。<gray>已储存：{stored}。"
+xp-burner:
+  stored: "<gray>已储存：<white>{stored}</white> / {capacity} 经验点数 <dark_gray>({fraction})"
+  rate: "<gray>每 {seconds} 秒燃烧 {items} 个物品 · 输入 {used}/{slots} 格"
+  full: "<yellow>已满：在你取出经验前会暂停。"
+  input-button: "输入（{used}/{slots} 格）"
+  input-tooltip: "放入要燃烧的物品。对准砂轮的漏斗也会往里填充。不产生经验的物品不会被燃烧。"
+mega-torch:
+  active: "<green>生效中：{radius} 格范围内不会自然生成敌对生物。"
+  inactive: "<red>未生效（半径 {radius} 格）。"
+  note: "<gray>刷怪笼、袭击、巡逻队、试炼刷怪笼、刷怪蛋、命令以及其他插件的生成不会被阻止。"
+  lava-protected: "<red>这些岩浆属于一个巨型火把。<gray>只有它的主人或可在此建造的玩家才能改动。"
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>泥土填充手雷"
+    fill-sand: "<!italic><#e3d28f>沙子填充手雷"
+    fill-stone: "<!italic><#a0a0a0>石头填充手雷"
+    fill-deepslate: "<!italic><#6b6b78>深板岩填充手雷"
+    fill-grass: "<!italic><#6fb33e>草方块填充手雷"
+    dig: "<!italic><#c98a4b>挖掘手雷"
+    growth: "<!italic><#9be36f>生长手雷"
+    seed-wheat: "<!italic><#e8c84a>小麦种子手雷"
+    seed-carrot: "<!italic><#f08a24>胡萝卜手雷"
+    seed-potato: "<!italic><#c9a35a>马铃薯手雷"
+    seed-beetroot: "<!italic><#c0304a>甜菜种子手雷"
+    light: "<!italic><#ffd75a>照明手雷"
+  lore:
+    fill:
+      - "<!italic><gray>投掷：在 {radius} 格半径内倾倒 {blocks} 个方块。"
+      - "<!italic><gray>先填平坑洞，再垫高地面。"
+    dig:
+      - "<!italic><gray>投掷：在 {radius} 格半径内移除最多 {blocks} 个天然地面方块。"
+      - "<!italic><gray>铲平小土丘；方块掉落在落点。"
+    growth:
+      - "<!italic><gray>投掷：在 {radius} 格半径内施加 {blocks} 次骨粉。"
+      - "<!italic><gray>作物、树苗和草会生长。"
+    seeds:
+      - "<!italic><gray>投掷：在空的耕地上种下最多 {blocks} 株作物"
+      - "<!italic><gray>范围 {radius} 格。"
+    light:
+      - "<!italic><gray>投掷：在黑暗处放置最多 {blocks} 支火把"
+      - "<!italic><gray>范围 {radius} 格。"
+  no-permission: "<red>你不能投掷手雷。"
+
+item-lift:
+  status:
+    idle: "<gray>尚未启动。"
+    switched-off: "<red>此服务器已关闭锁链升降机。"
+    incomplete: "<red>结构不完整：最下面的锁链必须立在木桶上。"
+    no-target: "<red>最上面的锁链上方没有容器（箱子、木桶、漏斗 ...）。"
+    denied: "<red>木桶或顶部的容器位于受保护区域，或在所有者无权使用的地方。"
+    waiting: "<gray>正在等待木桶里的物品。锁链：{height}。"
+    full: "<yellow>顶部的容器已满：物品在木桶里等待。"
+    running: "<green>运行中：{height} 条锁链，{moving} 趟在途中，已送达 {delivered} 个物品。"
+  note: "<gray>木桶里的物品（手动放入或由漏斗放入）会送到最上面的锁链上方的容器，最多 {max} 条锁链。破坏锁链会让途中的物品回到木桶。"
+mob-gripper:
+  line: "<gray>每秒一次把 <white>{radius}</white> 格范围内的敌对生物拉向自己（仅当有玩家在 {distance} 格以内时；0 = 始终）。"
+  note: "<gray>从不拉玩家、村民、商人、宠物、被命名的生物、Boss、坐在载具中或被拴绳牵着的生物，也不会把生物拉出受保护区域。"
+
+area-flag:
+  combos: "方块组合"
+  combos-desc: "玩家无法在此组装或升级方块组合。"
+  sorter: "物品分类踏板"
+  sorter-desc: "分类踏板不再整理玩家背包中的物品。"
+  vacuum: "物品吸取器"
+  vacuum-desc: "吸取踏板和自动吸取器不再收集掉落的物品。"
+  launcher: "弹射方块"
+  launcher-desc: "弹射方块不再将玩家向前弹出。"
+  booster: "加速方块"
+  booster-desc: "加速方块不再为疾跑的玩家加速。"
+  float-lift: "悬浮升降台"
+  float-lift-desc: "悬浮升降台不再将玩家升到空中。"
+  heal-block: "治疗方块"
+  heal-block-desc: "治疗方块不再治疗附近的玩家。"
+  harvester: "收割机"
+  harvester-desc: "收割机不再收割或补种作物。"
+  warp-pads: "传送台"
+  warp-pads-desc: "玩家无法从此区域的传送台出发。"
+  xp-collector: "经验收集器"
+  xp-collector-desc: "收集器不再吸取经验球。"
+  chunk-loader: "区块加载器"
+  chunk-loader-desc: "区块加载器停止维持区块加载，也不再消耗燃料。"
+  xp-burner: "经验燃烧器"
+  xp-burner-desc: "燃烧器不再将物品转化为经验。"
+  mega-torch: "超级火把"
+  mega-torch-desc: "超级火把不再阻止附近的生物生成。"
+  item-lift: "物品升降机"
+  item-lift-desc: "升降机不再沿锁链向上运送物品。"
+  mob-gripper: "生物牵引器"
+  mob-gripper-desc: "牵引器不再拉动附近的生物。"
+  towers: "防御塔"
+  towers-desc: "此处无法建造新的防御塔，已有的塔也会停止射击。"
+  traps: "陷阱"
+  traps-desc: "按钮和附近的目标不再触发陷阱。"
+  furnace-upgrades: "熔炉升级"
+  furnace-upgrades-desc: "熔炉不再获得冶炼加成。"
+  workstations: "工作站加成"
+  workstations-desc: "酿造台和营火不再获得升级加成。"
+  anvils: "铁砧规则"
+  anvils-desc: "玩家使用铁砧时遵循原版规则。"
+  grenades: "手榴弹"
+  grenades-desc: "玩家无法在此投掷手榴弹，手榴弹也无法改变此区域内的方块。"

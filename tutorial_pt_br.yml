@@ -4,7 +4,7 @@ permission: blockintegrations.use
 pages:
 - title: Começando
   text: |
-    BlockIntegrations constrói funções diretamente fora dos blocos mundiais. Os nove combos de blocos, as torres e os fornos upgradáveis funcionam independentemente um do outro.
+    BlockIntegrations constrói funções diretamente fora dos blocos mundiais. Os doze combos de blocos, as torres e os fornos upgradáveis funcionam independentemente um do outro.
 
     1. Construa a estrutura descrita abaixo completamente.
     2. Use o bloco de função superior ou o movimento descrito.
@@ -17,7 +17,7 @@ pages:
     Se uma combinação ou torre está incompleta, esgueirar-se + clique direito seu provável bloco de controle (with the matching permission) para ver blocos desaparecidos ou errados e suas coordenadas. O cheque só lê pedaços carregados e nunca repara nada.
 - title: Seletor de inventário
   permission: blockintegrations.combos
-  gif: "tutorial/sorter.gif"
+  gif: "tutorial/key/sorter.gif"
   text: |
     O classificador move itens do seu inventário principal para baús próximos que já contêm o mesmo item.
 
@@ -27,7 +27,7 @@ pages:
     4. Sneak + clique com o botão direito da placa para atualizar o alcance ou tempo de recuperação. O intervalo padrão é de 10 blocos.
 - title: Vazio do item
   permission: blockintegrations.combos
-  gif: "tutorial/vacuum.gif"
+  gif: "tutorial/key/vacuum.gif"
   text: |
     O vácuo puxa itens caídos e prefere dividi-los em baús.
 
@@ -35,9 +35,10 @@ pages:
     2. Coloque baús pré-sortidos perto se os itens acabarem lá.
     3. Pule na placa. Só se não houver nenhum baú na área de busca, os itens vão para o seu inventário principal.
     4. Sneak + clique com o botão direito da placa para atualizar o alcance ou tempo de recuperação. Padrão: 20 blocos de raio e 20 tiques tempo de recuperação.
+    5. Dono: agachar + clique direito na placa e escolha "Ligar automático". O aspirador então coleta sozinho itens caídos correspondentes para baús (a cada 5 segundos por padrão), nunca para um inventário.
 - title: Lançador e campo de lodo
   permission: blockintegrations.combos
-  gif: "tutorial/launcher.gif"
+  gif: "tutorial/key/launcher.gif"
   text: |
     O lançador direcional joga você na direção que está olhando.
 
@@ -47,7 +48,7 @@ pages:
     4. Poder e recuperação podem ser melhorados. A potência padrão 1.70 dá cerca de 15 blocos ao olhar horizontalmente, o tempo de recuperação é 20 tiques.
 - title: Sprint booster
   permission: blockintegrations.combos
-  gif: "tutorial/booster.gif"
+  gif: "tutorial/key/booster.gif"
   text: |
     O reforço acelera os jogadores correndo na direção em que eles estão realmente correndo.
 
@@ -58,27 +59,28 @@ pages:
     Os padrões são energia 1.15 e um tempo de recuperação de 10 carrapatos. Por padrão, o gelo não derrete.
 - title: Levante e cure bloco
   permission: blockintegrations.combos
-  gif: "tutorial/float-lift-heal.gif"
+  gif: "tutorial/key/float-lift-heal.gif"
   text: |
     O elevador alegórico e o bloco de cura são estruturas de suporte estacionárias.
 
-    1. Elevador flutuante: coloque terracota branca em um bloco de cobre em Redstone, pule e toque na terracota. Ele lança você direto e dá Levitation.
+    1. Elevador flutuante: coloque terracota branca em um bloco de cobre (ou em uma corrente) em Redstone, pule e toque na terracota. Ele lança você direto e dá Levitation.
     2. Aumentar a potência, o tempo de levitação ou o tempo de recuperação com sneatch + botão direito. Base: 5 segundos de Levitação, 60 tiques tempo de recuperação.
     3. Bloco de cura: coloque um bloco de mel diretamente em Redstone.
     4. Cura jogadores em sua aura a cada 3 segundos. Depois de sofrer danos, a cura pára por pelo menos 5 segundos. Alcance, quantidade de cura e tempo de recuperação podem ser atualizados.
 - title: "Colheitadeira"
   permission: blockintegrations.combos
-  gif: "tutorial/harvester.gif"
+  gif: "tutorial/key/harvester.gif"
   text: |
     A colheitadeira colhe as plantações maduras ao redor, replanta e enche um baú encostado nela.
 
     1. Coloque uma composteira sobre um fardo de feno.
-    2. Coloque um baú encostado na composteira ou no fardo de feno.
-    3. A cada 10 segundos ela colhe trigo, cenouras, batatas, beterrabas, fungos do Nether, cacau, melancias, abóboras, cana-de-açúcar e bambu maduros num raio de 4 blocos e replanta. Com o baú cheio, ela espera.
+    2. Opcional: coloque um baú encostado na composteira ou no fardo de feno. Ele enche primeiro; sem baú, ou com ele cheio, o armazém da própria colheitadeira recebe a colheita (27 espaços por padrão).
+    3. A cada 10 segundos ela colhe trigo, cenouras, batatas, beterrabas, fungos do Nether, cacau, melancias, abóboras, cana-de-açúcar e bambu maduros num raio de 4 blocos e replanta. Ela só espera quando o baú e o armazém estão os dois cheios.
     4. Agachar + clique direito na composteira: melhorias (alcance, recarga) e escolha do perfil de colheita.
+    5. Clique direito com a mão vazia na composteira (ou Armazém no menu) abre o armazém. Um funil encostado na composteira ou no fardo de feno o esvazia; quebrar a composteira derruba o conteúdo.
 - title: "Plataforma de teleporte"
   permission: blockintegrations.combos
-  gif: "tutorial/warp-pad.gif"
+  gif: "tutorial/key/warp-pad.gif"
   text: |
     As plataformas de teleporte levam você às suas outras plataformas no mesmo mundo.
 
@@ -88,7 +90,7 @@ pages:
     4. Agachar + clique direito na magnetita: renomear, compartilhar, tornar pública ou melhorar distância e recarga. Compartilhe todas as suas plataformas com /bi warppads share NOME.
 - title: "Coletor de XP"
   permission: blockintegrations.combos
-  gif: "tutorial/xp-collector.gif"
+  gif: "tutorial/key/xp-collector.gif"
   text: |
     O coletor de XP guarda orbes de experiência, por exemplo embaixo de uma farm de monstros.
 
@@ -96,6 +98,61 @@ pages:
     2. Ele puxa orbes num raio de 6 blocos, até 1500 pontos de XP. Orbes a até 3 blocos de um jogador ficam para esse jogador.
     3. Agachar + clique direito na mesa: retire 1 nível ou tudo (dono e admins). Um clique direito normal ainda abre a mesa de encantamentos.
     4. Melhorias: alcance e capacidade (+1500 por nível). Quebrar a mesa solta o XP guardado como orbes.
+- title: "Carregador de chunks"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/chunk-loader.gif"
+  text: |
+    O carregador de chunks queima XP para manter chunks carregados, mesmo quando você está offline e depois de uma reinicialização.
+
+    1. Coloque uma âncora de renascimento sobre obsidiana chorosa (uma âncora com cargas não é aceita, e um carregador nunca pode ser carregado). Agachar + clique direito na âncora com a mão vazia abre o menu dela.
+    2. O combustível é XP: coloque itens que o queimador de XP aceita (carvão, carvão vegetal, madeira, minérios, lingotes, gemas ...) ou aponte um funil para a âncora; eles valem exatamente o mesmo XP que no queimador. Você também pode colocar XP da sua própria barra. Nada volta a sair.
+    3. Um carvão mantém um chunk por um minuto. Alcance: 1×1 no começo; a melhoria de Alcance libera 3×3 e 5×5, que gastam 9 e 25 vezes mais. A Eficiência reduz o gasto, a Capacidade aumenta a reserva de XP. Desligue-o para economizar XP.
+    4. Nos chunks mantidos, blocos, funis, fornos e entidades continuam funcionando. O spawn natural de mobs e os spawners ainda precisam de um jogador de verdade por perto; em alguns servidores as plantações também só crescem perto de jogadores.
+    5. Modo jogador (desbloqueio caro, 10 vezes o XP): mobs hostis surgem em locais escuros dos chunks mantidos como se um jogador estivesse ali, até um limite. Nunca dentro de uma mega tocha ou de uma área protegida.
+    6. Sem XP, ele solta os chunks e o seu dashboard avisa você se você estiver olhando para ele. Quebrar a âncora derruba os itens e o XP armazenado. No máximo 2 por jogador.
+- title: "Queimador de XP"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/xp-burner.gif"
+  text: |
+    O queimador de XP transforma itens em experiência armazenada.
+
+    1. Coloque um rebolo sobre um bloco de lápis-lazúli. Um clique direito normal ainda abre o rebolo.
+    2. Agachar + clique direito com a mão vazia, clique em Entrada e coloque itens, ou aponte um funil para ele.
+    3. Ele os queima um após o outro em pontos de XP dentro do bloco. Blocos em massa e plantações dão muito pouco (uma pilha de pedregulho vale cerca de 1 ponto), minérios, barras e gemas mais; itens encantados um pouco extra. Shulker boxes cheias e bundles são recusados.
+    4. Retire 1 nível ou tudo no menu (dono e admins). Quando o armazenamento está cheio, ele faz uma pausa.
+    5. Melhorias: Paralelo (mais itens por ciclo), Velocidade (ciclo mais curto) e Capacidade. Quebrá-lo derruba os itens e espalha o XP.
+- title: "Mega tocha"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/mega-torch.gif"
+  text: |
+    A mega tocha mantém longe da sua base os spawns naturais de mobs hostis.
+
+    1. Empilhe dois blocos de diamante, coloque um caldeirão em cima e encha-o com um balde de lava.
+    2. Nenhum mob hostil surge naturalmente em até 32 blocos ao redor dela (e 32 blocos para cima e para baixo). A melhoria de Alcance soma 4 blocos por nível, até 64.
+    3. Ela só funciona enquanto o caldeirão tiver lava. Esvazie-o ou quebre um bloco de diamante e ela para na hora; com a lava de volta, funciona de novo com as melhorias. Só você, admins e jogadores que podem construir ali podem tirar ou alterar a lava.
+    4. Spawners, invasões, patrulhas, spawners de desafio, ovos de spawn, comandos e animais passivos não são afetados, e mobs que entram ali ficam.
+    5. Agachar + clique direito no caldeirão com a mão vazia mostra o raio e as melhorias. No máximo 3 por jogador.
+- title: "Elevador de Correntes (itens)"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/item-lift.gif"
+  text: |
+    O elevador de correntes leva itens direto para cima, por exemplo de uma fazenda para um depósito acima.
+
+    1. Coloque um barril e erga sobre ele uma coluna de correntes (até 64). Coloque um baú, um barril ou um funil diretamente acima da corrente do topo.
+    2. Os itens do barril (colocados à mão ou por um funil) sobem pelas correntes até o recipiente no topo, 8 por viagem no início. Colunas mais altas demoram um pouco mais.
+    3. Só sai do barril o que cabe no topo; o resto espera. Quebre uma corrente e os itens a caminho voltam para o barril.
+    4. Melhorias: itens por viagem e velocidade. Agachar + clique direito na corrente mais baixa com a mão vazia abre o menu.
+    5. Este não é o elevador flutuante para jogadores: aquele é terracota branca sobre cobre (ou uma corrente) sobre redstone.
+- title: "Agarrador de Mobs"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/mob-gripper.gif"
+  text: |
+    O agarrador de mobs puxa devagar os mobs hostis para si, por exemplo para o ponto de abate de uma fazenda.
+
+    1. Coloque um para-raios sobre uma magnetita. O para-raios mantém sua função original.
+    2. Uma vez por segundo ele empurra suavemente para si os mobs hostis em até 12 blocos (Distância até 24, melhoria de Força). Ele não teletransporta e quase não ergue os mobs, então paredes e pisos ainda os seguram.
+    3. Nunca jogadores, aldeões, comerciantes, animais de estimação, mobs com nome, chefes, mobs em um veículo ou em uma guia, e nunca mobs dentro de uma área protegida.
+    4. Só funciona enquanto um jogador estiver a até 64 blocos. No máximo 2 por jogador.
 - title: Combo upgrades e movimento
   permission: blockintegrations.combos.upgrade
   text: |
@@ -107,7 +164,7 @@ pages:
     4. Quebre o bloco de função: o item abandonado mantém suas atualizações e as aplica quando colocado novamente.
 - title: 'Torres: como são construídas'
   permission: blockintegrations.towers
-  gif: "tutorial/tower-parts.gif"
+  gif: "tutorial/key/tower-parts.gif"
   text: |
     De cima para baixo, cada torre consiste em uma cabeça, um bloco de trabalho e uma fundação. Na altura da fundação, quatro blocos de anel ficam em uma cruz para o norte, sul, leste e oeste. O chefe é o ponto de ataque, o menu de atualização e acesso ao saque.
 
@@ -117,7 +174,7 @@ pages:
     4. criatura cai e matar XP da torre que atingiu o último ir para sua caixa de saque virtual.
 - title: 'Torres: tipo iniciante'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-starter.gif"
+  gif: "tutorial/key/towers-starter.gif"
   text: |
     Estas torres baratas não têm upgrades.
 
@@ -126,14 +183,14 @@ pages:
     3. Sneak + clique com o botão direito da cabeça para esvaziar o baú.
 - title: 'Torres: arqueiro e canhão'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-archer-cannon.gif"
+  gif: "tutorial/key/towers-archer-cannon.gif"
   text: |
     1. Torre Archer: crânio esqueleto → Mesa saltitante → Qualquer bloco de cobre completo, quatro tijolos de pedra em uma cruz na altura da fundação. Ataques precisos, base 4 danos, alcance 14, 20 carrapatos.
     2. Torre de canhão: cabeça rastejante → dispensador → Quatro blocos obsidianas em uma cruz na altura da fundação. Dano de área sem destruir blocos, base 8 danos, alcance 11, 40 carrapatos.
     3. Sneak + clique com o botão direito do mouse na cabeça para saque e para danos, alcance, velocidade e upgrades de saque.
 - title: 'Torres: chama, porco, dragão'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-flame-piglin-dragon.gif"
+  gif: "tutorial/key/towers-flame-piglin-dragon.gif"
   text: |
     1. Torre de Chama: crânio de esqueleto seco → bloco de magma → Quatro tijolos de pedra preta polida em uma cruz. Base 5 danos, alcance 10, 24 carrapatos, coloca alvos em chamas por 3 segundos.
     2. Torre de Ouro Piglin: Cabeça de Piglin → Mesa de ferragem → Bloco de ouro, quatro tijolos de pedra preta polida. Base 6 danos, alcance 12, 16 tiques, torre de precisão rápida.
@@ -175,7 +232,7 @@ pages:
     Tempo de ataque e danos permanecem inalterados. Administradores podem desativar os cosméticos com towers.visual-effects em config.yml.
 - title: Armadilhas de monstros
   permission: blockintegrations.traps
-  gif: "tutorial/traps.gif"
+  gif: "tutorial/key/traps.gif"
   text: |
     Construir um 3×3 Obsidiana (eight blocks). Núcleo: pistão para atirar, bloco de ferro para picos, bloco de mel para diminuir.
     Coloque um botão na frente de um bloco. Pistão e botão na direção do efeito. Pisos, paredes e tetos funcionam.
@@ -184,7 +241,7 @@ pages:
     Configurações do servidor: /vsettings server → BlockIntegrations → Armadilhas. Guia completo: /bi traps.
 - title: Armadilhas
   permission: blockintegrations.traps
-  gif: "tutorial/sling-trap.gif"
+  gif: "tutorial/key/sling-trap.gif"
   text: |
     Armadilha: bloco de lodo na moldura obsidiana com exatamente um botão frontal. Pisos e tetos se afastam do botão, paredes se movem para frente e para cima.
     Aperte o botão para disparar, clique para o modo automático e 10/15 segundos de recuperação. Os administradores configuram a força da funda e levantam as armadilhas.
@@ -203,3 +260,12 @@ pages:
   text: |
     Efeito extra: 5 postos em 1% cada, máximo 5%. Força: 10 postos em 10% chance cada para +1 nível de efeito, máximo 100%. Duração: 10 fileiras a 25s cada, no máximo +250s; efeitos instantâneos permanecem instantâneos.
     Preços base vezes nova classificação ao quadrado: extra 5000, força 10000, duração 1000 XP pontos. Um rolo por garrafa acabada, incluindo rolos fracassados. Extra: nível positivo aleatório I efeito por 30s mais bônus de duração.
+
+- title: 'Granadas'
+  permission: blockintegrations.grenade.use
+  text: |
+    Coloque uma TNT no meio da bancada e oito itens iguais em volta: você recebe uma granada. Arremesse com o botão direito como uma bola de neve; ejetores também as disparam. Granadas não ferem ninguém.
+    Granada de aterro (terra, areia, pedra, ardósia profunda ou bloco de grama): despeja 32 blocos como terra solta. Um buraco é enchido até a borda, o chão plano sobe como um montinho, no pé de uma encosta o material se apoia nela. Granadas de grama põem grama por cima.
+    Granada de escavação (pederneira): retira até 32 blocos de terreno natural, os mais altos primeiro, e assim aplaina um montinho. Os blocos caem no impacto.
+    Granada de crescimento (farinha de osso): plantações, mudas e grama a até 5 blocos crescem. Granada de sementes (sementes de trigo, cenouras, batatas ou sementes de beterraba): planta em até 16 blocos de terra arada livres. Granada de luz (tochas): coloca até 8 tochas espalhadas em lugares escuros.
+    Granadas só mudam o que você mesmo poderia construir ali, e nunca áreas de spawn protegidas.

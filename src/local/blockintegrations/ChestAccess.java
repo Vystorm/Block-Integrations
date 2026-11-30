@@ -15,6 +15,14 @@ final class ChestAccess {
     private ChestAccess() {}
 
     static boolean allowed(Player player, Inventory inventory) {
+        return allowed(player.getUniqueId(), player.getWorld(), inventory);
+    }
+
+    /**
+     * The same rules for a machine acting for {@code actor} in {@code world} without the player (automatic vacuum,
+     * 2.49.0): both halves loaded, unlocked chests, and the city plugin lets the actor use containers there.
+     */
+    static boolean allowed(UUID actor, org.bukkit.World world, Inventory inventory) {
         List<Location> locations;
         if (inventory instanceof DoubleChestInventory pair) {
             Location left = pair.getLeftSide().getLocation(), right = pair.getRightSide().getLocation();
@@ -26,10 +34,10 @@ final class ChestAccess {
             locations = List.of(location);
         }
         for (Location at : locations) {
-            if (at.getWorld() == null || at.getWorld() != player.getWorld()
+            if (at.getWorld() == null || at.getWorld() != world
                     || !at.getWorld().isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4)) return false;
             if (!(at.getBlock().getState() instanceof Chest chest) || chest.isLocked()) return false;
-            if (!cityAllows(player.getUniqueId(), at)) return false;
+            if (!cityAllows(actor, at)) return false;
         }
         return true;
     }

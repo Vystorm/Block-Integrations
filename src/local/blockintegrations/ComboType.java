@@ -34,6 +34,26 @@ enum ComboType {
             EnumSet.of(ComboUpgrade.RANGE, ComboUpgrade.COOLDOWN)),
     XP_COLLECTOR("xp-collector", NamedTextColor.GREEN,
             Material.ENCHANTING_TABLE, 2,
+            EnumSet.of(ComboUpgrade.RANGE, ComboUpgrade.POWER)),
+    // 2.51.0 fuel machines: RANGE = chunk range, POWER = efficiency, DURATION = player mode (one level), COOLDOWN = XP capacity
+    CHUNK_LOADER("chunk-loader", NamedTextColor.DARK_AQUA,
+            Material.RESPAWN_ANCHOR, 2,
+            EnumSet.of(ComboUpgrade.RANGE, ComboUpgrade.POWER, ComboUpgrade.DURATION, ComboUpgrade.COOLDOWN)),
+    // POWER = parallel (items per cycle), COOLDOWN = speed, DURATION = capacity
+    XP_BURNER("xp-burner", NamedTextColor.DARK_GREEN,
+            Material.GRINDSTONE, 2,
+            EnumSet.of(ComboUpgrade.POWER, ComboUpgrade.COOLDOWN, ComboUpgrade.DURATION)),
+    // owner decision: a lava cauldron on two diamond blocks
+    MEGA_TORCH("mega-torch", NamedTextColor.GOLD,
+            Material.LAVA_CAULDRON, 3,
+            EnumSet.of(ComboUpgrade.RANGE)),
+    // 2.51.0 chain lift (items): the lowest chain of a chain column on a barrel; POWER = items per trip, COOLDOWN = speed
+    ITEM_LIFT("item-lift", NamedTextColor.GRAY,
+            Chains.IRON, 2,
+            EnumSet.of(ComboUpgrade.POWER, ComboUpgrade.COOLDOWN)),
+    // 2.51.0 mob gripper: lightning rod on a lodestone; RANGE = radius, POWER = pull strength
+    MOB_GRIPPER("mob-gripper", NamedTextColor.RED,
+            Material.LIGHTNING_ROD, 2,
             EnumSet.of(ComboUpgrade.RANGE, ComboUpgrade.POWER));
 
     final String configKey;
@@ -56,6 +76,8 @@ enum ComboType {
     }
 
     boolean isControl(Material material) {
+        if (this == MEGA_TORCH) return isCauldron(material);
+        if (this == ITEM_LIFT) return Chains.is(material);
         return this == BOOSTER ? isBoosterIce(material) : material == icon;
     }
 
@@ -79,6 +101,11 @@ enum ComboType {
             case HARVESTER -> control == Material.COMPOSTER && oneBelow == Material.HAY_BLOCK;
             case WARP_PAD -> control == Material.LODESTONE && oneBelow == Material.CRYING_OBSIDIAN;
             case XP_COLLECTOR -> control == Material.ENCHANTING_TABLE && oneBelow == Material.LAPIS_BLOCK;
+            case CHUNK_LOADER -> control == Material.RESPAWN_ANCHOR && oneBelow == Material.CRYING_OBSIDIAN;
+            case XP_BURNER -> control == Material.GRINDSTONE && oneBelow == Material.LAPIS_BLOCK;
+            case MEGA_TORCH -> control == Material.LAVA_CAULDRON && oneBelow == Material.DIAMOND_BLOCK && twoBelow == Material.DIAMOND_BLOCK;
+            case ITEM_LIFT -> Chains.is(control) && oneBelow == Material.BARREL;
+            case MOB_GRIPPER -> control == Material.LIGHTNING_ROD && oneBelow == Material.LODESTONE;
         };
     }
 
@@ -97,6 +124,11 @@ enum ComboType {
             case HARVESTER -> new Material[] {Material.COMPOSTER, Material.HAY_BLOCK};
             case WARP_PAD -> new Material[] {Material.LODESTONE, Material.CRYING_OBSIDIAN};
             case XP_COLLECTOR -> new Material[] {Material.ENCHANTING_TABLE, Material.LAPIS_BLOCK};
+            case CHUNK_LOADER -> new Material[] {Material.RESPAWN_ANCHOR, Material.CRYING_OBSIDIAN};
+            case XP_BURNER -> new Material[] {Material.GRINDSTONE, Material.LAPIS_BLOCK};
+            case MEGA_TORCH -> new Material[] {Material.LAVA_CAULDRON, Material.DIAMOND_BLOCK, Material.DIAMOND_BLOCK};
+            case ITEM_LIFT -> new Material[] {Chains.IRON, Material.BARREL};
+            case MOB_GRIPPER -> new Material[] {Material.LIGHTNING_ROD, Material.LODESTONE};
         };
     }
 
@@ -114,6 +146,15 @@ enum ComboType {
     String upgradeNameKey(ComboUpgrade upgrade) {
         if (this == WARP_PAD && upgrade == ComboUpgrade.RANGE) return "combo-upgrade.distance";
         if (this == XP_COLLECTOR && upgrade == ComboUpgrade.POWER) return "combo-upgrade.capacity";
+        if (this == CHUNK_LOADER && upgrade == ComboUpgrade.POWER) return "combo-upgrade.efficiency";
+        if (this == CHUNK_LOADER && upgrade == ComboUpgrade.DURATION) return "combo-upgrade.player-mode";
+        if (this == CHUNK_LOADER && upgrade == ComboUpgrade.COOLDOWN) return "combo-upgrade.capacity";
+        if (this == XP_BURNER && upgrade == ComboUpgrade.POWER) return "combo-upgrade.parallel";
+        if (this == XP_BURNER && upgrade == ComboUpgrade.COOLDOWN) return "combo-upgrade.speed";
+        if (this == XP_BURNER && upgrade == ComboUpgrade.DURATION) return "combo-upgrade.capacity";
+        if (this == ITEM_LIFT && upgrade == ComboUpgrade.POWER) return "combo-upgrade.items-per-trip";
+        if (this == ITEM_LIFT && upgrade == ComboUpgrade.COOLDOWN) return "combo-upgrade.speed";
+        if (this == MOB_GRIPPER && upgrade == ComboUpgrade.POWER) return "combo-upgrade.strength";
         return upgrade.nameKey();
     }
 
@@ -125,6 +166,25 @@ enum ComboType {
     static ComboType byConfigKey(String key) {
         return Arrays.stream(values()).filter(type -> type.configKey.equalsIgnoreCase(key))
                 .findFirst().orElse(null);
+    }
+
+    /**
+     * Mega torch top block: any cauldron. The torch works only while it holds lava ({@link #matches}); emptied or
+     * filled with something else it stays registered (owner and upgrades kept) but does nothing until lava is back.
+     */
+    static boolean isCauldron(Material material) {
+        return material == Material.CAULDRON || material == Material.LAVA_CAULDRON || material == Material.WATER_CAULDRON
+                || material == Material.POWDER_SNOW_CAULDRON;
+    }
+
+    /** Chain lift for items and mob gripper (2.51.0, second batch). */
+    boolean liftOrGripper() {
+        return this == ITEM_LIFT || this == MOB_GRIPPER;
+    }
+
+    /** The three fuel machines of 2.51.0. */
+    boolean fuelMachine() {
+        return this == CHUNK_LOADER || this == XP_BURNER || this == MEGA_TORCH;
     }
 
     private static boolean isBoosterIce(Material material) {

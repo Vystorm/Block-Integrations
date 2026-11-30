@@ -53,7 +53,13 @@ final class GuideColors {
             Map.entry(Material.PURPUR_BLOCK, 16),
             Map.entry(Material.END_STONE_BRICKS, 2),
             Map.entry(Material.PISTON, 11),
-            Map.entry(Material.IRON_BLOCK, 6));
+            Map.entry(Material.IRON_BLOCK, 6),
+            // 2.51.0 fuel machines (checked like the others by the acceptance plugin)
+            Map.entry(Material.GRINDSTONE, 6),
+            Map.entry(Material.LAVA_CAULDRON, 11),
+            Map.entry(Material.LIGHTNING_ROD, 15),
+            Map.entry(Material.CHEST, 13),
+            Map.entry(Material.DIAMOND_BLOCK, 31));
 
     /** Blocks without a vanilla map colour (the server answers 0) and the palette colour the pictures use instead. */
     static final Map<Material, Integer> CHOSEN = Map.ofEntries(
@@ -61,10 +67,11 @@ final class GuideColors {
             Map.entry(Material.PLAYER_HEAD, 10),            // DIRT (brown hair)
             Map.entry(Material.SKELETON_SKULL, 14),         // QUARTZ (bone)
             Map.entry(Material.CREEPER_HEAD, 19),           // COLOR_LIGHT_GREEN
-            Map.entry(Material.WITHER_SKELETON_SKULL, 21),  // COLOR_GRAY
+            Map.entry(Material.WITHER_SKELETON_SKULL, 59),  // DEEPSLATE (2.52.0; COLOR_GRAY was the edge colour of the blackstone below)
             Map.entry(Material.PIGLIN_HEAD, 20),            // COLOR_PINK
             Map.entry(Material.DRAGON_HEAD, 21),            // COLOR_GRAY
-            Map.entry(Material.STONE_BUTTON, 11));          // STONE
+            Map.entry(Material.STONE_BUTTON, 26),           // COLOR_BROWN (2.52.0; STONE was the piston of the throw trap)
+            Map.entry(Chains.IRON, 6));                     // METAL (chains have no map colour)
 
     /** Background (TERRACOTTA_LIGHT_BLUE, darkest shade) and the colour of the item number (SNOW, brightest). */
     static final int BACKGROUND = 39 * 4 + 3, NUMBER = 8 * 4 + 2;
@@ -84,9 +91,27 @@ final class GuideColors {
             0x4c3223, 0x4c522a, 0x8e3c2e, 0x251610, 0xbd3031, 0x943f61, 0x5c191d, 0x167e86,
             0x3a8e8c, 0x562c3e, 0x14b485, 0x646464, 0xd8af93, 0x7fa796};
 
+    /**
+     * Picture-only colours for blocks whose real map colour cannot be told apart from the block they sit on (2.51.0): the
+     * respawn anchor and the crying obsidian under it are both COLOR_BLACK, so the anchor is drawn in COLOR_PURPLE, the
+     * colour of its glowing face; the mega torch's lava cauldron (STONE like a plain cauldron) is drawn COLOR_ORANGE as its
+     * lava. {@link #BASE} keeps the real server value for the acceptance check.
+     *
+     * <p>2.52.0, legend beside the pictures: every block of one build must have its own colour, or two legend rows
+     * would share a swatch. So the chest of the chain lift is drawn DIRT (the barrel below it stays WOOD), the zombie
+     * tower's crafting table COLOR_BROWN (its planks stay WOOD), the recruit tower's stone COLOR_LIGHT_GRAY (its
+     * cobblestone stays STONE), the cannon tower's blast furnace DEEPSLATE (its dispenser stays STONE; COLOR_GRAY is the obsidian edge) and the flame
+     * tower's magma block COLOR_ORANGE, the colour of its glow (its nether bricks stay NETHER); the heal block's honey GOLD,
+     * because the float lift's copper beside it in the same picture is COLOR_ORANGE. {@code GuideLegendTest}
+     * checks that no build has two blocks of one colour.
+     */
+    static final Map<Material, Integer> PICTURE = Map.of(Material.RESPAWN_ANCHOR, 24, Material.LAVA_CAULDRON, 15,
+            Material.CHEST, 10, Material.CRAFTING_TABLE, 26, Material.STONE, 22, Material.BLAST_FURNACE, 59, Material.MAGMA_BLOCK, 15, Material.HONEY_BLOCK, 30);
+
     /** Map colour id of a block in the pictures. */
     static int id(Material material) {
-        Integer id = BASE.get(material);
+        Integer id = PICTURE.get(material);
+        if (id == null) id = BASE.get(material);
         if (id == null) id = CHOSEN.get(material);
         if (id == null) throw new IllegalArgumentException("No guide picture colour for " + material.name());
         return id;
@@ -102,7 +127,10 @@ final class GuideColors {
      * and that neighbour. The pictures use the neighbour right away, so the map tiles show exactly the drawn picture
      * and Core's dithering has no error to spread. {@code GuidePicturesTest} checks both sides against Core.
      */
-    static final Map<Integer, Integer> KEPT = Map.of(27, 182, 44, 86, 45, 238, 46, 24, 59, 89, 84, 239, 85, 236, 87, 183, 116, 117);
+    static final Map<Integer, Integer> KEPT = Map.ofEntries(Map.entry(27, 182), Map.entry(44, 86), Map.entry(45, 238), Map.entry(46, 24),
+            Map.entry(59, 89), Map.entry(84, 239), Map.entry(85, 236), Map.entry(87, 183), Map.entry(116, 117),
+            // 2.52.0: edge of COLOR_LIGHT_GRAY and right face of COLOR_BROWN (recruit tower stone, zombie tower crafting table)
+            Map.entry(91, 237), Map.entry(104, 194));
 
     /** The colour itself, or the neighbour Core would show instead ({@link #KEPT}). */
     static int kept(int mapColour) {

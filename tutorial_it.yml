@@ -4,7 +4,7 @@ permission: blockintegrations.use
 pages:
 - title: Iniziare
   text: |
-    BlockIntegrations costruisce funzioni direttamente fuori da blocchi mondiali. Le nove combo di blocchi, le torri e i forni aggiornabili funzionano indipendentemente l'uno dall'altro.
+    BlockIntegrations costruisce funzioni direttamente fuori da blocchi mondiali. Le dodici combo di blocchi, le torri e i forni aggiornabili funzionano indipendentemente l'uno dall'altro.
 
     1. Costruisci la struttura descritta di seguito completamente.
     2. Utilizzare il blocco funzione superiore o il movimento descritto.
@@ -17,7 +17,7 @@ pages:
     Se una combo o una torre è incompleta, sneak + click destro del mouse sul suo probabile blocco di controllo (with the matching permission) per vedere blocchi mancanti o sbagliati e le loro coordinate. Il controllo legge solo pezzi caricati e non ripara mai nulla.
 - title: Sorter dell'inventario
   permission: blockintegrations.combos
-  gif: "tutorial/sorter.gif"
+  gif: "tutorial/key/sorter.gif"
   text: |
     L'ordinatore sposta gli elementi dal vostro inventario principale nei cofani vicini che contengono già lo stesso articolo.
 
@@ -27,7 +27,7 @@ pages:
     4. Sneak + fare clic con il pulsante destro del mouse sulla piastra per aggiornare l'intervallo o il tempo di recupero. L'intervallo di default è 10 blocchi.
 - title: Articolo vuoto
   permission: blockintegrations.combos
-  gif: "tutorial/vacuum.gif"
+  gif: "tutorial/key/vacuum.gif"
   text: |
     Il vuoto tira in oggetti sganciati e preferisce ordinarli in casse.
 
@@ -35,9 +35,10 @@ pages:
     2. Mettere i pettorali pre-scelti nelle vicinanze se gli articoli dovrebbero finire lì.
     3. Salta sul piatto. Solo se non c'è alcuna cassa nell'area di ricerca, gli elementi vanno nel vostro inventario principale.
     4. Sneak + fare clic con il pulsante destro del mouse sulla piastra per aggiornare l'intervallo o il tempo di recupero. Predefinito: 20 blocchi raggio e 20 zecche tempo di recupero.
+    5. Proprietario: sneak + clic destro sulla piastra e scegli "Attiva automatico". L'aspiratore raccoglie allora da solo gli oggetti a terra corrispondenti nelle casse (di base ogni 5 secondi), mai in un inventario.
 - title: Campo di lancio e slime
   permission: blockintegrations.combos
-  gif: "tutorial/launcher.gif"
+  gif: "tutorial/key/launcher.gif"
   text: |
     Il lanciatore direzionale ti lancia nella direzione che stai cercando.
 
@@ -47,7 +48,7 @@ pages:
     4. Potere e tempo di recupero possono essere aggiornati. Il potere predefinito 1.70 dà circa 15 blocchi quando si guarda orizzontalmente; il tempo di recupero è 20 zecche.
 - title: Sprint booster
   permission: blockintegrations.combos
-  gif: "tutorial/booster.gif"
+  gif: "tutorial/key/booster.gif"
   text: |
     Il booster accelera i giocatori di sprinting nella direzione in cui sono effettivamente in esecuzione.
 
@@ -58,27 +59,28 @@ pages:
     I predefiniti sono potenza 1.15 e 10 tempi di recupero della zecca. Per impostazione predefinita, il ghiaccio booster non si scioglie.
 - title: Blocco di sollevamento e di guarigione
   permission: blockintegrations.combos
-  gif: "tutorial/float-lift-heal.gif"
+  gif: "tutorial/key/float-lift-heal.gif"
   text: |
     L'ascensore galleggiante e il blocco di guarigione sono strutture di supporto stazionarie.
 
-    1. Alzata a galleggiante: posizionare la terracotta bianca su un blocco edificio in rame su pietra rossa, saltare e toccare la terracotta. Ti lancia dritto e dà Levitazione.
+    1. Alzata a galleggiante: posizionare la terracotta bianca su un blocco edificio in rame (o una catena) su pietra rossa, saltare e toccare la terracotta. Ti lancia dritto e dà Levitazione.
     2. Potere di aggiornamento, tempo di levitazione o tempo di recupero con sneak + tasto destro del mouse. Base: 5 secondi di Levitazione, 60 zecche tempo di recupero.
     3. Blocco di guarigione: posizionare un blocco di miele direttamente su redstone.
     4. Cura i giocatori nella sua aura ogni 3 secondi. Dopo aver subito danni, la guarigione si ferma per almeno 5 secondi. Gamma, quantità di guarigione e tempo di recupero possono essere aggiornati.
 - title: "Mietitrice"
   permission: blockintegrations.combos
-  gif: "tutorial/harvester.gif"
+  gif: "tutorial/key/harvester.gif"
   text: |
     La mietitrice raccoglie le colture mature intorno a sé, le ripianta e riempie una cassa che la tocca.
 
     1. Metti una compostiera su una balla di fieno.
-    2. Metti una cassa direttamente accanto alla compostiera o alla balla di fieno.
-    3. Ogni 10 secondi raccoglie grano, carote, patate, barbabietole, verruche del Nether, cacao, angurie, zucche, canna da zucchero e bambù maturi entro 4 blocchi e ripianta. Quando la cassa è piena, aspetta.
+    2. Facoltativo: metti una cassa direttamente accanto alla compostiera o alla balla di fieno. Si riempie per prima; senza cassa, o quando è piena, il raccolto va nel deposito della mietitrice (27 slot di base).
+    3. Ogni 10 secondi raccoglie grano, carote, patate, barbabietole, verruche del Nether, cacao, angurie, zucche, canna da zucchero e bambù maturi entro 4 blocchi e ripianta. Aspetta solo quando la cassa e il deposito sono entrambi pieni.
     4. Sneak + clic destro sulla compostiera: potenziamenti (raggio, ricarica) e scelta del profilo di raccolta.
+    5. Clic destro a mano vuota sulla compostiera (o Deposito nel menu) apre il deposito. Una tramoggia a contatto con la compostiera o la balla di fieno lo svuota; rompere la compostiera fa cadere il contenuto.
 - title: "Piattaforma di teletrasporto"
   permission: blockintegrations.combos
-  gif: "tutorial/warp-pad.gif"
+  gif: "tutorial/key/warp-pad.gif"
   text: |
     Le piattaforme di teletrasporto ti portano alle tue altre piattaforme nello stesso mondo.
 
@@ -88,7 +90,7 @@ pages:
     4. Sneak + clic destro sulla magnetite: rinomina, condividi, rendi pubblica o potenzia distanza e ricarica. Condividi tutte le tue piattaforme con /bi warppads share NOME.
 - title: "Collettore di XP"
   permission: blockintegrations.combos
-  gif: "tutorial/xp-collector.gif"
+  gif: "tutorial/key/xp-collector.gif"
   text: |
     Il collettore di XP conserva le sfere di esperienza, per esempio sotto una farm di mostri.
 
@@ -96,6 +98,61 @@ pages:
     2. Attira le sfere entro 6 blocchi, fino a 1500 punti XP. Le sfere entro 3 blocchi da un giocatore restano per quel giocatore.
     3. Sneak + clic destro sul tavolo: prendi 1 livello o tutto (proprietario e admin). Un normale clic destro apre ancora il tavolo da incantesimi.
     4. Potenziamenti: raggio e capacità (+1500 per livello). Rompendo il tavolo l'XP conservata esce come sfere.
+- title: "Caricatore di chunk"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/chunk-loader.gif"
+  text: |
+    Il caricatore di chunk brucia XP per mantenere caricati i chunk, anche quando sei offline e dopo un riavvio.
+
+    1. Posiziona un'ancora del respawn su ossidiana piangente (un'ancora con cariche non viene accettata, e un caricatore non può mai essere caricato). Sneak + clic destro sull'ancora a mano vuota apre il suo menu.
+    2. Il combustibile è XP: inserisci gli oggetti che il bruciatore di XP accetta (carbone, carbonella, legna, minerali, lingotti, gemme ...) oppure punta una tramoggia verso l'ancora; valgono esattamente tanta XP quanto nel bruciatore. Puoi anche inserire XP dalla tua barra. Niente torna fuori.
+    3. Un carbone mantiene un chunk per un minuto. Portata: all'inizio 1×1; il potenziamento Portata sblocca 3×3 e 5×5, che consumano 9 e 25 volte tanto. L'Efficienza riduce il consumo, la Capacità aumenta la riserva di XP. Spegnilo per risparmiare XP.
+    4. Nei chunk mantenuti blocchi, tramogge, forni ed entità continuano a funzionare. Lo spawn naturale dei mob e gli spawner richiedono comunque un vero giocatore nelle vicinanze; su alcuni server anche le coltivazioni crescono solo vicino ai giocatori.
+    5. Modalità giocatore (sblocco costoso, 10 volte l'XP): i mob ostili compaiono nei punti bui dei chunk mantenuti come se ci fosse un giocatore, fino a un limite. Mai dentro una mega torcia o un'area protetta.
+    6. Senza XP, rilascia i chunk e la tua dashboard ti avvisa se la guardi. Rompere l'ancora fa cadere gli oggetti e l'XP accumulata. Al massimo 2 per giocatore.
+- title: "Bruciatore di XP"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/xp-burner.gif"
+  text: |
+    Il bruciatore di XP trasforma gli oggetti in esperienza accumulata.
+
+    1. Posiziona una mola su un blocco di lapislazzuli. Un normale clic destro apre ancora la mola.
+    2. Sneak + clic destro a mano vuota, clicca su Ingresso e inserisci gli oggetti, oppure punta una tramoggia verso di essa.
+    3. Li brucia uno dopo l'altro in punti XP nel blocco. I blocchi comuni e le coltivazioni ne danno pochissimi (una pila di ciottoli vale circa 1 punto), minerali, lingotti e gemme di più; gli oggetti incantati un po' di più. Le shulker box piene e i bundle vengono rifiutati.
+    4. Ritira 1 livello o tutto nel menu (proprietario e admin). Quando il deposito è pieno, si ferma.
+    5. Potenziamenti: Parallelo (più oggetti per ciclo), Velocità (ciclo più breve) e Capacità. Romperlo fa cadere gli oggetti e disperde l'XP.
+- title: "Mega torcia"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/mega-torch.gif"
+  text: |
+    La mega torcia tiene lontani dalla tua base gli spawn naturali di mob ostili.
+
+    1. Impila due blocchi di diamante, mettici sopra un calderone e riempilo con un secchio di lava.
+    2. Nessun mob ostile compare naturalmente entro 32 blocchi intorno ad essa (e 32 blocchi in alto e in basso). Il potenziamento Portata aggiunge 4 blocchi per livello, fino a 64.
+    3. Funziona solo finché il calderone contiene lava. Svuotalo o rompi un blocco di diamante e si ferma subito; con la lava di nuovo al suo posto funziona ancora con i suoi potenziamenti. Solo tu, gli admin e i giocatori che possono costruire lì potete prendere o cambiare la lava.
+    4. Spawner, raid, pattuglie, spawner delle sfide, uova di spawn, comandi e animali passivi non sono interessati, e i mob che entrano restano.
+    5. Sneak + clic destro sul calderone a mano vuota per vedere il raggio e i potenziamenti. Al massimo 3 per giocatore.
+- title: "Ascensore a catene (oggetti)"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/item-lift.gif"
+  text: |
+    L'ascensore a catene porta gli oggetti dritti verso l'alto, per esempio da una farm a un magazzino sopra.
+
+    1. Posa un barile e metti sopra una colonna di catene (fino a 64). Metti un baule, un barile o una tramoggia direttamente sopra la catena più in alto.
+    2. Gli oggetti nel barile (messi a mano o da una tramoggia) salgono lungo le catene fino al contenitore in cima, all'inizio 8 per viaggio. Le colonne più alte richiedono un po' più di tempo.
+    3. Esce dal barile solo ciò che entra in cima; il resto aspetta. Rompi una catena e gli oggetti in viaggio tornano nel barile.
+    4. Potenziamenti: oggetti per viaggio e velocità. Sneak + clic destro sulla catena più in basso a mano vuota per il menu.
+    5. Non è l'ascensore galleggiante per i giocatori: quello è terracotta bianca su rame (o una catena) su pietra rossa.
+- title: "Afferra-mob"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/mob-gripper.gif"
+  text: |
+    L'afferra-mob attira lentamente a sé i mob ostili, per esempio verso il punto di uccisione di una farm.
+
+    1. Posiziona un parafulmine su una calamita. Il parafulmine mantiene la sua funzione normale.
+    2. Una volta al secondo spinge dolcemente verso di sé i mob ostili entro 12 blocchi (Ampiezza fino a 24, potenziamento di Forza). Non teletrasporta e solleva appena i mob, quindi pareti e pavimenti li trattengono ancora.
+    3. Mai giocatori, abitanti, mercanti, animali domestici, mob con nome, boss, mob in un veicolo o al guinzaglio, e mai mob dentro un'area protetta.
+    4. Funziona solo se un giocatore è entro 64 blocchi. Al massimo 2 per giocatore.
 - title: Aggiornamenti Combo e spostamento
   permission: blockintegrations.combos.upgrade
   text: |
@@ -107,7 +164,7 @@ pages:
     4. Interrompere il blocco funzione: l'elemento caduto mantiene i suoi aggiornamenti e li applica quando posizionato di nuovo.
 - title: 'Torri: come sono costruite'
   permission: blockintegrations.towers
-  gif: "tutorial/tower-parts.gif"
+  gif: "tutorial/key/tower-parts.gif"
   text: |
     Da cima a fondo, ogni torre è costituita da una testa, un blocco di lavoro e una fondazione. All'altezza della fondazione, quattro blocchi di anello si trovano in una croce a nord, sud, est e ovest. La testa è il punto di attacco, menu di aggiornamento e accesso bottino.
 
@@ -117,7 +174,7 @@ pages:
     4. I drop dei mostri e l'XP delle uccisioni finiscono nella cassa del bottino virtuale della torre che ha colpito per ultima.
 - title: 'Torri: tipi di avviamento'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-starter.gif"
+  gif: "tutorial/key/towers-starter.gif"
   text: |
     Queste torri a buon mercato non hanno aggiornamenti.
 
@@ -126,14 +183,14 @@ pages:
     3. Sneak + fare clic con il pulsante destro del mouse sulla testa per svuotare il baule di bottino.
 - title: 'Torri: arciere e cannone'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-archer-cannon.gif"
+  gif: "tutorial/key/towers-archer-cannon.gif"
   text: |
     1. Torre dell'arciere: cranio scheletro → tavolo fletching → qualsiasi blocco edificio in rame pieno; quattro mattoni in pietra in una croce a altezza fondazione. Attacco preciso, base 4 danni, 14 gamma, 20 zecche.
     2. Cannon Tower: testa inquietante → distributore → altoforno; quattro blocchi obsidian in una croce a altezza fondazione. Danni di area senza distruggere blocchi, base 8 danni, 11 gamma, 40 zecche.
     3. Sneak + fare clic con il pulsante destro del mouse sulla testa per bottino e per danni, gamma, velocità e aggiornamenti di saccheggio.
 - title: 'Torri: fuoco, picolino, drago'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-flame-piglin-dragon.gif"
+  gif: "tutorial/key/towers-flame-piglin-dragon.gif"
   text: |
     1. Torre di fiamma: teschio con scheletro → blocco magma → nether mattoni; quattro mattoni neri lucidati in una croce. Base 5 danni, 10 gamma, 24 zecche; imposta obiettivi in fuoco per 3 secondi.
     2. Piglin Gold Tower: testa di maiale → tavolo da lavoro → blocco oro; quattro mattoni in pietra nera lucida. Base 6 danni, gamma 12, 16 zecche; torre di precisione veloce.
@@ -175,7 +232,7 @@ pages:
     Tempismo di attacco e danni rimangono invariati. Gli amministratori possono disattivare i cosmetici con towers.visual-effects nel config.yml.
 - title: Trappole di mostri
   permission: blockintegrations.traps
-  gif: "tutorial/traps.gif"
+  gif: "tutorial/key/traps.gif"
   text: |
     Costruire un 3×3 cornice obsidian (eight blocks). Core: pistone da lanciare, blocco di ferro per punte, blocco di miele per rallentare.
     Collegare un pulsante alla parte anteriore di un blocco telaio. Pistone e pulsante nella direzione dell'effetto. Pavimenti, pareti e soffitti lavoro.
@@ -184,7 +241,7 @@ pages:
     Impostazioni del server: /vsettings server → BlockIntegrations → Trappola. Guida completa: /bi traps.
 - title: Trappole per la pesca
   permission: blockintegrations.traps
-  gif: "tutorial/sling-trap.gif"
+  gif: "tutorial/key/sling-trap.gif"
   text: |
     Sling trap: blocco slime nella cornice obsidian con esattamente un pulsante anteriore. Pavimenti/ceilings fling away dal pulsante; pareti fling in avanti e in alto.
     Premere il tasto per sparare; fare clic su Sneak-right per la modalità automatica e 10/15 secondi di recupero. Gli amministratori configurano la potenza di slittamento e sollevano le impostazioni di Traps.
@@ -203,3 +260,12 @@ pages:
   text: |
     Effetto supplementare: 5 gradi a 1% ciascuno, massimo 5%. Forza: 10 gradi a 10% possibilità ciascuno per +1 livello di effetto, massimo 100%. Durata: 10 gradi a 25s ciascuno, massimo +250s; effetti istantanei rimangono istantanei.
     Prezzo base tempi nuovo rango quadrato: extra 5000, resistenza 10000, durata 1000 XP punti. Un rotolo per bottiglia finito, compresi i rotoli falliti. Extra: livello positivo casuale effetto per 30s più durata bonus.
+
+- title: 'Granate'
+  permission: blockintegrations.grenade.use
+  text: |
+    Metti una TNT al centro del banco da lavoro e otto oggetti uguali intorno: ottieni una granata. Lanciale con il tasto destro come una palla di neve; anche i dispenser le sparano. Le granate non feriscono nessuno.
+    Granata di riempimento (terra, sabbia, pietra, ardesia profonda o blocco d'erba): versa 32 blocchi come terra sciolta. Una buca viene riempita fino al bordo, il terreno piano si alza in una collinetta, ai piedi di un pendio il materiale vi si appoggia. Le granate d'erba mettono l'erba sopra.
+    Granata da scavo (selce): toglie fino a 32 blocchi di terreno naturale, prima i più alti, e spiana così una collinetta. I blocchi cadono nel punto d'impatto.
+    Granata della crescita (farina d'ossa): colture, arboscelli ed erba entro 5 blocchi crescono. Granata di semi (semi di grano, carote, patate o semi di barbabietola): pianta su fino a 16 blocchi di terreno arato liberi. Granata luminosa (torce): mette fino a 8 torce distribuite nei punti bui.
+    Le granate cambiano solo ciò che potresti costruire tu stesso in quel punto, e mai le aree di spawn protette.

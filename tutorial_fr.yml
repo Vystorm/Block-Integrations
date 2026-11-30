@@ -4,7 +4,7 @@ permission: blockintegrations.use
 pages:
 - title: Début
   text: |
-    BlockIntegrations construit des fonctions directement à partir de blocs mondiaux. Les neuf combos de blocs, les tours et les fours à haut rendement fonctionnent indépendamment les uns des autres.
+    BlockIntegrations construit des fonctions directement à partir de blocs mondiaux. Les douze combos de blocs, les tours et les fours à haut rendement fonctionnent indépendamment les uns des autres.
 
     1. Construire la structure décrite ci-dessous complètement.
     2. Utiliser le bloc de fonction supérieur ou le mouvement décrit.
@@ -17,7 +17,7 @@ pages:
     Si un combo ou une tour est incomplet, faites un clic droit sur son bloc de commande probable (with the matching permission) pour voir les blocs manquants ou erronés et leurs coordonnées. La vérification ne lit que des morceaux chargés et ne répare jamais rien.
 - title: Trieur d'inventaire
   permission: blockintegrations.combos
-  gif: "tutorial/sorter.gif"
+  gif: "tutorial/key/sorter.gif"
   text: |
     Le trieur déplace les articles de votre inventaire principal dans des coffres voisins qui contiennent déjà le même article.
 
@@ -27,7 +27,7 @@ pages:
     4. Sneak + clic droit sur la plaque pour mettre à niveau la plage ou le temps de récupération. La plage par défaut est de 10 blocs.
 - title: Sous vide
   permission: blockintegrations.combos
-  gif: "tutorial/vacuum.gif"
+  gif: "tutorial/key/vacuum.gif"
   text: |
     L'aspirateur attire les objets au sol et les range de préférence dans des coffres.
 
@@ -35,9 +35,10 @@ pages:
     2. Mettez des coffres pré-triés à proximité si les objets doivent finir là-bas.
     3. Sautez sur l'assiette. Seulement s'il n'y a pas du tout de coffre dans la zone de recherche, les articles entrent dans votre inventaire principal.
     4. Sneak + clic droit sur la plaque pour mettre à niveau la plage ou le temps de récupération. Par défaut: 20 blocs rayon et 20 temps de récupération des tiques.
+    5. Propriétaire : sneak + clic droit sur la plaque et choisissez « Activer le mode automatique ». L'aspirateur ramasse alors tout seul les objets au sol correspondants dans des coffres (toutes les 5 secondes par défaut), jamais dans un inventaire.
 - title: Lanceur et champ slime
   permission: blockintegrations.combos
-  gif: "tutorial/launcher.gif"
+  gif: "tutorial/key/launcher.gif"
   text: |
     Le lanceur directionnel vous lance dans la direction que vous recherchez.
 
@@ -47,7 +48,7 @@ pages:
     4. La puissance et le temps de récupération peuvent être améliorés. La puissance par défaut 1.70 donne environ 15 blocs en regardant horizontalement; le temps de récupération est de 20 tiques.
 - title: Booster Sprint
   permission: blockintegrations.combos
-  gif: "tutorial/booster.gif"
+  gif: "tutorial/key/booster.gif"
   text: |
     Le booster accélère le sprint des joueurs dans la direction où ils sont réellement en cours d'exécution.
 
@@ -58,27 +59,28 @@ pages:
     Les valeurs par défaut sont la puissance 1.15 et un temps de récupération de tique 10. Par défaut, la glace booster ne fond pas.
 - title: Bloc de levage et de guérison
   permission: blockintegrations.combos
-  gif: "tutorial/float-lift-heal.gif"
+  gif: "tutorial/key/float-lift-heal.gif"
   text: |
     L'ascenseur à flotteurs et le bloc de guérison sont des structures de soutien fixes.
 
-    1. Ascenseur flottant : placer la terre cuite blanche sur un bloc de construction en cuivre sur la pierre rouge, sauter et toucher la terre cuite. Il vous lance directement et donne Lavitation.
+    1. Ascenseur flottant : placer la terre cuite blanche sur un bloc de construction en cuivre (ou une chaîne) sur la pierre rouge, sauter et toucher la terre cuite. Il vous lance directement et donne Lavitation.
     2. Améliorez la puissance, le temps de lévitation ou le temps de récupération avec sneak + clic droit. Base: 5 secondes de Levitation, 60 temps de récupération des tiques.
     3. Bloc de guérison : placer un bloc de miel directement sur la pierre rouge.
     4. Il guérit les joueurs dans son aura toutes les 3 secondes. Après avoir subi des dommages, la guérison s'arrête pendant au moins 5 secondes. L'étendue, la quantité de guérison et le temps de récupération peuvent être améliorés.
 - title: "Récolteuse"
   permission: blockintegrations.combos
-  gif: "tutorial/harvester.gif"
+  gif: "tutorial/key/harvester.gif"
   text: |
     La récolteuse cueille les cultures mûres autour d'elle, les replante et remplit un coffre qui la touche.
 
     1. Posez un composteur sur une botte de foin.
-    2. Placez un coffre directement contre le composteur ou la botte de foin.
-    3. Toutes les 10 secondes, elle récolte le blé, les carottes, les pommes de terre, les betteraves, les verrues du Nether, le cacao, les pastèques, les citrouilles, la canne à sucre et le bambou mûrs dans un rayon de 4 blocs, puis replante. Quand le coffre est plein, elle attend.
+    2. Facultatif : placez un coffre directement contre le composteur ou la botte de foin. Il se remplit d'abord ; sans coffre, ou s'il est plein, le stockage propre de la récolteuse reçoit la récolte (27 emplacements par défaut).
+    3. Toutes les 10 secondes, elle récolte le blé, les carottes, les pommes de terre, les betteraves, les verrues du Nether, le cacao, les pastèques, les citrouilles, la canne à sucre et le bambou mûrs dans un rayon de 4 blocs, puis replante. Elle n'attend que si le coffre et son stockage sont tous deux pleins.
     4. Sneak + clic droit sur le composteur : améliorations (portée, temps de recharge) et choix du profil de récolte.
+    5. Clic droit main vide sur le composteur (ou Stockage dans son menu) pour ouvrir le stockage. Un entonnoir contre le composteur ou la botte de foin le vide ; casser le composteur fait tomber son contenu.
 - title: "Plateforme de téléportation"
   permission: blockintegrations.combos
-  gif: "tutorial/warp-pad.gif"
+  gif: "tutorial/key/warp-pad.gif"
   text: |
     Les plateformes de téléportation vous emmènent vers vos autres plateformes dans le même monde.
 
@@ -88,7 +90,7 @@ pages:
     4. Sneak + clic droit sur la magnétite : renommer, partager, rendre publique, ou améliorer la distance et le temps de recharge. Partagez toutes vos plateformes avec /bi warppads share NOM.
 - title: "Collecteur d'XP"
   permission: blockintegrations.combos
-  gif: "tutorial/xp-collector.gif"
+  gif: "tutorial/key/xp-collector.gif"
   text: |
     Le collecteur d'XP stocke les orbes d'expérience, par exemple sous une ferme à monstres.
 
@@ -96,6 +98,61 @@ pages:
     2. Il attire les orbes dans un rayon de 6 blocs, jusqu'à 1500 points d'XP. Les orbes à moins de 3 blocs d'un joueur restent pour ce joueur.
     3. Sneak + clic droit sur la table : prendre 1 niveau ou tout (propriétaire et admins). Un clic droit normal ouvre toujours la table d'enchantement.
     4. Améliorations : portée et capacité (+1500 par niveau). Casser la table libère l'XP stockée sous forme d'orbes.
+- title: "Chargeur de chunks"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/chunk-loader.gif"
+  text: |
+    Le chargeur de chunks brûle de l'XP pour garder des chunks chargés, même quand vous êtes hors ligne et après un redémarrage.
+
+    1. Placez une ancre de réapparition sur de l'obsidienne pleureuse (une ancre avec des charges n'est pas acceptée, et un chargeur ne peut jamais être chargé). Sneak + clic droit sur l'ancre à main vide ouvre son menu.
+    2. Le combustible, c'est l'XP : mettez-y les objets que le brûleur d'XP accepte (charbon, charbon de bois, bois, minerais, lingots, gemmes ...) ou pointez un entonnoir vers l'ancre ; ils valent exactement autant d'XP que dans le brûleur. Vous pouvez aussi y verser de l'XP de votre propre barre. Rien n'en ressort.
+    3. Un charbon tient un chunk pendant une minute. Portée : 1×1 au départ ; l'amélioration de Portée débloque 3×3 et 5×5, qui consomment 9 et 25 fois plus. L'Efficacité réduit la consommation, la Capacité augmente la réserve d'XP. Éteignez-le pour économiser de l'XP.
+    4. Dans les chunks gardés, les blocs, entonnoirs, fours et entités continuent de fonctionner. L'apparition naturelle de monstres et les spawners ont toujours besoin d'un vrai joueur à proximité ; sur certains serveurs, les cultures ne poussent aussi qu'à proximité des joueurs.
+    5. Mode joueur (déblocage coûteux, 10 fois l'XP) : des monstres hostiles apparaissent aux endroits sombres des chunks gardés comme si un joueur s'y trouvait, jusqu'à un plafond. Jamais dans une méga-torche ni dans une zone protégée.
+    6. Sans XP, il relâche les chunks et votre dashboard vous avertit si vous le consultez. Casser l'ancre fait tomber les objets et l'XP stockée. Maximum 2 par joueur.
+- title: "Brûleur d'XP"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/xp-burner.gif"
+  text: |
+    Le brûleur d'XP transforme des objets en expérience stockée.
+
+    1. Placez une meule sur un bloc de lapis-lazuli. Un clic droit normal ouvre toujours la meule.
+    2. Sneak + clic droit à main vide, cliquez sur Entrée et mettez-y des objets, ou pointez un entonnoir vers elle.
+    3. Il les brûle l'un après l'autre en points d'XP dans le bloc. Les blocs en vrac et les cultures en donnent très peu (une pile de pierre taillée vaut environ 1 point), les minerais, lingots et gemmes davantage ; les objets enchantés un peu plus. Les boîtes de shulker pleines et les paquets sont refusés.
+    4. Retirez 1 niveau ou tout dans le menu (propriétaire et admins). Quand le stockage est plein, il se met en pause.
+    5. Améliorations : Parallèle (plus d'objets par cycle), Vitesse (cycle plus court) et Capacité. Le casser fait tomber les objets et répand l'XP.
+- title: "Méga-torche"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/mega-torch.gif"
+  text: |
+    La méga-torche empêche l'apparition naturelle de monstres hostiles près de votre base.
+
+    1. Empilez deux blocs de diamant, posez un chaudron dessus et remplissez-le avec un seau de lave.
+    2. Aucun monstre hostile n'apparaît naturellement dans un rayon de 32 blocs autour d'elle (et 32 blocs vers le haut et le bas). L'amélioration de Portée ajoute 4 blocs par niveau, jusqu'à 64.
+    3. Elle ne fonctionne que tant que le chaudron contient de la lave. Videz-le ou cassez un bloc de diamant et elle s'arrête aussitôt ; avec de la lave de nouveau, elle refonctionne avec ses améliorations. Seuls vous, les admins et les joueurs qui peuvent construire là peuvent prendre ou modifier la lave.
+    4. Les spawners, raids, patrouilles, spawners d'épreuve, œufs d'apparition, commandes et animaux passifs ne sont pas concernés, et les monstres qui y entrent restent.
+    5. Sneak + clic droit sur le chaudron à main vide pour voir le rayon et les améliorations. Maximum 3 par joueur.
+- title: "Ascenseur à chaînes (objets)"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/item-lift.gif"
+  text: |
+    L'ascenseur à chaînes transporte des objets tout droit vers le haut, par exemple d'une ferme vers une réserve à l'étage.
+
+    1. Posez un tonneau et dressez dessus une colonne de chaînes (jusqu'à 64). Placez un coffre, un tonneau ou un entonnoir directement au-dessus de la chaîne du haut.
+    2. Les objets du tonneau (déposés à la main ou par un entonnoir) montent le long des chaînes jusque dans le conteneur du haut, 8 par trajet au début. Les colonnes plus hautes prennent un peu plus de temps.
+    3. Seul ce qui tient en haut quitte le tonneau ; le reste attend. Cassez une chaîne et les objets en route reviennent dans le tonneau.
+    4. Améliorations : objets par trajet et vitesse. Sneak + clic droit sur la chaîne du bas à main vide pour ouvrir le menu.
+    5. Ce n'est pas l'ascenseur flottant pour les joueurs : celui-ci est une terre cuite blanche sur du cuivre (ou une chaîne) sur de la pierre rouge.
+- title: "Agrippeur de monstres"
+  permission: blockintegrations.combos
+  gif: "tutorial/key/mob-gripper.gif"
+  text: |
+    L'agrippeur de monstres attire lentement les monstres hostiles vers lui, par exemple vers le point d'élimination d'une ferme.
+
+    1. Posez un paratonnerre sur une magnétite. Le paratonnerre garde sa fonction d'origine.
+    2. Une fois par seconde, il pousse doucement vers lui les monstres hostiles dans un rayon de 12 blocs (Portée jusqu'à 24, amélioration de Force). Il ne téléporte pas et soulève à peine les monstres, donc murs et sols les retiennent toujours.
+    3. Jamais les joueurs, villageois, marchands, animaux apprivoisés, monstres nommés, boss, monstres dans un véhicule ou tenus en laisse, ni les monstres dans une zone protégée.
+    4. Il ne fonctionne que si un joueur se trouve à moins de 64 blocs. Maximum 2 par joueur.
 - title: Améliorations Combo et déménagement
   permission: blockintegrations.combos.upgrade
   text: |
@@ -107,7 +164,7 @@ pages:
     4. Briser le bloc de fonction : l'élément abandonné garde ses mises à jour et les applique lorsqu'il est à nouveau placé.
 - title: 'Tours: comment elles sont construites'
   permission: blockintegrations.towers
-  gif: "tutorial/tower-parts.gif"
+  gif: "tutorial/key/tower-parts.gif"
   text: |
     De haut en bas, chaque tour se compose d'une tête, d'un bloc de travail et d'une fondation. À la hauteur de la fondation, quatre blocs d'anneaux se dressent dans une croix au nord, au sud, à l'est et à l'ouest. La tête est le point d'attaque, le menu de mise à niveau et l'accès au butin.
 
@@ -117,7 +174,7 @@ pages:
     4. Les butins des monstres et l'XP des monstres tués vont dans le coffre à butin virtuel de la tour qui a porté le dernier coup.
 - title: 'Tours: types de démarrage'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-starter.gif"
+  gif: "tutorial/key/towers-starter.gif"
   text: |
     Ces tours bon marché n'ont aucune mise à niveau.
 
@@ -126,14 +183,14 @@ pages:
     3. Faites un clic droit sur la tête pour vider le coffre à butin.
 - title: 'Tours: archer et canon'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-archer-cannon.gif"
+  gif: "tutorial/key/towers-archer-cannon.gif"
   text: |
     1. Archer Tower: crâne squelette → Table de pliage → tout bloc de construction en cuivre complet; quatre briques de pierre dans une croix à hauteur de fondation. Attaques précises, dommages à la base 4, portée 14, tiques 20.
     2. Tour de canon: tête plus rampante → Distributeur → haut fourneau; quatre blocs obsidiens dans une croix à hauteur de fondation. Dommages superficiels sans destruction de blocs, dommages de base 8, portée 11, tiques 40.
     3. Sneak + clic droit sur la tête pour le butin et pour les dommages, la portée, la vitesse et les améliorations de pillage.
 - title: 'Tours: flamme, cochon, dragon'
   permission: blockintegrations.towers
-  gif: "tutorial/towers-flame-piglin-dragon.gif"
+  gif: "tutorial/key/towers-flame-piglin-dragon.gif"
   text: |
     1. Tour de la flamme: crâne de squelette plus épais → bloc magma → briques en pierre noire polie dans une croix. Endommagement de la base 5, portée 10, tiques 24; mise en feu de cibles pendant 3 secondes.
     2. Tour d'or de Piglin: tête de porc → Table de forgeage → bloc d'or; quatre briques de pierre noire polies. Endommagement de la base 6, portée 12, tiques 16; tour de précision rapide.
@@ -175,7 +232,7 @@ pages:
     Le timing de l'attaque et les dommages restent inchangés. Les administrateurs peuvent désactiver les cosmétiques avec towers.visual-effects en config.yml.
 - title: Pièges à monstres
   permission: blockintegrations.traps
-  gif: "tutorial/traps.gif"
+  gif: "tutorial/key/traps.gif"
   text: |
     Construire une 3×3 cadre obsidien (eight blocks). Noyau: piston à lancer, bloc de fer pour pics, bloc de miel à ralentir.
     Joindre un bouton à l'avant d'un bloc de cadre. Piston et bouton point dans la direction de l'effet. Planchers, murs et plafonds.
@@ -184,7 +241,7 @@ pages:
     Paramètres du serveur: /vsettings server → BlockIntegrations → Des pièges. Guide complet: /bi traps.
 - title: Pièges à élingues
   permission: blockintegrations.traps
-  gif: "tutorial/sling-trap.gif"
+  gif: "tutorial/key/sling-trap.gif"
   text: |
     Piège à élingues : bloc slime dans le cadre obsidien avec exactement un bouton avant. Planchers/plafonds flottant loin du bouton; murs flottant vers l'avant et vers le haut.
     Appuyez sur le bouton pour mettre le feu; cliquez à droite pour le mode automatique et 10/15 secondes de temps de récupération. Les administrateurs configurent la puissance d'élingage et l'ascenseur dans les réglages de Traps.
@@ -203,3 +260,12 @@ pages:
   text: |
     Effet supplémentaire : 5 grades au 1% chacun, maximum 5%. Force : 10 grades à 10% chance chacun pour +1 niveau d'effet, maximum 100%. Durée : 10 rangs à 25s chacun, maximum +250s ; les effets instantanés restent instantanés.
     Prix de base multipliés par un nouveau rang au carré : 5000, effectif 10000, durée 1000 XP points. Un rouleau par bouteille finie, y compris les rouleaux échoués. Extra : effet de niveau I positif aléatoire pour 30s plus bonus de durée.
+
+- title: 'Grenades'
+  permission: blockintegrations.grenade.use
+  text: |
+    Placez une TNT au centre de l'établi et huit objets identiques autour : vous obtenez une grenade. Lancez-les avec clic droit comme une boule de neige ; les distributeurs les tirent aussi. Les grenades ne blessent personne.
+    Grenade de remblai (terre, sable, pierre, ardoise des abîmes ou bloc d'herbe) : verse 32 blocs comme de la terre meuble. Un trou est rempli jusqu'au bord, un sol plat se soulève en petite butte, au pied d'une pente la matière s'y appuie. Les grenades d'herbe posent de l'herbe dessus.
+    Grenade de terrassement (silex) : retire jusqu'à 32 blocs de sol naturel, les plus hauts d'abord, et aplanit ainsi une butte. Les blocs tombent à l'impact.
+    Grenade de croissance (poudre d'os) : cultures, pousses et herbe à 5 blocs poussent. Grenade à graines (graines de blé, carottes, pommes de terre ou graines de betterave) : plante sur jusqu'à 16 blocs de terre labourée libres. Grenade lumineuse (torches) : pose jusqu'à 8 torches réparties aux endroits sombres.
+    Les grenades ne changent que ce que vous pourriez construire vous-même à cet endroit, et jamais les zones de spawn protégées.

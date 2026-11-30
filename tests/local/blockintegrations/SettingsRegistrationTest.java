@@ -34,7 +34,7 @@ class SettingsRegistrationTest {
         register.invoke(plugin);
 
         ArgumentCaptor<SettingsSection> captor = ArgumentCaptor.forClass(SettingsSection.class);
-        verify(settings, times(6)).register(any(Plugin.class), captor.capture());
+        verify(settings, times(7)).register(any(Plugin.class), captor.capture());
         List<SettingsSection> sections = captor.getAllValues();
         assertEquals(Arrays.asList(BlockIntegrations.SETTINGS_SECTIONS),
                 sections.stream().map(SettingsSection::id).toList());

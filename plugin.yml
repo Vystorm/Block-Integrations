@@ -26,6 +26,14 @@ permissions:
       blockintegrations.workstations: true
       blockintegrations.workstations.upgrade: true
       blockintegrations.workstations.manage-others: true
+      blockintegrations.grenade.use: true
+      blockintegrations.grenade.craft: true
+  blockintegrations.grenade.use:
+    description: Throw grenades (fill, dig, growth, seed, light)
+    default: true
+  blockintegrations.grenade.craft:
+    description: Craft grenades
+    default: true
   blockintegrations.admin:
     description: Verwaltung - Status, Reload, Turmliste/Entfernen für alle Spieler, Server-Einstellungen; enthält fremde Öfen verwalten
     default: op

@@ -18,6 +18,8 @@ enum Feature {
     SORTER("sorter.enabled", null),
     SORT_LOCKS("sort-locks.enabled", null),
     VACUUM("vacuum.enabled", null),
+    /** Automatic item vacuums (2.49.0). Off: no vacuum runs by itself; the owners' automatic flags stay saved. */
+    VACUUM_AUTO("vacuum.automatic.enabled", VACUUM),
     LAUNCHER("launcher.enabled", null),
     BOOSTER("booster.enabled", null),
     FLOAT_LIFT("float-launcher.enabled", null),
@@ -31,6 +33,18 @@ enum Feature {
     WARP_PADS_PUBLIC("combos.warp-pad.public.enabled", WARP_PADS),
     /** Older key that keeps its name. */
     XP_COLLECTOR("combos.xp-collector.enabled", null),
+    /** Fuel machines (2.51.0): respawn anchor on crying obsidian keeps chunks loaded while fuel burns. */
+    CHUNK_LOADER("chunk-loader.enabled", null),
+    /** Player mode of the chunk loader (2.51.0): its own spawn pass for hostile mobs, 10x fuel. */
+    CHUNK_LOADER_PLAYER_MODE("chunk-loader.player-mode.enabled", CHUNK_LOADER),
+    /** Grindstone on a lapis block burns items into stored XP (2.51.0). */
+    XP_BURNER("xp-burner.enabled", null),
+    /** Lantern on a diamond block keeps natural hostile spawns away (2.51.0). */
+    MEGA_TORCH("mega-torch.enabled", null),
+    /** Chain lift for items: barrel, chain column, container on top (2.51.0). */
+    ITEM_LIFT("item-lift.enabled", null),
+    /** Lightning rod on a lodestone pulls hostile mobs toward itself (2.51.0). */
+    MOB_GRIPPER("mob-gripper.enabled", null),
     TOWERS("towers.enabled", null),
     /** Older key that keeps its name; declared as a feature. */
     TOWER_EFFECTS("towers.visual-effects", TOWERS),
@@ -52,7 +66,14 @@ enum Feature {
     /** The ranking blocks:machines in Core's placeholders (2.45.0; needs Core 0.67.0, otherwise nothing is offered). */
     RANKINGS("rankings.enabled", null),
     /** Read once when the plugin starts. */
-    TUTORIAL("tutorial.enabled", null);
+    TUTORIAL("tutorial.enabled", null),
+    /** Throwable grenades (2.50.0), all kinds. Off: grenades cannot be crafted or thrown; items in inventories stay. */
+    GRENADES("grenades.enabled", null),
+    GRENADES_FILL("grenades.fill.enabled", GRENADES),
+    GRENADES_DIG("grenades.dig.enabled", GRENADES),
+    GRENADES_GROWTH("grenades.growth.enabled", GRENADES),
+    GRENADES_SEEDS("grenades.seeds.enabled", GRENADES),
+    GRENADES_LIGHT("grenades.light.enabled", GRENADES);
 
     final String path;
     /** The switch this one needs besides blocks.enabled, or null. */
