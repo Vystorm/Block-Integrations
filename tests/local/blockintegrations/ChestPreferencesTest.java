@@ -45,6 +45,10 @@ class ChestPreferencesTest {
         var order = java.util.stream.Stream.of(b, ordinary, a).sorted(java.util.Comparator.comparingInt(pos -> ChestPreferences.rank(pos.key(), prefs))).toList();
         assertEquals(java.util.List.of(a, ordinary, b), order, "overflow is attempted only after ordinary matching chests");
         assertEquals(0, ChestPreferences.rank(a.key() + "|" + b.key(), prefs));
+        var all = ChestPreferences.setOverflow(prefs, b, true);
+        manager.write(pdc, all);
+        assertEquals(all, manager.read(pdc));
+        assertFalse(ChestPreferences.remove(all, b).catchAll());
     }
 
     @Test

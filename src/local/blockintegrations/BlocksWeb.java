@@ -49,12 +49,12 @@ final class BlocksWeb implements StructureWeb {
     private BlocksWeb(BlockIntegrations plugin) {
         this.plugin = plugin;
         this.lang = plugin.lang();
-        this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/Web");
+        this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/Web");
     }
 
     static BlocksWeb register(BlockIntegrations plugin) {
         BlocksWeb web = new BlocksWeb(plugin);
-        plugin.core().web().register(plugin, web.module());
+        plugin.core().web().register(plugin.host(), web.module());
         web.tasks.timer(FLUSH_TICKS, FLUSH_TICKS, web::flush);
         return web;
     }
@@ -101,7 +101,7 @@ final class BlocksWeb implements StructureWeb {
         tasks.close();
         dirty.clear();
         try {
-            plugin.core().web().unregister(plugin, MODULE);
+            plugin.core().web().unregister(plugin.host(), MODULE);
         } catch (RuntimeException ignored) {
             // Core cleans up on disable anyway.
         }
@@ -301,6 +301,7 @@ final class BlocksWeb implements StructureWeb {
                         "furnace".equals(kind) ? "area-flag.furnace-upgrades-desc" : "area-flag.combos-desc"));
                 case DENIED -> throw WebException.forbidden(lang.plain(language, "web.error.not-yours"));
                 case UNSUPPORTED -> throw WebException.badRequest(lang.plain(language, "web.error.bad-request"));
+                case STORAGE -> throw WebException.conflict(lang.plain(language, "upgrade-storage"));
                 case MAXED -> throw WebException.conflict(lang.plain(language, "upgrade.maxed"));
                 case CHANGED -> throw WebException.conflict(lang.plain(language, "upgrade.offer-changed"));
                 case NEED_XP -> throw WebException.conflict(lang.plain(language, "upgrade.need-xp", "cost", result.cost()));

@@ -24,7 +24,7 @@
       "type": "number",
       "target": "config.yml:radius",
       "min": 1,
-      "max": 64
+      "max": 32
     },
     {
       "id": "vacuum",
@@ -40,18 +40,18 @@
       "type": "number",
       "target": "config.yml:vacuum.radius",
       "min": 1,
-      "max": 64
+      "max": 32
     },
     {
       "id": "combos",
       "text": {
-        "en": "Enable block-built machines?",
-        "de": "Maschinen aus Blöcken aktivieren?",
-        "fr": "Activer les machines en blocs ?",
-        "it": "Attivare le macchine di blocchi?",
-        "pt_br": "Ativar máquinas de blocos?",
-        "ru": "Включить машины из блоков?",
-        "zh_cn": "启用方块机器？"
+        "en": "Enable combo upgrades? Machines still operate with upgrades off.",
+        "de": "Combo-Upgrades aktivieren? Die Maschinen laufen auch ohne Upgrades.",
+        "fr": "Activer les améliorations des combos ? Les machines fonctionnent aussi sans améliorations.",
+        "it": "Attivare i potenziamenti delle combo? Le macchine funzionano anche senza potenziamenti.",
+        "pt_br": "Ativar melhorias de combos? As máquinas também funcionam sem melhorias.",
+        "ru": "Включить улучшения комбинаций? Машины работают и без улучшений.",
+        "zh_cn": "启用组合升级？关闭升级后机器仍可运行。"
       },
       "type": "choice",
       "recommended": "on",

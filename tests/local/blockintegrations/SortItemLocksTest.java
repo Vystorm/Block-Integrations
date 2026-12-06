@@ -78,7 +78,7 @@ class SortItemLocksTest {
         when(inventory.getItem(0)).thenReturn(bread);
         when(inventory.getItem(9)).thenReturn(torch);
         when(inventory.getItem(35)).thenReturn(bread);
-        var plugin = mock(BlockIntegrations.class);
+        var plugin = TestCore.context();
         var preflight = BlockIntegrations.class.getDeclaredMethod("hasItemsToSort",
                 org.bukkit.inventory.PlayerInventory.class, Set.class, Set.class);
         preflight.setAccessible(true);

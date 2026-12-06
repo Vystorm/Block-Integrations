@@ -105,7 +105,7 @@ final class GuideLegend {
                     (material, step) -> role(TowerType.ARCHER, material), material -> material == Material.COPPER_BLOCK ? Label.ANY_COPPER : null));
             case TOWER -> new Legend(GuideBook.pictureNumber(spec.tower()), tower(spec.tower()));
             case TRAP -> new Legend(0, rows(GuidePictures.trapSteps(spec.trap()), (m, s) -> null, GuideLegend::trapLabel));
-            case FURNACES, WORKSTATIONS -> null;
+            case ANVILS, FURNACES, WORKSTATIONS -> null;
         };
     }
 
@@ -120,7 +120,7 @@ final class GuideLegend {
             case TOWER_PARTS -> GuidePictures.towerSteps(TowerType.ARCHER);
             case TOWER -> GuidePictures.towerSteps(spec.tower());
             case TRAP -> GuidePictures.trapSteps(spec.trap());
-            case FURNACES, WORKSTATIONS -> null;
+            case ANVILS, FURNACES, WORKSTATIONS -> null;
         };
     }
 

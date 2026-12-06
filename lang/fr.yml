@@ -111,7 +111,7 @@ chest-priority:
     title: "Priorités des coffres"
     button: "Ordre coffres"
     tooltip: "Les coffres que votre trieur et votre aspirateur remplissent en premier"
-    intro: "Votre trieur et votre aspirateur remplissent ces coffres en premier, dans cet ordre. Le coffre de débordement vient en dernier et ne prend que les objets qui lui correspondent."
+    intro: "Les coffres prioritaires sont remplis en premier. Accroupissez-vous en désignant le coffre de débordement pour y accepter tous les objets restants."
     row: "{number}. {chest}"
     row-overflow: "Débordement : {chest}"
     empty: "Aucune priorité de coffre pour l'instant."
@@ -333,7 +333,7 @@ combo:
     harvester-storage: "<gray>Harvester : un coffre adjacent se remplit d'abord, puis son propre stockage de <white>{slots}</white> emplacements (clic droit sur le composteur main vide, ou le bouton Stockage de son menu). Un entonnoir contre le composteur ou la botte de foin le vide. Il n'attend que si les deux sont pleins ; le casser fait tomber le stockage."
     vacuum-automatic: "<gray>Aspirateur d'objets : son propriétaire peut le passer en Automatique dans son menu ; il ramasse alors toutes les <white>{seconds}</white> s les objets au sol correspondants dans des coffres, jamais dans un inventaire (jusqu'à {max} par joueur)."
     chunk-loader: "<gray>Chargeur de chunks : il brûle de l'XP (objets dans ses emplacements de combustible, valant autant que dans le brûleur d'XP, ou XP de votre barre) et garde de 1×1 jusqu'à {side}×{side} chunks chargés tant qu'il reste de l'XP, même si personne n'est en ligne. Un charbon tient un chunk pendant une minute. Maximum {max} par joueur."
-    xp-burner: "<gray>Brûleur d'XP : les objets que vous y mettez brûlent en XP stockée, lentement pour les blocs en vrac et les cultures ; récupérez l'XP dans son menu."
+    xp-burner: "<gray>Brûleur d'XP : les objets que vous y mettez brûlent en XP stockée, rapidement pour les blocs en vrac et les cultures ; récupérez l'XP dans son menu."
     mega-torch: "<gray>Méga-torche : aucune apparition naturelle de monstres hostiles dans un rayon de {radius} blocs (jusqu'à {max} avec des améliorations). Les spawners, les raids et les œufs d'apparition fonctionnent toujours."
     mega-torch-fuel: "<gray>Méga-torche : tant qu'elle a du combustible, aucune apparition naturelle de monstres hostiles dans un rayon de {radius} blocs (jusqu'à {max} avec des améliorations). Les spawners, les raids et les œufs d'apparition fonctionnent toujours."
     item-lift: "<gray>Ascenseur à chaînes (objets) : posez des chaînes sur un tonneau et mettez un coffre, un tonneau ou un entonnoir au sommet ; les objets du tonneau montent le long des chaînes jusque dedans (jusqu'à {max} chaînes). Ce n'est pas l'ascenseur flottant pour les joueurs."
@@ -393,7 +393,8 @@ combo-upgrade:
   capacity: Capacité
   efficiency: "Efficacité"
   player-mode: "Mode joueur"
-  parallel: "Parallèle"
+  throughput: "Débit"
+  inventory: "Capacité de stockage"
   speed: "Vitesse"
   items-per-trip: "Objets par trajet"
   strength: "Force"
@@ -449,7 +450,7 @@ tower:
   withdrawn: <green>Vous vous êtes retiré <yellow>{xp} XP points <green>De la tour.
   list:
     header: '<gold>Tours : <white>{count}'
-    near-header: '<gold>Tours dans les 48 blocs: <white>{count}<gray> (montrant le plus proche {shown})'
+    near-header: "Tours à 48 blocs ou moins : {count} ({shown} sur cette page)"
     entry: <gray> · {name} <dark_gray>@ <white>{location}{details}
     details: ' <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>|
       <gray>XP {xp}'
@@ -676,6 +677,15 @@ settings:
     launcher-cooldown-ticks:
       label: Temps de récupération du lanceur
       description: Clics entre deux lancements
+    towers-play-sound:
+      label: "Sons des tirs de tour"
+      description: "Jouer le son à proximité au plus une fois par seconde par joueur."
+    combos-harvester-play-sound:
+      label: "Sons de récolte"
+      description: "Jouer le son à proximité au plus une fois par seconde par joueur."
+    combos-xp-collector-play-sound:
+      label: "Sons du collecteur d’XP"
+      description: "Jouer le son à proximité au plus une fois par seconde par joueur."
     launcher-play-sound:
       label: Son du lanceur
       description: Rocket son au lancement
@@ -905,6 +915,15 @@ settings:
     xp-burner-input-slots:
       label: "Emplacements d'entrée du brûleur"
       description: "Emplacements de l'inventaire d'entrée (0 = aucun)"
+    xp-burner-input-slots-per-level:
+      label: "Emplacements par niveau"
+      description: "Places ajoutées par niveau de capacité de stockage"
+    xp-burner-xp-per-cycle:
+      label: "XP par cycle"
+      description: "Valeur traitée par cycle au niveau zéro"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP par niveau de débit"
+      description: "XP supplémentaires traités par cycle et par niveau de débit"
     xp-burner-cycle-ticks:
       label: "Cycle de combustion"
       description: "Ticks entre deux cycles au niveau 0"
@@ -1163,13 +1182,11 @@ tower-controls:
   change-profile: Profil cible suivant
   change-redstone: Suivant mode rouge
   share: Gérer l'accès personnel
-  share-help: Jusqu'à 32 UUID. Chaque bouton bascule à droite. Grant Utilisez aussi pour ouvrir le menu tour. L'accès actuel
-    à la ville et à l'administration demeure; les droits personnels n'accordent jamais de changements de démolition ou de
-    propriété.
+  share-help: "Choisissez un joueur puis ses droits. Accordez Utiliser pour ouvrir le menu. Maximum 32 joueurs. Les droits de ville et d’administration restent valables. Les droits personnels ne permettent ni la démolition ni le transfert de propriété."
   member: Nom du joueur en ligne ou UUID
   toggle-right: 'Montant total: {right}'
   revoke: Supprimer tous les droits personnels
-  invalid-member: Entrez un nom en ligne ou UUID valide; au plus 32 membres peuvent être stockés.
+  invalid-member: "Vous pouvez ajouter 32 joueurs au maximum."
   right:
     use: Utiliser / ouvrir le menu
     loot: Collecte du butin et stockage XP
@@ -1306,6 +1323,8 @@ commands:
             name: mine
             aliases: []
             description: Votre propre combo avec position et distance, le plus proche
+            args:
+              page: PAGE
       traps:
         name: traps
         aliases: []
@@ -1321,10 +1340,13 @@ commands:
             description: 'Listez vos tours (administrateurs : tous ou un joueur)'
             args:
               player: PLAYER
+              page: PAGE
           near:
             name: near
             aliases: []
             description: Tours dans 48 blocs, le plus proche premier
+            args:
+              page: PAGE
           remove:
             name: remove
             aliases: []
@@ -1422,9 +1444,7 @@ harvest-profile:
   title: Profils des moissonneuses
   open: Choisir le profil de récolte
   current: 'Profil actuel: {profile}'
-  help: Sélectionnez ce que cette machine récolte. Les changements s'appliquent à son prochain laissez-passer. Seul le propriétaire
-    ou un administrateur peut modifier le profil. La sélection survit à un redémarrage; la rupture et le remplacement du composteur
-    le réinitialisent à toutes les plantes.
+  help: "Le propriétaire ou un administrateur choisit les cultures du prochain passage. Le composteur conserve ce profil après déplacement."
   unavailable: Vous ne pouvez pas changer cette moissonneuse maintenant. Il doit être complet, activé et détenu par vous (ou
     vous devez être un administrateur).
   changed: 'Profil de récolte: {profile}'
@@ -1480,7 +1500,7 @@ dashboard:
   intro: "{count} machines possédées. Page {page}. Choisissez une machine pour voir les blocages et alertes facultatives."
   row: "{name} ({x}, {y}, {z}) : {state}"
   detail: "{name} dans {world} ({x}, {y}, {z}) : {state}"
-  alert: "Alerte machine : {name} ({x}, {y}, {z}) — {state}"
+  alert: "Alerte machine : {name} ({world} {x}, {y}, {z}) — {state}"
   furnace: "Four"
   previous: "Précédent"
   next: "Suivant"
@@ -1501,7 +1521,7 @@ dashboard:
   hint-unloaded: "Visitez la zone ; le tableau ne charge aucun chunk."
   hint-incomplete: "Réparez la structure originale."
   hint-paused: "Vérifiez le profil de récolte ou les réglages de tour."
-  hint-output: "Videz le conteneur de sortie, le stockage du Harvester ou la case de résultat."
+  hint-output: "Videz le coffre de butin de la tour, la sortie du récolteur ou la case de résultat du four."
   hint-ready: "Structure prête ; activation ou cible adaptée encore nécessaire."
   hint-idle: "Ajoutez une entrée compatible."
   hint-running: "Le traitement avance."
@@ -1519,7 +1539,16 @@ blueprint:
   stopped: "<yellow>📋 Plan arrêté après {steps} améliorations ({cost} XP)."
 feature-off: "<red>Cette fonctionnalité est désactivée sur ce serveur."
 feature-needs: "<red>Cela nécessite « {name} » ({switch}), qui est désactivé sur ce serveur."
+spawner-delay: "Délai en ticks : {ticks}"
 switch-names:
+  hive: "Abeilles de garde"
+  guard-survival: "Survie après piqûre"
+  guard-players: "Attaque des joueurs"
+  guard-pets: "Attaque des animaux apprivoisés"
+  planter: "Distributeur planteur"
+  enchanting: "Table d’enchantement"
+  overenchant: "Enchantements supérieurs"
+  spawner: "Générateur transportable"
   grenades: "Grenades"
   grenades-fill: "Grenades de remblai"
   grenades-dig: "Grenade de terrassement"
@@ -1562,6 +1591,14 @@ switch-names:
   item-lift: "Ascenseur à chaînes (objets)"
   mob-gripper: "Agrippeur de monstres"
 switches:
+  hive: "Une abeille protège un rayon de six blocs. Au rang deux, deux abeilles protègent douze blocs."
+  guard-survival: "Les gardiennes conservent leur dard après une attaque."
+  guard-players: "Les gardiennes peuvent attaquer les joueurs en survie ou en aventure."
+  guard-pets: "Les gardiennes peuvent attaquer les animaux apprivoisés."
+  planter: "Plante du blé devant le distributeur. Le rang deux ajoute carottes, pommes de terre et betteraves. Le propriétaire doit être connecté."
+  enchanting: "Les bibliothèques à trois blocs permettent le niveau 50. Le rang deux atteint quatre blocs et le niveau 100."
+  overenchant: "Autorise les enchantements au-delà des niveaux ordinaires dans les limites configurées."
+  spawner: "Le premier rang affiche le délai. Au second rang, les joueurs autorisés peuvent emporter le générateur."
   grenades: "Grenades à lancer qui remblaient, creusent, font pousser, plantent ou éclairent à l'impact"
   grenades-fill: "Les grenades de remblai versent terre, sable, pierre, ardoise des abîmes ou herbe"
   grenades-dig: "La grenade de terrassement aplanit une butte de sol naturel"
@@ -1595,7 +1632,7 @@ switches:
   tower-markers: "Marqueurs de tours pour le mod client"
   portable-tooltips: "Infobulles des machines portables pour le mod client"
   rankings: "Classement blocks:machines pour les panneaux et les placeholders (nécessite Vystorm Core 0.67.0)"
-  tutorial: "Tutoriel dans le menu principal (redémarrage nécessaire)"
+  tutorial: "Tutoriel dans le menu principal"
   vacuum-auto: "Les aspirateurs réglés sur Automatique par leur propriétaire ramassent les objets au sol tout seuls"
   chunk-loader: "Chargeur de chunks sur l'ancre de réapparition"
   chunk-loader-player-mode: "Mode joueur du chargeur de chunks (propre passe d'apparition, plus de combustible)"
@@ -1687,8 +1724,12 @@ chunk-loader:
   deposit-full: "<yellow>La réserve d'XP du chargeur est pleine."
   deposited: "<green>Vous avez versé <white>{points}</white> points d'XP. <gray>Stocké : {stored}."
 xp-burner:
+  nothing-to-take: "<gray>Rien à récupérer pour le moment : {fraction} XP en réserve."
+  take-owner-only: "<gray>Seuls le propriétaire du brûleur et les administrateurs peuvent récupérer son XP."
   stored: "<gray>Stocké : <white>{stored}</white> / {capacity} points d'XP <dark_gray>({fraction})"
-  rate: "<gray>Brûle {items} objet(s) toutes les {seconds} s · entrée {used}/{slots} emplacements"
+  slots: "<gray>Emplacements: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/min"
+  refused: "<yellow>Non combustible: {item}"
   full: "<yellow>Plein : il fait une pause jusqu'à ce que vous retiriez de l'XP."
   input-button: "Entrée ({used}/{slots} emplacements)"
   input-tooltip: "Mettez-y les objets à brûler. Un entonnoir pointé vers la meule la remplit aussi. Les objets qui ne donnent pas d'XP ne sont pas brûlés."
@@ -1788,3 +1829,48 @@ area-flag:
   anvils-desc: "Les joueurs utilisent les règles normales des enclumes."
   grenades: "Grenades"
   grenades-desc: "Les joueurs ne peuvent pas lancer de grenades ici et les grenades ne peuvent pas y modifier de blocs."
+
+qol:
+  workstation-click: "Accroupissez-vous et faites un clic droit à main vide pour les améliorations."
+  cancel: "Annuler"
+  locks: "Verrous du trieur"
+  slot: "Case {slot} · {state}"
+  held: "Type en main · {state}"
+  locked: "Verrouillé"
+  unlocked: "Libre"
+  clear-locks: "Effacer les verrous"
+  clear-question: "Effacer tous les verrous de cases et de types ?"
+  clear-types: "Effacer les verrous de types ?"
+  clear-slots: "Effacer les verrous de cases ?"
+  delete-group: "Supprimer le groupe {group} et sa liste de {count} machines ?"
+  remove-title: "Retirer la tour"
+  remove-drop: "Retirer la tour de {owner} dans {world} ({x}, {y}, {z}) ? Les améliorations seront perdues. Le butin et les XP tomberont sur place."
+  remove-loss: "Retirer la tour de {owner} dans {world} ({x}, {y}, {z}) ? Les améliorations, le butin et les XP seront perdus."
+  owner-permission: "Le filtre par propriétaire nécessite blockintegrations.admin."
+  overflow: "Utiliser le coffre visé pour le surplus"
+  my-machines: "Mes machines"
+  overflow-short: "Coffre surplus"
+
+warp-failed: "Trajet interrompu. Vous pouvez réessayer."
+upgrade-storage: "Un administrateur doit réparer le stockage des machines. Votre XP est conservée."
+warp-one-way: "Aller simple · il manque {blocks} blocs pour le retour"
+anvil-claim: "Revendiquer cette enclume ?"
+trap-storage: "Demandez à un administrateur de réparer le stockage des pièges."
+trap-server-limit: "Pièges du serveur : {count}/2048. Contactez un administrateur."
+trap-owner-limit: "Vos pièges : {count}/32. Retirez-en un."
+break-upgraded: "Utilisez Toucher de soie pour garder les améliorations ou accroupissez-vous pour les perdre."
+sort-no-items: "Aucun objet déverrouillé à trier dans votre inventaire."
+sort-no-space: "Les coffres correspondants sont pleins."
+markers-hide: "Masquer mes repères de tours"
+markers-show: "Afficher mes repères de tours"
+vacuum-result: "{moved} transférés, {left} restent au sol."
+blueprint-partial: "Acheter {count} améliorations sur {total} pour {cost} XP ?"
+restore-sharing: "Rétablir les accès enregistrés ? {details}"
+overflow-all: "Coffre de débordement pour tous les objets : {chest}"
+transfer-furnace: "Transférer le four"
+transfer-nearby: "Choisissez un destinataire à huit blocs maximum."
+transfer-confirm: "Donner ce four à {name} ? Vous recevez ses points d’XP entiers."
+transfer-done: "Transféré à {name}. Vous avez reçu {xp} XP."
+clear-watches: "Désactiver les alertes des machines indisponibles ({count})"
+trap-incomplete: "Supprimer cet enregistrement de piège incomplet ?"
+blueprint-purchase: "Achat partiel du plan"

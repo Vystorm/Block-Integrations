@@ -113,8 +113,11 @@ final class XpCollector {
             world.playSound(at, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.25F, 0.7F);
         }
 
-        static Particles core(BlockIntegrations plugin) {
-            return at -> plugin.core().particle().spawn(org.bukkit.Particle.ENCHANT, at, 6, .2, .2, .2, .5, null);
+        static Particles core(BlockIntegrations plugin, boolean particles) {
+            return new Particles() {
+                public void spawn(Location at) { if (particles) plugin.core().particle().spawn(org.bukkit.Particle.ENCHANT, at, 6, .2, .2, .2, .5, null); }
+                public void sound(World world, Location at) { plugin.machineSound("combos.xp-collector.play-sound", at, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, .25f, .7f); }
+            };
         }
     }
 }

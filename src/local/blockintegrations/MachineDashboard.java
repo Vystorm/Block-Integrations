@@ -22,10 +22,10 @@ final class MachineDashboard {
     private final Map<UUID, Map<String, Observation>> previous = new HashMap<>();
     private BukkitTask task;
     MachineDashboard(BlockIntegrations plugin) {
-        this.plugin = plugin; watches = new NamespacedKey(plugin, "machine-watches");
-        groupsKey = new NamespacedKey(plugin, "machine-groups"); pausedKey = new NamespacedKey(plugin, "machine-group-paused");
+        this.plugin = plugin; watches = new NamespacedKey(plugin.host(), "machine-watches");
+        groupsKey = new NamespacedKey(plugin.host(), "machine-groups"); pausedKey = new NamespacedKey(plugin.host(), "machine-group-paused");
     }
-    void start() { task = Bukkit.getScheduler().runTaskTimer(plugin, this::poll, 200, 200); }
+    void start() { task = Bukkit.getScheduler().runTaskTimer(plugin.host(), this::poll, 200, 200); }
     void stop() { if (task != null) task.cancel(); previous.clear(); }
     List<Machine> machines(Player p) {
         List<Machine> result = new ArrayList<>();
@@ -34,7 +34,8 @@ final class MachineDashboard {
         if (p.hasPermission(BlockCommands.TOWERS)) for (Tower t : plugin.towerManager().towersOwnedBy(p.getUniqueId()))
             result.add(new Machine("tower", t.key, t.type.nameKey()));
         if (p.hasPermission(BlockCommands.FURNACES)) for (var f : plugin.furnaceManager().furnacesOwnedBy(p.getUniqueId()))
-            result.add(new Machine("furnace", f.getKey(), "dashboard.furnace"));
+            result.add(new Machine("furnace", f.getKey(), FurnaceManager.furnaceNameKey(f.getValue().type())));
+        result.sort(Comparator.comparing(Machine::id));
         return result;
     }
     String state(Machine machine) {
@@ -70,7 +71,7 @@ final class MachineDashboard {
         var structure = MachineDiagnostics.tower(tower.type, block);
         if (structure.state() != MachineDiagnostics.State.COMPLETE) return structure.state().name().toLowerCase(Locale.ROOT);
         if (tower.targetProfile == TowerControls.TargetProfile.NONE || !tower.redstoneMode.active(block.isBlockPowered() || block.isBlockIndirectlyPowered())) return "paused";
-        return "ready";
+        return plugin.towerManager().waitingForLoot(tower) ? "output" : "ready";
     }
     static String furnaceState(Furnace furnace) {
         var inventory = furnace.getInventory(); ItemStack input = inventory.getSmelting(), output = inventory.getResult();
@@ -93,16 +94,30 @@ final class MachineDashboard {
         for (Machine machine : list.subList(page * 12, Math.min(list.size(), page * 12 + 12)))
             buttons.add(new DialogButton(lang.component(player, "dashboard.row", "name", lang.component(player, machine.nameKey()),
                     "x", machine.key().x(), "y", machine.key().y(), "z", machine.key().z(), "state", lang.component(player, "dashboard.state-" + state(machine))),
-                    (p, r) -> detail(p, machine)));
+                    (p, r) -> detail(p, machine, viewer -> open(viewer, page))));
         if (page > 0) buttons.add(new DialogButton(lang.component(player, "dashboard.previous"), (p, r) -> open(p, page - 1)));
         if (page * 12 + 12 < list.size()) buttons.add(new DialogButton(lang.component(player, "dashboard.next"), (p, r) -> open(p, page + 1)));
         buttons.add(new DialogButton(lang.component(player, "groups.button", "count", groups(player).size()), (p, r) -> openGroups(p, null)));
+        if (plugin.mayOpenGuide(player)) buttons.add(new DialogButton(lang.component(player, "guide.title"), (p, r) -> {
+            if (plugin.mayOpenGuide(p)) plugin.openGuideHub(p, false);
+        }));
+        Set<String> unavailable = watched(player);
+        list.forEach(m -> unavailable.remove(m.id()));
+        if (!unavailable.isEmpty()) buttons.add(new DialogButton(lang.component(player, "clear-watches", "count", unavailable.size()), (p, r) -> {
+            if (!p.hasPermission(BlockCommands.USE)) return;
+            var selected = watched(p);
+            var missing = new HashSet<>(unavailable);
+            machines(p).forEach(m -> missing.remove(m.id()));
+            selected.removeAll(missing);
+            p.getPersistentDataContainer().set(watches, PersistentDataType.STRING, String.join("\n", selected));
+            open(p, page);
+        }));
         buttons.add(new DialogButton(lang.component(player, "dashboard.refresh"), (p, r) -> open(p, page)));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "dashboard.title"),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "dashboard.title"),
                 List.of(DialogBody.plainMessage(lang.component(player, "dashboard.intro", "count", list.size(), "page", page + 1))),
                 List.of(), buttons, p -> p.isOnline() && p.hasPermission(BlockCommands.USE), () -> {}));
     }
-    private void detail(Player p, Machine machine) {
+    private void detail(Player p, Machine machine, java.util.function.Consumer<Player> back) {
         if (!p.hasPermission(BlockCommands.USE) || !machines(p).contains(machine)) return;
         var lang = plugin.lang(); String status = state(machine);
         List<DialogBody> body = new ArrayList<>();
@@ -113,16 +128,16 @@ final class MachineDashboard {
         // 2.49.0: storage use of a harvester, last automatic run of a vacuum
         Combo combo = machine.kind().equals("combo") ? plugin.comboManager().combo(machine.key()) : null;
         if (combo != null) for (Component line : plugin.comboManager().dashboardLines(p, combo)) body.add(DialogBody.plainMessage(line));
-        plugin.core().dialogs().open(plugin, p, new DialogRequest(lang.component(p, "dashboard.title"),
+        plugin.core().dialogs().open(plugin.host(), p, new DialogRequest(lang.component(p, "dashboard.title"),
                 body, List.of(),
-                detailButtons(p, machine),
+                detailButtons(p, machine, back),
                 viewer -> viewer.isOnline() && viewer.hasPermission(BlockCommands.USE), () -> {}));
     }
-    private List<DialogButton> detailButtons(Player p, Machine machine) {
+    private List<DialogButton> detailButtons(Player p, Machine machine, java.util.function.Consumer<Player> back) {
         var lang = plugin.lang();
         List<DialogButton> buttons = new ArrayList<>();
         buttons.add(new DialogButton(lang.component(p, watched(p).contains(machine.id()) ? "dashboard.unwatch" : "dashboard.watch"), (viewer, r) -> {
-            toggle(viewer, machine); detail(viewer, machine);
+            toggle(viewer, machine); detail(viewer, machine, back);
         }));
         MachineGroups groups = groups(p);
         for (String name : groups.names()) {
@@ -131,10 +146,10 @@ final class MachineDashboard {
                 MachineGroups g = groups(viewer);
                 if (member) g.remove(name, machine.id());
                 else { String result = g.add(name, machine.id()); if (!result.equals("ok")) lang.send(viewer, "groups.error-" + result, "max", MachineGroups.MAX_MEMBERS); }
-                saveGroups(viewer, g); detail(viewer, machine);
+                saveGroups(viewer, g); detail(viewer, machine, back);
             }));
         }
-        buttons.add(new DialogButton(lang.component(p, "dashboard.back"), (viewer, r) -> open(viewer, 0)));
+        buttons.add(new DialogButton(lang.component(p, "dashboard.back"), (viewer, r) -> back.accept(viewer)));
         return buttons;
     }
 
@@ -153,7 +168,10 @@ final class MachineDashboard {
         MachineGroups groups = groups(p);
         Map<String, Machine> owned = new LinkedHashMap<>();
         for (Machine m : machines(p)) owned.put(m.id(), m);
-        if (groups.retain(owned.keySet())) saveGroups(p, groups);
+        boolean changed = false;
+        for (String group : groups.names()) for (String id : Set.copyOf(groups.members(group)))
+            if (!owned.containsKey(id) && confirmedGone(p, id)) changed |= groups.remove(group, id);
+        if (changed) saveGroups(p, groups);
         List<Machine> out = new ArrayList<>();
         for (String id : groups.members(name)) if (owned.containsKey(id)) out.add(owned.get(id));
         return out;
@@ -189,14 +207,14 @@ final class MachineDashboard {
         }
         if (groups.size() < MachineGroups.MAX_GROUPS) buttons.add(new DialogButton(lang.component(player, "groups.new"), (p, r) -> askName(p, null)));
         buttons.add(new DialogButton(lang.component(player, "dashboard.back"), (p, r) -> open(p, 0)));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "groups.title"), body, List.of(), buttons,
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "groups.title"), body, List.of(), buttons,
                 p -> p.isOnline() && p.hasPermission(BlockCommands.USE), () -> {}));
     }
 
     /** Name dialog: new group ({@code old} null) or rename. */
     private void askName(Player player, String old) {
         var lang = plugin.lang();
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, old == null ? "groups.new-title" : "groups.rename-title"),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, old == null ? "groups.new-title" : "groups.rename-title"),
                 List.of(DialogBody.plainMessage(lang.component(player, "groups.name-hint", "max", MachineGroups.MAX_NAME))),
                 List.of(DialogInput.text("name", lang.component(player, "groups.name")).initial(old == null ? "" : old).maxLength(MachineGroups.MAX_NAME).build()),
                 List.of(new DialogButton(lang.component(player, "groups.save"), (p, r) -> {
@@ -204,6 +222,7 @@ final class MachineDashboard {
                     String name = MachineGroups.clean(String.valueOf(r.getText("name")));
                     String result = old == null ? g.create(name) : g.rename(old, name);
                     if (!result.equals("ok")) { openGroups(p, lang.component(p, "groups.error-" + result, "max", MachineGroups.MAX_GROUPS)); return; }
+                    if (old != null) renamePauses(p, old, name);
                     saveGroups(p, g);
                     openGroup(p, name, null);
                 }), new DialogButton(lang.component(player, "dashboard.back"), (p, r) -> openGroups(p, null))),
@@ -220,7 +239,7 @@ final class MachineDashboard {
         if (members.isEmpty()) body.add(DialogBody.plainMessage(lang.component(player, "groups.how-to-add")));
         List<DialogButton> buttons = new ArrayList<>();
         for (Machine m : members) buttons.add(new DialogButton(lang.component(player, "dashboard.row", "name", lang.component(player, m.nameKey()),
-                "x", m.key().x(), "y", m.key().y(), "z", m.key().z(), "state", lang.component(player, "dashboard.state-" + state(m))), (p, r) -> detail(p, m)));
+                "x", m.key().x(), "y", m.key().y(), "z", m.key().z(), "state", lang.component(player, "dashboard.state-" + state(m))), (p, r) -> detail(p, m, viewer -> openGroup(viewer, name, null))));
         boolean harvesters = members.stream().anyMatch(m -> m.kind().equals("combo") && isHarvester(m));
         if (harvesters) {
             buttons.add(new DialogButton(lang.component(player, "groups.pause"), (p, r) -> openGroup(p, name, lang.component(p, "groups.paused", "count", pause(p, name, true)))));
@@ -231,12 +250,19 @@ final class MachineDashboard {
             buttons.add(new DialogButton(lang.component(player, "groups.unwatch-all"), (p, r) -> openGroup(p, name, lang.component(p, "groups.unwatched", "count", watchAll(p, name, false)))));
         }
         buttons.add(new DialogButton(lang.component(player, "groups.rename"), (p, r) -> askName(p, name)));
-        buttons.add(new DialogButton(lang.component(player, "groups.delete"), (p, r) -> {
-            MachineGroups g = groups(p); g.delete(name); saveGroups(p, g);
-            openGroups(p, lang.component(p, "groups.deleted", "group", name));
-        }));
+        Set<String> memberIds = Set.copyOf(groups(player).members(name));
+        buttons.add(new DialogButton(lang.component(player, "groups.delete"), (p, r) ->
+                plugin.confirm(p, "groups.delete", lang.component(p, "qol.delete-group", "group", name, "count", members.size()),
+                        viewer -> viewer.hasPermission(BlockCommands.USE) && BlockIntegrations.enabled(plugin, Feature.DASHBOARD),
+                        viewer -> {
+                            MachineGroups g = groups(viewer);
+                            if (g.find(name) == null || !g.members(name).equals(memberIds)) { openGroup(viewer, name, null); return; }
+                            renamePauses(viewer, name, null);
+                            g.delete(name); saveGroups(viewer, g);
+                            openGroups(viewer, lang.component(viewer, "groups.deleted", "group", name));
+                        }, viewer -> openGroup(viewer, name, null))));
         buttons.add(new DialogButton(lang.component(player, "dashboard.back"), (p, r) -> openGroups(p, null)));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "groups.title"), body, List.of(), buttons,
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "groups.title"), body, List.of(), buttons,
                 p -> p.isOnline() && p.hasPermission(BlockCommands.USE), () -> {}));
     }
 
@@ -255,10 +281,13 @@ final class MachineDashboard {
             HarvestProfile current = combo.harvestProfile();
             if (pause) {
                 if (current == HarvestProfile.PAUSED) continue;
-                if (plugin.comboManager().setHarvestProfileRemote(p, combo, HarvestProfile.PAUSED)) { remembered.put(m.id(), current.key); changed++; }
+                if (plugin.comboManager().setHarvestProfileRemote(p, combo, HarvestProfile.PAUSED)) { remembered.put(m.id(), current.key + "\t" + name); changed++; }
             } else {
-                if (current != HarvestProfile.PAUSED) continue;
-                HarvestProfile back = HarvestProfile.parse(remembered.getOrDefault(m.id(), HarvestProfile.ALL.key));
+                if (current != HarvestProfile.PAUSED || !remembered.containsKey(m.id())) continue;
+                String[] saved = remembered.get(m.id()).split("\t", 2);
+                if (saved.length == 2 && !saved[1].equalsIgnoreCase(name)) continue;
+                if (saved.length == 1 && groups(p).groupsOf(m.id()).size() != 1) continue;
+                HarvestProfile back = HarvestProfile.parse(saved[0]);
                 if (back == HarvestProfile.PAUSED) back = HarvestProfile.ALL;
                 if (plugin.comboManager().setHarvestProfileRemote(p, combo, back)) { remembered.remove(m.id()); changed++; }
             }
@@ -269,10 +298,22 @@ final class MachineDashboard {
         return changed;
     }
 
+    private void renamePauses(Player player, String old, String name) {
+        var data = player.getPersistentDataContainer();
+        var saved = decodePaused(data.get(pausedKey, PersistentDataType.STRING));
+        saved.replaceAll((id, profile) -> {
+            String[] parts = profile.split("\t", 2);
+            if (parts.length != 2 || !parts[1].equalsIgnoreCase(old)) return profile;
+            return name == null ? null : parts[0] + "\t" + name;
+        });
+        saved.values().removeIf(Objects::isNull);
+        data.set(pausedKey, PersistentDataType.STRING, encodePaused(saved));
+    }
+
     static Map<String, String> decodePaused(String text) {
         Map<String, String> out = new LinkedHashMap<>();
-        if (text != null && text.length() <= 8192) for (String line : text.split("\n")) {
-            int eq = line.lastIndexOf('=');
+        if (text != null && text.length() <= 32768) for (String line : text.split("\n")) {
+            int eq = line.indexOf('=');
             if (eq > 0 && MachineGroups.valid(line.substring(0, eq)) && out.size() < 256) out.put(line.substring(0, eq), line.substring(eq + 1));
         }
         return out;
@@ -297,7 +338,23 @@ final class MachineDashboard {
         return changed;
     }
 
-    Set<String> watched(Player p) { return decode(p.getPersistentDataContainer().get(watches, PersistentDataType.STRING)); }
+    Set<String> watched(Player p) {
+        var data = p.getPersistentDataContainer();
+        Set<String> selected = decode(data.get(watches, PersistentDataType.STRING));
+        if (selected.removeIf(id -> confirmedGone(p, id))) data.set(watches, PersistentDataType.STRING, String.join("\n", selected));
+        return selected;
+    }
+
+    private boolean confirmedGone(Player p, String id) {
+        String[] parts = id.split(":", 2);
+        BlockKey key = BlockKey.parse(parts[1]);
+        UUID owner = p.getUniqueId();
+        return switch (parts[0]) {
+            case "tower" -> plugin.towerManager().ownershipGone(key, owner);
+            case "combo" -> plugin.comboManager().ownershipGone(key, owner);
+            default -> plugin.furnaceManager().ownershipGone(key, owner);
+        };
+    }
     static Set<String> decode(String text) {
         Set<String> result = new LinkedHashSet<>();
         if (text != null && text.length() <= 4096) for (String id : text.split("\\n")) {
@@ -329,9 +386,9 @@ final class MachineDashboard {
             for (Machine machine : machines(p)) if (selected.contains(machine.id())) {
                 String state = state(machine); Observation old = known.get(machine.id());
                 boolean notify = shouldNotify(old, state, now);
-                if (notify) plugin.lang().send(p, "dashboard.alert", "name", plugin.lang().component(p, machine.nameKey()),
+                if (notify) plugin.lang().send(p, "dashboard.alert", "world", Optional.ofNullable(Bukkit.getWorld(machine.key().worldId())).map(World::getName).orElse(machine.key().worldId().toString()), "name", plugin.lang().component(p, machine.nameKey()),
                         "x", machine.key().x(), "y", machine.key().y(), "z", machine.key().z(), "state", plugin.lang().component(p, "dashboard.state-" + state));
-                known.put(machine.id(), new Observation(state, notify ? now : old == null ? 0 : old.notified()));
+                if (notify || old == null) known.put(machine.id(), new Observation(state, notify ? now : 0));
             }
         }
         previous.keySet().retainAll(online);

@@ -76,7 +76,7 @@ final class TowerEffects {
         if (active.size() >= MAX_ANIMATIONS) return;
         int[] index = {0};
         BukkitTask[] scheduled = {null};
-        BukkitTask task = plugin.core().particle().repeat(plugin, () -> {
+        BukkitTask task = plugin.core().particle().repeat(plugin.host(), () -> {
             try {
                 int current = ++index[0];
                 if (enabled() && current <= FRAMES) frame.accept(current);

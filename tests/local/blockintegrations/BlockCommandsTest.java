@@ -40,7 +40,7 @@ class BlockCommandsTest {
     private static final String[] ALL = {BlockCommands.USE, BlockCommands.COMBOS, BlockCommands.TOWERS, BlockCommands.FURNACES,
             BlockCommands.WORKSTATIONS, BlockCommands.ADMIN, TrapManager.PERMISSION, ComboManager.WARP_PERMISSION};
     private final List<String> chat = new ArrayList<>();
-    private final BlockIntegrations plugin = mock(BlockIntegrations.class);
+    private final BlockIntegrations plugin = TestCore.context();
 
     private static Lang lang() throws Exception {
         return Lang.create("BlockIntegrations", Map.of("en", read("en"), "de", read("de"), "zh_cn", read("zh_cn")));
@@ -65,6 +65,35 @@ class BlockCommandsTest {
         doAnswer(i -> { chat.add(PlainTextComponentSerializer.plainText().serialize((Component) i.getArgument(0))); return null; })
                 .when(p).sendMessage(any(Component.class));
         return p;
+    }
+
+    @Test
+    void knownOwnersAreSuggestedOnlyToAdmins() throws Exception {
+        TowerManager towers = mock(TowerManager.class);
+        when(plugin.towerManager()).thenReturn(towers);
+        when(towers.ownerNames()).thenReturn(List.of("OfflineBuilder"));
+        when(towers.pageCount(any(), org.mockito.ArgumentMatchers.eq("OfflineBuilder"), org.mockito.ArgumentMatchers.eq(false))).thenReturn(3);
+        var r = registration();
+        String[] args = {"towers", "list", "Off"};
+        assertEquals(List.of("OfflineBuilder"), r.suggest(player(Locale.US, ALL), "vblocks", args));
+        assertTrue(r.suggest(player(Locale.US, BlockCommands.USE, BlockCommands.TOWERS), "bi", args).isEmpty());
+        assertEquals(List.of("1", "2", "3"), r.suggest(player(Locale.US, ALL), "bi",
+                new String[]{"towers", "list", "OfflineBuilder", ""}));
+    }
+
+    @Test
+    void laterPagesPreserveTheSelectedCommandAndOwner() throws Exception {
+        var r = registration();
+        var p = player(Locale.US, ALL);
+        r.execute(p, "vblocks", line("towers list OfflineBuilder 3"));
+        verify(plugin).towersCommand(p, new String[]{"towers", "list", "OfflineBuilder", "3"});
+        r.execute(p, "bi", line("towers near 2"));
+        verify(plugin).towersCommand(p, new String[]{"towers", "near", "2"});
+        r.execute(p, "bi", line("combos mine 2"));
+        verify(plugin).myCombosCommand(p, 2);
+        assertEquals(new ChatPage(2, 2, 30, 31), ChatPage.of(Integer.MAX_VALUE, 31, 30));
+        assertEquals(new ChatPage(2, 3, 20, 40), ChatPage.of(2, 41, 20));
+        assertEquals(new ChatPage(1, 1, 0, 0), ChatPage.of(2, 0, 20));
     }
 
     private ConsoleCommandSender console() {
@@ -116,7 +145,7 @@ class BlockCommandsTest {
         for (String text : List.of("combos", "kombos")) r.execute(p, "bi", line(text));
         verify(plugin, org.mockito.Mockito.times(2)).combosCommand(p);
         for (String text : List.of("combos mine", "kombos meine", "组合 我的")) r.execute(p, "bi", line(text));
-        verify(plugin, org.mockito.Mockito.times(3)).myCombosCommand(p);
+        verify(plugin, org.mockito.Mockito.times(3)).myCombosCommand(p, 1);
         for (String text : List.of("traps", "fallen")) r.execute(p, "bi", line(text));
         verify(plugin, org.mockito.Mockito.times(2)).trapsCommand(p);
         for (String text : List.of("furnaces", "oefen", "ofen")) r.execute(p, "bi", line(text));
@@ -220,7 +249,7 @@ class BlockCommandsTest {
     void givenHelp_whenGerman_thenLocalizedUsageAndDescriptions() throws Exception {
         registration().execute(player(Locale.GERMANY, ALL), "bi", line("hilfe tuerme"));
         String all = String.join("\n", chat);
-        assertTrue(all.contains("/bi tuerme liste [SPIELER] – Deine Türme auflisten"), all);
+        assertTrue(all.contains("/bi tuerme liste [SPIELER] [SEITE] – Deine Türme auflisten"), all);
         assertTrue(all.contains("/bi tuerme entfernen – Den Turm entfernen, den du ansiehst"), all);
         chat.clear();
         registration().execute(player(Locale.SIMPLIFIED_CHINESE, BlockCommands.USE), "bi", line("帮助"));
@@ -233,7 +262,7 @@ class BlockCommandsTest {
     @Test
     void givenTree_whenChecked_thenOldAliasesLocalizedRootAliasesAndNoConflicts() throws Exception {
         CommandRegistration r = registration();
-        assertEquals(List.of("blockint", "bi"), r.fixedAliases());
+        assertEquals(List.of("blockint", "bi", "vblocks"), r.fixedAliases());
         assertEquals("blockkombos", r.lang().raw("de", "commands.blockintegrations.aliases"));
         assertEquals("方块组合", r.lang().raw("zh_cn", "commands.blockintegrations.aliases"));
         assertEquals(List.of(), r.conflicts());

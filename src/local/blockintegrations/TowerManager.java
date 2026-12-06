@@ -61,7 +61,7 @@ import Vystorm.vystorm_core.compat.dialog.DialogBody;
 import net.kyori.adventure.text.Component;
 
 final class TowerManager implements Listener {
-    void registerStorageDiagnostics() { store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin); }
+    void registerStorageDiagnostics() { store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host()); }
 
     private final BlockIntegrations plugin;
     private final Map<BlockKey, Tower> towers = new HashMap<>();
@@ -92,8 +92,8 @@ final class TowerManager implements Listener {
     private long saveDelayTicks;
     /** Wer zuletzt einen Turmkopf gesetzt hat (für den Besitz bei der Erkennung). */
     private final Map<BlockKey, UUID> recentPlacers = new HashMap<>();
-    private static final long LOOT_FULL_NOTICE_MILLIS = 10L * 60L * 1000L;
-    private final Map<BlockKey, Long> lootFullNotices = new HashMap<>();
+    private final java.util.Set<BlockKey> lootFullNotices = new java.util.HashSet<>();
+    private final Map<BlockKey, ItemStack> rejectedLoot = new HashMap<>();
     /** Core task group of this manager (attack loop, deferred block checks, batched saves); closed on shutdown. */
     private final TaskGroup tasks;
     private final TowerEffects effects;
@@ -110,7 +110,7 @@ final class TowerManager implements Listener {
 
     TowerManager(BlockIntegrations plugin) {
         this.plugin = plugin;
-        this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/TowerManager");
+        this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/TowerManager");
         this.effects = new TowerEffects(plugin);
         this.store = new StateFile<>(new File(plugin.getDataFolder(), "towers.json").toPath(), "BlockIntegrations/TowerManager",
                 TowersState.class, STATE_SCHEMA, STATE_MIGRATIONS, TowersState::empty, plugin.core().data().files());
@@ -123,19 +123,19 @@ final class TowerManager implements Listener {
      * tower kill stays a listener at MONITOR, see {@link #onEntityDeath}.
      */
     void handleSharedEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onEntityExplode);
-        stages.handle(plugin, org.bukkit.event.block.BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBlockExplode);
-        stages.handle(plugin, org.bukkit.event.block.BlockPistonExtendEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPistonExtend);
-        stages.handle(plugin, org.bukkit.event.block.BlockPistonRetractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPistonRetract);
-        stages.handle(plugin, org.bukkit.event.block.BlockFromToEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onFluid);
-        stages.handle(plugin, PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::onTowerInteract);
-        stages.handle(plugin, EntityDamageEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onEntityDamaged);
+        stages.handle(plugin.host(), org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onEntityExplode);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBlockExplode);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockPistonExtendEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPistonExtend);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockPistonRetractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPistonRetract);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockFromToEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onFluid);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::onTowerInteract);
+        stages.handle(plugin.host(), EntityDamageEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onEntityDamaged);
     }
     void start() {
         loadSettings();
         loadTowers();
         PluginManager pluginManager = plugin.getServer().getPluginManager();
-        pluginManager.registerEvents(this, plugin);
+        pluginManager.registerEvents(this, plugin.host());
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
         scanLoadedChunks();
@@ -148,6 +148,23 @@ final class TowerManager implements Listener {
         attackTask = null;
         closeAndSyncLootInventories();
         saveTowers();
+    }
+
+    synchronized void recoverStorage(List<String> results) {
+        if (!store.readOnly()) return;
+        lastWrittenRevision = nextSaveRevision;
+        store.recover(results, () -> towers.isEmpty() && lootInventories.isEmpty(), state -> {
+            for (var entry : state.towers().entrySet()) {
+                BlockKey.parse(entry.getKey());
+                TowerRecord record = entry.getValue();
+                if (TowerType.byConfigKey(record.type()) == null) throw new IllegalArgumentException("unknown tower");
+                if (record.owner() != null && !record.owner().isBlank()) UUID.fromString(record.owner());
+                for (var slot : record.loot().entrySet())
+                    if (slot.getKey() < 0 || slot.getKey() >= 54 || plugin.core().data().dataEncoder().decodeItem(slot.getValue()) == null)
+                        throw new IllegalArgumentException("invalid tower loot");
+            }
+            loadTowers(state);
+        });
     }
 
     void reloadSettings() {
@@ -227,10 +244,10 @@ final class TowerManager implements Listener {
      * OBSERVE. None of the handlers sees a cancelled event.
      */
     void handleBlockEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBreakOthers);
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::checkHeadPlacement);
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockPlace);
-        stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockBreak);
+        stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBreakOthers);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::checkHeadPlacement);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockPlace);
+        stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockBreak);
     }
 
     private void checkHeadPlacement(BlockPlaceEvent event) {
@@ -264,6 +281,7 @@ final class TowerManager implements Listener {
             scheduleScanAround(event.getBlockPlaced());
             tasks.now(() -> {
                 recentPlacers.remove(placedKey);
+                if (restored != null) reviewSharing(event.getPlayer(), restored, item);
                 if (towers.size() > before) {
                     Tower built = towers.get(placedKey);
                     Player builder = event.getPlayer();
@@ -300,12 +318,45 @@ final class TowerManager implements Listener {
         for (Item drop : event.getItems()) {
             ItemStack item = drop.getItemStack();
             if (item.getType() != tower.type.core || item.getAmount() != 1) continue;
-            drop.setItemStack(plugin.portableBlocks().write(item, event.getPlayer(), "tower", tower.type.configKey, levels, null, 0));
+            ItemStack portable = plugin.portableBlocks().write(item, event.getPlayer(), "tower", tower.type.configKey, levels, null, 0);
+            plugin.portableBlocks().setting(portable, "tower_target", tower.targetProfile.name());
+            plugin.portableBlocks().setting(portable, "tower_redstone", tower.redstoneMode.name());
+            if (tower.owner() != null && !tower.controls.snapshot().isEmpty()) {
+                plugin.portableBlocks().setting(portable, "sharing_owner", tower.owner().toString());
+                plugin.portableBlocks().setting(portable, "tower_grants", new com.google.gson.Gson().toJson(tower.controls.snapshot()));
+            }
+            drop.setItemStack(portable);
             DebugMessages.low("[TowerManager] Tower upgrades stored on the item: " + tower.type.configKey);
             break;
         }
         // Loot and kill XP retain their configured, separate drops; never copy them into the head as well.
         removeTower(key);
+    }
+
+    private void reviewSharing(Player player, Tower tower, ItemStack item) {
+        if (!player.getUniqueId().toString().equals(plugin.portableBlocks().setting(item, "sharing_owner"))
+                || !player.getUniqueId().equals(tower.owner()) || towers.get(tower.key) != tower) return;
+        String json = plugin.portableBlocks().setting(item, "tower_grants");
+        if (json == null || json.length() > 4096) return;
+        TowerControls saved = new TowerControls();
+        try {
+            var object = com.google.gson.JsonParser.parseString(json).getAsJsonObject();
+            Map<String, Integer> grants = new HashMap<>();
+            object.entrySet().forEach(entry -> grants.put(entry.getKey(), entry.getValue().getAsInt()));
+            saved.load(grants);
+        } catch (RuntimeException invalid) { return; }
+        if (saved.snapshot().isEmpty()) return;
+        List<String> details = new ArrayList<>();
+        for (String id : saved.snapshot().keySet()) {
+            UUID member = UUID.fromString(id);
+            List<String> rights = new ArrayList<>();
+            for (var right : TowerControls.Right.values()) if (saved.allows(member, right))
+                rights.add(plugin.lang().plain(player, "tower-controls.right." + right.name().toLowerCase(Locale.ROOT)));
+            details.add(ownerName(player, member) + " (" + String.join(", ", rights) + ")");
+        }
+        plugin.confirm(player, "tower-controls.share", plugin.lang().component(player, "restore-sharing", "details", String.join(", ", details)),
+                p -> mayManageControls(p, tower) && p.getUniqueId().equals(tower.owner()) && tower.controls.snapshot().isEmpty(),
+                p -> { tower.controls.load(saved.snapshot()); queueSave(); }, p -> {});
     }
 
     private Tower restorePortable(Block core, ItemStack item) {
@@ -318,7 +369,9 @@ final class TowerManager implements Listener {
         Map<String, Integer> levels = state.levels();
         Tower restored = new Tower(key, type, levels.getOrDefault("damage", 0),
                 levels.getOrDefault("range", 0), levels.getOrDefault("speed", 0),
-                levels.getOrDefault("looting", 0), maximumUpgradeLevel, 0, new ItemStack[0]);
+                levels.getOrDefault("looting", 0), 10, 0, new ItemStack[0]);
+        restored.targetProfile = TowerControls.TargetProfile.load(plugin.portableBlocks().setting(item, "tower_target"));
+        restored.redstoneMode = TowerControls.RedstoneMode.load(plugin.portableBlocks().setting(item, "tower_redstone"));
         restored.owner(recentPlacers.get(key));
         towers.put(key, restored);
         queueSave();
@@ -381,9 +434,10 @@ final class TowerManager implements Listener {
     /** Pure counterpart of mayUse for diagnostics; unlike mayUse it never claims an ownerless tower. */
     private boolean canInspectIncomplete(Player player, Tower tower, Block core) {
         if (player.hasPermission("blockintegrations.admin") || tower.owner() == null
-                || player.getUniqueId().equals(tower.owner()) || tower.controls.allows(player.getUniqueId(), TowerControls.Right.USE)) return true;
+                || player.getUniqueId().equals(tower.owner()) || java.util.Arrays.stream(TowerControls.Right.values())
+                        .anyMatch(right -> tower.controls.allows(player.getUniqueId(), right))) return true;
         java.util.Optional<String> city = cityAt(core.getLocation());
-        return city.isPresent() && city.equals(cityAt(player.getLocation()));
+        return city.isPresent() && ChestAccess.cityMember(player.getUniqueId(), core.getLocation());
     }
 
     private void sendMachineDiagnostic(Player player, TowerType type, MachineDiagnostics.Report report) {
@@ -513,12 +567,14 @@ final class TowerManager implements Listener {
                 continue;
             }
             if (!flags(plugin).allowed(Key.TOWERS, core.getLocation())) continue;
-            if (pauseWhenLootFull && TowerLootCapacity.isFull(currentLoot(tower))) {
+            boolean blocked = lootBlocked(tower);
+            if (!blocked) lootFullNotices.remove(tower.key);
+            if (pauseWhenLootFull && blocked) {
                 notifyLootFull(tower);
                 continue;
             }
             TowerCombatStats stats = combatStats.get(tower.type);
-            double range = stats.range(tower.level(TowerUpgrade.RANGE));
+            double range = stats.range(activeLevel(tower, TowerUpgrade.RANGE));
             LivingEntity target = findTarget(tower, core, range);
             if (target == null) {
                 continue;
@@ -526,7 +582,7 @@ final class TowerManager implements Listener {
             attack(tower, core, target, stats);
             attacksFired++;
             tower.nextAttackTick = towerTick
-                    + stats.cooldownTicks(tower.level(TowerUpgrade.SPEED));
+                    + stats.cooldownTicks(activeLevel(tower, TowerUpgrade.SPEED));
         }
         for (BlockKey key : invalid) {
             removeTower(key);
@@ -549,45 +605,55 @@ final class TowerManager implements Listener {
                 && (player.hasPermission("blockintegrations.admin") || player.getUniqueId().equals(tower.owner()));
     }
 
-    private void openSharing(Player player, Tower tower) {
-        if (!mayManageControls(player, tower)) return;
-        Lang lang = plugin.lang();
-        List<DialogBody> body = new ArrayList<>();
-        body.add(DialogBody.plainMessage(lang.component(player, "tower-controls.share-help")));
-        for (var grant : tower.controls.snapshot().entrySet()) {
-            UUID id = UUID.fromString(grant.getKey());
-            List<String> rights = new ArrayList<>();
-            for (var right : TowerControls.Right.values()) if (tower.controls.allows(id, right))
-                rights.add(lang.plain(player, "tower-controls.right." + right.name().toLowerCase(Locale.ROOT)));
-            body.add(DialogBody.plainMessage(Component.text(ownerName(player, id) + " (" + id + "): " + String.join(", ", rights))));
-        }
-        List<Vystorm.vystorm_core.compat.dialog.DialogInput> inputs = List.of(Vystorm.vystorm_core.compat.dialog.DialogInput.text("member",
-                lang.component(player, "tower-controls.member")).maxLength(36).build());
-        List<DialogButton> buttons = new ArrayList<>();
-        for (var right : TowerControls.Right.values()) buttons.add(new DialogButton(lang.component(player,
-                "tower-controls.toggle-right", "right", lang.plain(player, "tower-controls.right." + right.name().toLowerCase(Locale.ROOT))),
-                (p, response) -> {
-                    if (!mayManageControls(p, tower)) return;
-                    UUID member = sharingMember(response.getText("member"));
-                    if (member == null || !tower.controls.toggle(member, right)) { lang.send(p, "tower-controls.invalid-member"); return; }
-                    queueSave(); openSharing(p, tower);
-                }));
-        buttons.add(new DialogButton(lang.component(player, "tower-controls.revoke"), (p, response) -> {
-            if (!mayManageControls(p, tower)) return;
-            UUID member = sharingMember(response.getText("member"));
-            if (member == null) { lang.send(p, "tower-controls.invalid-member"); return; }
-            tower.controls.remove(member); queueSave(); openSharing(p, tower);
-        }));
-        buttons.add(PortableMenuButtons.back(plugin.core(), p -> openMenu(p, tower)));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "tower-controls.share"), body,
-                inputs, buttons, p -> mayManageControls(p, tower), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
+    void openSharing(Player player, Tower tower) {
+        sharingPage(player, tower, 0);
     }
 
-    private static UUID sharingMember(String raw) {
-        if (raw == null) return null;
-        Player online = Bukkit.getPlayerExact(raw.trim());
-        if (online != null) return online.getUniqueId();
-        try { return UUID.fromString(raw.trim()); } catch (IllegalArgumentException invalid) { return null; }
+    private void sharingPage(Player player, Tower tower, int requested) {
+        if (!mayManageControls(player, tower)) return;
+        Lang lang = plugin.lang();
+        Map<UUID, String> candidates = new java.util.HashMap<>();
+        for (String id : tower.controls.snapshot().keySet()) {
+            UUID member = UUID.fromString(id);
+            candidates.put(member, ownerName(player, member));
+        }
+        for (Player online : Bukkit.getOnlinePlayers()) candidates.put(online.getUniqueId(), online.getName());
+        candidates.remove(tower.owner());
+        var members = candidates.entrySet().stream().sorted(Map.Entry.<UUID, String>comparingByValue(String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Map.Entry.comparingByKey())).toList();
+        int page = Math.clamp(requested, 0, Math.max(0, (members.size() - 1) / 12));
+        List<DialogButton> buttons = new ArrayList<>();
+        for (var entry : members.subList(page * 12, Math.min(members.size(), page * 12 + 12)))
+            buttons.add(new DialogButton(Component.text(entry.getValue()), (p, r) -> memberRights(p, tower, entry.getKey(), page)));
+        if (page > 0) buttons.add(new DialogButton(lang.component(player, "dashboard.previous"), (p, r) -> sharingPage(p, tower, page - 1)));
+        if ((page + 1) * 12 < members.size()) buttons.add(new DialogButton(lang.component(player, "dashboard.next"), (p, r) -> sharingPage(p, tower, page + 1)));
+        buttons.add(PortableMenuButtons.back(plugin.core(), p -> openMenu(p, tower)));
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "tower-controls.share"),
+                List.of(DialogBody.plainMessage(lang.component(player, "tower-controls.share-help"))), List.of(), buttons,
+                p -> mayManageControls(p, tower), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
+    }
+
+    private void memberRights(Player player, Tower tower, UUID member, int page) {
+        if (!mayManageControls(player, tower)) return;
+        Lang lang = plugin.lang();
+        List<DialogButton> buttons = new ArrayList<>();
+        for (var right : TowerControls.Right.values()) {
+            Component label = lang.component(player, "tower-controls.right." + right.name().toLowerCase(Locale.ROOT))
+                    .append(Component.text(tower.controls.allows(member, right) ? " ✓" : " ✗"));
+            buttons.add(new DialogButton(label, (p, r) -> {
+                if (!mayManageControls(p, tower)) return;
+                if (tower.controls.toggle(member, right)) queueSave();
+                else lang.send(p, "tower-controls.invalid-member");
+                memberRights(p, tower, member, page);
+            }));
+        }
+        buttons.add(new DialogButton(lang.component(player, "tower-controls.revoke"), (p, r) -> {
+            if (!mayManageControls(p, tower)) return;
+            tower.controls.remove(member); queueSave(); sharingPage(p, tower, page);
+        }));
+        buttons.add(PortableMenuButtons.back(plugin.core(), p -> sharingPage(p, tower, page)));
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(Component.text(ownerName(player, member)),
+                List.of(), List.of(), buttons, p -> mayManageControls(p, tower), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
     }
 
     private LivingEntity findTarget(Tower tower, Block core, double range) {
@@ -650,7 +716,7 @@ final class TowerManager implements Listener {
     }
 
     private void attack(Tower tower, Block core, LivingEntity target, TowerCombatStats stats) {
-        double damage = stats.damage(tower.level(TowerUpgrade.DAMAGE));
+        double damage = stats.damage(activeLevel(tower, TowerUpgrade.DAMAGE));
         Location source = core.getLocation().add(0.5D, 0.65D, 0.5D);
         Location targetLocation = target.getEyeLocation();
         World world = core.getWorld();
@@ -658,10 +724,10 @@ final class TowerManager implements Listener {
         switch (tower.type.attackStyle) {
             case PRECISION -> {
                 damageFromTower(tower, target, damage);
-                world.playSound(source, Sound.ENTITY_ARROW_SHOOT, 0.55F, 1.5F);
+                plugin.machineSound("towers.play-sound", source, Sound.ENTITY_ARROW_SHOOT, 0.55F, 1.5F);
             }
             case AREA -> {
-                world.playSound(targetLocation, Sound.ENTITY_GENERIC_EXPLODE, 0.65F, 1.25F);
+                plugin.machineSound("towers.play-sound", targetLocation, Sound.ENTITY_GENERIC_EXPLODE, 0.65F, 1.25F);
                 damageFromTower(tower, target, damage);
                 double radius = stats.areaRadius();
                 double radiusSquared = radius * radius;
@@ -678,7 +744,7 @@ final class TowerManager implements Listener {
             case FIRE -> {
                 damageFromTower(tower, target, damage);
                 target.setFireTicks(Math.max(target.getFireTicks(), stats.fireTicks()));
-                world.playSound(source, Sound.ENTITY_BLAZE_SHOOT, 0.6F, 1.15F);
+                plugin.machineSound("towers.play-sound", source, Sound.ENTITY_BLAZE_SHOOT, 0.6F, 1.15F);
             }
         }
     }
@@ -737,8 +803,9 @@ final class TowerManager implements Listener {
             return;
         }
 
-        storeLoot(tower, event.getDrops(), true);
+        var rejected = storeLoot(tower, event.getDrops(), true);
         event.getDrops().clear();
+        event.getDrops().addAll(rejected);
         int experience = Math.max(0, event.getDroppedExp());
         if (experience == 0 && event.getEntity() instanceof Mob mob) {
             // Vanilla vergibt Mob-XP normalerweise nur bei Spielerkills. Türme
@@ -786,7 +853,7 @@ final class TowerManager implements Listener {
             }
         }
         if (!itemDrops.isEmpty()) {
-            storeLoot(tower, itemDrops, false);
+            for (ItemStack rest : storeLoot(tower, itemDrops, false)) deathLocation.getWorld().dropItem(deathLocation, rest);
         }
         Block towerCore = loadedCore(key);
         if (towerCore == null || !eligiblePlayerNearby(tower, towerCore)) experience = 0;
@@ -799,12 +866,12 @@ final class TowerManager implements Listener {
     }
 
     /** {@code looting}: Bonus nur auf echte Mob-Drops, nie auf eingesammelte Plugin-Drops. */
-    private void storeLoot(Tower tower, List<ItemStack> drops, boolean looting) {
+    private java.util.Collection<ItemStack> storeLoot(Tower tower, List<ItemStack> drops, boolean looting) {
         if (drops.isEmpty()) {
-            return;
+            return List.of();
         }
         List<ItemStack> copies = new ArrayList<>();
-        int lootingLevel = looting ? tower.level(TowerUpgrade.LOOTING) : 0;
+        int lootingLevel = looting ? activeLevel(tower, TowerUpgrade.LOOTING) : 0;
         for (ItemStack drop : drops) {
             if (drop != null && !drop.getType().isAir() && drop.getAmount() > 0) {
                 copies.add(drop.clone());
@@ -820,21 +887,37 @@ final class TowerManager implements Listener {
             }
         }
         if (!copies.isEmpty()) {
-            // Inventory#addItem gibt den nicht passenden Rest zurück. Dieser Rest wird
-            // absichtlich nicht in die Welt gesetzt und ist damit der zerstörte Überschuss.
-            Map<Integer, ItemStack> overflow = lootInventory(tower).addItem(copies.toArray(ItemStack[]::new));
-            if (!overflow.isEmpty()) notifyLootFull(tower);
+            var overflow = lootInventory(tower).addItem(copies.toArray(ItemStack[]::new)).values();
+            if (!overflow.isEmpty()) {
+                rejectedLoot.putIfAbsent(tower.key, overflow.iterator().next().clone());
+                notifyLootFull(tower);
+            }
+            return overflow;
         }
+        return List.of();
     }
 
-    /** Hinweis an den Besitzer, höchstens alle {@link #LOOT_FULL_NOTICE_MILLIS} je Turm. */
+    boolean waitingForLoot(Tower tower) { return pauseWhenLootFull && lootBlocked(tower); }
+
+    private boolean lootBlocked(Tower tower) {
+        ItemStack rejected = rejectedLoot.get(tower.key);
+        ItemStack[] contents = currentLoot(tower);
+        if (rejected != null) {
+            for (ItemStack slot : contents) {
+                if (slot == null || slot.getType().isAir() || slot.isSimilar(rejected) && slot.getAmount() < slot.getMaxStackSize()) {
+                    rejectedLoot.remove(tower.key);
+                    break;
+                }
+            }
+            if (rejectedLoot.containsKey(tower.key)) return true;
+        }
+        return TowerLootCapacity.isFull(contents);
+    }
+
     private void notifyLootFull(Tower tower) {
         Player owner = tower.owner() == null ? null : Bukkit.getPlayer(tower.owner());
         if (owner == null) return;
-        long now = System.currentTimeMillis();
-        Long last = lootFullNotices.get(tower.key);
-        if (last != null && now - last < LOOT_FULL_NOTICE_MILLIS) return;
-        lootFullNotices.put(tower.key, now);
+        if (!lootFullNotices.add(tower.key)) return;
         BlockKey key = tower.key;
         Lang lang = plugin.lang();
         // Chat button and toast action (key Y) run the same checks at click time: tower complete, owner/admin, distance.
@@ -843,7 +926,7 @@ final class TowerManager implements Listener {
             if (current == null || !validTower(key)) lang.send(p, "tower.not-complete");
             else if (ownsOrAdmin(p, current) && ChatLinks.near(plugin, p, key, "chat.too-far.tower")) openTowerLootFromDialog(p, key);
         };
-        if (plugin.client() != null) plugin.client().lootFull(owner, tower.type, openLoot);
+        if (plugin.client() != null && plugin.client().lootFull(owner, tower.type, openLoot)) return;
         Component message = lang.component(owner, "tower.loot-full", "name", plainName(owner, tower.type));
         Location location = ChatLinks.location(key);
         if (location != null) message = message.append(plugin.core().message().chat().location(location)).append(Component.space());
@@ -888,12 +971,19 @@ final class TowerManager implements Listener {
                     return true;
                 }
                 UUID filter = null;
-                if (args.length >= 3 && sender.hasPermission("blockintegrations.admin")) filter = Bukkit.getOfflinePlayer(args[2]).getUniqueId();
-                else if (!sender.hasPermission("blockintegrations.admin") && sender instanceof Player p) filter = p.getUniqueId();
+                if (args.length >= 3 && !args[2].equals("*")) {
+                    if (!sender.hasPermission(BlockCommands.ADMIN)) {
+                        plugin.lang().send(sender, "qol.owner-permission");
+                        return true;
+                    }
+                    filter = Bukkit.getOfflinePlayer(args[2]).getUniqueId();
+                } else if (!sender.hasPermission(BlockCommands.ADMIN) && sender instanceof Player p) filter = p.getUniqueId();
                 UUID only = filter;
-                var list = towers.values().stream().filter(t -> only == null || only.equals(t.owner())).toList();
+                var list = towers.values().stream().filter(t -> only == null || only.equals(t.owner())).sorted(TOWER_ORDER).toList();
                 plugin.lang().send(sender, "tower.list.header", "count", list.size());
-                list.stream().limit(30).forEach(t -> sendDescription(sender, t));
+                ChatPage page = ChatPage.of(args.length > 3 ? Integer.parseInt(args[3]) : 1, list.size(), 30);
+                list.subList(page.from(), page.to()).forEach(t -> sendDescription(sender, t));
+                page.links(plugin, sender, "/bi towers list " + (args.length >= 3 ? args[2] : "*"));
                 return true;
             }
             case "near" -> {
@@ -902,8 +992,10 @@ final class TowerManager implements Listener {
                     return true;
                 }
                 var near = nearbyTowers(towers.values(), player.getLocation());
-                plugin.lang().send(sender, "tower.list.near-header", "count", near.size(), "shown", Math.min(30, near.size()));
-                near.stream().limit(30).forEach(t -> sendDescription(sender, t));
+                ChatPage page = ChatPage.of(args.length > 2 ? Integer.parseInt(args[2]) : 1, near.size(), 30);
+                plugin.lang().send(sender, "tower.list.near-header", "count", near.size(), "shown", page.to() - page.from());
+                near.subList(page.from(), page.to()).forEach(t -> sendDescription(sender, t));
+                page.links(plugin, sender, "/bi towers near");
                 return true;
             }
             case "remove" -> {
@@ -914,12 +1006,50 @@ final class TowerManager implements Listener {
                 Block target = player.getTargetBlockExact(6);
                 Tower tower = target == null ? null : towers.get(BlockKey.of(target));
                 if (tower == null) { plugin.lang().send(sender, "tower.remove.look"); return true; }
-                removeTower(tower.key);
-                plugin.lang().send(sender, "tower.remove.done");
+                boolean drops = dropLootWhenBroken;
+                UUID owner = tower.owner();
+                Component question = plugin.lang().component(player, drops ? "qol.remove-drop" : "qol.remove-loss",
+                        "owner", ownerName(player, owner), "world", target.getWorld().getName(),
+                        "x", tower.key.x(), "y", tower.key.y(), "z", tower.key.z());
+                plugin.confirm(player, "qol.remove-title", question, p -> p.isOnline() && p.hasPermission(BlockCommands.ADMIN)
+                        && p.hasPermission(BlockCommands.USE) && p.hasPermission(BlockCommands.TOWERS)
+                        && BlockIntegrations.enabled(plugin, Feature.TOWERS) && towers.get(tower.key) == tower
+                        && java.util.Objects.equals(owner, tower.owner()) && drops == dropLootWhenBroken
+                        && near(p, tower.key) && loadedCore(tower.key) != null,
+                        p -> { removeTower(tower.key); plugin.lang().send(p, "tower.remove.done"); }, p -> {});
                 return true;
             }
             default -> { return false; }
         }
+    }
+
+    int pageCount(CommandSender sender, String owner, boolean nearby) {
+        int count;
+        if (nearby && sender instanceof Player p) count = nearbyTowers(towers.values(), p.getLocation()).size();
+        else if (!sender.hasPermission(BlockCommands.ADMIN) && sender instanceof Player p) count = towersOwnedBy(p.getUniqueId()).size();
+        else if (owner == null || owner.equals("*")) count = towers.size();
+        else {
+            UUID id = knownOwners().entrySet().stream().filter(entry -> owner.equalsIgnoreCase(entry.getValue()))
+                    .map(Map.Entry::getKey).findFirst().orElse(null);
+            count = id == null ? 0 : towersOwnedBy(id).size();
+        }
+        return ChatPage.of(1, count, 30).total();
+    }
+
+    private Map<UUID, String> knownOwners() {
+        Map<UUID, String> owners = new java.util.HashMap<>();
+        towers.values().stream().map(Tower::owner).filter(java.util.Objects::nonNull).distinct().forEach(id -> {
+            String name = Bukkit.getOfflinePlayer(id).getName();
+            if (name != null) owners.put(id, name);
+        });
+        return owners;
+    }
+
+    List<String> ownerNames() {
+        var names = new java.util.TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
+        names.addAll(knownOwners().values());
+        for (Player online : Bukkit.getOnlinePlayers()) names.add(online.getName());
+        return List.copyOf(names);
     }
 
     /** Horizontal range matches the command's existing 48-block search; nearest entries are shown first. */
@@ -964,6 +1094,11 @@ final class TowerManager implements Listener {
         return towers.values().stream().sorted(TOWER_ORDER).toList();
     }
 
+    boolean ownershipGone(BlockKey key, UUID owner) {
+        var entry = towers.get(key);
+        return !store.readOnly() && (entry == null || !owner.equals(entry.owner()));
+    }
+
     Tower tower(BlockKey key) {
         return towers.get(key);
     }
@@ -1002,9 +1137,9 @@ final class TowerManager implements Listener {
         if (tower.owner() != null) json.addProperty("ownerId", tower.owner().toString());
         json.addProperty("xp", tower.storedExperience());
         json.addProperty("upgradeable", tower.type.upgradeable);
-        json.addProperty("damage", oneDecimal(stats.damage(tower.level(TowerUpgrade.DAMAGE))));
-        json.addProperty("range", oneDecimal(stats.range(tower.level(TowerUpgrade.RANGE))));
-        json.addProperty("ticks", stats.cooldownTicks(tower.level(TowerUpgrade.SPEED)));
+        json.addProperty("damage", oneDecimal(stats.damage(activeLevel(tower, TowerUpgrade.DAMAGE))));
+        json.addProperty("range", oneDecimal(stats.range(activeLevel(tower, TowerUpgrade.RANGE))));
+        json.addProperty("ticks", stats.cooldownTicks(activeLevel(tower, TowerUpgrade.SPEED)));
         ItemStack[] loot = currentLoot(tower);
         int stacks = 0;
         for (ItemStack item : loot) if (item != null && !item.getType().isAir() && item.getAmount() > 0) stacks++;
@@ -1205,6 +1340,8 @@ final class TowerManager implements Listener {
      * den ersten berechtigten Nutzer über.
      */
     private boolean mayUse(Player player, Tower tower, boolean message) {
+        if (tower != null && player.hasPermission("blockintegrations.towers") && (tower.controls.allows(player.getUniqueId(), TowerControls.Right.LOOT)
+                || tower.controls.allows(player.getUniqueId(), TowerControls.Right.UPGRADE))) return true;
         return mayAccess(player, tower, TowerControls.Right.USE, message);
     }
 
@@ -1223,7 +1360,7 @@ final class TowerManager implements Listener {
         if (owner.equals(player.getUniqueId()) || tower.controls.allows(player.getUniqueId(), right)) return true;
         Block core = loadedCore(tower.key);
         if (core != null && cityAt(core.getLocation()).isPresent()
-                && cityAt(core.getLocation()).equals(cityAt(player.getLocation()))) return true;
+                && ChestAccess.cityMember(player.getUniqueId(), core.getLocation())) return true;
         if (message) plugin.lang().send(player, "tower.owned-by", "owner", ownerName(player, owner));
         return false;
     }
@@ -1243,7 +1380,7 @@ final class TowerManager implements Listener {
             if (player.getGameMode() == org.bukkit.GameMode.SPECTATOR) continue;
             if (player.getLocation().distanceSquared(core.getLocation()) > radiusSquared) continue;
             if (player.getUniqueId().equals(tower.owner()) || tower.owner() == null) return true;
-            if (city.isPresent() && city.equals(cityAt(player.getLocation()))) return true;
+            if (city.isPresent() && ChestAccess.cityMember(player.getUniqueId(), core.getLocation())) return true;
         }
         return false;
     }
@@ -1252,7 +1389,7 @@ final class TowerManager implements Listener {
     private void showRange(Player player, Tower tower) {
         Block core = loadedCore(tower.key);
         if (core == null) return;
-        double range = combatStats.get(tower.type).range(tower.level(TowerUpgrade.RANGE));
+        double range = combatStats.get(tower.type).range(activeLevel(tower, TowerUpgrade.RANGE));
         Location center = core.getLocation().add(0.5D, 0.2D, 0.5D);
         BlockKey key = tower.key;
         RadiusPreviewManager previews = plugin.radiusPreviews();
@@ -1320,7 +1457,7 @@ final class TowerManager implements Listener {
         if (tower.owner().equals(player.getUniqueId()) || player.hasPermission("blockintegrations.admin")) return;
         // Stadtmitglieder dürfen – wie beim Nutzen – auch abbauen; CityClaim prüft ihr Baurecht selbst.
         if (cityAt(event.getBlock().getLocation()).isPresent()
-                && cityAt(event.getBlock().getLocation()).equals(cityAt(player.getLocation()))) return;
+                && ChestAccess.cityMember(player.getUniqueId(), event.getBlock().getLocation())) return;
         event.setCancelled(true);
         plugin.lang().send(player, "tower.owned-by", "owner", ownerName(player, tower.owner()));
     }
@@ -1335,9 +1472,9 @@ final class TowerManager implements Listener {
         body.add(DialogBody.plainMessage(lang.component(player, "tower.dialog.header", "name", towerName,
                 "owner", ownerName(player, tower.owner()), "xp", tower.storedExperience())));
         body.add(DialogBody.plainMessage(lang.component(player, "tower.dialog.stats",
-                "damage", oneDecimal(stats.damage(tower.level(TowerUpgrade.DAMAGE))),
-                "range", oneDecimal(stats.range(tower.level(TowerUpgrade.RANGE))),
-                "ticks", stats.cooldownTicks(tower.level(TowerUpgrade.SPEED)),
+                "damage", oneDecimal(stats.damage(activeLevel(tower, TowerUpgrade.DAMAGE))),
+                "range", oneDecimal(stats.range(activeLevel(tower, TowerUpgrade.RANGE))),
+                "ticks", stats.cooldownTicks(activeLevel(tower, TowerUpgrade.SPEED)),
                 "xp_rule", experienceRequiresPlayer
                         ? lang.component(player, "tower.dialog.xp-rule", "radius", (int) experiencePlayerRadius)
                         : Component.empty())));
@@ -1362,7 +1499,7 @@ final class TowerManager implements Listener {
         }
         if (tower.type.upgradeable) {
             for (TowerUpgrade upgrade : TowerUpgrade.values()) {
-                int shown = tower.level(upgrade);
+                int shown = activeLevel(tower, upgrade);
                 int maximum = maximumLevel(upgrade);
                 int cost = shown >= maximum ? 0 : upgradeCost(upgrade, shown);
                 String upgradeName = lang.plain(player, upgrade.nameKey());
@@ -1386,10 +1523,15 @@ final class TowerManager implements Listener {
                 (p, response) -> openTowerLootFromDialog(p, key)));
         buttons.add(new DialogButton(lang.component(player, "tower.dialog.withdraw"),
                 (p, response) -> withdrawTowerExperience(p, key)));
+        if (plugin.client() != null && plugin.getConfig().getBoolean("client.tower-markers", true))
+            buttons.add(new DialogButton(lang.component(player, plugin.client().markersVisible(player) ? "markers-hide" : "markers-show"), (p, r) -> {
+                plugin.client().toggleMarkers(p);
+                openMenu(p, tower);
+            }));
         plugin.addWebButton(buttons, player, "tower/" + key.webId());
         buttons.add(PortableMenuButtons.back(plugin.core(), plugin::openBlockGuideMenu));
         buttons.add(PortableMenuButtons.home(plugin.core()));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(
                 lang.component(player, "tower.dialog.title", "name", towerName), body, List.of(), buttons,
                 p -> p.isOnline() && p.hasPermission("blockintegrations.towers") && towers.get(key) == tower && validTower(key) && mayUse(p, tower, false),
                 () -> {}, BlockIntegrations.CLOSE_LABEL, 3));
@@ -1410,7 +1552,7 @@ final class TowerManager implements Listener {
     private Inventory lootInventory(Tower tower) {
         return lootInventories.computeIfAbsent(tower.key, ignored -> {
             TowerLootHolder holder = new TowerLootHolder(tower.key);
-            Inventory inventory = plugin.core().gui().createInventory(plugin, holder, null, lootSize(tower),
+            Inventory inventory = plugin.core().gui().createInventory(plugin.host(), holder, null, lootSize(tower),
                     plugin.lang() == null ? tower.type.configKey
                             : plugin.lang().text(Bukkit.getConsoleSender(), "tower.loot-title", "name",
                             plugin.lang().component(Bukkit.getConsoleSender(), tower.type.nameKey()).colorIfAbsent(tower.type.color)),
@@ -1475,6 +1617,10 @@ final class TowerManager implements Listener {
             boolean chat) {
         Lang lang = plugin.lang();
         if (!player.hasPermission("blockintegrations.towers.upgrade")) return UpgradeResult.of(UpgradeResult.Outcome.NO_PERMISSION);
+        if (store.readOnly()) {
+            lang.send(player, "upgrade-storage");
+            return UpgradeResult.of(UpgradeResult.Outcome.STORAGE);
+        }
         Tower tower = towers.get(key);
         if (tower != null && !mayAccess(player, tower, TowerControls.Right.UPGRADE, chat)) return UpgradeResult.of(UpgradeResult.Outcome.DENIED);
         Block core = loadedCore(key);
@@ -1542,6 +1688,10 @@ final class TowerManager implements Listener {
             case LOOTING -> level <= 0
                     ? lang.plain(language, "tower.value.looting-none") : lang.plain(language, "tower.value.looting", "level", level);
         };
+    }
+
+    private int activeLevel(Tower tower, TowerUpgrade upgrade) {
+        return Math.min(tower.level(upgrade), maximumLevel(upgrade));
     }
 
     private int maximumLevel(TowerUpgrade upgrade) {
@@ -1699,6 +1849,7 @@ final class TowerManager implements Listener {
     private void removeTower(BlockKey key) {
         Tower tower = towers.remove(key);
         lootFullNotices.remove(key);
+        rejectedLoot.remove(key);
         if (tower == null) {
             return;
         }
@@ -1778,8 +1929,11 @@ final class TowerManager implements Listener {
     static final Map<Integer, java.util.function.UnaryOperator<com.google.gson.JsonObject>> STATE_MIGRATIONS = Map.of(2, value -> value);
 
     private void loadTowers() {
+        loadTowers(store.load());
+    }
+
+    private void loadTowers(TowersState state) {
         towers.clear();
-        TowersState state = store.load();
         var encoder = plugin.core().data().dataEncoder();
         for (Map.Entry<String, TowerRecord> saved : state.towers().entrySet()) {
             try {
@@ -1797,7 +1951,7 @@ final class TowerManager implements Listener {
                     if (item != null && !item.getType().isAir() && item.getAmount() > 0) contents[slot.getKey()] = item;
                 }
                 Tower loaded = new Tower(key, type, record.damageLevel(), record.rangeLevel(), record.speedLevel(),
-                        record.lootingLevel(), maximumUpgradeLevel, record.storedExperience(), contents);
+                        record.lootingLevel(), 10, record.storedExperience(), contents);
                 if (record.owner() != null && !record.owner().isBlank()) loaded.owner(UUID.fromString(record.owner()));
                 loaded.targetProfile = TowerControls.TargetProfile.load(record.targetProfile());
                 loaded.redstoneMode = TowerControls.RedstoneMode.load(record.redstoneMode());

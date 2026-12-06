@@ -21,7 +21,7 @@ class SettingsRegistrationTest {
     @Test
     void serverSectionsCoverExistingConfigKeysWithinTheirBounds() throws Exception {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("config.yml"));
-        BlockIntegrations plugin = mock(BlockIntegrations.class, CALLS_REAL_METHODS);
+        BlockIntegrations plugin = TestCore.context(CALLS_REAL_METHODS);
         doReturn(config).when(plugin).getConfig();
         API core = TestCore.api();
         SettingsInterface settings = mock(SettingsInterface.class);

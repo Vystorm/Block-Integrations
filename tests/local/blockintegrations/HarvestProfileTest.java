@@ -115,7 +115,7 @@ class HarvestProfileTest {
         when(control.getRelative(0, -2, 0)).thenReturn(hay);
         when(hay.getType()).thenReturn(Material.HAY_BLOCK);
         try (var groups = mockStatic(TaskGroup.class); var bukkit = mockStatic(Bukkit.class); var links = mockStatic(ChatLinks.class)) {
-            groups.when(() -> TaskGroup.of(plugin, "BlockIntegrations/ComboManager")).thenReturn(mock(TaskGroup.class));
+            groups.when(() -> TaskGroup.of(plugin.host(), "BlockIntegrations/ComboManager")).thenReturn(mock(TaskGroup.class));
             bukkit.when(() -> Bukkit.getWorld(combo.key.worldId())).thenReturn(world);
             links.when(() -> ChatLinks.near(plugin, player, combo.key, "chat.too-far.combo")).thenReturn(true);
             ComboManager manager = new ComboManager(plugin);

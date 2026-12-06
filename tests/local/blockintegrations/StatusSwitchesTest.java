@@ -29,7 +29,7 @@ class StatusSwitchesTest {
     }
 
     private static CommandSender status(Feature.Switches switches, Lang lang) throws Exception {
-        BlockIntegrations plugin = mock(BlockIntegrations.class, CALLS_REAL_METHODS);
+        BlockIntegrations plugin = TestCore.context(CALLS_REAL_METHODS);
         set(plugin, "lang", lang);
         set(plugin, "switches", switches);
         CommandSender sender = mock(CommandSender.class);

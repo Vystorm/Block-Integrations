@@ -12,7 +12,9 @@ Since 2.48.0 `/bi menu` opens the building guide as a Vystorm screen with the sa
 
 **Chunk loader** – a respawn anchor on crying obsidian. It burns XP: items in its fuel slots (menu, or a hopper pointing into it) count as much XP as in the XP burner, and the owner can put XP from his bar in. One coal holds one chunk for one minute; with the Range upgrade it holds 3×3 or 5×5 chunks (9 or 25 times the use), also while you are offline and after a restart. Efficiency saves up to 40 %, Capacity raises the XP store. Blocks, hoppers, furnaces and entities keep working in held chunks; natural mob spawning and spawners need a real player nearby, and on Paper 1.20.6 crops grow only near a player. The expensive **player mode** spawns hostile mobs in the held chunks as if a player stood there, at 10 times the use. The anchor can never be charged. 2 loaders per player, 200 chunks on the server.
 
-**XP burner** – a grindstone on a lapis block. Items you put in burn into stored XP points (`xp-burner.values`: tiny amounts for bulk blocks and crops, more for ores, ingots and gems, never more than smelting gives); take the XP out in its menu. Upgrades: Parallel, Speed and Capacity.
+**XP burner** – place a grindstone on a lapis block. Every two seconds it works on one input stack. A stack of 64 cobblestone gives 1.28 XP in one cycle. A diamond block gives 6.48 XP after six cycles. Progress survives restarts. Sneak-right-click to see the item, progress, XP per minute and stored XP, or to open the input and take XP. Throughput increases the XP budget per cycle and Speed shortens the cycle. XP capacity raises the store. Inventory capacity adds nine input slots per level, up to 54. Lowering the size keeps occupied slots accessible.
+
+The bundled `xp-burner-values.yml` covers the 26.3 item list, including seeds. Override individual prices or wildcard groups under `xp-burner.values` in config.yml. Zero refuses an item. Players see its name, hoppers leave it in place, and old input can be taken out. The chunk loader and mega torch use these same prices for item fuel. The old `parallel` and `parallel-per-level` keys each translate to 1.28 XP of work per unit in the new `xp-per-cycle` and `xp-per-cycle-per-level` settings. Explicit new settings take priority.
 
 **Chain lift (items)** – chains standing on a barrel with a container on top: items in the barrel travel up the chains into it, a few per trip, only what fits at the top. Not the float lift for players, which now also accepts a chain instead of its copper block.
 
@@ -152,11 +154,11 @@ With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins → BlockI
 
 ## Installation
 
-Use **Vystorm Core 0.65.0 or newer** (placeholders). The optional client mod has separate version requirements.
+For all machines, menus and upgrades, use **Vystorm Core 0.65.0 or newer**. If Core is missing, disabled or older, Lite mode runs the directional slime launcher with fixed defaults. The optional client mod has separate version requirements.
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server release). See [compatibility checks](COMPATIBILITY.md).
-- [Vystorm Core](https://github.com/Vystorm/VystormCore) 0.65.0 or newer, including its portable dialogs and compatibility helpers.
+- Full mode requires [Vystorm Core](https://github.com/Vystorm/VystormCore) 0.65.0 or newer.
 - Optional: Vystorm Skills (furnace skill XP), VystormCityClaim (sorter and vacuum respect its chest permissions)
 
 Drop the jar into `plugins/` and start the server.
@@ -165,14 +167,21 @@ Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Commands and permissions
 
+All commands below require `blockintegrations.use`. Additional permissions are listed per command.
+
 | Command | Permission | What it does |
 |---|---|---|
-| `/bi` (also `/blockintegrations`, `/blockint`) | `blockintegrations.use` | Overview menu for players, status for admins |
-| `/bi menu` | combos, towers or furnaces | Overview menu with guides |
+| `/bi` (also `/blockintegrations`, `/blockint`, `/vblocks`) | `blockintegrations.use` | Overview menu for players, status for admins |
+| `/bi menu` | | Enabled guides, sorter locks, chest priorities and My Machines |
+| `/bi help` | | Show available commands |
+| `/bi dashboard` | | View your machines, groups and alerts |
+| `/bi combos mine [page]` | `blockintegrations.combos` | List your machines by distance |
+| `/bi traps` | `blockintegrations.traps` | Trap building guide |
+| `/bi workstations` | `blockintegrations.workstations` | Brewing stand and campfire guide |
 | `/bi web [guide]` | | Open the web page |
 | `/bi combos`, `/bi towers`, `/bi furnaces` | matching permission | Building guides in chat |
-| `/bi towers list [player]`, `/bi towers near` | `blockintegrations.towers` | Your towers with clickable locations, or towers within 48 blocks |
-| `/bi towers remove` | `blockintegrations.admin` | Remove the tower you're looking at |
+| `/bi towers list [player or *] [page]`, `/bi towers near [page]` | `blockintegrations.towers` | List towers or show towers within 48 blocks. An owner filter requires admin. Use `*` for the default list. |
+| `/bi towers remove` | `blockintegrations.towers`, `blockintegrations.admin` | Remove the tower you're looking at |
 | `/bi warppads [list]`, `/bi warppads share\|unshare NAME` | `blockintegrations.warppads` | Your warp pads with clickable locations; share all your pads with a player or take it back (also in Core's player menu) |
 | `/bi sortlock list\|clear\|<slot>` | `blockintegrations.use` | Lock inventory slots (9 to 35) from the sorter |
 | `/bi sortlock item\|items\|clearitems` | `blockintegrations.use` | Toggle the held item type, list excluded types, or clear item-type locks |

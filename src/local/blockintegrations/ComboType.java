@@ -42,7 +42,7 @@ enum ComboType {
     // POWER = parallel (items per cycle), COOLDOWN = speed, DURATION = capacity
     XP_BURNER("xp-burner", NamedTextColor.DARK_GREEN,
             Material.GRINDSTONE, 2,
-            EnumSet.of(ComboUpgrade.POWER, ComboUpgrade.COOLDOWN, ComboUpgrade.DURATION)),
+            EnumSet.of(ComboUpgrade.RANGE, ComboUpgrade.POWER, ComboUpgrade.COOLDOWN, ComboUpgrade.DURATION)),
     // owner decision: a lava cauldron on two diamond blocks
     MEGA_TORCH("mega-torch", NamedTextColor.GOLD,
             Material.LAVA_CAULDRON, 3,
@@ -149,7 +149,8 @@ enum ComboType {
         if (this == CHUNK_LOADER && upgrade == ComboUpgrade.POWER) return "combo-upgrade.efficiency";
         if (this == CHUNK_LOADER && upgrade == ComboUpgrade.DURATION) return "combo-upgrade.player-mode";
         if (this == CHUNK_LOADER && upgrade == ComboUpgrade.COOLDOWN) return "combo-upgrade.capacity";
-        if (this == XP_BURNER && upgrade == ComboUpgrade.POWER) return "combo-upgrade.parallel";
+        if (this == XP_BURNER && upgrade == ComboUpgrade.POWER) return "combo-upgrade.throughput";
+        if (this == XP_BURNER && upgrade == ComboUpgrade.RANGE) return "combo-upgrade.inventory";
         if (this == XP_BURNER && upgrade == ComboUpgrade.COOLDOWN) return "combo-upgrade.speed";
         if (this == XP_BURNER && upgrade == ComboUpgrade.DURATION) return "combo-upgrade.capacity";
         if (this == ITEM_LIFT && upgrade == ComboUpgrade.POWER) return "combo-upgrade.items-per-trip";

@@ -44,12 +44,12 @@ final class TowerClient implements Listener {
 
     TowerClient(BlockIntegrations plugin) {
         this.plugin = plugin;
-        this.ui = plugin.core().web().clientUi().of(plugin);
-        this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/TowerClient");
+        this.ui = plugin.core().web().clientUi().of(plugin.host());
+        this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/TowerClient");
     }
 
     void start() {
-        Bukkit.getPluginManager().registerEvents(this, plugin);
+        Bukkit.getPluginManager().registerEvents(this, plugin.host());
         tasks.timer(100L, 100L, this::syncAll);
     }
 
@@ -62,6 +62,20 @@ final class TowerClient implements Listener {
         }
         sent.clear();
         dirty.clear();
+    }
+
+    private org.bukkit.NamespacedKey markerPreference() {
+        return new org.bukkit.NamespacedKey(plugin.host(), "hide-tower-markers");
+    }
+
+    boolean markersVisible(Player player) {
+        return !player.getPersistentDataContainer().has(markerPreference(), org.bukkit.persistence.PersistentDataType.BYTE);
+    }
+
+    void toggleMarkers(Player player) {
+        if (markersVisible(player)) player.getPersistentDataContainer().set(markerPreference(), org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
+        else player.getPersistentDataContainer().remove(markerPreference());
+        sync(player);
     }
 
     private boolean markersEnabled() {
@@ -87,7 +101,7 @@ final class TowerClient implements Listener {
         TowerManager towers = plugin.towerManager();
         Map<String, String> before = sent.computeIfAbsent(player.getUniqueId(), ignored -> new HashMap<>());
         Map<String, Object[]> desired = new LinkedHashMap<>();
-        if (towers != null && markersEnabled() && ui.available(player, ClientServices.CAP_MARKERS)
+        if (towers != null && markersEnabled() && ui.available(player, ClientServices.CAP_MARKERS) && markersVisible(player)
                 && player.hasPermission("blockintegrations.towers")) {
             Lang lang = plugin.lang();
             String language = lang.language(player);
@@ -128,13 +142,13 @@ final class TowerClient implements Listener {
      * Toast for the owner; with client 0.9.0 it carries an "Open loot" action ({@code openLoot} re-checks tower, owner
      * and distance like the chat button). Hidden UI drops toasts – the chat message is sent anyway.
      */
-    void lootFull(Player owner, TowerType type, java.util.function.Consumer<Player> openLoot) {
-        if (!ui.visible(owner) || !ui.available(owner, ClientServices.CAP_TOASTS)) return;
+    boolean lootFull(Player owner, TowerType type, java.util.function.Consumer<Player> openLoot) {
+        if (!ui.visible(owner) || !ui.available(owner, ClientServices.CAP_TOASTS)) return false;
         Lang lang = plugin.lang();
         String language = lang.language(owner);
         String name = lang.plain(language, type.nameKey());
-        if (!ui.toast(owner, TowerClientView.lootFullWithAction(lang, language, name), openLoot))
-            ui.toast(owner, TowerClientView.lootFull(lang, language, name));
+        if (ui.toast(owner, TowerClientView.lootFullWithAction(lang, language, name), openLoot)) return true;
+        return ui.toast(owner, TowerClientView.lootFull(lang, language, name));
     }
 
     private void sendTooltips(Player player) {

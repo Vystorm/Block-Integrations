@@ -213,7 +213,7 @@ final class FuelMachinesDebug {
                         Math.max(x1, x2) + 1, world.getMaxHeight(), Math.max(z1, z2) + 1);
                 int inside = 0, outside = 0, tagged = 0, kept = 0;
                 java.util.Map<String, Integer> types = new java.util.TreeMap<>();
-                NamespacedKeyHolder.init(plugin);
+                NamespacedKeyHolder.init(plugin.host());
                 for (org.bukkit.entity.Entity entity : world.getNearbyEntities(box, e -> MobKinds.hostile(e.getType()))) {
                     org.bukkit.Location at = entity.getLocation();
                     if (machines.torches().covering(world.getUID(), at.getX(), at.getY(), at.getZ()) != null) inside++; else outside++;
@@ -273,18 +273,18 @@ final class FuelMachinesDebug {
         return text.length() == 0 ? "-" : text.toString().trim();
     }
 
-    private static void dump(Plugin plugin, FuelMachines machines, CommandSender out) {
+    private static void dump(BlockIntegrations plugin, FuelMachines machines, CommandSender out) {
         ChunkTickets tickets = machines.tickets();
         out.sendMessage("tickets held=" + tickets.heldChunks() + " placed=" + tickets.placedTickets() + " pending=" + tickets.pendingTickets()
                 + " cap=" + tickets.cap() + " torches=" + machines.torches().size() + " " + machines.counters());
         for (World world : Bukkit.getWorlds()) {
-            Collection<Chunk> ours = world.getPluginChunkTickets().getOrDefault(plugin, List.of());
+            Collection<Chunk> ours = world.getPluginChunkTickets().getOrDefault(plugin.host(), List.of());
             if (ours.isEmpty()) continue;
             StringBuilder list = new StringBuilder();
             for (Chunk chunk : ours) list.append(chunk.getX()).append(',').append(chunk.getZ()).append(' ');
             out.sendMessage("api " + world.getName() + " tickets=" + ours.size() + " [" + list.toString().trim() + "]");
         }
-        for (Combo combo : ((BlockIntegrations) plugin).comboManager().fuelCombos()) {
+        for (Combo combo : plugin.comboManager().fuelCombos()) {
             FuelMachines.State state = machines.stateOf(combo.key);
             out.sendMessage(combo.type.configKey + " " + combo.key.serialize() + " owner=" + combo.owner()
                     + (state == null ? " (no state)" : String.format(Locale.ROOT, " status=%s side=%d paused=%s mode=%s left=%.4f burning=%s xp=%.4f torch=%s",

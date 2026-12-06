@@ -38,7 +38,7 @@ import org.mockito.InOrder;
  * denies in PROTECT before any feature acts, and no stored machine follows a break or placement that was denied.
  */
 class BlockStagesTest {
-    private final BlockIntegrations plugin = mock(BlockIntegrations.class);
+    private final BlockIntegrations plugin = TestCore.context();
     private final Plugin other = EventStageTesting.plugin("AFeaturePlugin");
     private final Player player = mock(Player.class);
     private final Block block = mock(Block.class);

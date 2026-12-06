@@ -21,27 +21,35 @@ final class MaterialValues {
     private final Map<String, Double> patterns = new LinkedHashMap<>();
     private final Map<Material, Double> resolved = new EnumMap<>(Material.class);
 
+    private Map<Material, Double> defaults = Map.of();
+
     private MaterialValues() {
     }
 
-    /** From a plain map (defaults and tests). Values at or below zero are left out. */
+    /** Keep explicit zero prices so a fallback cannot re-enable a refused item. */
     static MaterialValues of(Map<String, ? extends Number> values) {
         MaterialValues table = new MaterialValues();
         values.forEach((key, number) -> table.put(key, number == null ? 0.0D : number.doubleValue()));
         return table;
     }
 
-    /** The section's keys; an empty or missing section gives the defaults. */
+    /** Look up exact overrides, wildcard overrides, and then bundled material prices. */
     static MaterialValues read(ConfigurationSection section, Map<String, ? extends Number> defaults) {
         if (section == null || section.getKeys(false).isEmpty()) return of(defaults);
         MaterialValues table = new MaterialValues();
+        table.defaults = of(defaults).exact;
         for (String key : section.getKeys(false)) table.put(key, section.getDouble(key, 0.0D));
+        // Technical materials stay refused even under a broad wildcard or positive fallback.
+        table.defaults.forEach((material, price) -> {
+            if (price == 0) table.exact.put(material, 0.0);
+        });
         return table;
     }
 
     private void put(String key, double value) {
-        if (key == null || key.isBlank() || !(value > 0.0D) || Double.isInfinite(value)) return;
+        if (key == null || key.isBlank() || !Double.isFinite(value)) return;
         String name = key.trim().toUpperCase(Locale.ROOT);
+        value = Math.max(0, value);
         if (name.indexOf('*') >= 0) {
             patterns.putIfAbsent(name, value);
             return;
@@ -52,12 +60,16 @@ final class MaterialValues {
 
     /** The value of one item of this type, 0 when it is not in the table. */
     double value(Material material) {
+        return value(material, 0);
+    }
+
+    double value(Material material, double fallback) {
         if (material == null) return 0.0D;
         Double known = exact.get(material);
         if (known != null) return known;
         Double cached = resolved.get(material);
         if (cached != null) return cached;
-        double found = 0.0D;
+        double found = defaults.getOrDefault(material, Double.NaN);
         String name = material.name();
         if (!name.startsWith("LEGACY_")) for (Map.Entry<String, Double> pattern : patterns.entrySet()) {
             if (matches(pattern.getKey(), name)) {
@@ -65,6 +77,7 @@ final class MaterialValues {
                 break;
             }
         }
+        if (Double.isNaN(found)) return fallback;
         resolved.put(material, found);
         return found;
     }

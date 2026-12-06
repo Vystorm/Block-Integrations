@@ -32,15 +32,15 @@ class StatusFurnacesTest {
         index.put(new BlockKey(UUID.randomUUID(), 1, 64, 1), new FurnaceIndex.Entry(owner, Material.FURNACE, Map.of("speed", 1)));
         index.put(new BlockKey(UUID.randomUUID(), 2, 64, 2), new FurnaceIndex.Entry(owner, Material.SMOKER, Map.of()));
         set(furnaces, FurnaceManager.class, "index", index);
-        assertEquals(2, furnaces.furnaceCount());
+        assertEquals(1, furnaces.furnaceCount());
 
-        BlockIntegrations plugin = mock(BlockIntegrations.class, CALLS_REAL_METHODS);
+        BlockIntegrations plugin = TestCore.context(CALLS_REAL_METHODS);
         Lang lang = mock(Lang.class);
         set(plugin, BlockIntegrations.class, "lang", lang);
         set(plugin, BlockIntegrations.class, "furnaceManager", furnaces);
         CommandSender sender = mock(CommandSender.class);
         when(sender.hasPermission(anyString())).thenReturn(true);
         plugin.statusCommand(sender);
-        verify(lang).send(sender, "status.furnaces", "furnaces", 2);
+        verify(lang).send(sender, "status.furnaces", "furnaces", 1);
     }
 }

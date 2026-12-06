@@ -32,7 +32,7 @@ class TrapManagerTest {
 
     private void exercise(Material material, Vector velocity) {
         var f = new TrapStructureTest.Fixture(BlockFace.UP, material);
-        var plugin = mock(BlockIntegrations.class, RETURNS_DEEP_STUBS);
+        var plugin = TestCore.context(RETURNS_DEEP_STUBS);
         when(plugin.getDataFolder()).thenReturn(directory.toFile());
         when(plugin.getConfig()).thenReturn(new YamlConfiguration());
         when(plugin.lang()).thenReturn(mock(Lang.class));
@@ -57,7 +57,7 @@ class TrapManagerTest {
         when(regions.top(any(), eq("city"))).thenReturn(Optional.empty());
         try (var groups = mockStatic(TaskGroup.class); var service = mockStatic(RegionService.class); var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getWorld(f.world.getUID())).thenReturn(f.world);
-            groups.when(() -> TaskGroup.of(plugin, "BlockIntegrations/Traps")).thenReturn(mock(TaskGroup.class));
+            groups.when(() -> TaskGroup.of(plugin.host(), "BlockIntegrations/Traps")).thenReturn(mock(TaskGroup.class));
             service.when(RegionService::get).thenReturn(regions);
             TrapManager manager = new TrapManager(plugin);
             manager.reloadSettings();
@@ -77,6 +77,8 @@ class TrapManagerTest {
             verify(mob, never()).setVelocity(any());
             when(f.button.getType()).thenReturn(Material.STONE_BUTTON);
             manager.tick();
+            verify(mob, never()).setVelocity(any()); // replacing a dismantled button requires registering again
+            stages.fire(event);
             verify(mob).setVelocity(velocity);
             stages.fire(event);
             manager.tick();

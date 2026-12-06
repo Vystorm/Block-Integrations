@@ -27,6 +27,7 @@ class MachineBlueprintsTest {
         List<FurnaceUpgrade> steps = MachineBlueprints.steps(levels(3, 1, 0), current);
         long total = MachineBlueprints.cost(steps, current, (upgrade, level) -> (level + 1) * 100);
         assertEquals(200 + 300 + 100, total);
+        assertEquals(1, MachineBlueprints.affordable(steps, current, (upgrade, level) -> (level + 1) * 100, 499));
     }
 
     @Test

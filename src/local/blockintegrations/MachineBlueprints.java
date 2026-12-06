@@ -23,6 +23,20 @@ final class MachineBlueprints {
         return out;
     }
 
+    static <E extends Enum<E>> int affordable(List<E> steps, Map<E, Integer> current, ToIntBiFunction<E, Integer> cost, long balance) {
+        var levels = new java.util.HashMap<>(current);
+        int count = 0;
+        for (E step : steps) {
+            int rank = levels.getOrDefault(step, 0);
+            int price = Math.max(0, cost.applyAsInt(step, rank));
+            if (price > balance) break;
+            balance -= price;
+            levels.put(step, rank + 1);
+            count++;
+        }
+        return count;
+    }
+
     /** XP for all steps, with {@code cost(upgrade, levelBeforeTheStep)} as the price of one step. */
     static <E extends Enum<E>> long cost(List<E> steps, Map<E, Integer> current, ToIntBiFunction<E, Integer> cost) {
         java.util.HashMap<E, Integer> levels = new java.util.HashMap<>(current);

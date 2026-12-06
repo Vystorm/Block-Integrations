@@ -118,9 +118,9 @@ pages:
 
     1. Placez une meule sur un bloc de lapis-lazuli. Un clic droit normal ouvre toujours la meule.
     2. Sneak + clic droit à main vide, cliquez sur Entrée et mettez-y des objets, ou pointez un entonnoir vers elle.
-    3. Il les brûle l'un après l'autre en points d'XP dans le bloc. Les blocs en vrac et les cultures en donnent très peu (une pile de pierre taillée vaut environ 1 point), les minerais, lingots et gemmes davantage ; les objets enchantés un peu plus. Les boîtes de shulker pleines et les paquets sont refusés.
+    3. Chaque cycle traite une seule pile. Les blocs en vrac et les cultures en donnent très peu (une pile de pierre taillée vaut environ 1 point), les minerais, lingots et gemmes davantage ; les objets enchantés un peu plus. Les boîtes de shulker pleines et les paquets sont refusés.
     4. Retirez 1 niveau ou tout dans le menu (propriétaire et admins). Quand le stockage est plein, il se met en pause.
-    5. Améliorations : Parallèle (plus d'objets par cycle), Vitesse (cycle plus court) et Capacité. Le casser fait tomber les objets et répand l'XP.
+    5. Le débit augmente les XP par cycle et la vitesse raccourcit le cycle. Le stockage des XP et les emplacements se développent séparément. Le casser fait tomber les objets et répand l'XP.
 - title: "Méga-torche"
   permission: blockintegrations.combos
   gif: "tutorial/key/mega-torch.gif"

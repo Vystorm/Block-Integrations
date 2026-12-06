@@ -63,7 +63,7 @@ final class YamlCheck {
             return null;
         }
         plugin.getLogger().severe("config.yml has a YAML error at " + problem + ". The file was not changed; "
-                + (reload ? "the last good settings stay active." : "the plugin runs with its default settings.")
+                + (reload ? "the last good settings stay active." : "gameplay is suspended until the file is fixed and the plugin restarted.")
                 + " Fix the file and reload.");
         return problem;
     }

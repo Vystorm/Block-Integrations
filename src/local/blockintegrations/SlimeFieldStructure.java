@@ -1,6 +1,10 @@
 package local.blockintegrations;
 
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 
@@ -9,6 +13,24 @@ final class SlimeFieldStructure {
     private static final int FIELD_RADIUS = 1;
 
     private SlimeFieldStructure() {
+    }
+
+    static Block launcherAt(Location from) {
+        Block feet = from.getBlock();
+        for (int down = 0; down <= 2; down++) {
+            Block block = feet.getRelative(0, -down, 0);
+            if (block.getType() == Material.SLIME_BLOCK) return controlFor(block);
+        }
+        return null;
+    }
+
+    static void launch(Player player, double strength, double minimumLift, boolean sound) {
+        Vector direction = player.getEyeLocation().getDirection().normalize().multiply(strength);
+        direction.setY(Math.max(minimumLift, direction.getY()));
+        player.setFallDistance(0.0F);
+        player.setVelocity(direction);
+        if (sound)
+            player.getWorld().playSound(player.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 0.8F, 1.15F);
     }
 
     /**

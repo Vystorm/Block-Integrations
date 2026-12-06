@@ -34,11 +34,11 @@ final class RadiusPreviewManager implements Listener {
 
     RadiusPreviewManager(BlockIntegrations plugin) {
         this.plugin = plugin;
-        tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/RadiusPreview");
+        tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/RadiusPreview");
     }
 
     void start() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
     }
 
     void show(Player player, Location center, double radius, Predicate<Player> authorized) {

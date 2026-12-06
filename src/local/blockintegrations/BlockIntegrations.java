@@ -60,7 +60,22 @@ import java.util.logging.Level;
  * - white terracotta on copper on redstone: vertical launch with levitation
  * - honey block on redstone: heal aura
  */
-public final class BlockIntegrations extends JavaPlugin implements Listener {
+public final class BlockIntegrations implements Listener {
+    private final BlocksPlugin host;
+
+    BlocksPlugin host() { return host; }
+
+    BlockIntegrations(BlocksPlugin host) {
+        this.host = host;
+    }
+
+    org.bukkit.configuration.file.FileConfiguration getConfig() { return host().getConfig(); }
+    java.io.File getDataFolder() { return host().getDataFolder(); }
+    java.util.logging.Logger getLogger() { return host().getLogger(); }
+    org.bukkit.Server getServer() { return host().getServer(); }
+    String getName() { return host().getName(); }
+    boolean isEnabled() { return host().isEnabled(); }
+
     static final String ADMIN_PERMISSION = "blockintegrations.admin";
     /** Core sentinel for the dialog exit button; Core renders it as its localized "Close" label. */
     static final String CLOSE_LABEL = "Schlie\u00dfen";
@@ -85,6 +100,20 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     private long cooldownTicks;
     private boolean includeTrappedChests;
     private boolean showNothingMessage;
+
+    private final Map<Player, Map<String, Long>> recentMachineSounds = new java.util.WeakHashMap<>();
+
+    void machineSound(String setting, Location at, Sound sound, float volume, float pitch) {
+        if (!getConfig().getBoolean(setting, true)) return;
+        long tick = core().compat().platform().getCurrentTick();
+        for (Player listener : core().compat().platform().getNearbyPlayers(at, 16)) {
+            Map<String, Long> recent = recentMachineSounds.computeIfAbsent(listener, ignored -> new HashMap<>());
+            Long previous = recent.get(setting);
+            if (previous != null && tick >= previous && tick - previous < 20) continue;
+            recent.put(setting, tick);
+            listener.playSound(at, sound, volume, pitch);
+        }
+    }
 
     private int vacuumRadius;
     private long vacuumCooldownTicks;
@@ -132,6 +161,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     private TowerManager towerManager;
     private TrapManager trapManager;
     private AnvilManager anvilManager;
+    private UtilityUpgradeManager utilityUpgrades;
     /** Tower markers, loot toast and portable tooltips for the client mod (Core {@code web-client-ui}); null without it. */
     private TowerClient client;
     private FurnaceManager furnaceManager;
@@ -153,7 +183,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     private boolean tutorialRegistered;
 
     /** Placeholders through api.placeholders() require Core 0.65.0. */
-    static final String MIN_CORE_VERSION = "0.65.0";
+    static final String MIN_CORE_VERSION = BlocksPlugin.MIN_CORE_VERSION;
 
     /** Every feature switch as read in loadSettings; null (= all on) until then and in tests that mock the plugin. */
     private volatile Feature.Switches switches;
@@ -180,42 +210,31 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         return true;
     }
 
-    @Override
     public void onEnable() {
-        if (!CoreApi.atLeast(MIN_CORE_VERSION)) {
-            getLogger().severe("Vystorm Core " + MIN_CORE_VERSION + " or newer is required; please update Core first. Plugin disabled.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
         core = CoreApi.api().orElseThrow();
-        core.admin().updates().spigot(this, 139853);
+        core.admin().updates().spigot(host(), 139853);
         DebugMessages.mid("[BlockIntegrations] Connected to the Vystorm Core API");
         if (!core.compat().server().hasClass("org.bukkit.inventory.view.AnvilView"))
             getLogger().info("Native anvil enchantment bypass unavailable; enchantment upgrades require a valid vanilla result.");
-        saveDefaultConfig();
+        host().saveDefaultConfig();
         // Missing keys are added with their comments by Core's config editor (registered below); a config from before
         // 2.44.0 with combos.enabled: false keeps the heal block, harvester, warp pads and XP collector off.
-        readConfig(this, false);
-        sortItemLocks = new SortItemLocks(new NamespacedKey(this, "sort-locked-items"));
-        sortSlotLocks = new SortSlotLocks(new NamespacedKey(this, "sort-locked-slots"));
-        chestPreferences = new ChestPreferences(new NamespacedKey(this, "chest-preferences"));
-        lang = core.lang().register(this);
+        if (readConfig(host(), false) != null) {
+            getServer().getPluginManager().disablePlugin(host());
+            return;
+        }
+        sortItemLocks = new SortItemLocks(new NamespacedKey(host(), "sort-locked-items"));
+        sortSlotLocks = new SortSlotLocks(new NamespacedKey(host(), "sort-locked-slots"));
+        chestPreferences = new ChestPreferences(new NamespacedKey(host(), "chest-preferences"));
+        lang = core.lang().register(host());
         areaFlags = PluginFlags.create(CoreApi.has(CoreApi.Capability.AREA_FLAGS), this);
         lang.setLanguage(getConfig().getString("language", "auto"));
-        // tutorial.enabled is read once: Core lists tutorials when a plugin starts
-        if (getConfig().getBoolean(Feature.TUTORIAL.path, true)) {
-            try {
-                core.registerTutorial(this);
-                tutorialRegistered = true;
-            } catch (RuntimeException failure) {
-                getLogger().log(Level.WARNING, "Tutorial not registered", failure);
-            }
-        }
+        syncTutorial();
         loadSettings();
-        portableBlocks = new PortableBlockData(this, lang);
-        getServer().getPluginManager().registerEvents(this, this);
+        portableBlocks = new PortableBlockData(host(), lang);
+        getServer().getPluginManager().registerEvents(this, host());
         // Core orders the handlers of the shared events; booster ice that may not melt is a protection
-        core.priority().stages().handle(this, BlockFadeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBlockFade);
+        core.priority().stages().handle(host(), BlockFadeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onBlockFade);
         radiusPreviews = new RadiusPreviewManager(this);
         radiusPreviews.start();
         comboManager = new ComboManager(this);
@@ -231,6 +250,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         trapManager.start();
         anvilManager = new AnvilManager(this);
         anvilManager.start();
+        utilityUpgrades = new UtilityUpgradeManager(this);
+        utilityUpgrades.start();
         furnaceManager = new FurnaceManager(this);
         furnaceManager.start();
         workstationManager = new WorkstationManager(this);
@@ -250,15 +271,15 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             guideScreen = null; // the dialog guide still works
             DebugMessages.high("[BlockIntegrations] Guide screen unavailable: " + failure);
         }
-        core.gui().registerMenu(this, "blocks", lang.ref("menu.title"), Material.ANVIL,
-                p -> on(Feature.MENU) && mayOpenGuide(p), this::openBlockGuideMenu, MenuCategory.BUILDING.group(),
+        core.gui().registerMenu(host(), "blocks", lang.ref("menu.title"), Material.ANVIL,
+                this::mayOpenGuide, this::openBlockGuideMenu, MenuCategory.BUILDING.group(),
                 lang.ref("menu.description"));
         registerSettings();
         try { registerPlaceholders(core.placeholders()); }
         catch (RuntimeException failure) { getLogger().log(java.util.logging.Level.WARNING, "Placeholders not registered", failure); }
         for (Player online : Bukkit.getOnlinePlayers()) ownerNames.seen(online.getUniqueId(), online.getName());
         // owner names for blocks:machines: a few lookups per second, never inside the ranking source
-        core.tasks().of(this, "BlockIntegrations/Rankings").timer(20L, 20L,
+        core.tasks().of(host(), "BlockIntegrations/Rankings").timer(20L, 20L,
                 () -> ownerNames.resolve(4, id -> Bukkit.getOfflinePlayer(id).getName()));
         rankingsReady = true;
         applyRankings();
@@ -270,8 +291,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             DebugMessages.high("[BlockIntegrations] Chest priorities menu unavailable: " + failure);
         }
         try {
-            BlockConfigEditor.register(core.settings().config(), this, lang, this::reloadAll);
-            BlockConfigEditor.declareSwitches(core.settings().config(), this, lang);
+            BlockConfigEditor.register(core.settings().config(), host(), lang, this::reloadAll);
+            BlockConfigEditor.declareSwitches(core.settings().config(), host(), lang);
         } catch (RuntimeException failure) {
             DebugMessages.high("[BlockIntegrations] Config editor registration failed: " + failure);
         }
@@ -280,22 +301,21 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         comboManager.registerStorageDiagnostics();
         towerManager.registerStorageDiagnostics();
         furnaceManager.registerStorageDiagnostics();
-        core.data().migrationPreviews().register(this, "legacy-combos",
+        core.data().migrationPreviews().register(host(), "legacy-combos",
                     getDataFolder().toPath().resolve("combos.yml"), LegacyComboPreview::convert);
         startClient();
         DebugMessages.mid("[BlockIntegrations] Enabled: sorter, vacuum, launcher, sprint booster, float lift, heal block, "
                 + "seven attack towers with loot/XP and upgradable furnaces.");
     }
 
-    @Override
     public void onDisable() {
         if (dashboard != null) dashboard.stop();
         if (guideScreen != null) {
             try { guideScreen.shutdown(); } catch (RuntimeException ignored) { /* Core already stopped */ }
             guideScreen = null;
         }
-        if (workstationManager != null) workstationManager.shutdown();
         if (grenades != null) { grenades.shutdown(); grenades = null; }
+        if (utilityUpgrades != null) utilityUpgrades.stop();
         if (anvilManager != null) anvilManager.shutdown();
         if (trapManager != null) trapManager.shutdown();
         if (radiusPreviews != null) {
@@ -324,8 +344,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             chestPriorityPanel = null;
         }
         if (core != null) {
-            core.gui().unregisterMenus(this);
-            core.dialogs().removeAll(this);
+            core.gui().unregisterMenus(host());
+            core.dialogs().removeAll(host());
             DebugMessages.mid("[BlockIntegrations] Disabled.");
         }
     }
@@ -353,6 +373,10 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
     RadiusPreviewManager radiusPreviews() {
         return radiusPreviews;
+    }
+
+    public int enchantingTableTier(Block table) {
+        return utilityUpgrades == null ? 0 : utilityUpgrades.tier(table, UtilityUpgrade.TABLE);
     }
 
     public API core() {
@@ -403,7 +427,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
      */
     private void registerAdminModule() {
         try {
-            core.admin().register(this, new Vystorm.vystorm_core._uiMethods.admin.AdminModule("blocks", lang.ref("admin.title"), getName(),
+            core.admin().register(host(), new Vystorm.vystorm_core._uiMethods.admin.AdminModule("blocks", lang.ref("admin.title"), getName(),
                     "blockintegrations", ADMIN_PERMISSION, "blockintegrations menu", java.util.List.of(
                     adminAction("status", "admin.status", "status", "", "", false),
                     adminAction("towers-all", "admin.towers-all", "towers list", "", "", false),
@@ -461,10 +485,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     }
 
     boolean mayOpenGuide(Player player) {
-        return player.hasPermission(TrapManager.PERMISSION) || player.hasPermission("blockintegrations.combos")
-                || player.hasPermission("blockintegrations.towers")
-                || player.hasPermission("blockintegrations.furnaces")
-                || player.hasPermission("blockintegrations.workstations");
+        return on(Feature.MENU) && (!GuideBook.visible(guideAccess(player)).isEmpty()
+                || player.hasPermission(BlockCommands.USE) && (on(Feature.DASHBOARD) || on(Feature.SORT_LOCKS)));
     }
 
     /** Who sees which entry of the picture guide: the part permissions and the feature switches. */
@@ -527,27 +549,35 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         if (fromScreen)
             buttons.add(new DialogButton(lang.component(player, "guide.pictures-screen.label"),
                     lang.component(player, "guide.pictures-screen.tooltip"), (p, r) -> openGuide(p, null)));
-        if (player.hasPermission(TrapManager.PERMISSION)) buttons.add(new DialogButton(lang.component(player, "trap.title"),
+        if (on(Feature.TRAPS) && player.hasPermission(TrapManager.PERMISSION)) buttons.add(new DialogButton(lang.component(player, "trap.title"),
                 (p, r) -> openGuidePage(p, "trap.title", TrapManager.PERMISSION, trapGuideLines(p), fromScreen)));
-        if (player.hasPermission("blockintegrations.combos") && comboManager != null)
+        if (GuideBook.visible(guideAccess(player)).stream().anyMatch(spec -> spec.kind() == GuideBook.Kind.COMBO))
             buttons.add(new DialogButton(lang.component(player, "guide.combos.label"),
                     lang.component(player, "guide.combos.tooltip"),
                     (p, r) -> openGuidePage(p, "guide.combos.label", "blockintegrations.combos", comboManager.guideLines(p), fromScreen)));
-        if (player.hasPermission("blockintegrations.towers") && towerManager != null)
+        if (on(Feature.TOWERS) && player.hasPermission("blockintegrations.towers") && towerManager != null)
             buttons.add(new DialogButton(lang.component(player, "guide.towers.label"),
                     lang.component(player, "guide.towers.tooltip"),
                     (p, r) -> openGuidePage(p, "guide.towers.label", "blockintegrations.towers", towerManager.towerGuideLines(p), fromScreen)));
-        if (player.hasPermission("blockintegrations.furnaces") && furnaceManager != null)
+        if (on(Feature.FURNACES) && player.hasPermission("blockintegrations.furnaces") && furnaceManager != null)
             buttons.add(new DialogButton(lang.component(player, "guide.furnaces.label"),
                     lang.component(player, "guide.furnaces.tooltip"),
                     (p, r) -> openGuidePage(p, "guide.furnaces.label", "blockintegrations.furnaces", furnaceManager.guideLines(p), fromScreen)));
-        if (player.hasPermission("blockintegrations.workstations"))
+        if ((on(Feature.BREWING) || on(Feature.CAMPFIRES)) && player.hasPermission(BlockCommands.WORKSTATIONS))
             buttons.add(new DialogButton(lang.component(player, "workstation.guide-title"),
                     (p, r) -> openGuidePage(p, "workstation.guide-title", "blockintegrations.workstations",
                             lang.lines(p, "workstation.guide"), fromScreen)));
-        if (chestPriorityPanel != null && on(Feature.SORT_LOCKS))
+        if (chestPriorityPanel != null && on(Feature.SORT_LOCKS) && player.hasPermission(BlockCommands.USE))
             buttons.add(new DialogButton(lang.component(player, "chest-priority.menu.button"),
                     lang.component(player, "chest-priority.menu.tooltip"), (p, r) -> openChestPriorities(p)));
+        if (on(Feature.ANVILS) && player.hasPermission(AnvilManager.PERMISSION))
+            buttons.add(new DialogButton(lang.component(player, "switches.anvils"), (p, r) ->
+                    openGuidePage(p, "switches.anvils", AnvilManager.PERMISSION,
+                            List.of(lang.component(p, "qol.workstation-click"), lang.component(p, "anvil.description")), fromScreen)));
+        if (on(Feature.DASHBOARD) && player.hasPermission(BlockCommands.USE))
+            buttons.add(new DialogButton(lang.component(player, "qol.my-machines"), (p, r) -> dashboardCommand(p)));
+        if (on(Feature.SORT_LOCKS) && player.hasPermission(BlockCommands.USE))
+            buttons.add(new DialogButton(lang.component(player, "qol.locks"), (p, r) -> openSorterLocks(p)));
         addWebButton(buttons, player, "");
         if (player.hasPermission(ADMIN_PERMISSION))
             buttons.add(new DialogButton(lang.component(player, "guide.settings.label"),
@@ -556,7 +586,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         addTutorialButton(buttons, player);
         buttons.add(PortableMenuButtons.category(core, MenuCategory.BUILDING));
         buttons.add(PortableMenuButtons.home(core));
-        core.dialogs().open(this, player, new DialogRequest(lang.component(player, "guide.title"), body, List.of(),
+        core.dialogs().open(host(), player, new DialogRequest(lang.component(player, "guide.title"), body, List.of(),
                 buttons, p -> p.isOnline() && mayOpenGuide(p), () -> {}, CLOSE_LABEL, 3));
     }
 
@@ -571,14 +601,17 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     }
 
     private void openGuidePage(Player player, String titleKey, String permission, List<Component> lines, boolean fromScreen) {
+        java.util.function.Predicate<Player> allowed = p -> on(Feature.MENU) && GuideBook.visible(guideAccess(p)).stream()
+                .anyMatch(spec -> spec.permission().equals(permission));
+        if (!allowed.test(player)) return;
         List<DialogBody> body = new ArrayList<>(lines.stream().map(line -> (DialogBody) DialogBody.plainMessage(line)).toList());
         body.add(picturesNote(player));
         List<DialogButton> buttons = new ArrayList<>();
         buttons.add(PortableMenuButtons.back(core, p -> openGuideHub(p, fromScreen)));
         addTutorialButton(buttons, player);
         buttons.add(PortableMenuButtons.home(core));
-        core.dialogs().open(this, player, new DialogRequest(lang.component(player, titleKey), body, List.of(),
-                buttons, p -> p.isOnline() && p.hasPermission(permission), () -> {}, CLOSE_LABEL, 2));
+        core.dialogs().open(host(), player, new DialogRequest(lang.component(player, titleKey), body, List.of(),
+                buttons, p -> p.isOnline() && allowed.test(p), () -> {}, CLOSE_LABEL, 2));
     }
 
     private void openServerSettingsMenu(Player player) {
@@ -592,7 +625,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         }
         buttons.add(PortableMenuButtons.back(core, this::openBlockGuideMenu));
         buttons.add(PortableMenuButtons.home(core));
-        core.dialogs().open(this, player, new DialogRequest(lang.component(player, "settings.dialog.title"),
+        core.dialogs().open(host(), player, new DialogRequest(lang.component(player, "settings.dialog.title"),
                 List.of(DialogBody.plainMessage(lang.component(player, "settings.dialog.body"))), List.of(),
                 buttons, p -> p.isOnline() && p.hasPermission(ADMIN_PERMISSION), () -> {}, CLOSE_LABEL, 2));
     }
@@ -602,7 +635,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
     /** Settings builder whose labels and descriptions are language references ({@code settings.option.<path>.*}). */
     private final class LocalizedSettings {
-        private final ConfigSettings settings = ConfigSettings.of(BlockIntegrations.this::getConfig, () -> YamlCheck.saveConfig(BlockIntegrations.this));
+        private final ConfigSettings settings = ConfigSettings.of(BlockIntegrations.this::getConfig, () -> YamlCheck.saveConfig(host()));
 
         private String label(String path) { return ref("settings.option." + path.replace('.', '-') + ".label"); }
         private String description(String path) { return ref("settings.option." + path.replace('.', '-') + ".description"); }
@@ -635,7 +668,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
     private void registerSettings() {
         java.util.function.Consumer<Player> reload = p -> reloadAll();
-        core.settings().register(this, new LocalizedSettings()
+        core.settings().register(host(), new LocalizedSettings()
                 .integer("radius", 1, 32, 1)
                 .integer("cooldown-ticks", 0, 200, 5)
                 .toggle("include-trapped-chests")
@@ -661,7 +694,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .integer("float-launcher.cooldown-ticks", 0, 400, 5)
                 .toggle("float-launcher.play-sound")
                 .section(SETTINGS_SECTIONS[0], reload));
-        core.settings().register(this, new LocalizedSettings()
+        core.settings().register(host(), new LocalizedSettings()
                 .toggle("combos.enabled")
                 .integer("combos.upgrades.maximum-level", 1, 10, 1)
                 .decimal("combos.scaling.cooldown-reduction-per-level", 0.0, 0.1, 0.005)
@@ -672,6 +705,9 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .integer("combos.heal.damage-cooldown-ticks", 0, 1200, 10)
                 .integer("combos.heal.minimum-distance", 1, 64, 1)
                 .toggle("combos.heal.play-particles")
+                .toggle("towers.play-sound")
+                .toggle("combos.harvester.play-sound")
+                .toggle("combos.xp-collector.play-sound")
                 .toggle("combos.heal.play-sound")
                 .integer("combos.harvester.storage-slots", 0, 54, 9)
                 .toggle("combos.warp-pad.enabled")
@@ -687,7 +723,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .integer("combos.xp-collector.capacity-per-level", 0, 100000, 10)
                 .decimal("combos.xp-collector.player-safe-radius", 0.0, 16.0, 0.5)
                 .section(SETTINGS_SECTIONS[1], reload));
-        core.settings().register(this, new LocalizedSettings()
+        core.settings().register(host(), new LocalizedSettings()
                 .toggle("towers.enabled")
                 .integer("towers.upgrades.maximum-level", 1, 10, 1)
                 .integer("towers.max-per-player", 0, 100, 1)
@@ -701,7 +737,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .toggle("towers.loot.capture-nearby-plugin-drops")
                 .toggle("towers.loot.drop-contents-when-broken")
                 .section(SETTINGS_SECTIONS[2], reload));
-        core.settings().register(this, new LocalizedSettings()
+        core.settings().register(host(), new LocalizedSettings()
                 .toggle("furnaces.enabled")
                 .integer("furnaces.upgrades.maximum-level", 1, 10, 1)
                 .decimal("furnaces.speed-multiplier-per-level", 0.0, 1.0, 0.01)
@@ -709,7 +745,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .decimal("furnaces.bonus-yield-chance-per-level", 0.0, 1.0, 0.005)
                 .decimal("furnaces.xp-boost-per-level", 0.0, 2.0, 0.05)
                 .section(SETTINGS_SECTIONS[3], reload));
-        core.settings().register(this, new LocalizedSettings()
+        core.settings().register(host(), new LocalizedSettings()
                 .toggle("traps.enabled")
                 .toggle("traps.default-automatic")
                 .integer("traps.default-cooldown-seconds", 10, 15, 5)
@@ -718,7 +754,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 .decimal("traps.sling-lift", 0.2, 2.0, 0.1)
                 .decimal("traps.spike-damage", 0, 40, 0.5)
                 .section(SETTINGS_SECTIONS[4], reload));
-        core.settings().register(this, new LocalizedSettings()
+        core.settings().register(host(), new LocalizedSettings()
                 .toggle("anvils.enabled")
                 .integer("anvils.base-xp-cost", 1, 100000, 1)
                 .integer("anvils.unbreakable-xp-cost", 1, 1000000, 1)
@@ -735,13 +771,27 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
                 settings.integer(entry.path(), (int) entry.min(), (int) entry.max(), (int) entry.step());
             else settings.decimal(entry.path(), entry.min(), entry.max(), entry.step());
         }
-        core.settings().register(this, settings.section(SETTINGS_SECTIONS[6], reload));
+        core.settings().register(host(), settings.section(SETTINGS_SECTIONS[6], reload));
     }
 
 
+    void syncTutorial() {
+        boolean enabled = getConfig().getBoolean(Feature.TUTORIAL.path, true);
+        if (enabled == tutorialRegistered) return;
+        try {
+            if (enabled) core().registerTutorial(host());
+            else if (!core().gui().unregisterMenu(host(), "tutorial")) return;
+            tutorialRegistered = enabled;
+        } catch (RuntimeException failure) {
+            getLogger().log(Level.WARNING, "Could not update tutorial registration", failure);
+        }
+    }
+
     /** Re-reads config.yml and applies it to all managers (used by /bi reload and the settings dialogs). */
-    String reloadAll() {
-        String problem = readConfig(this, true);
+    String reloadAll() { return reloadAll(null); }
+
+    private String reloadAll(List<String> recovery) {
+        String problem = readConfig(host(), true);
         if (problem != null) return problem;
         if (lang != null) {
             lang.reload();
@@ -750,6 +800,14 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             lang.setLanguage(getConfig().getString("language", "auto"));
         }
         loadSettings();
+        syncTutorial();
+        if (recovery != null) {
+            if (towerManager != null) towerManager.recoverStorage(recovery);
+            if (comboManager != null) comboManager.recoverStorage(recovery);
+            if (anvilManager != null) anvilManager.recoverStorage(recovery);
+            if (trapManager != null) trapManager.recoverStorage(recovery);
+            if (furnaceManager != null) furnaceManager.recoverStorage(recovery);
+        }
         if (towerManager != null) towerManager.reloadSettings();
         if (trapManager != null) trapManager.reloadSettings();
         if (anvilManager != null) anvilManager.reloadSettings();
@@ -766,8 +824,12 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
      * Start and reload read config.yml through here. A file with a YAML error is never saved over: it is reported and
      * left as it is (jar defaults at start, the last good settings on a reload). Returns the problem or null.
      */
-    static String readConfig(org.bukkit.plugin.java.JavaPlugin plugin, boolean reload) {
+    static String readConfig(JavaPlugin plugin, boolean reload) {
         String problem = YamlCheck.readConfig(plugin, reload);
+        if (problem == null && FuelMachines.migrateParallel(plugin.getConfig())) {
+            plugin.getLogger().warning("Migrated XP burner parallel settings to XP per cycle (1.28 XP per old unit).");
+            plugin.saveConfig();
+        }
         // a pasted config from before 2.44.0 with combos.enabled: false keeps the four combos it switched off
         if (problem == null && Feature.migrateComboGate(plugin.getConfig())) plugin.saveConfig();
         // 2.46.0: old default warp pad distances (256, +128) become 1500, +850 once, with a backup and a console line
@@ -795,7 +857,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     /** Registers /blockintegrations; the subcommands of switched-off features are hidden from help and tab completion. */
     private void registerCommands() {
         commandSwitches = switches == null ? Feature.Switches.without() : switches;
-        core.command().register(this, lang, BlockCommands.spec(this));
+        core.command().register(host(), lang, BlockCommands.spec(this));
     }
 
     // ---- ranking blocks:machines (2.45.0, Core 0.67.0) ----
@@ -808,7 +870,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     /** Offers or removes the ranking after the switches were read; nothing at all on a Core older than 0.67.0. */
     private void applyRankings() {
         if (core == null) return;
-        Throwable refused = rankings(CoreApi.has("placeholder-rankings"), this, core::placeholders, on(Feature.RANKINGS),
+        Throwable refused = rankings(CoreApi.has("placeholder-rankings"), host(), core::placeholders, on(Feature.RANKINGS),
                 this::machineCounts, ownerNames::nameOrShortId, key -> lang == null ? key : lang.ref(key));
         if (refused != null && !rankingsRefused) {
             rankingsRefused = true;
@@ -822,7 +884,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         List<UUID> combos = comboManager == null ? List.of() : comboManager.allCombos().stream().map(Combo::owner).toList();
         List<UUID> towers = towerManager == null || !on(Feature.TOWERS) ? List.of() : towerManager.allTowers().stream().map(Tower::owner).toList();
         List<UUID> furnaces = furnaceManager == null || !on(Feature.FURNACES) ? List.of()
-                : furnaceManager.allFurnaces().stream().map(entry -> entry.getValue().owner()).toList();
+                : furnaceManager.allFurnaces().stream().filter(entry -> entry.getValue().upgraded()).map(entry -> entry.getValue().owner()).toList();
         return machineCounts(combos, towers, furnaces);
     }
 
@@ -854,7 +916,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
     /** The namespace {@code blocks}: combos, warp pads, towers and furnaces (server thread; empty while switched off). */
     void registerPlaceholders(Vystorm.vystorm_core._advancedMethods.placeholderHandler.PlaceholderInterface registry) {
-        BlocksPlaceholders.register(registry, this, new BlocksPlaceholders.Source() {
+        BlocksPlaceholders.register(registry, host(), new BlocksPlaceholders.Source() {
             @Override public boolean on(Feature feature) { return BlockIntegrations.this.on(feature); }
             @Override public ComboManager combos() { return comboManager; }
             @Override public TowerManager towers() { return towerManager; }
@@ -932,9 +994,9 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         lang.lines(sender, "trap.guide").forEach(line -> core.compat().platform().sendMessage(sender, line));
     }
 
-    void myCombosCommand(Player player) {
+    void myCombosCommand(Player player, int page) {
         if (off(player, Feature.BLOCKS)) return;
-        if (comboManager != null) comboManager.sendOwnCombos(player);
+        if (comboManager != null) comboManager.sendOwnCombos(player, page);
     }
 
     void combosCommand(CommandSender sender) {
@@ -965,9 +1027,13 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     }
 
     void reloadCommand(CommandSender sender) {
-        String problem = reloadAll();
+        List<String> recovery = new ArrayList<>();
+        String problem = reloadAll(recovery);
         if (problem != null) lang.send(sender, "config-error", "problem", problem);
-        else lang.send(sender, "general.reloaded");
+        else {
+            lang.send(sender, "general.reloaded");
+            recovery.forEach(sender::sendMessage);
+        }
     }
 
 
@@ -1043,7 +1109,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         Block copperBlock = pressurePlate.getRelative(0, -1, 0);
         if (!CopperMaterials.isFullBuildingBlock(copperBlock.getType())) return;
 
-        long currentTick = player.getWorld().getGameTime();
+        long currentTick = core().compat().platform().getCurrentTick();
         Long previousTick = lastActivationTick.get(playerId);
         ComboType comboType = vacuum ? ComboType.VACUUM : ComboType.SORTER;
         long baseCooldown = vacuum ? vacuumCooldownTicks : cooldownTicks;
@@ -1068,11 +1134,11 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     private void tryLaunch(Player player, Location jumpFrom) {
         if (!player.hasPermission("blockintegrations.use")) return;
 
-        Block slimeBlock = SlimeFieldStructure.controlFor(findSupportingBlock(jumpFrom, Material.SLIME_BLOCK));
+        Block slimeBlock = SlimeFieldStructure.launcherAt(jumpFrom);
         if (slimeBlock == null) return;
 
         UUID playerId = player.getUniqueId();
-        long currentTick = player.getWorld().getGameTime();
+        long currentTick = core().compat().platform().getCurrentTick();
         long effectiveCooldown = comboManager == null ? launchCooldownTicks
                 : comboManager.cooldown(slimeBlock, ComboType.LAUNCHER, launchCooldownTicks);
         Long previousTick = lastLaunchTick.get(playerId);
@@ -1082,12 +1148,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
         double effectiveVelocity = comboManager == null ? launchVelocity
                 : comboManager.power(slimeBlock, ComboType.LAUNCHER, launchVelocity);
-        Vector direction = player.getEyeLocation().getDirection().normalize().multiply(effectiveVelocity);
-        direction.setY(Math.max(launchMinimumUpwardVelocity, direction.getY()));
-        player.setFallDistance(0.0F);
-        player.setVelocity(direction);
-        if (launchSound)
-            player.getWorld().playSound(player.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 0.8F, 1.15F);
+        SlimeFieldStructure.launch(player, effectiveVelocity, launchMinimumUpwardVelocity, launchSound);
     }
 
     private void tryGroundBooster(PlayerMoveEvent event) {
@@ -1099,7 +1160,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         if (!player.hasPermission("blockintegrations.use")) return;
 
         UUID playerId = player.getUniqueId();
-        long currentTick = player.getWorld().getGameTime();
+        long currentTick = core().compat().platform().getCurrentTick();
         long effectiveCooldown = comboManager == null ? boosterCooldownTicks
                 : comboManager.cooldown(iceBlock, ComboType.BOOSTER, boosterCooldownTicks);
         Long previousTick = lastBoosterTick.get(playerId);
@@ -1137,7 +1198,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         if (topBlock == null || !FloatLauncherStructure.matches(topBlock)) return false;
 
         UUID playerId = player.getUniqueId();
-        long currentTick = player.getWorld().getGameTime();
+        long currentTick = core().compat().platform().getCurrentTick();
         long effectiveCooldown = comboManager == null ? floatLaunchCooldownTicks
                 : comboManager.cooldown(topBlock, ComboType.FLOAT_LAUNCHER,
                 floatLaunchCooldownTicks);
@@ -1229,7 +1290,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         Set<Integer> lockedSlots = locks ? sortSlotLocks.read(player.getPersistentDataContainer()) : Set.of();
         Set<Material> lockedItems = locks ? sortItemLocks.read(player.getPersistentDataContainer()) : Set.of();
         if (!hasItemsToSort(playerInventory, lockedSlots, lockedItems)) {
-            sendNothingMessage(player);
+            if (showNothingMessage) lang.send(player, "sort-no-items");
             return;
         }
 
@@ -1243,6 +1304,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         int movedItems = 0;
         Set<String> usedChests = new HashSet<>();
 
+        boolean matched = false;
         for (int slot = FIRST_MAIN_INVENTORY_SLOT; slot <= LAST_MAIN_INVENTORY_SLOT; slot++) {
             if (lockedSlots.contains(slot)) continue;
             ItemStack original = playerInventory.getItem(slot);
@@ -1250,8 +1312,9 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
 
             ItemStack remaining = original.clone();
             for (ChestTarget target : targets) {
-                if (!ChestAccess.allowed(player, target.inventory()) || !containsSimilarItem(target.inventory(), remaining)) continue;
+                if (!ChestAccess.allowed(player, target.inventory()) || !target.catchAll() && !containsSimilarItem(target.inventory(), remaining)) continue;
 
+                matched = true;
                 int before = remaining.getAmount();
                 Map<Integer, ItemStack> leftovers = target.inventory().addItem(remaining.clone());
                 remaining = combineLeftovers(leftovers);
@@ -1268,11 +1331,11 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         }
 
         if (movedItems == 0) {
-            sendNothingMessage(player);
+            if (showNothingMessage) lang.send(player, matched ? "sort-no-space" : "sorter.nothing");
             return;
         }
 
-        lang.send(player, "sorter.success", "moved", movedItems, "chests", usedChests.size());
+        core().compat().platform().sendActionBar(player, lang.component(player, "sorter.success", "moved", movedItems, "chests", usedChests.size()));
     }
 
     private void vacuumDroppedItems(Player player, Block copperBlock, int effectiveRadius) {
@@ -1289,24 +1352,25 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         int movedItems = 0;
         Set<String> usedChests = new HashSet<>();
 
-        if (usePlayerInventory) {
+        int total = droppedItems.stream().mapToInt(item -> item.getItemStack().getAmount()).sum();
+        if (!usePlayerInventory)
+            movedItems = moveIntoChests(droppedItems, targets, inventory -> ChestAccess.allowed(player, inventory), usedChests);
+        if (usePlayerInventory || player.isSneaking()) {
             for (Item droppedItem : droppedItems) {
+                if (!droppedItem.isValid()) continue;
                 ItemStack original = droppedItem.getItemStack();
                 if (isEmpty(original)) continue;
                 ItemStack remaining = addToMainInventory(player.getInventory(), original.clone());
                 movedItems += settle(droppedItem, original, remaining);
             }
-        } else {
-            movedItems = moveIntoChests(droppedItems, targets, inventory -> ChestAccess.allowed(player, inventory), usedChests);
         }
 
         if (movedItems == 0) {
-            sendVacuumNothingMessage(player);
+            if (showVacuumNothingMessage) core().compat().platform().sendActionBar(player, lang.component(player, "vacuum-result", "moved", 0, "left", total));
             return;
         }
 
-        lang.send(player, usePlayerInventory ? "vacuum.inventory" : "vacuum.chests",
-                "moved", movedItems, "chests", usedChests.size());
+        core().compat().platform().sendActionBar(player, lang.component(player, "vacuum-result", "moved", movedItems, "left", total - movedItems));
     }
 
     /**
@@ -1321,6 +1385,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         for (org.bukkit.entity.Entity entity : copperBlock.getWorld().getNearbyEntities(
                 center, effectiveRadius, effectiveRadius, effectiveRadius)) {
             if (!(entity instanceof Item item) || !item.isValid() || item.getLocation().distanceSquared(center) > radiusSquared) continue;
+            if (item.getOwner() != null || item.getThrower() != null && item.getTicksLived() < 40) continue;
             if (reach == null) reach = new MachineReach(core.area().regions(), copperBlock.getLocation());
             if (!reach.shut(item.getLocation())) droppedItems.add(item);
         }
@@ -1341,7 +1406,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             if (isEmpty(original)) continue;
             ItemStack remaining = original.clone();
             for (ChestTarget target : targets) {
-                if (!allowed.test(target.inventory()) || !containsSimilarItem(target.inventory(), remaining)) continue;
+                if (!allowed.test(target.inventory()) || !target.catchAll() && !containsSimilarItem(target.inventory(), remaining)) continue;
                 int before = remaining.getAmount();
                 remaining = combineLeftovers(target.inventory().addItem(remaining.clone()));
                 int after = isEmpty(remaining) ? 0 : remaining.getAmount();
@@ -1447,6 +1512,84 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         return false;
     }
 
+    void confirm(Player player, String title, Component question, java.util.function.Predicate<Player> allowed,
+                 java.util.function.Consumer<Player> yes, java.util.function.Consumer<Player> cancel) {
+        if (!allowed.test(player)) return;
+        core.dialogs().open(host(), player, new DialogRequest(lang.component(player, title),
+                List.of(DialogBody.plainMessage(question)), List.of(),
+                List.of(new DialogButton(lang.component(player, "chest-priority.menu.confirm-button"), (p, r) -> {
+                    if (allowed.test(p)) yes.accept(p);
+                }), new DialogButton(lang.component(player, "qol.cancel"), (p, r) -> cancel.accept(p))),
+                p -> p.isOnline() && allowed.test(p), () -> {}));
+    }
+
+    private boolean mayEditLocks(Player p) {
+        return p.isOnline() && p.hasPermission(BlockCommands.USE) && on(Feature.SORT_LOCKS);
+    }
+
+    void openSorterLocks(Player player) {
+        if (!mayEditLocks(player)) return;
+        var data = player.getPersistentDataContainer();
+        var locked = sortSlotLocks.read(data);
+        var types = sortItemLocks.read(data);
+        Inventory grid = core.gui().createInventory(host(), null, player.getUniqueId(), 36, lang.plain(player, "qol.locks"),
+                new Vystorm.vystorm_core._uiMethods.autoGui.GuiCallbacks() {
+                    @Override public void click(org.bukkit.event.inventory.InventoryClickEvent event) {
+                        event.setCancelled(true);
+                        if (!normalMenuClick(event, player) || event.getClickedInventory() != event.getView().getTopInventory()) return;
+                        int slot = event.getRawSlot();
+                        var top = event.getView().getTopInventory();
+                        Bukkit.getScheduler().runTask(host(), () -> {
+                            if (mayEditLocks(player) && player.getOpenInventory().getTopInventory() == top) sorterClick(player, slot);
+                        });
+                    }
+                    @Override public void drag(org.bukkit.event.inventory.InventoryDragEvent event) { event.setCancelled(true); }
+                });
+        for (int slot = 9; slot <= 35; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            grid.setItem(slot - 9, lockIcon(isEmpty(stack) ? Material.LIGHT_GRAY_STAINED_GLASS_PANE : stack.getType(),
+                    lang.component(player, "qol.slot", "slot", slot, "state", lockState(player, locked.contains(slot)))));
+        }
+        var held = player.getInventory().getItemInMainHand();
+        grid.setItem(27, lockIcon(isEmpty(held) ? Material.PAPER : held.getType(), lang.component(player, "qol.held",
+                "state", lockState(player, !isEmpty(held) && types.contains(held.getType())))));
+        grid.setItem(31, lockIcon(Material.BARRIER, lang.component(player, "qol.clear-locks")));
+        grid.setItem(35, lockIcon(Material.ARROW, lang.component(player, "dashboard.back")));
+        player.openInventory(grid);
+    }
+
+    private Component lockState(Player p, boolean locked) {
+        return lang.component(p, locked ? "qol.locked" : "qol.unlocked");
+    }
+
+    private ItemStack lockIcon(Material type, Component name) {
+        ItemStack icon = new ItemStack(type);
+        core.compat().platform().editMeta(icon, meta -> core.compat().platform().displayName(meta, name));
+        return icon;
+    }
+
+    void sorterClick(Player p, int slot) {
+        if (!mayEditLocks(p)) return;
+        if (slot == 35) { menuCommand(p); return; }
+        if (slot == 31) {
+            confirm(p, "qol.clear-locks", lang.component(p, "qol.clear-question"), this::mayEditLocks, viewer -> {
+                clearLocks(viewer, false);
+                clearLocks(viewer, true);
+                openSorterLocks(viewer);
+            }, this::openSorterLocks);
+            return;
+        }
+        if (slot < 0 || slot > 27) return;
+        sortLockCommand(p, new String[]{"sortlock", slot == 27 ? "item" : Integer.toString(slot + 9)});
+        openSorterLocks(p);
+    }
+
+    private void clearLocks(Player p, boolean items) {
+        if (items) sortItemLocks.clear(p.getPersistentDataContainer());
+        else sortSlotLocks.clear(p.getPersistentDataContainer());
+        lang.send(p, items ? "sort-locks.items-cleared" : "sort-locks.cleared");
+    }
+
     void sortLockCommand(Player player, String[] args) {
         if (off(player, Feature.SORT_LOCKS)) return;
         if (args.length == 2 && args[1].equalsIgnoreCase("item")) {
@@ -1467,8 +1610,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             return;
         }
         if (args.length == 2 && args[1].equalsIgnoreCase("clearitems")) {
-            sortItemLocks.clear(player.getPersistentDataContainer());
-            lang.send(player, "sort-locks.items-cleared");
+            confirm(player, "qol.clear-locks", lang.component(player, "qol.clear-types"), this::mayEditLocks,
+                    p -> clearLocks(p, true), p -> {});
             return;
         }
         if (args.length == 2 && args[1].equalsIgnoreCase("list")) {
@@ -1482,8 +1625,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             return;
         }
         if (args.length == 2 && args[1].equalsIgnoreCase("clear")) {
-            sortSlotLocks.clear(player.getPersistentDataContainer());
-            lang.send(player, "sort-locks.cleared");
+            confirm(player, "qol.clear-locks", lang.component(player, "qol.clear-slots"), this::mayEditLocks,
+                    p -> clearLocks(p, false), p -> {});
             return;
         }
         if (args.length == 2) {
@@ -1516,11 +1659,11 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
     void chestPriorityCommand(Player player, String[] args) {
         if (off(player, Feature.SORT_LOCKS)) return;
         if (args.length == 2 && args[1].equalsIgnoreCase("list")) {
-            ChestPreferences.Preferences prefs = chestPreferences.read(player.getPersistentDataContainer());
-            String preferred = prefs.preferred().stream().map(ChestPreferences.Position::key)
+            ChestPreferences.Preferences prefs = chestPriorities(player);
+            String preferred = prefs.preferred().stream().map(ChestPriorityPanel::label)
                     .collect(java.util.stream.Collectors.joining(", "));
-            lang.send(player, preferred.isEmpty() ? "chest-priority.list-empty" : "chest-priority.list",
-                    "chests", preferred, "overflow", prefs.overflow() == null ? "-" : prefs.overflow().key());
+            lang.send(player, preferred.isEmpty() && prefs.overflow() == null ? "chest-priority.list-empty" : "chest-priority.list",
+                    "chests", preferred.isEmpty() ? "-" : preferred, "overflow", prefs.overflow() == null ? "-" : ChestPriorityPanel.label(prefs.overflow()));
             return;
         }
         if (args.length == 2 && args[1].equalsIgnoreCase("clear")) {
@@ -1533,9 +1676,8 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
             lang.send(player, "chest-priority.usage");
             return;
         }
-        Block target = lookedAtLoadedBlock(player);
-        if (target == null || !target.getWorld().isChunkLoaded(target.getX() >> 4, target.getZ() >> 4)
-                || !isAllowedChest(target.getType()) || !(target.getState() instanceof Chest)) {
+        Block target = lookedAtBlock(player);
+        if (!priorityChest(target)) {
             lang.send(player, "chest-priority.look-at-chest");
             return;
         }
@@ -1545,17 +1687,20 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         try {
             ChestPreferences.Preferences updated;
             if (args[1].equalsIgnoreCase("add")) updated = ChestPreferences.add(current, position);
-            else if (args[1].equalsIgnoreCase("overflow")) updated = ChestPreferences.setOverflow(current, position);
+            else if (args[1].equalsIgnoreCase("overflow")) updated = ChestPreferences.setOverflow(current, position, player.isSneaking());
             else updated = ChestPreferences.remove(current, position);
             chestPreferences.write(player.getPersistentDataContainer(), updated);
-            lang.send(player, "chest-priority." + args[1].toLowerCase(java.util.Locale.ROOT),
-                    "chest", position.key());
+            lang.send(player, args[1].equalsIgnoreCase("overflow") && updated.catchAll() ? "overflow-all" : "chest-priority." + args[1].toLowerCase(java.util.Locale.ROOT),
+                    "chest", ChestPriorityPanel.label(position));
         } catch (IllegalArgumentException limit) {
             lang.send(player, "chest-priority.limit");
         }
     }
 
     private List<ChestTarget> orderChestTargets(List<ChestTarget> targets, ChestPreferences.Preferences preferences) {
+        if (preferences.catchAll()) targets.replaceAll(target ->
+                ChestPreferences.rank(target.key(), preferences) == ChestPreferences.MAX_PREFERRED + 1
+                        ? new ChestTarget(target.inventory(), target.distanceSquared(), target.key(), target.block(), true) : target);
         targets.sort(Comparator.comparingInt((ChestTarget target) -> ChestPreferences.rank(target.key(), preferences))
                 .thenComparingInt(ChestTarget::distanceSquared).thenComparing(ChestTarget::key));
         return targets;
@@ -1602,10 +1747,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         if (!isAllowedChest(block.getType()) || !(block.getState() instanceof Chest chest)) return null;
         if (reach.shut(block.getLocation())) return null;
         // A double chest may resolve its other half; do not let this access load a neighboring chunk.
-        if (!world.isChunkLoaded((blockX - 1) >> 4, blockZ >> 4)
-                || !world.isChunkLoaded((blockX + 1) >> 4, blockZ >> 4)
-                || !world.isChunkLoaded(blockX >> 4, (blockZ - 1) >> 4)
-                || !world.isChunkLoaded(blockX >> 4, (blockZ + 1) >> 4)) return null;
+        if (!ChestAccess.partnerLoaded(chest)) return null;
         Inventory inventory = chest.getInventory();
         if (!ChestAccess.allowed(actor, world, inventory)) return null;
         return new ChestTarget(inventory, distanceSquared, inventoryKey(inventory, block), block);
@@ -1748,6 +1890,7 @@ public final class BlockIntegrations extends JavaPlugin implements Listener {
         return HarvesterStorage.empty(item);
     }
 
-    record ChestTarget(Inventory inventory, int distanceSquared, String key, Block block) {
+    record ChestTarget(Inventory inventory, int distanceSquared, String key, Block block, boolean catchAll) {
+        ChestTarget(Inventory inventory, int distanceSquared, String key, Block block) { this(inventory, distanceSquared, key, block, false); }
     }
 }

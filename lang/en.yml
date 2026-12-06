@@ -119,7 +119,7 @@ chest-priority:
     title: "Chest priorities"
     button: "Chest order"
     tooltip: "Which chests your sorter and vacuum fill first"
-    intro: "Your sorter and vacuum fill these chests first, in this order. The overflow chest comes last and only takes items that match it."
+    intro: "Preferred chests fill first. Sneak when setting the overflow chest to let it take all leftovers."
     row: "{number}. {chest}"
     row-overflow: "Overflow: {chest}"
     empty: "No chest priorities yet."
@@ -137,7 +137,7 @@ chest-priority:
     select-first: "<red>Choose a chest in the list first."
     pick-title: "Add a chest to your priorities"
     pick-subtitle: "Point at a chest and left-click it"
-  usage: "<yellow>Usage: /bi chestpriority add|overflow|remove|list|clear. For add/overflow/remove, look at a loaded chest within 6 blocks."
+  usage: "<yellow>Usage: /bi chestpriority add|overflow|remove|list|clear. For add/overflow/remove, look at a loaded chest within 6 blocks. Sneak when setting overflow to accept all leftovers."
   look-at-chest: "<red>Look at a loaded chest within 6 blocks first."
   limit: "<red>You can save at most 8 preferred chest positions and 1 overflow position."
   add: "<green>Added preferred chest: {chest}"
@@ -331,7 +331,7 @@ combo:
     harvester-storage: "<gray>Harvester: a touching chest fills first, then its own storage of <white>{slots}</white> slots (right-click the composter with an empty hand, or the Storage button in its menu). A hopper touching the composter or hay bale empties it. It waits only when both are full; breaking it drops the storage."
     vacuum-automatic: "<gray>Item vacuum: its owner can switch it to Automatic in its menu; it then collects matching dropped items every <white>{seconds}</white> s into chests, never into an inventory (up to {max} per player)."
     chunk-loader: "<gray>Chunk loader: it burns XP (items in its fuel slots, worth what the XP burner gives, or XP from your bar) and keeps 1×1 up to {side}×{side} chunks loaded while XP is left, also with nobody online. One coal holds one chunk for a minute. At most {max} per player."
-    xp-burner: "<gray>XP burner: items you put in burn into stored XP, slowly for bulk blocks and crops; take the XP in its menu."
+    xp-burner: "<gray>XP burner: items you put in burn into stored XP, quickly for bulk blocks and crops; take the XP in its menu."
     mega-torch: "<gray>Mega torch: no natural hostile mob spawns within {radius} blocks (up to {max} with upgrades). Spawners, raids and spawn eggs still work."
     mega-torch-fuel: "<gray>Mega torch: while it has fuel, no natural hostile mob spawns within {radius} blocks (up to {max} with upgrades). Spawners, raids and spawn eggs still work."
     item-lift: "<gray>Chain lift (items): stand chains on a barrel and put a chest, barrel or hopper on top; items in the barrel travel up the chains into it (up to {max} chains). Not the float lift for players."
@@ -390,7 +390,8 @@ combo-upgrade:
   capacity: "Capacity"
   efficiency: "Efficiency"
   player-mode: "Player mode"
-  parallel: "Parallel"
+  throughput: "Throughput"
+  inventory: "Inventory capacity"
   speed: "Speed"
   items-per-trip: "Items per trip"
   strength: "Strength"
@@ -442,7 +443,7 @@ tower:
   withdrawn: "<green>You withdrew <yellow>{xp} XP points <green>from the tower."
   list:
     header: "<gold>Towers: <white>{count}"
-    near-header: "<gold>Towers within 48 blocks: <white>{count}<gray> (showing nearest {shown})"
+    near-header: "Towers within 48 blocks: {count} ({shown} on this page)"
     entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
     details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
   state:
@@ -665,6 +666,15 @@ settings:
     launcher-cooldown-ticks:
       label: "Launcher cooldown"
       description: "Ticks between two launches"
+    towers-play-sound:
+      label: "Tower shot sounds"
+      description: "Play nearby sounds at most once per second per listener."
+    combos-harvester-play-sound:
+      label: "Harvest sounds"
+      description: "Play nearby sounds at most once per second per listener."
+    combos-xp-collector-play-sound:
+      label: "XP collector sounds"
+      description: "Play nearby sounds at most once per second per listener."
     launcher-play-sound:
       label: "Launcher sound"
       description: "Rocket sound on launch"
@@ -893,6 +903,15 @@ settings:
     xp-burner-input-slots:
       label: "Burner input slots"
       description: "Slots of the input inventory (0 = none)"
+    xp-burner-input-slots-per-level:
+      label: "Input slots per level"
+      description: "Extra input slots for each Inventory capacity level"
+    xp-burner-xp-per-cycle:
+      label: "XP per cycle"
+      description: "XP worth of items processed per cycle at level zero"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP per Throughput level"
+      description: "Extra XP processed per cycle for each Throughput level"
     xp-burner-cycle-ticks:
       label: "Burn cycle"
       description: "Ticks between two cycles at level 0"
@@ -1146,11 +1165,11 @@ tower-controls:
   change-profile: "Next target profile"
   change-redstone: "Next redstone mode"
   share: "Manage personal access"
-  share-help: "Up to 32 UUIDs. Each button toggles one right. Grant Use as well to open the tower menu. Existing city and admin access remains; personal rights never grant demolition or ownership changes."
+  share-help: "Choose a player, then toggle their rights. Grant Use to open the tower menu. You can share with up to 32 players. City and admin access still applies. Personal rights do not grant demolition or transfer ownership."
   member: "Online player name or UUID"
   toggle-right: "Toggle: {right}"
   revoke: "Remove all personal rights"
-  invalid-member: "Enter an online name or valid UUID; at most 32 members can be stored."
+  invalid-member: "You can share with up to 32 players."
   right:
     use: "Use / open menu"
     loot: "Collect loot and stored XP"
@@ -1275,6 +1294,8 @@ commands:
             name: mine
             aliases: []
             description: "Your own block combos with position and distance, nearest first"
+            args:
+              page: PAGE
       traps:
         name: traps
         aliases: []
@@ -1290,10 +1311,13 @@ commands:
             description: "List your towers (admins: all, or one player's)"
             args:
               player: PLAYER
+              page: PAGE
           near:
             name: near
             aliases: []
             description: "Towers within 48 blocks, nearest first"
+            args:
+              page: PAGE
           remove:
             name: remove
             aliases: []
@@ -1392,7 +1416,7 @@ harvest-profile:
   title: "Harvester profiles"
   open: "Choose harvest profile"
   current: "Current profile: {profile}"
-  help: "Select what this machine harvests. Changes apply on its next scheduled pass. Only the owner or an admin can change the profile. The selection survives restarts; breaking and replacing the composter resets it to All plants."
+  help: "The owner or an admin chooses the crops for the next pass. The composter keeps that profile when moved."
   unavailable: "You cannot change this harvester now. It must be complete, enabled and owned by you (or you must be an admin)."
   changed: "Harvest profile: {profile}"
   names:
@@ -1447,7 +1471,7 @@ dashboard:
   intro: "{count} owned machines. Page {page}. Choose a machine for its bottleneck and optional alerts."
   row: "{name} ({x}, {y}, {z}): {state}"
   detail: "{name} in {world} ({x}, {y}, {z}): {state}"
-  alert: "Machine update: {name} ({x}, {y}, {z}) — {state}"
+  alert: "Machine update: {name} ({world} {x}, {y}, {z}) — {state}"
   furnace: "Furnace"
   previous: "Previous"
   next: "Next"
@@ -1468,7 +1492,7 @@ dashboard:
   hint-unloaded: "Visit the area; the dashboard never loads chunks."
   hint-incomplete: "Repair the original machine structure."
   hint-paused: "Check the harvest profile or tower redstone/target controls."
-  hint-output: "Empty the output container, the harvester's storage or the result slot."
+  hint-output: "Empty the tower’s loot chest, the harvester’s output or the furnace result slot."
   hint-ready: "The structure is ready; activation or a matching target may still be required."
   hint-idle: "Add a compatible input item."
   hint-running: "Processing is advancing."
@@ -1486,7 +1510,16 @@ blueprint:
   stopped: "<yellow>📋 Blueprint stopped after {steps} upgrades ({cost} XP)."
 feature-off: "<red>This feature is switched off on this server."
 feature-needs: "<red>This needs “{name}” ({switch}), which is switched off on this server."
+spawner-delay: "Spawn delay in ticks: {ticks}"
 switch-names:
+  hive: "Guard bees"
+  guard-survival: "Survive guard stings"
+  guard-players: "Target players"
+  guard-pets: "Target pets"
+  planter: "Dispenser planter"
+  enchanting: "Enchanting table"
+  overenchant: "Higher enchantments"
+  spawner: "Portable spawner"
   grenades: "Grenades"
   grenades-fill: "Fill grenades"
   grenades-dig: "Dig grenade"
@@ -1529,6 +1562,14 @@ switch-names:
   item-lift: "Chain lift (items)"
   mob-gripper: "Mob gripper"
 switches:
+  hive: "One bee guards within six blocks. At tier two, two bees guard within twelve."
+  guard-survival: "Guard bees keep their stingers after defending the hive."
+  guard-players: "Guard bees may attack survival and adventure players."
+  guard-pets: "Guard bees may attack tamed animals."
+  planter: "Plant wheat in front of the dispenser. Tier two adds carrots, potatoes and beetroot. The owner must be online."
+  enchanting: "Extra bookshelves at radius three unlock offers up to 50. Tier two reaches radius four and level 100."
+  overenchant: "Allow upgraded tables to exceed vanilla enchantment levels within configured caps."
+  spawner: "Inspect the spawn timer at tier one. At tier two, players with permission can mine and carry the spawner."
   grenades: "Throwable grenades that fill, dig, grow, plant or light where they land"
   grenades-fill: "Fill grenades pour dirt, sand, stone, deepslate or grass where they land"
   grenades-dig: "Dig grenade flattens a knoll of natural ground"
@@ -1562,7 +1603,7 @@ switches:
   tower-markers: "Tower markers for the client mod"
   portable-tooltips: "Tooltips of portable machines for the client mod"
   rankings: "Ranking blocks:machines for boards and placeholders (needs Vystorm Core 0.67.0)"
-  tutorial: "Tutorial in the main menu (needs a restart)"
+  tutorial: "Tutorial in the main menu"
   vacuum-auto: "Vacuums whose owner chose Automatic collect dropped items by themselves"
   chunk-loader: "Chunk loader on the respawn anchor"
   chunk-loader-player-mode: "Player mode of the chunk loader (own spawn pass, more fuel)"
@@ -1654,8 +1695,12 @@ chunk-loader:
   deposit-full: "<yellow>The loader's XP store is full."
   deposited: "<green>You put <white>{points}</white> XP points in. <gray>Stored: {stored}."
 xp-burner:
+  nothing-to-take: "<gray>Nothing to take yet: {fraction} XP stored."
+  take-owner-only: "<gray>Only the burner’s owner or an admin can take its XP."
   stored: "<gray>Stored: <white>{stored}</white> / {capacity} XP points <dark_gray>({fraction})"
-  rate: "<gray>Burns {items} item(s) every {seconds} s · input {used}/{slots} slots"
+  slots: "<gray>Slots: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/min"
+  refused: "<yellow>Not burnable: {item}"
   full: "<yellow>Full: it pauses until you take XP out."
   input-button: "Input ({used}/{slots} slots)"
   input-tooltip: "Put the items to burn in. A hopper pointing into the grindstone fills it too. Items that give no XP are not burned."
@@ -1755,3 +1800,48 @@ area-flag:
   anvils-desc: "Players use the standard anvil rules."
   grenades: "Grenades"
   grenades-desc: "Players cannot throw grenades here and grenade impacts cannot change blocks here."
+
+qol:
+  workstation-click: "Sneak-right-click with an empty hand to open upgrades."
+  cancel: "Cancel"
+  locks: "Sorter Locks"
+  slot: "Slot {slot} · {state}"
+  held: "Held item type · {state}"
+  locked: "Locked"
+  unlocked: "Unlocked"
+  clear-locks: "Clear locks"
+  clear-question: "Clear all slot and item-type locks?"
+  clear-types: "Clear all item-type locks?"
+  clear-slots: "Clear all slot locks?"
+  delete-group: "Delete {group} and its list of {count} machines?"
+  remove-title: "Remove tower"
+  remove-drop: "Remove the tower owned by {owner} at {world} ({x}, {y}, {z})? Upgrades are lost. Stored loot and XP will drop there."
+  remove-loss: "Remove the tower owned by {owner} at {world} ({x}, {y}, {z})? Upgrades, stored loot and XP will be lost."
+  owner-permission: "Filtering by owner requires blockintegrations.admin."
+  overflow: "Use targeted chest for overflow"
+  my-machines: "My Machines"
+  overflow-short: "Overflow chest"
+
+warp-failed: "Travel failed. You can try again now."
+upgrade-storage: "Upgrades are suspended until an administrator repairs machine storage. Your XP was kept."
+warp-one-way: "One way · return range short by {blocks} blocks"
+anvil-claim: "Claim this anvil?"
+trap-storage: "Ask an administrator to repair trap storage."
+trap-server-limit: "Server traps: {count}/2048. Ask an administrator to free a slot."
+trap-owner-limit: "Your traps: {count}/32. Remove one to register another."
+break-upgraded: "Use Silk Touch to keep upgrades, or sneak while breaking to discard them."
+sort-no-items: "No unlocked items to sort in your main inventory."
+sort-no-space: "The matching chests have no room."
+markers-hide: "Hide my tower markers"
+markers-show: "Show my tower markers"
+vacuum-result: "Moved {moved}; {left} left on the ground."
+blueprint-partial: "Buy {count} of {total} upgrades for {cost} XP?"
+restore-sharing: "Restore saved access? {details}"
+overflow-all: "Catch-all overflow chest: {chest}"
+transfer-furnace: "Transfer furnace ownership"
+transfer-nearby: "Choose a recipient within eight blocks."
+transfer-confirm: "Give this furnace to {name}? You receive its whole XP points."
+transfer-done: "Transferred to {name}. You received {xp} XP."
+clear-watches: "Stop watching unavailable machines ({count})"
+trap-incomplete: "Remove this incomplete trap registration?"
+blueprint-purchase: "Partial blueprint purchase"

@@ -55,6 +55,13 @@ enum Feature {
     /** Older key that keeps its name; declared as a feature. */
     CAMPFIRES("workstations.campfires", null),
     ANVILS("anvils.enabled", null),
+    HIVE("guard-hives.enabled", null),
+    GUARD_SURVIVAL("guard-hives.survive-sting", HIVE),
+
+    PLANTER("planters.enabled", null),
+    ENCHANTING("enchanting-tables.enabled", null),
+    OVERENCHANT("enchanting-tables.extra-levels", ENCHANTING),
+    SPAWNER("portable-spawners.enabled", null),
     BLUEPRINTS("machine-blueprints.enabled", null),
     DASHBOARD("dashboard.enabled", null),
     MENU("menu.enabled", null),
@@ -89,9 +96,6 @@ enum Feature {
 
     /** Language key of the readable name in {@code /vadmin features} and in "This needs ..." (2.44.1). */
     String label() { return "switch-names." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
-
-    /** Applies only after a server restart. */
-    boolean needsRestart() { return this == TUTORIAL; }
 
     /**
      * Until 2.43.0 {@code combos.enabled: false} also switched off the heal block, the harvester, warp pads and the XP

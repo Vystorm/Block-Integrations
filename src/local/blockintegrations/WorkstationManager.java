@@ -24,8 +24,6 @@ import org.bukkit.persistence.PersistentDataType;
 
 /** Event-driven upgrades for brewing stands and both campfires. No chunk loads or inventory rewrites. */
 final class WorkstationManager implements Listener {
-    static final int BREW_USE_SLOT = 13, BREW_UPGRADE_SLOT = 18;
-    private final Vystorm.vystorm_core.schedule.TaskGroup tasks;
     private final BlockIntegrations plugin;
     private final NamespacedKey ownerKey, identityKey;
     private final Map<String, NamespacedKey> levels = new HashMap<>();
@@ -35,78 +33,20 @@ final class WorkstationManager implements Listener {
 
     WorkstationManager(BlockIntegrations plugin) {
         this.plugin = plugin;
-        tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/BrewingMenu");
-        ownerKey = new NamespacedKey(plugin, "workstation_owner");
-        identityKey = new NamespacedKey(plugin, "workstation_identity");
-        for (String key : List.of("speed", "fuel", "yield", "extra", "strength", "duration")) levels.put(key, new NamespacedKey(plugin, "workstation_" + key));
+        ownerKey = new NamespacedKey(plugin.host(), "workstation_owner");
+        identityKey = new NamespacedKey(plugin.host(), "workstation_identity");
+        for (String key : List.of("speed", "fuel", "yield", "extra", "strength", "duration")) levels.put(key, new NamespacedKey(plugin.host(), "workstation_" + key));
     }
 
     /** The click on a workstation goes through Core's stages: the feature acts on an allowed click (ACT). */
     void handleSharedEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::interact);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::interact);
     }
     void start() {
         reloadSettings();
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
-    }
-
-    void shutdown() {
-        for (Player player : Bukkit.getOnlinePlayers())
-            if (plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(player.getOpenInventory())) instanceof BrewingMenu) player.closeInventory();
-        tasks.close();
-    }
-
-    private static final class BrewingMenu implements org.bukkit.inventory.InventoryHolder {
-        final BlockKey key; final String identity;
-        org.bukkit.inventory.Inventory inventory;
-        BrewingMenu(BlockKey key, String identity) { this.key = key; this.identity = identity; }
-        @Override public org.bukkit.inventory.Inventory getInventory() { return inventory; }
-    }
-
-    private void brewingMenu(Player player, TileState tile) {
-        var menu = new BrewingMenu(BlockKey.of(tile.getBlock()), identity(tile));
-        menu.inventory = plugin.core().compat().platform().createInventory(menu, 27, plugin.lang().component(player, "workstation.name.brewing_stand"));
-        menu.inventory.setItem(BREW_USE_SLOT, menuIcon(player, Material.BREWING_STAND, "workstation.brew-use"));
-        menu.inventory.setItem(BREW_UPGRADE_SLOT, menuIcon(player, Material.EXPERIENCE_BOTTLE, "workstation.brew-upgrade"));
-        player.openInventory(menu.inventory);
-    }
-
-    private ItemStack menuIcon(Player player, Material material, String label) {
-        var item = new ItemStack(material); var meta = item.getItemMeta();
-        plugin.core().compat().platform().displayName(meta, plugin.lang().component(player, label)); item.setItemMeta(meta); return item;
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void menuClick(org.bukkit.event.inventory.InventoryClickEvent event) {
-        if (!(plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(event.getView())) instanceof BrewingMenu menu)) return;
-        event.setCancelled(true);
-        if (!(event.getWhoClicked() instanceof Player player)) return;
-        int slot = event.getRawSlot();
-        if (slot != BREW_USE_SLOT && slot != BREW_UPGRADE_SLOT) return;
-        tasks.now(() -> {
-            if (plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(player.getOpenInventory())) == menu)
-                selectBrewing(player, menu.key, menu.identity, slot);
-        });
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void menuDrag(org.bukkit.event.inventory.InventoryDragEvent event) {
-        if (plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(event.getView())) instanceof BrewingMenu) event.setCancelled(true);
-    }
-
-    void selectBrewing(Player player, BlockKey key, String expectedIdentity, int slot) {
-        if (!near(player, key) || !player.hasPermission("blockintegrations.workstations")) return;
-        TileState tile = loaded(key);
-        if (!(tile instanceof org.bukkit.block.BrewingStand stand) || !enabled(tile.getType())
-                || !Objects.equals(expectedIdentity, identity(tile))) return;
-        if (slot == BREW_USE_SLOT) { player.openInventory(stand.getInventory()); return; }
-        if (slot != BREW_UPGRADE_SLOT) return;
-        if (!player.hasPermission("blockintegrations.workstations.upgrade")) {
-            plugin.lang().send(player, "workstation.denied"); return;
-        }
-        manageMenu(player, tile);
     }
 
     void reloadSettings() {
@@ -173,7 +113,21 @@ final class WorkstationManager implements Listener {
      * A placed workstation gets its owner once the placement is final: OBSERVE, never a cancelled event.
      */
     void handleBlockEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::place);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::protectCampfire);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::place);
+    }
+
+    private void protectCampfire(org.bukkit.event.block.BlockBreakEvent event) {
+        Material type = event.getBlock().getType();
+        if (event.isCancelled() || type != Material.CAMPFIRE && type != Material.SOUL_CAMPFIRE || event.getPlayer().isSneaking()) return;
+        TileState tile = state(event.getBlock());
+        if (tile == null || owner(tile) == null || event.getPlayer().getInventory().getItemInMainHand()
+                .containsEnchantment(org.bukkit.enchantments.Enchantment.SILK_TOUCH)) return;
+        for (String upgrade : WorkstationStats.upgrades(type)) if (level(tile, upgrade) > 0) {
+            event.setCancelled(true);
+            plugin.lang().send(event.getPlayer(), "break-upgraded");
+            return;
+        }
     }
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
@@ -201,14 +155,11 @@ final class WorkstationManager implements Listener {
                 || event.getClickedBlock() == null
                 || !enabled(event.getClickedBlock().getType())) return;
         Player player = event.getPlayer();
-        if (!player.isSneaking() && event.getClickedBlock().getType() != Material.BREWING_STAND) return;
+        if (!player.isSneaking()) return;
         if (!player.hasPermission("blockintegrations.workstations")) return;
         TileState tile = state(event.getClickedBlock());
         if (tile == null) return;
         event.setCancelled(true);
-        if (tile.getType() == Material.BREWING_STAND && !player.isSneaking()) {
-            brewingMenu(player, tile); return;
-        }
         manageMenu(player, tile);
     }
 
@@ -255,7 +206,7 @@ final class WorkstationManager implements Listener {
             }));
         }
         buttons.add(PortableMenuButtons.back(plugin.core(), plugin::openBlockGuideMenu));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, nameKey(tile.getType())),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, nameKey(tile.getType())),
                 body, List.of(), buttons, p -> {
                     TileState current = loaded(key);
                     return current != null && enabled(current.getType()) && near(p, key)

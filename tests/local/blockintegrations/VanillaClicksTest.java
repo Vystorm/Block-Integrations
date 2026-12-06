@@ -164,7 +164,7 @@ class VanillaClicksTest {
 
     @Test void trapButtonSneakHopperPlacesSneakEmptyOpensPlainClickActs() {
         var f = new TrapStructureTest.Fixture(BlockFace.UP, Material.PISTON);
-        var plugin = mock(BlockIntegrations.class, RETURNS_DEEP_STUBS);
+        var plugin = TestCore.context(RETURNS_DEEP_STUBS);
         Lang lang = mock(Lang.class);
         when(plugin.getDataFolder()).thenReturn(directory.toFile());
         when(plugin.getConfig()).thenReturn(new YamlConfiguration());
@@ -177,7 +177,7 @@ class VanillaClicksTest {
         when(regions.top(any(), eq("city"))).thenReturn(Optional.empty());
         try (var groups = mockStatic(TaskGroup.class); var service = mockStatic(RegionService.class); var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getWorld(f.world.getUID())).thenReturn(f.world);
-            groups.when(() -> TaskGroup.of(plugin, "BlockIntegrations/Traps")).thenReturn(mock(TaskGroup.class));
+            groups.when(() -> TaskGroup.of(plugin.host(), "BlockIntegrations/Traps")).thenReturn(mock(TaskGroup.class));
             service.when(RegionService::get).thenReturn(regions);
             TrapManager manager = new TrapManager(plugin);
             manager.reloadSettings();

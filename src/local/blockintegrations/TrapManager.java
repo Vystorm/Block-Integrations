@@ -28,11 +28,14 @@ final class TrapManager {
         Entry mode(boolean automatic, int cooldown) { return new Entry(key, owner, facing, type, automatic, cooldown, readyAt); }
         Entry fired(long now) { return new Entry(key, owner, facing, type, automatic, cooldown, now + cooldown * 1000L); }
     }
-    record State(List<Entry> traps) {}
+    record State(List<Entry> traps, Map<String, Long> disarmed) {
+        State(List<Entry> traps) { this(traps, Map.of()); }
+    }
     private final BlockIntegrations plugin;
     private final TaskGroup tasks;
     private final StateFile<State> store;
     private final Map<BlockKey, Entry> traps = new LinkedHashMap<>();
+    private final Map<BlockKey, Long> disarmedUntil = new HashMap<>();
     private boolean enabled, saveQueued;
     private boolean defaultAutomatic;
     private int defaultCooldown;
@@ -41,23 +44,42 @@ final class TrapManager {
 
     TrapManager(BlockIntegrations plugin) {
         this.plugin = plugin;
-        tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/Traps");
+        tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/Traps");
         store = new StateFile<>(plugin.getDataFolder().toPath().resolve("traps.json"), "BlockIntegrations/Traps",
                 State.class, 1, Map.of(), () -> new State(List.of()), plugin.core().data().files());
     }
 
     void start() {
         reloadSettings();
-        State state = store.load();
+        load(store.load());
+        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host());
+        handleSharedEvents(plugin.core().priority().stages());
+        tasks.timer(10, 10, this::tick);
+    }
+
+    private void load(State state) {
+        if (state != null && state.disarmed() != null) state.disarmed().forEach((key, until) -> {
+            try { if (until != null && until > System.currentTimeMillis()) disarmedUntil.put(BlockKey.parse(key), until); }
+            catch (IllegalArgumentException invalid) { plugin.getLogger().warning("Invalid trap cooldown ignored"); }
+        });
         if (state != null && state.traps() != null) for (Entry entry : state.traps()) {
             try {
                 if (entry.owner() == null || entry.type() == null || !TrapStructure.FACES.contains(entry.facing())) continue;
                 traps.put(BlockKey.parse(entry.key()), entry.mode(entry.automatic(), entry.cooldown() == 10 ? 10 : 15));
             } catch (RuntimeException invalid) { plugin.getLogger().warning("Invalid trap record ignored"); }
         }
-        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin);
-        handleSharedEvents(plugin.core().priority().stages());
-        tasks.timer(10, 10, this::tick);
+
+    }
+
+    void recoverStorage(List<String> results) {
+        store.recover(results, () -> traps.isEmpty() && disarmedUntil.isEmpty(), state -> {
+            for (Entry entry : state.traps()) {
+                BlockKey.parse(entry.key());
+                if (entry.owner() == null || entry.type() == null || !TrapStructure.FACES.contains(entry.facing()))
+                    throw new IllegalArgumentException("invalid trap");
+            }
+            load(state);
+        });
     }
 
     void reloadSettings() {
@@ -72,11 +94,17 @@ final class TrapManager {
     private static double bounded(double value, double min, double max, double fallback) {
         return Double.isFinite(value) ? Math.clamp(value, min, max) : fallback;
     }
-    void shutdown() { tasks.close(); store.save(new State(List.copyOf(traps.values()))); }
+    private State snapshot() {
+        Map<String, Long> cooldowns = new HashMap<>();
+        disarmedUntil.forEach((key, until) -> { if (until > System.currentTimeMillis()) cooldowns.put(key.serialize(), until); });
+        return new State(List.copyOf(traps.values()), cooldowns);
+    }
+
+    void shutdown() { tasks.close(); store.save(snapshot()); }
     private void save() {
         if (saveQueued) return;
         saveQueued = true;
-        tasks.now(() -> { saveQueued = false; store.save(new State(List.copyOf(traps.values()))); });
+        tasks.now(() -> { saveQueued = false; store.save(snapshot()); });
     }
 
     /**
@@ -84,8 +112,8 @@ final class TrapManager {
      * (ACT); a trap piston never extends as a piston (a rule of this plugin: ADJUST). Neither sees a cancelled event.
      */
     void handleSharedEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::interact);
-        stages.handle(plugin, BlockPistonExtendEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::piston);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::interact);
+        stages.handle(plugin.host(), BlockPistonExtendEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::piston);
     }
     /* Stage ACT, registered in handleSharedEvents */
     public void interact(PlayerInteractEvent event) {
@@ -94,17 +122,29 @@ final class TrapManager {
                 || event.getClickedBlock() == null || !event.getPlayer().hasPermission(PERMISSION)) return;
         Block clicked = event.getClickedBlock();
         TrapStructure.Shape shape = TrapStructure.isButton(clicked) ? TrapStructure.fromButton(clicked) : null;
+        if (shape == null && TrapStructure.type(clicked.getType()) != null && playerMayInspect(event.getPlayer(), clicked)) {
+            BlockKey key = BlockKey.of(clicked);
+            Entry entry = traps.get(key);
+            if (entry != null && TrapStructure.detect(clicked, entry.facing()) == null) {
+                event.setCancelled(true);
+                plugin.confirm(event.getPlayer(), "trap.remove", plugin.lang().component(event.getPlayer(), "trap-incomplete"),
+                        p -> traps.get(key) == entry && playerMayInspect(p, clicked) && TrapStructure.detect(clicked, entry.facing()) == null,
+                        p -> { if (!ready(entry, System.currentTimeMillis())) disarmedUntil.put(key, entry.readyAt()); traps.remove(key); save(); }, p -> {});
+                return;
+            }
+        }
         if (shape == null || !flags(plugin).tell(Key.TRAPS, event.getPlayer(), shape.core().getLocation())) return;
         event.setCancelled(true);
         Player player = event.getPlayer();
         BlockKey key = BlockKey.of(shape.core());
         Entry entry = traps.get(key);
         if (entry == null) {
-            if (store.readOnly() || traps.size() >= 2048 || traps.values().stream().filter(t -> t.owner().equals(player.getUniqueId())).count() >= 32) {
-                plugin.lang().send(player, "trap.limit"); return;
-            }
+            if (store.readOnly()) { plugin.lang().send(player, "trap-storage"); return; }
+            if (traps.size() >= 2048) { plugin.lang().send(player, "trap-server-limit", "count", traps.size()); return; }
+            long owned = traps.values().stream().filter(t -> t.owner().equals(player.getUniqueId())).count();
+            if (owned >= 32) { plugin.lang().send(player, "trap-owner-limit", "count", owned); return; }
             if (!allowedRegion(plugin.core().area().regions(), shape.core().getLocation(), shape.core().getLocation())) { plugin.lang().send(player, "trap.denied"); return; }
-            entry = new Entry(key.serialize(), player.getUniqueId(), shape.facing(), shape.type(), defaultAutomatic, defaultCooldown, 0);
+            entry = new Entry(key.serialize(), player.getUniqueId(), shape.facing(), shape.type(), defaultAutomatic, defaultCooldown, disarmedUntil.getOrDefault(key, 0L));
             traps.put(key, entry); save();
             plugin.lang().send(player, "trap.registered", "seconds", defaultCooldown,
                     "mode", plugin.lang().plain(player, defaultAutomatic ? "trap.auto" : "trap.manual"));
@@ -118,6 +158,11 @@ final class TrapManager {
             if (!ready(entry, now)) plugin.lang().send(player, "trap.cooldown", "seconds", Math.max(1, (entry.readyAt() - now + 999) / 1000));
             else if (!fire(key, entry, shape, now, true)) plugin.lang().send(player, "trap.no-target");
         }
+    }
+
+    private boolean playerMayInspect(Player player, Block block) {
+        return player.isSneaking() && player.hasPermission(BlockIntegrations.ADMIN_PERMISSION) && player.getWorld().equals(block.getWorld())
+                && player.getLocation().distanceSquared(block.getLocation()) <= 64 && flags(plugin).allowed(Key.TRAPS, player, block.getLocation());
     }
 
     private boolean owner(Player player, Entry entry) {
@@ -141,10 +186,10 @@ final class TrapManager {
             traps.put(key, current.mode(current.automatic(), current.cooldown() == 10 ? 15 : 10)); save(); menu(p, key);
         }), new DialogButton(lang.component(player, "trap.remove"), (p, r) -> {
             if (!canManage(p, key)) return;
-            if (!ready(traps.get(key), System.currentTimeMillis())) { plugin.lang().send(p, "trap.wait-remove"); return; }
+            if (!ready(traps.get(key), System.currentTimeMillis())) disarmedUntil.put(key, traps.get(key).readyAt());
             traps.remove(key); save();
         }));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "trap.title"), body,
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "trap.title"), body,
                 List.of(), buttons, p -> canManage(p, key), () -> {}, BlockIntegrations.CLOSE_LABEL, 1));
     }
 
@@ -159,15 +204,24 @@ final class TrapManager {
     void tick() {
         if (!enabled) return;
         long now = System.currentTimeMillis();
+        disarmedUntil.values().removeIf(until -> until <= now);
         for (var pair : List.copyOf(traps.entrySet())) {
             Entry entry = pair.getValue();
             if (!ready(entry, now)) continue;
             Block core = loaded(pair.getKey());
             if (core == null) continue;
             if (TrapStructure.type(core.getType()) != entry.type()) { traps.remove(pair.getKey()); save(); continue; }
-            if (!entry.automatic()) continue;
             var shape = TrapStructure.detect(core, entry.facing());
-            if (shape == null || shape.type() != entry.type()) continue;
+            if (shape == null || shape.type() != entry.type()) {
+                // A missing frame is conclusive only when every possible frame and button chunk is loaded.
+                boolean loaded = true;
+                for (int x : new int[]{core.getX() - 2, core.getX() + 2})
+                    for (int z : new int[]{core.getZ() - 2, core.getZ() + 2})
+                        loaded &= core.getWorld().isChunkLoaded(x >> 4, z >> 4);
+                if (loaded) { traps.remove(pair.getKey()); save(); }
+                continue;
+            }
+            if (!entry.automatic()) continue;
             if (!flags(plugin).allowed(Key.TRAPS, core.getLocation())) continue;
             fire(pair.getKey(), entry, shape, now, false);
         }

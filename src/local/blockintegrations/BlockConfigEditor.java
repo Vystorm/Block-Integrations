@@ -75,6 +75,9 @@ final class BlockConfigEditor {
             range("combos.heal.damage-cooldown-ticks", 0, 1200, 1),
             range("combos.heal.minimum-distance", 1, 64, 1),
             label("combos.heal.play-particles"),
+            label("towers.play-sound"),
+            label("combos.harvester.play-sound"),
+            label("combos.xp-collector.play-sound"),
             label("combos.heal.play-sound"),
             label("combos.warp-pad.enabled"),
             range("combos.warp-pad.base-distance", 8, 10000, 1),
@@ -132,6 +135,9 @@ final class BlockConfigEditor {
             range("chunk-loader.player-mode.max-mobs", 0, 200, 1),
             label("xp-burner.enabled"),
             range("xp-burner.input-slots", 0, 54, 9),
+            range("xp-burner.input-slots-per-level", 0, 54, 9),
+            range("xp-burner.xp-per-cycle", 0.01, 1000000.0, 0.01),
+            range("xp-burner.xp-per-cycle-per-level", 0.0, 1000000.0, 0.01),
             range("xp-burner.cycle-ticks", 1, 1200, 1),
             range("xp-burner.capacity", 10, 1000000, 10),
             range("xp-burner.capacity-per-level", 0, 1000000, 10),
@@ -193,14 +199,16 @@ final class BlockConfigEditor {
         for (Feature feature : Feature.values()) {
             // A null label would also drop the label set by register(): every switch gets its own name (2.44.1).
             config.feature(plugin, feature.path, lang.ref(feature.label()), lang.ref(feature.description()));
-            if (feature.needsRestart())
-                config.activation(plugin, feature.path, Vystorm.vystorm_core._uiMethods.settings.SettingPolicy.Activation.RESTART);
         }
         config.notFeature(plugin, "include-trapped-chests");
     }
 
     static void register(ConfigEditorInterface config, Plugin plugin, Lang lang, Runnable reload) {
         config.register(plugin, "config.yml", reload);
+        for (String target : List.of("players", "pets")) {
+            config.label(plugin, "guard-hives.target-" + target, lang.ref("switch-names.guard-" + target),
+                    lang.ref("switches.guard-" + target));
+        }
         for (Entry entry : all()) {
             config.label(plugin, entry.path(), lang.ref(labelKey(entry.path())), lang.ref(descriptionKey(entry.path())));
             if (entry.ranged()) config.range(plugin, entry.path(), entry.min(), entry.max(), entry.step());

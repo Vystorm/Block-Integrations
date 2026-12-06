@@ -33,7 +33,7 @@ final class GuideBook {
         }
     }
 
-    enum Kind { COMBO, TOWER_PARTS, TOWER, TRAP, FURNACES, WORKSTATIONS }
+    enum Kind { COMBO, TOWER_PARTS, TOWER, TRAP, FURNACES, WORKSTATIONS, ANVILS }
 
     static final String COMBO_PERMISSION = "blockintegrations.combos", TOWER_PERMISSION = "blockintegrations.towers",
             FURNACE_PERMISSION = "blockintegrations.furnaces", WORKSTATION_PERMISSION = "blockintegrations.workstations";
@@ -71,6 +71,7 @@ final class GuideBook {
                     picture(type), null, null, type));
         specs.add(new Spec("furnaces", Group.OTHER, Kind.FURNACES, FURNACE_PERMISSION, null, null, null, null));
         specs.add(new Spec("workstations", Group.OTHER, Kind.WORKSTATIONS, WORKSTATION_PERMISSION, null, null, null, null));
+        specs.add(new Spec("anvils", Group.OTHER, Kind.ANVILS, AnvilManager.PERMISSION, null, null, null, null));
         return List.copyOf(specs);
     }
 
@@ -121,6 +122,7 @@ final class GuideBook {
             case COMBO -> access.on(Feature.BLOCKS) && access.comboOn(spec.combo());
             case TOWER_PARTS, TOWER -> access.on(Feature.TOWERS);
             case TRAP -> access.on(Feature.TRAPS);
+            case ANVILS -> access.on(Feature.ANVILS);
             case FURNACES -> access.on(Feature.FURNACES);
             case WORKSTATIONS -> access.on(Feature.BREWING) || access.on(Feature.CAMPFIRES);
         };
@@ -209,6 +211,11 @@ final class GuideBook {
                 else for (int index : picked) add(lines, guide.get(index));
                 return new Page(lang.plain(language, "trap.type." + spec.trap().name().toLowerCase(Locale.ROOT)), 0xE3B04B,
                         spec.picture(), lines);
+            }
+            case ANVILS -> {
+                add(lines, lang.plain(language, "qol.workstation-click"));
+                add(lines, lang.plain(language, "anvil.description"));
+                return new Page(lang.plain(language, "switches.anvils"), 0xA0A0A0, null, lines);
             }
             case FURNACES -> {
                 add(lines, lang.plain(language, "web.ui.guide-furnace-build"));

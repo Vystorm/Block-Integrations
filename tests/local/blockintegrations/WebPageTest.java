@@ -49,7 +49,7 @@ class WebPageTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        plugin = mock(BlockIntegrations.class);
+        plugin = TestCore.context();
         when(plugin.getName()).thenReturn("BlockIntegrations");
         when(plugin.isEnabled()).thenReturn(false);
         when(plugin.getConfig()).thenReturn(new YamlConfiguration());

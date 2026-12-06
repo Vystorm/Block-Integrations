@@ -32,10 +32,9 @@ class FurnacePortabilityTest {
         BlockIntegrations plugin = TestCore.plugin();
         PortableBlockData portable = mock(PortableBlockData.class);
         when(plugin.getName()).thenReturn("BlockIntegrations");
-        when(plugin.namespace()).thenReturn("blockintegrations");
         when(plugin.portableBlocks()).thenReturn(portable);
         FurnaceManager manager = manager(plugin);
-        Furnace furnace = furnace(Material.BLAST_FURNACE, new HashMap<>());
+        Furnace furnace = furnace(Material.BLAST_FURNACE, new HashMap<>(Map.of(new NamespacedKey("blockintegrations", "furnace_speed_level"), 2)));
         BlockDropItemEvent event = mock(BlockDropItemEvent.class);
         Item matching = mock(Item.class), other = mock(Item.class);
         ItemStack nativeFurnace = mock(ItemStack.class), nonNative = mock(ItemStack.class);
@@ -53,7 +52,7 @@ class FurnacePortabilityTest {
         manager.onFurnaceDrop(event);
 
         verify(portable).write(eq(nativeFurnace), any(), eq("furnace"), eq("BLAST_FURNACE"),
-                eq(Map.of("speed", 0, "fuel", 0, "yield", 0, "multismelt", 0,
+                eq(Map.of("speed", 2, "fuel", 0, "yield", 0, "multismelt", 0,
                         "xp-boost", 0)), eq(null), eq(0.0D));
         verify(matching).setItemStack(decorated);
         verify(other, never()).setItemStack(any());
@@ -64,7 +63,6 @@ class FurnacePortabilityTest {
     void finalCancellationDoesNotChangeThePlacedFurnace() throws Exception {
         BlockIntegrations plugin = TestCore.plugin();
         when(plugin.getName()).thenReturn("BlockIntegrations");
-        when(plugin.namespace()).thenReturn("blockintegrations");
         FurnaceManager manager = manager(plugin);
         Block block = mock(Block.class);
         Player player = mock(Player.class);
@@ -90,7 +88,6 @@ class FurnacePortabilityTest {
         BlockIntegrations plugin = TestCore.plugin();
         PortableBlockData portable = mock(PortableBlockData.class);
         when(plugin.getName()).thenReturn("BlockIntegrations");
-        when(plugin.namespace()).thenReturn("blockintegrations");
         when(plugin.portableBlocks()).thenReturn(portable);
         FurnaceManager manager = manager(plugin);
         Map<NamespacedKey, Object> values = new HashMap<>();
@@ -129,7 +126,7 @@ class FurnacePortabilityTest {
 
     private FurnaceManager manager(BlockIntegrations plugin) throws Exception {
         FurnaceManager manager = new FurnaceManager(plugin);
-        field(FurnaceManager.class, "enabled").set(manager, true);
+        field(FurnaceManager.class, "enabled").set(manager, false);
         field(FurnaceManager.class, "maximumLevel").set(manager, 10);
         return manager;
     }

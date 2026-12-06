@@ -24,7 +24,8 @@ final class ChestPreferences {
         String key() { return world + ":" + x + ":" + y + ":" + z; }
     }
 
-    record Preferences(List<Position> preferred, Position overflow) {
+    record Preferences(List<Position> preferred, Position overflow, boolean catchAll) {
+        Preferences(List<Position> preferred, Position overflow) { this(preferred, overflow, false); }
         Preferences {
             preferred = List.copyOf(preferred);
             if (preferred.size() > MAX_PREFERRED) throw new IllegalArgumentException("too many preferred chests");
@@ -53,19 +54,23 @@ final class ChestPreferences {
         next.remove(position);
         if (next.size() == MAX_PREFERRED) throw new IllegalArgumentException("preference limit reached");
         next.add(position);
-        return new Preferences(next, position.equals(prefs.overflow()) ? null : prefs.overflow());
+        return new Preferences(next, position.equals(prefs.overflow()) ? null : prefs.overflow(), !position.equals(prefs.overflow()) && prefs.catchAll());
     }
 
     static Preferences setOverflow(Preferences prefs, Position position) {
+        return setOverflow(prefs, position, false);
+    }
+
+    static Preferences setOverflow(Preferences prefs, Position position, boolean catchAll) {
         List<Position> next = new ArrayList<>(prefs.preferred());
         next.remove(position);
-        return new Preferences(next, position);
+        return new Preferences(next, position, catchAll);
     }
 
     static Preferences remove(Preferences prefs, Position position) {
         List<Position> next = new ArrayList<>(prefs.preferred());
         next.remove(position);
-        return new Preferences(next, position.equals(prefs.overflow()) ? null : prefs.overflow());
+        return new Preferences(next, position.equals(prefs.overflow()) ? null : prefs.overflow(), !position.equals(prefs.overflow()) && prefs.catchAll());
     }
 
     /** Smaller rank runs earlier; double chest keys match either half. */
@@ -85,7 +90,7 @@ final class ChestPreferences {
         if (prefs.preferred().isEmpty() && prefs.overflow() == null) return "";
         StringBuilder result = new StringBuilder(VERSION);
         for (Position position : prefs.preferred()) result.append(";P:").append(position.key());
-        if (prefs.overflow() != null) result.append(";O:").append(prefs.overflow().key());
+        if (prefs.overflow() != null) result.append(prefs.catchAll() ? ";C:" : ";O:").append(prefs.overflow().key());
         if (result.length() > MAX_ENCODED_LENGTH) throw new IllegalArgumentException("encoded preferences too large");
         return result.toString();
     }
@@ -98,6 +103,7 @@ final class ChestPreferences {
         List<Position> preferred = new ArrayList<>();
         Set<Position> seen = new LinkedHashSet<>();
         Position overflow = null;
+        boolean catchAll = false;
         try {
             for (int i = 1; i < records.length; i++) {
                 String record = records[i];
@@ -105,7 +111,8 @@ final class ChestPreferences {
                     Position p = parsePosition(record.substring(2));
                     if (preferred.size() == MAX_PREFERRED || !seen.add(p)) return Preferences.empty();
                     preferred.add(p);
-                } else if (record.startsWith("O:") && overflow == null) {
+                } else if ((record.startsWith("O:") || record.startsWith("C:")) && overflow == null) {
+                    catchAll = record.startsWith("C:");
                     overflow = parsePosition(record.substring(2));
                     if (!seen.add(overflow)) return Preferences.empty();
                 } else return Preferences.empty();
@@ -113,7 +120,7 @@ final class ChestPreferences {
         } catch (RuntimeException invalid) {
             return Preferences.empty();
         }
-        return new Preferences(preferred, overflow);
+        return new Preferences(preferred, overflow, catchAll);
     }
 
     private static Position parsePosition(String text) {

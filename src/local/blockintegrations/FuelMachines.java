@@ -63,6 +63,7 @@ final class FuelMachines implements Listener {
         boolean playerMode;
         /** XP burner: stored points (fraction kept). */
         double xp;
+        XpBurner.Progress progress;
         /** Chunk loader: offsets "dx,dz" left out because the owner may not build there. */
         Set<String> skip = new LinkedHashSet<>();
         long nextCycle;
@@ -87,7 +88,7 @@ final class FuelMachines implements Listener {
     }
 
     /** {@code storedXp}: XP in a loader or torch store (the first draft wrote fuel ticks as fuelLeft; those are ignored). */
-    record Record(Double storedXp, String burning, Integer side, Boolean paused, Boolean playerMode, Double xp, List<String> skip) {
+    record Record(Double storedXp, String burning, Integer side, Boolean paused, Boolean playerMode, Double xp, List<String> skip, XpBurner.Progress progress) {
     }
 
     static final int STATE_SCHEMA = 1;
@@ -124,6 +125,7 @@ final class FuelMachines implements Listener {
     private Map<World.Environment, List<LoaderSpawns.Weighted>> playerModeMobs = Map.of();
     private XpBurner.Settings burner;
     private boolean burnerParticles;
+    private long burnerTick;
     private int torchBaseRadius, torchRadiusPerLevel, torchMaxRadius, torchMaxPerPlayer;
     private boolean torchNeedsFuel, torchAnimals;
     private Set<String> torchReasons = TorchIndex.DEFAULT_REASONS;
@@ -143,7 +145,7 @@ final class FuelMachines implements Listener {
         HarvesterStorage.Inventories inventories = new HarvesterStorage.Inventories() {
             @Override public Inventory create(org.bukkit.inventory.InventoryHolder holder, int size, String title,
                     Vystorm.vystorm_core._uiMethods.autoGui.GuiCallbacks callbacks) {
-                return plugin.core().gui().createInventory(plugin, holder, null, size, title, callbacks);
+                return plugin.core().gui().createInventory(plugin.host(), holder, null, size, title, callbacks);
             }
 
             @Override public void release(Inventory inventory) {
@@ -152,17 +154,22 @@ final class FuelMachines implements Listener {
         };
         this.fuelStore = new HarvesterStorage(inventories, this::mayUseStorage, this::queueSave, 9);
         this.inputStore = new HarvesterStorage(inventories, this::mayUseStorage, this::queueSave, 9);
+        inputStore.configureInput(key -> {
+            Combo combo = combos.combo(key);
+            return XpBurner.slots(burner, combo == null ? 0 : combos.effectiveLevel(combo, ComboUpgrade.RANGE));
+        }, item -> XpBurner.value(burner, item) > 0,
+                (player, item) -> plugin.lang().send(player, "xp-burner.refused", "item", item.getType().name()));
         this.tickets = new ChunkTickets(new ChunkTickets.Server() {
             @Override public boolean add(ChunkTickets.ChunkRef chunk) {
                 World world = Bukkit.getWorld(chunk.world());
                 if (world == null || !plugin.isEnabled()) return false;
-                world.addPluginChunkTicket(chunk.x(), chunk.z(), plugin);
+                world.addPluginChunkTicket(chunk.x(), chunk.z(), plugin.host());
                 return true;
             }
 
             @Override public void remove(ChunkTickets.ChunkRef chunk) {
                 World world = Bukkit.getWorld(chunk.world());
-                if (world != null && plugin.isEnabled()) world.removePluginChunkTicket(chunk.x(), chunk.z(), plugin);
+                if (world != null && plugin.isEnabled()) world.removePluginChunkTicket(chunk.x(), chunk.z(), plugin.host());
             }
         }, 200);
     }
@@ -173,21 +180,35 @@ final class FuelMachines implements Listener {
     void start() {
         loadSettings();
         load();
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         // a gameplay rule of this plugin on an allowed click: a loader's anchor is never charged (ADJUST)
-        plugin.core().priority().stages().handle(plugin, org.bukkit.event.player.PlayerInteractEvent.class,
+        plugin.core().priority().stages().handle(plugin.host(), org.bukkit.event.player.PlayerInteractEvent.class,
                 Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::onAnchorUse);
         // a broken diamond block or cauldron of a mega torch switches it off at once (OBSERVE: only after it really broke)
-        plugin.core().priority().stages().handle(plugin, org.bukkit.event.block.BlockBreakEvent.class,
+        plugin.core().priority().stages().handle(plugin.host(), org.bukkit.event.block.BlockBreakEvent.class,
                 Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onTorchPartBreak);
         registerPreSpawn();
         tasks.timer(1L, 1L, () -> tickets.tick(ticketsPerTick));
         tasks.timer(40L, 20L, this::everySecond);
-        tasks.timer(45L, 5L, this::burnerPass);
+        tasks.timer(45L, 1L, this::burnerPass);
         tasks.timer(50L, ComboManager.HOPPER_PERIOD_TICKS, this::hopperPass);
         tasks.timer(60L, 40L, this::effects);
         tasks.timer(80L, 1L, this::playerModeTick);
         FuelMachinesDebug.registerIfAsked(plugin, this);
+    }
+
+    synchronized void recoverStorage(List<String> results) {
+        if (!file.readOnly()) return;
+        written = revision;
+        file.recover(results, () -> states.isEmpty() && fuelStore.keysWithItems().isEmpty() && inputStore.keysWithItems().isEmpty(), state -> {
+            var known = combos.fuelCombos().stream().map(c -> c.key).collect(java.util.stream.Collectors.toSet());
+            state.machines().keySet().forEach(key -> {
+                if (!known.contains(BlockKey.parse(key))) throw new IllegalArgumentException("unknown fuel machine");
+            });
+            HarvesterStorage.validate(new HarvesterStorage.State(state.fuel()), codec(), known);
+            HarvesterStorage.validate(new HarvesterStorage.State(state.input()), codec(), known);
+            load(state);
+        });
     }
 
     void reload() {
@@ -237,11 +258,12 @@ final class FuelMachines implements Listener {
                 bounded(config.getDouble("xp-burner.enchantment-bonus-per-level", 0.25D), 0.0D, 10.0D),
                 bounded(config.getDouble("xp-burner.enchantment-bonus-max", 3.0D), 0.0D, 100.0D),
                 Math.max(1L, Math.min(1200L, config.getLong("xp-burner.cycle-ticks", 40L))),
-                Math.max(1, Math.min(64, config.getInt("xp-burner.parallel", 1))),
-                Math.max(0, Math.min(64, config.getInt("xp-burner.parallel-per-level", 1))),
+                bounded(config.getDouble("xp-burner.xp-per-cycle", 1.28), 0.0001, 1_000_000),
+                bounded(config.getDouble("xp-burner.xp-per-cycle-per-level", 1.28), 0, 1_000_000),
                 Math.max(10, Math.min(1_000_000, config.getInt("xp-burner.capacity", 1000))),
-                Math.max(0, Math.min(1_000_000, config.getInt("xp-burner.capacity-per-level", 1000))));
-        inputStore.slots(config.getInt("xp-burner.input-slots", 9));
+                Math.max(0, Math.min(1_000_000, config.getInt("xp-burner.capacity-per-level", 1000))),
+                HarvesterStorage.boundedSlots(Math.min(54, config.getInt("xp-burner.input-slots", 9))),
+                Math.clamp(config.getInt("xp-burner.input-slots-per-level", 9), 0, 54));
         burnerParticles = config.getBoolean("xp-burner.play-particles", true);
         torchBaseRadius = Math.max(1, Math.min(128, config.getInt("mega-torch.radius", 32)));
         torchRadiusPerLevel = Math.max(0, Math.min(32, config.getInt("mega-torch.radius-per-level", 4)));
@@ -256,6 +278,20 @@ final class FuelMachines implements Listener {
             fuelStore.title(plugin.lang().text(console, "fuel-machines.fuel-title"));
             inputStore.title(plugin.lang().text(console, "fuel-machines.input-title"));
         }
+    }
+
+    static boolean migrateParallel(FileConfiguration config) {
+        boolean migrated = false;
+        for (String suffix : List.of("", "-per-level")) {
+            String old = "xp-burner.parallel" + suffix;
+            if (!config.contains(old, true)) continue;
+            String key = "xp-burner.xp-per-cycle" + suffix;
+            if (!config.contains(key, true))
+                config.set(key, 1.28 * Math.clamp(config.getInt(old, 1), suffix.isEmpty() ? 1 : 0, 64));
+            config.set(old, null);
+            migrated = true;
+        }
+        return migrated;
     }
 
     private static double bounded(double value, double min, double max) {
@@ -282,6 +318,8 @@ final class FuelMachines implements Listener {
         if (type == ComboType.CHUNK_LOADER && upgrade == ComboUpgrade.DURATION) return Math.min(max, 1);
         if (type == ComboType.MEGA_TORCH && upgrade == ComboUpgrade.RANGE)
             return Math.min(max, torchRadiusPerLevel <= 0 ? 0 : (torchMaxRadius - torchBaseRadius + torchRadiusPerLevel - 1) / torchRadiusPerLevel);
+        if (type == ComboType.XP_BURNER && upgrade == ComboUpgrade.RANGE && burner != null)
+            return Math.min(max, burner.slotsPerLevel() == 0 ? 0 : Math.max(0, Math.ceilDiv(46 - burner.baseSlots(), burner.slotsPerLevel())));
         return max;
     }
 
@@ -303,7 +341,8 @@ final class FuelMachines implements Listener {
                 default -> "-";
             };
             case XP_BURNER -> switch (upgrade) {
-                case POWER -> lang.plain(language, "combo.value.items", "items", XpBurner.parallel(burner, level));
+                case POWER -> lang.plain(language, "combo.value.xp", "points", plugin.number(language, "%.2f", XpBurner.budget(burner, level)));
+                case RANGE -> lang.plain(language, "xp-burner.slots", "slots", XpBurner.slots(burner, level));
                 case COOLDOWN -> lang.plain(language, "combo.value.seconds", "value", plugin.number(language, "%.2f", cycleTicks(level) / 20.0D));
                 case DURATION -> lang.plain(language, "combo.value.xp", "points", XpBurner.capacity(burner, level));
                 default -> "-";
@@ -470,25 +509,27 @@ final class FuelMachines implements Listener {
         return state.torchActive ? new TorchIndex.Area(key, torchRadius(combos.effectiveLevel(combo, ComboUpgrade.RANGE))) : null;
     }
 
-    /** Every 5 ticks: burners whose cycle is due burn the next items. */
+    /** Check due cycles every tick so a Speed level can shorten a cycle by even one tick. */
     private void burnerPass() {
         if (!burnerOn) return;
+        long now = ++burnerTick;
         for (Combo combo : combos.fuelCombos()) {
             if (combo.type != ComboType.XP_BURNER) continue;
             BlockKey key = combo.key;
+            State state = state(key);
+            if (now < state.nextCycle) continue;
+            state.nextCycle = now + 5; // idle or unloaded machines only need occasional checks
             if (!inputStore.hasItems(key)) continue;
             Block control = combos.loadedBlock(key);
             if (control == null || !ComboType.XP_BURNER.matches(control)) continue;
-            State state = state(key);
-            long now = control.getWorld().getGameTime();
-            if (now < state.nextCycle) continue;
             if (!flags(plugin).allowed(Key.XP_BURNER, control.getLocation())) continue;
             state.nextCycle = now + cycleTicks(combos.effectiveLevel(combo, ComboUpgrade.COOLDOWN));
             int capacity = XpBurner.capacity(burner, combos.effectiveLevel(combo, ComboUpgrade.DURATION));
             double before = state.xp;
-            state.xp = XpBurner.cycle(burner, inputStore.inventory(key), state.xp, XpBurner.parallel(burner, combos.effectiveLevel(combo, ComboUpgrade.POWER)), capacity);
+            var previous = state.progress;
+            XpBurner.cycle(burner, inputStore.inventory(key), state, XpBurner.budget(burner, combos.effectiveLevel(combo, ComboUpgrade.POWER)), capacity);
             state.status = state.xp >= capacity ? "full" : "running";
-            if (state.xp != before) {
+            if (state.xp != before || !java.util.Objects.equals(previous, state.progress)) {
                 queueSave();
                 if (burnerParticles) {
                     Location at = control.getLocation().add(0.5D, 1.0D, 0.5D);
@@ -740,7 +781,7 @@ final class FuelMachines implements Listener {
                 } catch (ReflectiveOperationException ignored) {
                     // the normal spawn event still decides
                 }
-            }, plugin, true);
+            }, plugin.host(), true);
         } catch (NoSuchMethodException changed) {
             DebugMessages.mid("[FuelMachines] PreCreatureSpawnEvent has other methods; mega torches use the spawn event only");
         }
@@ -959,21 +1000,32 @@ final class FuelMachines implements Listener {
                 int capacity = XpBurner.capacity(burner, combos.effectiveLevel(combo, ComboUpgrade.DURATION));
                 body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.stored", "stored", XpBurner.whole(state.xp),
                         "fraction", plugin.number(player, "%.2f", state.xp), "capacity", capacity)));
-                body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.rate",
-                        "items", XpBurner.parallel(burner, combos.effectiveLevel(combo, ComboUpgrade.POWER)),
-                        "seconds", plugin.number(player, "%.2f", cycleTicks(combos.effectiveLevel(combo, ComboUpgrade.COOLDOWN)) / 20.0D),
-                        "used", inputStore.used(key), "slots", inputStore.sizeFor(key))));
-                if (state.xp >= capacity) body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.full")));
-                if (!manage) {
-                    body.add(DialogBody.plainMessage(lang.component(player, "fuel-machines.owner-only")));
-                    break;
+                body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.slots", "slots", inputStore.sizeFor(key))));
+                var contents = inputStore.contents(key);
+                int current = XpBurner.first(burner, contents);
+                if (current >= 0) {
+                    ItemStack item = contents[current];
+                    double price = XpBurner.value(burner, item);
+                    double progress = state.progress == null ? 0 : state.progress.applied(current, item, price);
+                    double rate = state.xp >= capacity ? 0 : XpBurner.xpPerMinute(price, Math.min(item.getAmount(), item.getMaxStackSize()),
+                            XpBurner.budget(burner, combos.effectiveLevel(combo, ComboUpgrade.POWER)),
+                            cycleTicks(combos.effectiveLevel(combo, ComboUpgrade.COOLDOWN)));
+                    body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.rate", "item", item.getType().name(),
+                            "percent", (int) (progress * 100 / price), "rate", plugin.number(player, "%.2f", rate))));
                 }
-                buttons.add(0, new DialogButton(lang.component(player, "xp-burner.input-button", "used", inputStore.used(key), "slots", inputStore.sizeFor(key)),
-                        lang.component(player, "xp-burner.input-tooltip"), (p, r) -> openStore(p, key, inputStore)));
-                if (XpBurner.whole(state.xp) > 0) {
-                    buttons.add(1, new DialogButton(lang.component(player, "combo.xp-collector.dialog.take-level"), (p, r) -> takeXp(p, key, false)));
-                    buttons.add(2, new DialogButton(lang.component(player, "combo.xp-collector.dialog.take-all", "stored", XpBurner.whole(state.xp)),
-                            (p, r) -> takeXp(p, key, true)));
+                var refused = new LinkedHashSet<String>();
+                for (ItemStack item : contents) if (!HarvesterStorage.empty(item) && XpBurner.value(burner, item) <= 0)
+                    refused.add(item.getType().name());
+                if (!refused.isEmpty()) body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.refused", "item", String.join(", ", refused))));
+                if (state.xp >= capacity) body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.full")));
+                buttons.add(0, new DialogButton(lang.component(player, "combo.xp-collector.dialog.take-level"), (p, r) -> takeXp(p, key, false)));
+                buttons.add(1, new DialogButton(lang.component(player, "combo.xp-collector.dialog.take-all", "stored", XpBurner.whole(state.xp)),
+                        (p, r) -> takeXp(p, key, true)));
+                if (manage) {
+                    buttons.add(0, new DialogButton(lang.component(player, "xp-burner.input-button", "used", inputStore.used(key), "slots", inputStore.sizeFor(key)),
+                            lang.component(player, "xp-burner.input-tooltip"), (p, r) -> openStore(p, key, inputStore)));
+                } else {
+                    body.add(DialogBody.plainMessage(lang.component(player, "xp-burner.take-owner-only")));
                 }
             }
             case MEGA_TORCH -> {
@@ -1221,17 +1273,20 @@ final class FuelMachines implements Listener {
         Combo combo = combos.valid(key);
         if (combo != null && combo.type == ComboType.XP_BURNER && !flags(plugin).tell(Key.XP_BURNER, player, key)) return;
         if (combo == null || combo.type != ComboType.XP_BURNER) { lang.send(player, "combo.incomplete"); return; }
-        if (!combos.manages(player, combo)) { lang.send(player, "fuel-machines.owner-only"); return; }
+        if (!combos.manages(player, combo)) { lang.send(player, "xp-burner.take-owner-only"); return; }
         if (!ChatLinks.near(plugin, player, key, "chat.too-far.combo")) return;
         State state = state(key);
         int stored = XpBurner.whole(state.xp);
+        if (stored == 0) {
+            lang.send(player, "xp-burner.nothing-to-take", "fraction", plugin.number(player, "%.2f", state.xp));
+            return;
+        }
         int wanted = all ? stored : XpCollector.pointsToNextLevel(player.getExpToLevel(), player.getExp());
         int payout = Math.min(stored, wanted);
-        if (payout <= 0) { lang.send(player, "combo.xp-collector.empty"); return; }
-        state.xp -= payout;
         plugin.core().player().giveExperience(player, payout);
+        state.xp = Math.max(0, state.xp - payout);
         queueSave();
-        player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.5F, 1.4F);
+        player.playSound(player.getLocation(), "minecraft:entity.player.levelup", 0.5F, 1.4F);
         lang.send(player, "combo.xp-collector.taken", "points", payout, "left", XpBurner.whole(state.xp));
         combos.reopen(player, key);
     }
@@ -1301,7 +1356,10 @@ final class FuelMachines implements Listener {
     }
 
     private void load() {
-        FileState loaded = file.load();
+        load(file.load());
+    }
+
+    private void load(FileState loaded) {
         states.clear();
         Set<BlockKey> known = new HashSet<>();
         for (Combo combo : combos.fuelCombos()) known.add(combo.key);
@@ -1317,6 +1375,7 @@ final class FuelMachines implements Listener {
                 state.paused = Boolean.TRUE.equals(record.paused());
                 state.playerMode = Boolean.TRUE.equals(record.playerMode());
                 state.xp = record.xp() == null ? 0.0D : Math.max(0.0D, record.xp());
+                state.progress = record.progress();
                 if (record.skip() != null) state.skip = new LinkedHashSet<>(record.skip());
             } catch (RuntimeException broken) {
                 DebugMessages.mid("[BlockIntegrations/FuelMachines] Invalid entry in fuel-machines.json: " + entry.getKey());
@@ -1335,7 +1394,7 @@ final class FuelMachines implements Listener {
             machines.put(combo.key.serialize(), new Record(state.tank.left > 0 ? state.tank.left : null,
                     state.tank.burning == null || state.tank.left <= 0 ? null : state.tank.burning.name(),
                     state.side > 1 ? state.side : null, state.paused ? Boolean.TRUE : null, state.playerMode ? Boolean.TRUE : null,
-                    state.xp > 0 ? state.xp : null, state.skip.isEmpty() ? null : List.copyOf(state.skip)));
+                    state.xp > 0 ? state.xp : null, state.skip.isEmpty() ? null : List.copyOf(state.skip), state.progress));
         }
         return new FileState(machines, fuelStore.snapshot(codec()).storage(), inputStore.snapshot(codec()).storage());
     }
@@ -1362,7 +1421,7 @@ final class FuelMachines implements Listener {
     }
 
     void registerDiagnostics() {
-        file.registerDiagnostics(plugin.core().admin().diagnostics(), plugin);
+        file.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host());
     }
 
     // ---------------------------------------------------------------------------------------------

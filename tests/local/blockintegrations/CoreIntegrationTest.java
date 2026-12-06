@@ -21,7 +21,7 @@ class CoreIntegrationTest {
 
     @ParameterizedTest @ValueSource(classes = {TowerManager.class, ComboManager.class, FurnaceManager.class})
     void upgradeCostsUseCurrentCoreHandlerAndPreserveFreeCreativeActions(Class<?> type) throws Exception {
-        BlockIntegrations plugin = mock(BlockIntegrations.class);
+        BlockIntegrations plugin = TestCore.context();
         API core = TestCore.api(); when(plugin.core()).thenReturn(core);
         PlayerHandlerInterface first = mock(PlayerHandlerInterface.class), second = mock(PlayerHandlerInterface.class);
         when(core.player()).thenReturn(first);
@@ -44,7 +44,7 @@ class CoreIntegrationTest {
     }
 
     @Test void towerShotUsesCoreParticlesAndBoundedCoreAnimation() {
-        BlockIntegrations plugin = mock(BlockIntegrations.class);
+        BlockIntegrations plugin = TestCore.context();
         API core = TestCore.api(); when(plugin.core()).thenReturn(core);
         ParticleInterface particles = mock(ParticleInterface.class); when(core.particle()).thenReturn(particles);
         World world = mock(World.class);
@@ -55,7 +55,8 @@ class CoreIntegrationTest {
         TowerEffects effects = new TowerEffects(plugin);
         effects.shot(TowerType.ARCHER, from, to);
         var frame = org.mockito.ArgumentCaptor.forClass(Runnable.class);
-        verify(particles).repeat(eq(plugin), frame.capture(), eq(1L), eq(4));
+        var owner = plugin.host();
+        verify(particles).repeat(eq(owner), frame.capture(), eq(1L), eq(4));
         for (int i = 0; i < 4; i++) frame.getValue().run();
         verify(particles, times(4)).line(eq(Particle.CRIT), any(Location.class), any(Location.class), eq(2), isNull());
         assertEquals(new Location(world, 0, 1, 0), from);

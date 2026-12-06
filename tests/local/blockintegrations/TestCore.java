@@ -12,9 +12,23 @@ import java.util.concurrent.ConcurrentHashMap;
 final class TestCore {
     private TestCore() {}
 
+    static BlockIntegrations context() {
+        return context(RETURNS_DEFAULTS);
+    }
+
+    static BlockIntegrations context(org.mockito.stubbing.Answer<?> defaults) {
+        BlocksPlugin host = mock(BlocksPlugin.class);
+        org.mockito.Mockito.when(host.isEnabled()).thenReturn(true);
+        org.mockito.Mockito.when(host.getName()).thenReturn("BlockIntegrations");
+        org.mockito.Mockito.when(host.namespace()).thenReturn("blockintegrations");
+        BlockIntegrations context = mock(BlockIntegrations.class, defaults);
+        org.mockito.Mockito.doReturn(host).when(context).host();
+        return context;
+    }
+
     /** A mocked plugin whose {@code core()} is {@link #api()}. */
     static BlockIntegrations plugin() {
-        BlockIntegrations plugin = mock(BlockIntegrations.class);
+        BlockIntegrations plugin = context();
         org.mockito.Mockito.when(plugin.core()).thenReturn(api());
         return plugin;
     }

@@ -33,7 +33,6 @@ class DeniedMachineTest {
 
     @BeforeEach void setup() {
         when(plugin.getName()).thenReturn("BlockIntegrations");
-        when(plugin.namespace()).thenReturn("blockintegrations");
         when(plugin.getDataFolder()).thenReturn(new File("build"));
         when(world.getUID()).thenReturn(key.worldId());
         when(world.isChunkLoaded(anyInt(), anyInt())).thenReturn(true);
@@ -243,6 +242,10 @@ class DeniedMachineTest {
         field(anvils, "enabled").setBoolean(anvils, true);
         when(control.getType()).thenReturn(Material.ANVIL);
         var event = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, null, control, BlockFace.UP, EquipmentSlot.HAND);
+        anvils.interact(event);
+        assertTrue(checked.isEmpty(), "ordinary use goes straight to vanilla");
+        assertNotEquals(org.bukkit.event.Event.Result.DENY, event.useInteractedBlock());
+        when(player.isSneaking()).thenReturn(true);
         anvils.interact(event);
         assertNotEquals(org.bukkit.event.Event.Result.DENY, event.useInteractedBlock());
         verify(player, never()).openInventory(any(org.bukkit.inventory.Inventory.class));

@@ -55,6 +55,7 @@ class WarpPadMenuTest {
 
     private static Player player(String name, String id) {
         Player player = mock(Player.class);
+        when(player.getPersistentDataContainer()).thenReturn(mock(org.bukkit.persistence.PersistentDataContainer.class));
         when(player.getName()).thenReturn(name);
         when(player.getUniqueId()).thenReturn(UUID.fromString(id));
         when(player.isOnline()).thenReturn(true);
@@ -165,7 +166,8 @@ class WarpPadMenuTest {
     /** The last dialog opened for {@code viewer}. */
     private DialogRequest lastDialog(Player viewer) {
         ArgumentCaptor<DialogRequest> request = ArgumentCaptor.forClass(DialogRequest.class);
-        verify(plugin.core().dialogs(), atLeastOnce()).open(eq(plugin), eq(viewer), request.capture());
+        var owner = plugin.host();
+        verify(plugin.core().dialogs(), atLeastOnce()).open(eq(owner), eq(viewer), request.capture());
         return request.getValue();
     }
 
@@ -257,8 +259,8 @@ class WarpPadMenuTest {
         call("openWarpDialog", new Class<?>[] {Player.class, Combo.class, int.class}, stranger, source, 0);
         DialogRequest travel = lastDialog(stranger);
         assertEquals(List.of("combo.warp-pad.travel.button-public[name, Near, distance, 100]",
-                "combo.warp-pad.travel.button-public[name, Too far, distance, 2000]",
-                "combo.warp-pad.travel.button-public[name, Far, distance, 3000]"), labels(travel));
+                "combo.warp-pad.travel.button-public[name, Too far, distance, 2000] warp-one-way[blocks, 500]",
+                "combo.warp-pad.travel.button-public[name, Far, distance, 3000] warp-one-way[blocks, 1500]"), labels(travel));
         assertTrue(text(travel.buttons().get(0).tooltip()).contains("combo.warp-pad.travel.public[owner, Friend]"));
         assertTrue(text(travel.buttons().get(0).tooltip()).contains("combo.warp-pad.travel.reach-note[blocks, 3200]"));
     }

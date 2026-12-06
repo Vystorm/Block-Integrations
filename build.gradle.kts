@@ -1,9 +1,11 @@
+import java.util.zip.ZipFile
+
 plugins {
     java
 }
 
 group = "local.blockintegrations"
-version = "2.52.1-26.2"
+version = "2.54.0-26.2"
 
 val vystormCoreJar = providers.gradleProperty("vystormCoreJar")
     .orElse("libs/Vystorm_Core.jar")
@@ -33,7 +35,7 @@ sourceSets {
         java.setSrcDirs(listOf("src"))
         resources {
             setSrcDirs(listOf("."))
-            include("plugin.yml", "config.yml", "setup.yml", "tutorial.yml", "tutorial_*.yml", "tutorial/*.gif", "tutorial/key/*.gif", "lang/*.yml", "LICENSE")
+            include("plugin.yml", "config.yml", "xp-burner-values.yml", "setup.yml", "tutorial.yml", "tutorial_*.yml", "tutorial/*.gif", "tutorial/key/*.gif", "lang/*.yml", "LICENSE")
         }
     }
     test {
@@ -47,6 +49,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.test {
+    exclude("**/LiteModeTest.class")
     useJUnitPlatform()
 }
 
@@ -115,3 +118,33 @@ val test1206 by tasks.registering(Test::class) {
     systemProperty("compat1206", "true")
 }
 tasks.check { dependsOn(test1206) }
+
+val testLite by tasks.registering(Test::class) {
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = test1206.get().classpath.minus(files(vystormCoreJar))
+    useJUnitPlatform()
+    include("**/LiteModeTest.class")
+}
+tasks.check { dependsOn(testLite) }
+
+// Bootstrap only the item registries, using exactly the library versions in the distribution.
+val purpur263Home = file(providers.gradleProperty("purpur263Home")
+    .getOrElse(System.getProperty("user.home") + "/source/tools/smoke-263"))
+val checkBurnerValues263 by tasks.registering(JavaExec::class) {
+    dependsOn(tasks.testClasses)
+    mainClass = "local.blockintegrations.XpBurnerRegistryCheck"
+    systemProperty("terminal.jline", "false")
+    val scratch = layout.buildDirectory.dir("registry-check")
+    workingDir(scratch)
+    doFirst {
+        scratch.get().asFile.mkdirs()
+        val libraries = ZipFile(purpur263Home.resolve("server.jar")).use { jar ->
+            jar.getInputStream(jar.getEntry("META-INF/libraries.list")).bufferedReader().useLines { lines ->
+                lines.map { purpur263Home.resolve("libraries/" + it.substringAfterLast('\t')) }.toList()
+            }
+        }
+        classpath = files(purpur263Home.resolve("versions/26.3/purpur-26.3.jar"), libraries,
+            sourceSets.test.get().output, sourceSets.main.get().output)
+    }
+}
+if (purpur263Home.resolve("server.jar").isFile) tasks.check { dependsOn(checkBurnerValues263) }

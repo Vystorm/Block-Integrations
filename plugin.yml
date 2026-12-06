@@ -1,11 +1,11 @@
 name: BlockIntegrations
 version: '${version}'
-main: local.blockintegrations.BlockIntegrations
+main: local.blockintegrations.BlocksPlugin
+website: https://www.spigotmc.org/resources/vystorm-core.139848/
 api-version: '1.20.6'
 description: Physical sorting, transport, movement, lift, heal, furnace and attack tower structures with tower loot.
 author: Esoren
-depend: [vystorm_core]
-softdepend: [VystormSkills]
+softdepend: [vystorm_core, VystormSkills]
 permissions:
   blockintegrations.*:
     description: Alle Rechte von BlockIntegrations
@@ -81,6 +81,12 @@ permissions:
     description: Build, trigger and configure owned monster traps
     default: true
 
+  blockintegrations.utility.upgrade:
+    description: Buy guard hive, planter, enchanting table and spawner upgrades
+    default: true
+  blockintegrations.spawners.pickup:
+    description: Mine and place portable upgraded spawners
+    default: op
   blockintegrations.anvils:
     description: Use and upgrade anvils
     default: true

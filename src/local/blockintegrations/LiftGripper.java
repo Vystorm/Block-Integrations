@@ -93,7 +93,7 @@ final class LiftGripper implements Listener {
 
     void start() {
         loadSettings();
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         tasks.timer(41L, 5L, this::liftPass);
         tasks.timer(43L, 1L, this::gripperTick);
     }

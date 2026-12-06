@@ -119,7 +119,7 @@ chest-priority:
     title: "箱子优先级"
     button: "箱子顺序"
     tooltip: "你的整理器和吸取器优先装入哪些箱子"
-    intro: "你的整理器和吸取器会按此顺序优先装入这些箱子。溢出箱子排在最后，只接收与其匹配的物品。"
+    intro: "优先填入首选箱子。潜行设置溢出箱可让它接收所有剩余物品。"
     row: "{number}. {chest}"
     row-overflow: "溢出：{chest}"
     empty: "还没有箱子优先级。"
@@ -137,7 +137,7 @@ chest-priority:
     select-first: "<red>请先在列表中选择一个箱子。"
     pick-title: "将箱子添加到你的优先级"
     pick-subtitle: "对准一个箱子并左键点击"
-  usage: "<yellow>用法：/bi chestpriority add|overflow|remove|list|clear。使用 add/overflow/remove 时，请看向 6 格内一个已加载的箱子。"
+  usage: "<yellow>用法：/bi chestpriority add|overflow|remove|list|clear。使用 add/overflow/remove 时，请看向 6 格内一个已加载的箱子。 潜行设置溢出箱可让它接收所有剩余物品。"
   look-at-chest: "<red>请先看向 6 格内一个已加载的箱子。"
   limit: "<red>你最多可以保存 8 个优先箱子位置和 1 个溢出位置。"
   add: "<green>已添加优先箱子：{chest}"
@@ -331,7 +331,7 @@ combo:
     harvester-storage: "<gray>收割机：先装满相邻的箱子，再装入自己 <white>{slots}</white> 格的仓库（空手右键堆肥桶，或菜单里的仓库按钮）。贴着堆肥桶或干草块的漏斗会把它取空。只有两者都满时才会等待；破坏它会掉出仓库里的物品。"
     vacuum-automatic: "<gray>物品吸收器：主人可在菜单中切换为自动；之后每 <white>{seconds}</white> 秒把匹配的掉落物收进箱子，从不放进物品栏（每位玩家最多 {max} 个）。"
     chunk-loader: "<gray>区块加载器：它燃烧经验（燃料格里的物品，价值与经验燃烧器相同，或你经验条里的经验），只要还有经验，就让 1×1 到 {side}×{side} 个区块保持加载，即使无人在线。一块煤炭可让一个区块保持一分钟。每位玩家最多 {max} 个。"
-    xp-burner: "<gray>经验燃烧器：放进去的物品会烧成储存的经验，大宗方块和农作物很慢；在它的菜单里取走经验。"
+    xp-burner: "<gray>经验燃烧器：放进去的物品会烧成储存的经验，大宗方块和农作物很快；在它的菜单里取走经验。"
     mega-torch: "<gray>巨型火把：{radius} 格范围内不会自然生成敌对生物（升级后最多 {max} 格）。刷怪笼、袭击和刷怪蛋仍然有效。"
     mega-torch-fuel: "<gray>巨型火把：有燃料时，{radius} 格范围内不会自然生成敌对生物（升级后最多 {max} 格）。刷怪笼、袭击和刷怪蛋仍然有效。"
     item-lift: "<gray>锁链升降机（物品）：在木桶上立起锁链，顶部放箱子、木桶或漏斗；木桶里的物品会沿锁链向上送进去（最多 {max} 条锁链）。这不是给玩家用的漂浮升降台。"
@@ -390,7 +390,8 @@ combo-upgrade:
   capacity: "容量"
   efficiency: "效率"
   player-mode: "玩家模式"
-  parallel: "并行"
+  throughput: "吞吐量"
+  inventory: "物品容量"
   speed: "速度"
   items-per-trip: "每趟物品数"
   strength: "力度"
@@ -442,7 +443,7 @@ tower:
   withdrawn: "<green>你从攻击塔提取了 <yellow>{xp} 点经验值<green>。"
   list:
     header: "<gold>攻击塔：<white>{count}"
-    near-header: "<gold>48 格内的攻击塔：<white>{count}<gray>（显示最近的 {shown} 座）"
+    near-header: "48格内共有 {count} 座塔（本页显示 {shown} 座）"
     entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
     details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>伤{damage} 距{range} 速{speed} 抢{looting} <dark_gray>| {state} <dark_gray>| <gray>经验 {xp}"
   state:
@@ -665,6 +666,15 @@ settings:
     launcher-cooldown-ticks:
       label: "弹射器冷却"
       description: "两次弹射之间的刻数"
+    towers-play-sound:
+      label: "塔射击音效"
+      description: "每位附近玩家每秒最多听到一次此类音效。"
+    combos-harvester-play-sound:
+      label: "收割音效"
+      description: "每位附近玩家每秒最多听到一次此类音效。"
+    combos-xp-collector-play-sound:
+      label: "经验收集器音效"
+      description: "每位附近玩家每秒最多听到一次此类音效。"
     launcher-play-sound:
       label: "弹射器音效"
       description: "弹射时播放烟花火箭音效"
@@ -893,6 +903,15 @@ settings:
     xp-burner-input-slots:
       label: "燃烧器输入格数"
       description: "输入物品栏的格数（0 = 没有）"
+    xp-burner-input-slots-per-level:
+      label: "每级增加的格数"
+      description: "每升一级物品容量所增加的输入格数"
+    xp-burner-xp-per-cycle:
+      label: "每周期经验"
+      description: "零级时每个周期能处理的物品经验值"
+    xp-burner-xp-per-cycle-per-level:
+      label: "每级吞吐量经验"
+      description: "每升一级吞吐量每周期能额外处理的经验值"
     xp-burner-cycle-ticks:
       label: "燃烧周期"
       description: "0 级时两个周期之间的刻数"
@@ -1146,11 +1165,11 @@ tower-controls:
   change-profile: "下一个目标配置"
   change-redstone: "下一个红石模式"
   share: "管理个人权限"
-  share-help: "最多 32 个 UUID。每个按钮切换一项权限。如需打开攻击塔菜单，还需授予“使用”。已有的城镇和管理员权限保持不变；个人权限永远不会授予拆除或变更所有权的权限。"
+  share-help: "选择玩家并切换其权限。授予使用权限即可打开塔菜单，最多可添加32名玩家。 城市和管理员权限仍然有效。个人权限不能用于拆塔或转移所有权。"
   member: "在线玩家名称或 UUID"
   toggle-right: "切换：{right}"
   revoke: "移除所有个人权限"
-  invalid-member: "请输入在线玩家名称或有效的 UUID；最多可存储 32 名成员。"
+  invalid-member: "最多可添加32名玩家。"
   right:
     use: "使用 / 打开菜单"
     loot: "收取战利品和储存的经验"
@@ -1275,6 +1294,8 @@ commands:
             name: 我的
             aliases: []
             description: "你自己的方块组合及其位置和距离，最近的在前"
+            args:
+              page: 页码
       traps:
         name: 陷阱
         aliases: []
@@ -1290,10 +1311,13 @@ commands:
             description: "列出你的防御塔（管理员：全部或某位玩家的）"
             args:
               player: 玩家
+              page: 页码
           near:
             name: 附近
             aliases: []
             description: "48 格内的防御塔，最近的在前"
+            args:
+              page: 页码
           remove:
             name: 移除
             aliases: []
@@ -1392,7 +1416,7 @@ harvest-profile:
   title: "收割配置"
   open: "选择收割配置"
   current: "当前配置：{profile}"
-  help: "选择此机器收割的植物。更改将在下一次计划收割时生效。仅所有者或管理员可以更改。选择在重启后保留；破坏并重新放置堆肥桶会重置为所有植物。"
+  help: "所有者或管理员可选择下一轮收割的作物。搬动堆肥桶时会保留配置。"
   unavailable: "目前无法更改此收割机。结构必须完整、已启用且属于你（或你是管理员）。"
   changed: "收割配置：{profile}"
   names:
@@ -1447,7 +1471,7 @@ dashboard:
   intro: "你拥有 {count} 台机器。第 {page} 页。选择机器查看障碍并自行启用通知。"
   row: "{name}（{x}, {y}, {z}）：{state}"
   detail: "{world} 的 {name}（{x}, {y}, {z}）：{state}"
-  alert: "机器通知：{name}（{x}, {y}, {z}）— {state}"
+  alert: "机器通知：{name}（{world} {x}, {y}, {z}）— {state}"
   furnace: "熔炉"
   previous: "上一页"
   next: "下一页"
@@ -1468,7 +1492,7 @@ dashboard:
   hint-unloaded: "请前往该区域；面板不会加载区块。"
   hint-incomplete: "请修复原有机器结构。"
   hint-paused: "检查收获模式或塔的红石与目标设置。"
-  hint-output: "清空输出容器、收割机仓库或结果槽。"
+  hint-output: "请清理防御塔的战利品箱、收割机的输出存储或熔炉的产物槽。"
   hint-ready: "结构已就绪；可能仍需激活或匹配的目标。"
   hint-idle: "放入兼容的输入物品。"
   hint-running: "处理正在进行。"
@@ -1486,7 +1510,16 @@ blueprint:
   stopped: "<yellow>📋 蓝图在 {steps} 次升级（{cost} 经验）后停止。"
 feature-off: "<red>此功能在本服务器上已关闭。"
 feature-needs: "<red>这需要 “{name}”（{switch}），但它已在本服务器上关闭。"
+spawner-delay: "生成等待时间（刻）：{ticks}"
 switch-names:
+  hive: "守卫蜜蜂"
+  guard-survival: "蜇刺后存活"
+  guard-players: "攻击玩家"
+  guard-pets: "攻击宠物"
+  planter: "播种发射器"
+  enchanting: "附魔台"
+  overenchant: "高级附魔"
+  spawner: "便携刷怪笼"
   grenades: "手雷"
   grenades-fill: "填充手雷"
   grenades-dig: "挖掘手雷"
@@ -1529,6 +1562,14 @@ switch-names:
   item-lift: "锁链升降机（物品）"
   mob-gripper: "生物抓取器"
 switches:
+  hive: "一只蜜蜂守卫六格范围。二阶时两只蜜蜂守卫十二格范围。"
+  guard-survival: "守卫蜜蜂在保护蜂巢后保留蜂刺。"
+  guard-players: "允许守卫蜜蜂攻击生存或冒险模式的玩家。"
+  guard-pets: "允许守卫蜜蜂攻击已驯服的动物。"
+  planter: "在发射器前方种植小麦。二阶还可种植胡萝卜、马铃薯和甜菜。主人需要在线。"
+  enchanting: "三格处的额外书架可将附魔等级提高到五十级。二阶可达到四格范围和一百级。"
+  overenchant: "允许附魔台在设定的上限内提高附魔等级。"
+  spawner: "一阶可查看生成倒计时。二阶时有权限的玩家可采集并带走刷怪笼。"
   grenades: "落地后填充、挖掘、催生、种植或照明的投掷手雷"
   grenades-fill: "填充手雷倾倒泥土、沙子、石头、深板岩或草方块"
   grenades-dig: "挖掘手雷铲平天然地面的小土丘"
@@ -1562,7 +1603,7 @@ switches:
   tower-markers: "客户端模组的防御塔标记"
   portable-tooltips: "客户端模组中便携机器的提示"
   rankings: "用于展板和占位符的排名 blocks:machines（需要 Vystorm Core 0.67.0）"
-  tutorial: "主菜单中的教程（需要重启）"
+  tutorial: "主菜单中的教程"
   vacuum-auto: "主人设为自动的物品吸收器会自行收集掉落物"
   chunk-loader: "重生锚上的区块加载器"
   chunk-loader-player-mode: "区块加载器的玩家模式（独立的生成判定，更耗燃料）"
@@ -1654,8 +1695,12 @@ chunk-loader:
   deposit-full: "<yellow>加载器的经验储备已满。"
   deposited: "<green>你放入了 <white>{points}</white> 点经验。<gray>已储存：{stored}。"
 xp-burner:
+  nothing-to-take: "<gray>暂时没有可领取的整点经验，已储存 {fraction} 点经验。"
+  take-owner-only: "<gray>只有经验燃烧器的主人或管理员才能领取其中的经验。"
   stored: "<gray>已储存：<white>{stored}</white> / {capacity} 经验点数 <dark_gray>({fraction})"
-  rate: "<gray>每 {seconds} 秒燃烧 {items} 个物品 · 输入 {used}/{slots} 格"
+  slots: "<gray>格数: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} 经验/分钟"
+  refused: "<yellow>无法燃烧: {item}"
   full: "<yellow>已满：在你取出经验前会暂停。"
   input-button: "输入（{used}/{slots} 格）"
   input-tooltip: "放入要燃烧的物品。对准砂轮的漏斗也会往里填充。不产生经验的物品不会被燃烧。"
@@ -1755,3 +1800,48 @@ area-flag:
   anvils-desc: "玩家使用铁砧时遵循原版规则。"
   grenades: "手榴弹"
   grenades-desc: "玩家无法在此投掷手榴弹，手榴弹也无法改变此区域内的方块。"
+
+qol:
+  workstation-click: "潜行并空手右键点击以打开升级菜单。"
+  cancel: "取消"
+  locks: "整理器锁定"
+  slot: "槽位 {slot} · {state}"
+  held: "手持物品类型 · {state}"
+  locked: "已锁定"
+  unlocked: "未锁定"
+  clear-locks: "清除锁定"
+  clear-question: "清除所有槽位和物品类型锁定？"
+  clear-types: "清除所有物品类型锁定？"
+  clear-slots: "清除所有槽位锁定？"
+  delete-group: "删除分组 {group} 及其包含 {count} 台机器的名单？"
+  remove-title: "移除防御塔"
+  remove-drop: "移除 {owner} 在 {world}（{x}, {y}, {z}）的塔？升级将丢失，储存的战利品和经验会掉落在原地。"
+  remove-loss: "移除 {owner} 在 {world}（{x}, {y}, {z}）的塔？升级、储存的战利品和经验都将丢失。"
+  owner-permission: "按所有者筛选需要 blockintegrations.admin 权限。"
+  overflow: "将瞄准的箱子设为溢出箱"
+  my-machines: "我的机器"
+  overflow-short: "溢出箱"
+
+warp-failed: "传送失败。你可以立即重试。"
+upgrade-storage: "升级已暂停，请联系管理员修复机器数据。你的经验已保留。"
+warp-one-way: "单程 · 回程距离还差 {blocks} 格"
+anvil-claim: "认领这个铁砧？"
+trap-storage: "请联系管理员修复陷阱数据。"
+trap-server-limit: "服务器陷阱：{count}/2048。请联系管理员腾出名额。"
+trap-owner-limit: "你的陷阱：{count}/32。请先移除一个。"
+break-upgraded: "使用精准采集保留升级，或潜行破坏以舍弃升级。"
+sort-no-items: "主背包中没有可整理的未锁定物品。"
+sort-no-space: "匹配的箱子没有空间。"
+markers-hide: "隐藏我的塔标记"
+markers-show: "显示我的塔标记"
+vacuum-result: "已移动 {moved} 个，地面剩余 {left} 个。"
+blueprint-partial: "花费 {cost} 经验购买 {total} 项升级中的 {count} 项？"
+restore-sharing: "恢复已保存的访问权限？{details}"
+overflow-all: "接收所有剩余物品的溢出箱：{chest}"
+transfer-furnace: "转让熔炉"
+transfer-nearby: "选择八格内的接收者。"
+transfer-confirm: "将熔炉转让给 {name}？你将获得其中的整点经验。"
+transfer-done: "已转让给 {name}，你获得了 {xp} 经验。"
+clear-watches: "取消关注不可用机器（{count}）"
+trap-incomplete: "移除此不完整陷阱的登记？"
+blueprint-purchase: "购买部分蓝图升级"

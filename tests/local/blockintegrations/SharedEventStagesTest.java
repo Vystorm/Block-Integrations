@@ -45,7 +45,7 @@ import org.mockito.InOrder;
  * the managers' {@code start()} and called by Vystorm Core's real stage dispatcher together with a second plugin.
  */
 class SharedEventStagesTest {
-    private final BlockIntegrations plugin = mock(BlockIntegrations.class);
+    private final BlockIntegrations plugin = TestCore.context();
     private final Plugin other = EventStageTesting.plugin("AProtectionPlugin");
     private final Block block = mock(Block.class);
     private final List<String> calls = new ArrayList<>();

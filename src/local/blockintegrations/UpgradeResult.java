@@ -18,6 +18,7 @@ record UpgradeResult(Outcome outcome, int level, int cost) {
         NOT_UPGRADEABLE,
         /** The structure does not have this upgrade path. */
         UNSUPPORTED,
+        STORAGE,
         MAXED,
         /** Level or cost differ from the offer the player saw. */
         CHANGED,

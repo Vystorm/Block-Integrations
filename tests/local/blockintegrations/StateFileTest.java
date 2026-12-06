@@ -115,6 +115,15 @@ class StateFileTest {
         assertTrue(store.readOnly());
         store.save(ComboManager.CombosState.empty());
         assertEquals("{ broken", Files.readString(file), "the unreadable file stays untouched");
+        var results = new java.util.ArrayList<String>();
+        store.recover(results, () -> true, state -> { throw new AssertionError("installed corrupt data"); });
+        assertTrue(store.readOnly());
+        Files.writeString(file, "{\"schema\":1,\"data\":{\"combos\":{}}}");
+        store.recover(results, () -> false, state -> { throw new AssertionError("replaced live data"); });
+        assertTrue(store.readOnly());
+        store.recover(results, () -> true, state -> assertTrue(state.combos().isEmpty()));
+        assertFalse(store.readOnly());
+        assertTrue(results.getLast().contains("saving resumed"));
         try (var backups = Files.list(folder)) {
             assertTrue(backups.anyMatch(p -> p.getFileName().toString().startsWith("combos.json.corrupt-")));
         }

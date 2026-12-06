@@ -60,7 +60,7 @@ import Vystorm.vystorm_core.compat.dialog.DialogBody;
 import net.kyori.adventure.text.Component;
 
 final class FurnaceManager implements Listener {
-    void registerStorageDiagnostics() { pendingStore.registerDiagnostics(plugin.core().admin().diagnostics(), plugin); indexStore.registerDiagnostics(plugin.core().admin().diagnostics(), plugin); }
+    void registerStorageDiagnostics() { pendingStore.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host()); indexStore.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host()); }
 
     private final BlockIntegrations plugin;
     private final NamespacedKey fixedOwnerKey;
@@ -95,10 +95,10 @@ final class FurnaceManager implements Listener {
 
     FurnaceManager(BlockIntegrations plugin) {
         this.plugin = plugin;
-        this.fixedOwnerKey = new NamespacedKey(plugin, "furnace_fixed_owner");
-        this.experienceRemainderKey = new NamespacedKey(plugin,
+        this.fixedOwnerKey = new NamespacedKey(plugin.host(), "furnace_fixed_owner");
+        this.experienceRemainderKey = new NamespacedKey(plugin.host(),
                 "furnace_experience_remainder");
-        this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/FurnaceManager");
+        this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/FurnaceManager");
         this.pendingStore = new StateFile<>(new File(plugin.getDataFolder(), "pending-furnace-skill-xp.json").toPath(),
                 "BlockIntegrations/FurnaceManager", PendingState.class, PENDING_SCHEMA, Map.of(), PendingState::empty, plugin.core().data().files());
         this.legacyPendingFile = new File(plugin.getDataFolder(),
@@ -106,7 +106,7 @@ final class FurnaceManager implements Listener {
         this.indexStore = new StateFile<>(new File(plugin.getDataFolder(), "furnaces.json").toPath(),
                 "BlockIntegrations/FurnaceManager", FurnaceIndex.State.class, FurnaceIndex.SCHEMA, Map.of(), FurnaceIndex.State::empty, plugin.core().data().files());
         for (FurnaceUpgrade upgrade : FurnaceUpgrade.values()) {
-            levelKeys.put(upgrade, new NamespacedKey(plugin,
+            levelKeys.put(upgrade, new NamespacedKey(plugin.host(),
                     "furnace_" + upgrade.configKey + "_level"));
         }
     }
@@ -117,16 +117,16 @@ final class FurnaceManager implements Listener {
      * handlers sees a cancelled event.
      */
     void handleSharedEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::onFurnaceInteract);
-        stages.handle(plugin, InventoryClickEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onFurnaceInventoryClick);
-        stages.handle(plugin, org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onEntityExplode);
-        stages.handle(plugin, org.bukkit.event.block.BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockExplode);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::onFurnaceInteract);
+        stages.handle(plugin.host(), InventoryClickEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onFurnaceInventoryClick);
+        stages.handle(plugin.host(), org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onEntityExplode);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockExplode);
     }
     void start() {
         loadSettings();
         loadPendingSkillExperience();
         loadIndex();
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
         tasks.later(20L, () -> {
@@ -147,13 +147,30 @@ final class FurnaceManager implements Listener {
         indexStore.save(index.save());
     }
 
+    void recoverStorage(List<String> results) {
+        indexStore.recover(results, () -> index.size() == 0, state -> {
+            FurnaceIndex validated = new FurnaceIndex();
+            validated.load(state);
+            if (validated.size() != state.furnaces().size()) throw new IllegalArgumentException("invalid furnace entry");
+            index.load(state);
+        });
+        pendingStore.recover(results, pendingSkillExperience::isEmpty, state -> {
+            state.pending().forEach((key, points) -> {
+                UUID.fromString(key.substring(0, key.indexOf(':')));
+                if (points == null || !Double.isFinite(points) || points < 0) throw new IllegalArgumentException("invalid XP balance");
+            });
+            pendingSkillExperience.putAll(state.pending());
+            legacyPendingImported = state.legacyImported();
+        });
+    }
+
     void reloadSettings() {
         loadSettings();
     }
 
     /** Upgraded furnaces with an owner in the index (never loads chunks). */
     int furnaceCount() {
-        return index.size();
+        return index.upgradedCount();
     }
 
     int maximumLevel() {
@@ -177,14 +194,14 @@ final class FurnaceManager implements Listener {
      * Both only set up or recheck the stored furnace once the outcome is final: OBSERVE, never a cancelled event.
      */
     void handleBlockEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onFurnacePlace);
-        stages.handle(plugin, org.bukkit.event.block.BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onFurnaceBreak);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onFurnacePlace);
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onFurnaceBreak);
     }
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void onFurnacePlace(BlockPlaceEvent event) {
         if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
-        if (event.isCancelled() || !event.canBuild() || !enabled
+        if (event.isCancelled() || !event.canBuild()
                 || !isFurnace(event.getBlockPlaced().getType())) {
             return;
         }
@@ -202,12 +219,15 @@ final class FurnaceManager implements Listener {
             restorePortableFurnace(furnace, portable);
             return;
         }
-        if (!player.hasPermission("blockintegrations.furnaces")) {
+        if (!enabled || !player.hasPermission("blockintegrations.furnaces")) {
             return;
         }
         setFixedOwner(furnace, player.getUniqueId());
         if (furnace.update(false, false)) {
             remember(furnace);
+            var hint = new NamespacedKey(plugin.host(), "furnace-hint");
+            if (player.getPersistentDataContainer().has(hint, PersistentDataType.BYTE)) return;
+            player.getPersistentDataContainer().set(hint, PersistentDataType.BYTE, (byte) 1);
             BlockKey key = BlockKey.of(block);
             Lang lang = plugin.lang();
             plugin.core().compat().platform().sendMessage(player, lang.component(player, "furnace.placed", "name", furnaceName(player, block.getType()))
@@ -218,18 +238,22 @@ final class FurnaceManager implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onFurnaceDrop(BlockDropItemEvent event) {
-        if (event.isCancelled() || !enabled || !(event.getBlockState() instanceof Furnace furnace)
+        if (event.isCancelled() || !(event.getBlockState() instanceof Furnace furnace)
                 || !isFurnace(furnace.getType())) {
             return;
         }
+        Map<String, Integer> levels = portableLevels(furnace);
+        double experience = portableRemainder(furnace);
+        UUID owner = fixedOwner(furnace);
+        boolean empty = experience == 0 && levels.values().stream().noneMatch(level -> level > 0);
+        if (empty && (owner == null || owner.equals(event.getPlayer().getUniqueId()) && event.getPlayer().isSneaking())) return;
         for (org.bukkit.entity.Item dropped : event.getItems()) {
             ItemStack item = dropped.getItemStack();
             if (item == null || item.getType() != furnace.getType() || item.getAmount() != 1) {
                 continue;
             }
             dropped.setItemStack(plugin.portableBlocks().write(item, event.getPlayer(), "furnace",
-                    furnace.getType().name(), portableLevels(furnace), fixedOwner(furnace),
-                    portableRemainder(furnace)));
+                    furnace.getType().name(), levels, owner, experience));
             return;
         }
     }
@@ -455,8 +479,8 @@ final class FurnaceManager implements Listener {
         if (BlockIntegrations.enabled(plugin, Feature.BLUEPRINTS) && player.hasPermission("blockintegrations.furnaces.upgrade")) {
             EnumMap<FurnaceUpgrade, Integer> mine = blueprintLevels(furnace);
             buttons.add(new DialogButton(lang.component(player, "blueprint.save"), lang.component(player, "blueprint.save-hover"),
-                    (p, response) -> { blueprints.put(p.getUniqueId(), mine); lang.send(p, "blueprint.saved"); }));
-            EnumMap<FurnaceUpgrade, Integer> print = blueprints.get(player.getUniqueId());
+                    (p, response) -> { p.getPersistentDataContainer().set(blueprintKey(furnace.getType()), PersistentDataType.INTEGER_ARRAY, mine.values().stream().mapToInt(Integer::intValue).toArray()); lang.send(p, "blueprint.saved"); }));
+            EnumMap<FurnaceUpgrade, Integer> print = blueprint(player, furnace.getType());
             if (print != null) {
                 List<FurnaceUpgrade> steps = MachineBlueprints.steps(print, mine);
                 if (!steps.isEmpty()) {
@@ -469,10 +493,12 @@ final class FurnaceManager implements Listener {
         String stored = plugin.number(player, "%.2f", storedExperience(furnace));
         buttons.add(new DialogButton(lang.component(player, "furnace.dialog.withdraw", "xp", stored),
                 (p, response) -> withdrawFurnaceExperience(p, key)));
+        if (player.getUniqueId().equals(shownOwner))
+            buttons.add(new DialogButton(lang.component(player, "transfer-furnace"), (p, r) -> chooseRecipient(p, key)));
         plugin.addWebButton(buttons, player, "furnace/" + key.webId());
         buttons.add(PortableMenuButtons.back(plugin.core(), plugin::openBlockGuideMenu));
         buttons.add(PortableMenuButtons.home(plugin.core()));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(
                 lang.component(player, "furnace.dialog.title", "name", name), body, List.of(), buttons,
                 p -> p.isOnline() && p.hasPermission("blockintegrations.furnaces")
                         && loadedFurnace(key) instanceof Furnace current && current.getType() == shownType
@@ -544,6 +570,46 @@ final class FurnaceManager implements Listener {
                     "level", current + 1, "cost", cost);
         }
         return new UpgradeResult(UpgradeResult.Outcome.DONE, current + 1, cost);
+    }
+
+    private boolean mayTransfer(Player owner, BlockKey key) {
+        Furnace current = loadedFurnace(key);
+        return enabled && current != null && owner.isOnline() && owner.hasPermission("blockintegrations.furnaces")
+                && owner.getUniqueId().equals(fixedOwner(current)) && ChatLinks.near(plugin, owner, key, "chat.too-far.furnace")
+                && flags(plugin).allowed(Key.FURNACE_UPGRADES, owner, current.getLocation());
+    }
+
+    private void chooseRecipient(Player owner, BlockKey key) {
+        if (!mayTransfer(owner, key)) return;
+        var lang = plugin.lang();
+        List<DialogButton> buttons = new ArrayList<>();
+        for (Player recipient : plugin.core().compat().platform().getNearbyPlayers(loadedFurnace(key).getLocation(), 8)) {
+            if (owner.equals(recipient) || !recipient.hasPermission("blockintegrations.furnaces")) continue;
+            buttons.add(new DialogButton(Component.text(recipient.getName()), (p, r) ->
+                    plugin.confirm(p, "transfer-furnace", lang.component(p, "transfer-confirm", "name", recipient.getName()),
+                            viewer -> mayTransfer(viewer, key) && recipient.isOnline() && recipient.hasPermission("blockintegrations.furnaces")
+                                    && recipient.getWorld().equals(viewer.getWorld())
+                                    && recipient.getLocation().distanceSquared(loadedFurnace(key).getLocation()) <= 64,
+                            viewer -> {
+                                Furnace furnace = loadedFurnace(key);
+                                double stored = storedExperience(furnace);
+                                int payout = FurnaceStoredExperience.payablePoints(stored);
+                                BukkitFeatures.clearRecipes(furnace);
+                                furnace.getPersistentDataContainer().set(experienceRemainderKey, PersistentDataType.DOUBLE,
+                                        FurnaceStoredExperience.remainder(stored, payout));
+                                setFixedOwner(furnace, recipient.getUniqueId());
+                                if (!furnace.update(false, false)) { lang.send(viewer, "furnace.withdraw-failed"); return; }
+                                if (payout > 0) plugin.core().player().giveExperience(viewer, payout);
+                                remember(furnace);
+                                lang.send(recipient, "furnace.claimed");
+                                lang.send(viewer, "transfer-done", "name", recipient.getName(), "xp", payout);
+                            }, viewer -> chooseRecipient(viewer, key))));
+        }
+        buttons.add(new DialogButton(lang.component(owner, "dashboard.back"), (p, r) -> {
+            if (mayTransfer(p, key)) openMenu(p, loadedFurnace(key));
+        }));
+        plugin.core().dialogs().open(plugin.host(), owner, new DialogRequest(lang.component(owner, "transfer-furnace"),
+                List.of(DialogBody.plainMessage(lang.component(owner, "transfer-nearby"))), List.of(), buttons, p -> mayTransfer(p, key), () -> {}));
     }
 
     private void withdrawFurnaceExperience(Player player, BlockKey key) {
@@ -711,8 +777,17 @@ final class FurnaceManager implements Listener {
         }
     }
 
-    /** Blueprints saved per player this server session (machine blueprints). */
-    private final Map<UUID, EnumMap<FurnaceUpgrade, Integer>> blueprints = new java.util.concurrent.ConcurrentHashMap<>();
+    private NamespacedKey blueprintKey(Material type) {
+        return new NamespacedKey(plugin.host(), "blueprint-" + type.name().toLowerCase(Locale.ROOT));
+    }
+
+    private EnumMap<FurnaceUpgrade, Integer> blueprint(Player player, Material type) {
+        int[] ranks = player.getPersistentDataContainer().get(blueprintKey(type), PersistentDataType.INTEGER_ARRAY);
+        if (ranks == null || ranks.length != FurnaceUpgrade.values().length) return null;
+        var print = new EnumMap<FurnaceUpgrade, Integer>(FurnaceUpgrade.class);
+        for (FurnaceUpgrade upgrade : FurnaceUpgrade.values()) print.put(upgrade, Math.clamp(ranks[upgrade.ordinal()], 0, upgrade.maximumLevel));
+        return print;
+    }
 
     private EnumMap<FurnaceUpgrade, Integer> blueprintLevels(Furnace furnace) {
         EnumMap<FurnaceUpgrade, Integer> levels = new EnumMap<>(FurnaceUpgrade.class);
@@ -722,13 +797,40 @@ final class FurnaceManager implements Listener {
 
     /** Raises this furnace to the player's blueprint, one paid upgrade at a time; stops at the first refusal. */
     private void applyBlueprint(Player player, BlockKey key) {
+        applyBlueprint(player, key, -1);
+    }
+
+    private void applyBlueprint(Player player, BlockKey key, int approvedSteps) {
         Lang lang = plugin.lang();
-        EnumMap<FurnaceUpgrade, Integer> print = blueprints.get(player.getUniqueId());
+        if (!enabled || !BlockIntegrations.enabled(plugin, Feature.BLUEPRINTS) || !player.hasPermission("blockintegrations.furnaces.upgrade")) return;
         Furnace furnace = loadedFurnace(key);
+        var print = furnace == null ? null : blueprint(player, furnace.getType());
         if (print == null || furnace == null) { lang.send(player, "furnace.gone"); return; }
         if (!flags(plugin).tell(Key.FURNACE_UPGRADES, player, furnace.getLocation())) return;
         int done = 0; long spent = 0; UpgradeResult last = null;
-        for (FurnaceUpgrade step : MachineBlueprints.steps(print, blueprintLevels(furnace))) {
+        var current = blueprintLevels(furnace);
+        var steps = MachineBlueprints.steps(print, current);
+        int balance = player.getGameMode() == org.bukkit.GameMode.CREATIVE ? Integer.MAX_VALUE : FuelMachines.playerPoints(player);
+        int affordable = MachineBlueprints.affordable(steps, current, this::upgradeCost, balance);
+        if (approvedSteps < 0 && affordable < steps.size()) {
+            if (affordable == 0) { lang.send(player, "upgrade.need-xp", "cost", upgradeCost(steps.getFirst(), current.getOrDefault(steps.getFirst(), 0))); return; }
+            var offeredSteps = steps.subList(0, affordable);
+            long offeredCost = MachineBlueprints.cost(offeredSteps, current, this::upgradeCost);
+            plugin.confirm(player, "blueprint-purchase", lang.component(player, "blueprint-partial", "count", affordable, "total", steps.size(), "cost", offeredCost),
+                    p -> ChatLinks.near(plugin, p, key, "chat.too-far.furnace"), p -> {
+                        Furnace live = loadedFurnace(key);
+                        if (live == null || live.getType() != furnace.getType() || !print.equals(blueprint(p, live.getType())) || !current.equals(blueprintLevels(live))
+                                || MachineBlueprints.cost(offeredSteps, current, this::upgradeCost) != offeredCost
+                                || p.getGameMode() != org.bukkit.GameMode.CREATIVE && FuelMachines.playerPoints(p) < offeredCost) {
+                            lang.send(p, "upgrade.offer-changed");
+                            return;
+                        }
+                        applyBlueprint(p, key, affordable);
+                    }, p -> {});
+            return;
+        }
+        int limit = approvedSteps < 0 ? steps.size() : Math.min(approvedSteps, affordable);
+        for (FurnaceUpgrade step : steps.subList(0, limit)) {
             last = applyUpgrade(player, key, step, -1, 0, false);
             if (!last.done()) break;
             done++; spent += last.cost();
@@ -757,7 +859,8 @@ final class FurnaceManager implements Listener {
     private Map<String, Integer> portableLevels(Furnace furnace) {
         Map<String, Integer> levels = new HashMap<>();
         for (FurnaceUpgrade upgrade : FurnaceUpgrade.values()) {
-            levels.put(upgrade.configKey, level(furnace, upgrade));
+            Integer stored = furnace.getPersistentDataContainer().get(levelKeys.get(upgrade), PersistentDataType.INTEGER);
+            levels.put(upgrade.configKey, Math.clamp(stored == null ? 0 : stored, 0, upgrade.maximumLevel));
         }
         return levels;
     }
@@ -774,7 +877,7 @@ final class FurnaceManager implements Listener {
         for (FurnaceUpgrade upgrade : FurnaceUpgrade.values()) {
             Integer stored = portable.levels().get(upgrade.configKey);
             data.set(levelKeys.get(upgrade), PersistentDataType.INTEGER,
-                    Math.max(0, Math.min(maximumLevel(upgrade), stored == null ? 0 : stored)));
+                    Math.clamp(stored == null ? 0 : stored, 0, upgrade.maximumLevel));
         }
         data.set(experienceRemainderKey, PersistentDataType.DOUBLE, portable.experience());
         if (portable.owner() != null) {
@@ -1197,6 +1300,7 @@ final class FurnaceManager implements Listener {
         indexSaveQueued = true;
         tasks.later(100L, () -> {
             indexSaveQueued = false;
+            if (indexStore.readOnly()) return;
             FurnaceIndex.State state = index.save();
             tasks.async(() -> indexStore.save(state));
         });
@@ -1211,6 +1315,11 @@ final class FurnaceManager implements Listener {
 
     List<Map.Entry<BlockKey, FurnaceIndex.Entry>> allFurnaces() {
         return index.all();
+    }
+
+    boolean ownershipGone(BlockKey key, UUID owner) {
+        var entry = index.get(key);
+        return !indexStore.readOnly() && (entry == null || !owner.equals(entry.owner()));
     }
 
     FurnaceIndex.Entry indexed(BlockKey key) {

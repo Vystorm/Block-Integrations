@@ -20,9 +20,8 @@ class WorkstationManagerTest {
     BlockKey key;
 
     @BeforeEach void setup() {
-        plugin = mock(BlockIntegrations.class);
+        plugin = TestCore.context();
         when(plugin.getName()).thenReturn("BlockIntegrations");
-        when(plugin.namespace()).thenReturn("blockintegrations");
         when(plugin.getConfig()).thenReturn(new org.bukkit.configuration.file.YamlConfiguration());
         API core = TestCore.api(); xp = mock(PlayerHandlerInterface.class);
         when(plugin.core()).thenReturn(core); when(core.player()).thenReturn(xp);
@@ -50,27 +49,15 @@ class WorkstationManagerTest {
         key = new BlockKey(worldId,0,0,0);
     }
     void put(String name,Object value) { values.put(new NamespacedKey("blockintegrations","workstation_"+name),value); }
-    void select(int slot, String id) {
-        try (var bukkit = mockStatic(Bukkit.class)) {
-            bukkit.when(() -> Bukkit.getWorld(worldId)).thenReturn(world);
-            manager.selectBrewing(player, key, id, slot);
-        }
-    }
-    @Test void normalBrewingRemainsAvailableToOtherPlayersWithoutUpgradePayment() {
-        var inventory = mock(org.bukkit.inventory.BrewerInventory.class);
-        when(((BrewingStand) tile).getInventory()).thenReturn(inventory);
-        put("owner", UUID.randomUUID().toString());
-        when(player.hasPermission("blockintegrations.workstations.manage-others")).thenReturn(false);
-        select(WorkstationManager.BREW_USE_SLOT, "original");
-        verify(player).openInventory(inventory); verifyNoInteractions(xp);
-        verify(tile, never()).update(anyBoolean(), anyBoolean());
-    }
-    @Test void staleOrDistantBrewingMenuCannotOpenInventory() {
-        select(WorkstationManager.BREW_USE_SLOT, "old-block");
-        when(player.getLocation()).thenReturn(new Location(world, 30, 0, 0));
-        select(WorkstationManager.BREW_USE_SLOT, "original");
-        verify(player, never()).openInventory(any(org.bukkit.inventory.Inventory.class));
-        verifyNoInteractions(xp);
+    @Test void plainClickLeavesBrewingToVanilla() {
+        var event = mock(org.bukkit.event.player.PlayerInteractEvent.class);
+        when(event.getPlayer()).thenReturn(player);
+        when(event.getHand()).thenReturn(org.bukkit.inventory.EquipmentSlot.HAND);
+        when(event.getAction()).thenReturn(Action.RIGHT_CLICK_BLOCK);
+        when(event.getClickedBlock()).thenReturn(block);
+        manager.interact(event);
+        verify(event, never()).setCancelled(true);
+        verify(block, never()).getState();
     }
     String buy() {
         try (var bukkit = mockStatic(Bukkit.class)) {

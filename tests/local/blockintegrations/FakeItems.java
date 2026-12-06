@@ -53,6 +53,7 @@ final class FakeItems {
             this.holder = holder;
             inventory = (Inventory) Proxy.newProxyInstance(Inventory.class.getClassLoader(), new Class<?>[] {Inventory.class}, (proxy, method, args) -> {
                 switch (method.getName()) {
+                    case "getMaxStackSize": return 64;
                     case "getSize": return slots.length;
                     case "getContents": case "getStorageContents": return slots.clone();
                     case "setContents": case "setStorageContents": {

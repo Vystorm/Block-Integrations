@@ -110,8 +110,10 @@ final class Combo {
         return levels.getOrDefault(upgrade, 0);
     }
 
-    boolean upgrade(ComboUpgrade upgrade) {
-        if (!type.supports(upgrade) || level(upgrade) >= maximumLevel) {
+    boolean upgrade(ComboUpgrade upgrade) { return upgrade(upgrade, maximumLevel, () -> true); }
+
+    boolean upgrade(ComboUpgrade upgrade, int liveCap, java.util.function.BooleanSupplier payment) {
+        if (!type.supports(upgrade) || level(upgrade) >= liveCap || !payment.getAsBoolean()) {
             return false;
         }
         levels.put(upgrade, level(upgrade) + 1);

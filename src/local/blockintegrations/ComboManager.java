@@ -51,7 +51,7 @@ import Vystorm.vystorm_core.lang.Lang;
 
 final class ComboManager implements Listener {
     void registerStorageDiagnostics() {
-        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin);
+        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host());
         fuelMachines.registerDiagnostics();
     }
 
@@ -130,7 +130,7 @@ final class ComboManager implements Listener {
 
     ComboManager(BlockIntegrations plugin) {
         this.plugin = plugin;
-        this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/ComboManager");
+        this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/ComboManager");
         this.store = new StateFile<>(new File(plugin.getDataFolder(), "combos.json").toPath(), "BlockIntegrations/ComboManager",
                 CombosState.class, STATE_SCHEMA, Map.of(), CombosState::empty, plugin.core().data().files());
         this.storageFile = new StateFile<>(new File(plugin.getDataFolder(), "harvester-storage.json").toPath(), "BlockIntegrations/ComboManager",
@@ -138,7 +138,7 @@ final class ComboManager implements Listener {
         this.storage = new HarvesterStorage(new HarvesterStorage.Inventories() {
             @Override public org.bukkit.inventory.Inventory create(org.bukkit.inventory.InventoryHolder holder, int size, String title,
                     Vystorm.vystorm_core._uiMethods.autoGui.GuiCallbacks callbacks) {
-                return plugin.core().gui().createInventory(plugin, holder, null, size, title, callbacks);
+                return plugin.core().gui().createInventory(plugin.host(), holder, null, size, title, callbacks);
             }
 
             @Override public void release(org.bukkit.inventory.Inventory inventory) {
@@ -175,15 +175,15 @@ final class ComboManager implements Listener {
      * an allowed click (ACT); damage and death are only noted (OBSERVE). None of the handlers sees a cancelled event.
      */
     void handleSharedEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::onComboInteract);
-        stages.handle(plugin, EntityDamageEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onPlayerDamaged);
-        stages.handle(plugin, org.bukkit.event.entity.PlayerDeathEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onPlayerDeath);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::onComboInteract);
+        stages.handle(plugin.host(), EntityDamageEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onPlayerDamaged);
+        stages.handle(plugin.host(), org.bukkit.event.entity.PlayerDeathEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onPlayerDeath);
     }
     void start() {
         loadSettings();
         loadCombos();
         loadStorage();
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
         startHealTask();
@@ -203,6 +203,28 @@ final class ComboManager implements Listener {
         storage.closeAll();
         saveStorage(false);
         saveCombos();
+    }
+
+    synchronized void recoverStorage(List<String> results) {
+        store.recover(results, () -> combos.isEmpty() && warpGuests.isEmpty(), state -> {
+            state.warpAccess().forEach((owner, guests) -> { UUID.fromString(owner); guests.forEach(UUID::fromString); });
+            state.combos().forEach((key, record) -> {
+                BlockKey.parse(key);
+                if (ComboType.byConfigKey(record.type()) == null) throw new IllegalArgumentException("unknown combo");
+                if (record.owner() != null && !record.owner().isBlank()) UUID.fromString(record.owner());
+                if (record.guests() != null) record.guests().forEach(UUID::fromString);
+            });
+            loadCombos(state);
+        });
+        if (storageFile.readOnly()) {
+            storageWritten = storageRevision;
+            storageFile.recover(results, () -> !store.readOnly() && storage.keysWithItems().isEmpty(), state -> {
+                HarvesterStorage.validate(state, codec(), combos.values().stream().filter(c -> c.type == ComboType.HARVESTER)
+                        .map(c -> c.key).collect(java.util.stream.Collectors.toSet()));
+                loadStorage(state);
+            });
+        }
+        fuelMachines.recoverStorage(results);
     }
 
     void reloadSettings() {
@@ -252,11 +274,20 @@ final class ComboManager implements Listener {
     /** Highest level of an upgrade path for a combo type (the fuel machines cap some paths, 2.51.0). */
     int maxLevel(ComboType type, ComboUpgrade upgrade) {
         if (type.liftOrGripper()) return liftGripper.levelCap(type, upgrade, maximumLevel);
+        if (upgrade == ComboUpgrade.RANGE && !type.fuelMachine() && type != ComboType.WARP_PAD && type.supports(upgrade)) {
+            int base = type == ComboType.HEAL ? healAuraRadius : plugin.comboBaseRange(type);
+            return rangeBlocksPerLevel <= 0 ? 0 : Math.min(maximumLevel, Math.ceilDiv(32 - base, rangeBlocksPerLevel));
+        }
         return type.fuelMachine() ? fuelMachines.levelCap(type, upgrade, maximumLevel) : maximumLevel;
     }
 
     /** XP price of the next level; the chunk loader's player mode has its own price (2.51.0). */
     int upgradeCost(ComboType type, ComboUpgrade upgrade, int currentLevel) {
+        if (type == ComboType.BOOSTER && upgrade == ComboUpgrade.COOLDOWN) {
+            long base = plugin.comboBaseCooldown(type);
+            if (ComboScaling.cooldown(base, currentLevel, cooldownReductionPerLevel, minimumCooldownTicks)
+                    == ComboScaling.cooldown(base, currentLevel + 1, cooldownReductionPerLevel, minimumCooldownTicks)) return 0;
+        }
         int special = type.fuelMachine() ? fuelMachines.specialCost(type, upgrade) : -1;
         return special >= 0 ? special : upgradeCost(upgrade, currentLevel);
     }
@@ -400,13 +431,14 @@ final class ComboManager implements Listener {
     static final int MINE_LIMIT = 20;
 
     /** {@code /bi combos mine}: the player's own combos, nearest first in their world, then the other worlds. */
-    void sendOwnCombos(Player player) {
+    void sendOwnCombos(Player player, int requested) {
         Lang lang = plugin.lang();
         Location at = player.getLocation();
         List<Combo> own = nearestFirst(combosOwnedBy(player.getUniqueId()), player.getWorld().getUID(), at.getX(), at.getY(), at.getZ());
         lang.send(player, "combo.mine.header", "count", own.size());
         if (own.isEmpty()) lang.send(player, "combo.mine.empty");
-        for (Combo combo : own.subList(0, Math.min(MINE_LIMIT, own.size()))) {
+        ChatPage page = ChatPage.of(requested, own.size(), MINE_LIMIT);
+        for (Combo combo : own.subList(page.from(), page.to())) {
             Location location = ChatLinks.location(combo.key);
             Component line;
             if (location != null && location.getWorld().equals(player.getWorld())) {
@@ -420,7 +452,7 @@ final class ComboManager implements Listener {
             }
             plugin.core().compat().platform().sendMessage(player, location == null ? line : line.append(Component.space()).append(plugin.core().message().chat().location(location)));
         }
-        if (own.size() > MINE_LIMIT) lang.send(player, "combo.mine.more", "count", own.size() - MINE_LIMIT);
+        page.links(plugin, player, "/bi combos mine");
         lang.send(player, "combo.mine.hint");
     }
 
@@ -449,11 +481,26 @@ final class ComboManager implements Listener {
      * combinations follow the final outcome in OBSERVE. None of the handlers sees a cancelled event.
      */
     void handleBlockEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::onHealBlockPlace);
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockPlace);
-        stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockBreak);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ADJUST, this::onHealBlockPlace);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockPlace);
+        stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::onBlockBreak);
+        stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::protectPortableDrop);
         // 2.46.0: a public warp pad belongs to its owner even though everybody may stand on it
-        stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPublicPadBreak);
+        stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPublicPadBreak);
+    }
+
+    private void protectPortableDrop(BlockBreakEvent event) {
+        if (!tracking || event.isCancelled() || event.getPlayer().isSneaking()) return;
+        Material type = event.getBlock().getType();
+        if (!ComboType.BOOSTER.isControl(type)) return;
+        Combo combo = combos.get(BlockKey.of(event.getBlock()));
+        if (combo == null || !combo.type.isControl(type) || event.getPlayer().getInventory().getItemInMainHand()
+                .containsEnchantment(org.bukkit.enchantments.Enchantment.SILK_TOUCH)) return;
+        for (ComboUpgrade path : ComboUpgrade.values()) if (combo.level(path) > 0) {
+            event.setCancelled(true);
+            plugin.lang().send(event.getPlayer(), "break-upgraded");
+            return;
+        }
     }
 
     /** Stage ADJUST, registered in {@link #handleBlockEvents}. */
@@ -535,6 +582,7 @@ final class ComboManager implements Listener {
                 if (recognized != null && recognized.owner() == null && player != null) {
                     // Built (or moved here) by this player: he owns it on the web page.
                     recognized.owner(playerId);
+                    if (recognized == restored && restored.type == ComboType.WARP_PAD) reviewGuests(player, restored, placedItem);
                     queueSave();
                     plugin.structuresChanged(playerId);
                 }
@@ -580,7 +628,15 @@ final class ComboManager implements Listener {
         for (var drop : event.getItems()) {
             ItemStack item = drop.getItemStack();
             if (item.getType() != event.getBlockState().getType() || item.getAmount() != 1) continue;
-            drop.setItemStack(plugin.portableBlocks().write(item, event.getPlayer(), "combo", combo.type.configKey, levels, null, 0));
+            ItemStack portable = plugin.portableBlocks().write(item, event.getPlayer(), "combo", combo.type.configKey, levels, null, 0);
+            if (combo.type == ComboType.HARVESTER) plugin.portableBlocks().setting(portable, "harvest_profile", combo.harvestProfile().key);
+            if (combo.type == ComboType.WARP_PAD) plugin.portableBlocks().setting(portable, "pad_name", combo.name());
+            if (combo.type == ComboType.WARP_PAD && combo.owner() != null && (combo.publicPad() || !combo.padGuests().isEmpty())) {
+                plugin.portableBlocks().setting(portable, "sharing_owner", combo.owner().toString());
+                plugin.portableBlocks().setting(portable, "pad_guests", String.join(",", combo.padGuests().stream().map(UUID::toString).toList()));
+                plugin.portableBlocks().setting(portable, "pad_public", Boolean.toString(combo.publicPad()));
+            }
+            drop.setItemStack(portable);
             DebugMessages.low("[ComboManager] Combination stored on the item: " + combo.type.configKey);
             break;
         }
@@ -606,6 +662,26 @@ final class ComboManager implements Listener {
         }
     }
 
+    private void reviewGuests(Player player, Combo pad, ItemStack item) {
+        if (!player.getUniqueId().toString().equals(plugin.portableBlocks().setting(item, "sharing_owner"))) return;
+        boolean makePublic = Boolean.parseBoolean(plugin.portableBlocks().setting(item, "pad_public"));
+        String ids = plugin.portableBlocks().setting(item, "pad_guests");
+        if (ids == null || ids.length() > WarpPads.MAX_GUESTS * 37) return;
+        java.util.Set<UUID> guests = new java.util.LinkedHashSet<>();
+        try { if (!ids.isEmpty()) for (String id : ids.split(",")) guests.add(UUID.fromString(id)); }
+        catch (IllegalArgumentException invalid) { return; }
+        if (guests.size() > WarpPads.MAX_GUESTS || guests.isEmpty() && !makePublic) return;
+        List<String> details = new ArrayList<>(guests.stream().map(ComboManager::ownerName).toList());
+        if (makePublic) details.add(plugin.lang().plain(player, "combo.warp-pad.public.now-public", "name", warpName(player, pad)));
+        plugin.confirm(player, "combo.warp-pad.name", plugin.lang().component(player, "restore-sharing", "details", String.join(", ", details)),
+                p -> validCombo(pad.key) == pad && p.getUniqueId().equals(pad.owner()) && p.hasPermission("blockintegrations.combos")
+                        && pad.padGuests().isEmpty() && !pad.publicPad() && flags(plugin).allowed(Key.WARP_PADS, p, loadedControl(pad.key).getLocation()), p -> {
+                    pad.padGuests().addAll(guests);
+                    if (makePublic) setPadPublic(p, pad.key, true);
+                    queueSave();
+                }, p -> {});
+    }
+
     private Combo restorePortable(Block control, ItemStack item) {
         PortableBlockData.State state = plugin.portableBlocks().read(item);
         if (state == null || !state.kind().equals("combo") || state.material() != control.getType()) return null;
@@ -614,7 +690,9 @@ final class ComboManager implements Listener {
         Map<ComboUpgrade, Integer> levels = new EnumMap<>(ComboUpgrade.class);
         for (ComboUpgrade upgrade : ComboUpgrade.values()) levels.put(upgrade, state.levels().getOrDefault(upgrade.configKey, 0));
         BlockKey key = BlockKey.of(control);
-        Combo restored = new Combo(key, type, levels, maximumLevel);
+        Combo restored = new Combo(key, type, levels, 10);
+        if (type == ComboType.HARVESTER) restored.harvestProfile(HarvestProfile.parse(plugin.portableBlocks().setting(item, "harvest_profile")));
+        if (type == ComboType.WARP_PAD) restored.name(WarpPads.cleanName(plugin.portableBlocks().setting(item, "pad_name")));
         combos.put(key, restored);
         queueSave();
         DebugMessages.low("[ComboManager] Moved combination restored: " + type.configKey);
@@ -624,7 +702,7 @@ final class ComboManager implements Listener {
     /* Stage OBSERVE, registered in handleSharedEvents */
     public void onPlayerDamaged(EntityDamageEvent event) {
         if (healEnabled && event.getEntity() instanceof Player player && event.getFinalDamage() > 0.0D) {
-            lastDamageTick.put(player.getUniqueId(), player.getWorld().getGameTime());
+            lastDamageTick.put(player.getUniqueId(), (long) plugin.core().compat().platform().getCurrentTick());
         }
     }
 
@@ -811,6 +889,10 @@ final class ComboManager implements Listener {
         Lang lang = plugin.lang();
         if (!player.hasPermission("blockintegrations.combos") || !player.hasPermission("blockintegrations.combos.upgrade"))
             return UpgradeResult.of(UpgradeResult.Outcome.NO_PERMISSION);
+        if (store.readOnly()) {
+            lang.send(player, "upgrade-storage");
+            return UpgradeResult.of(UpgradeResult.Outcome.STORAGE);
+        }
         Combo combo = validCombo(key);
         if (combo == null) return UpgradeResult.of(UpgradeResult.Outcome.GONE);
         if (!flags(plugin).tell(Key.COMBOS, player, key)) return UpgradeResult.of(UpgradeResult.Outcome.AREA_DENIED);
@@ -821,8 +903,8 @@ final class ComboManager implements Listener {
         int cost = upgradeCost(combo.type, upgrade, currentLevel);
         if (expectedLevel >= 0 && (currentLevel != expectedLevel || cost != expectedCost))
             return new UpgradeResult(UpgradeResult.Outcome.CHANGED, currentLevel, cost);
-        if (!takeExperience(player, cost)) return new UpgradeResult(UpgradeResult.Outcome.NEED_XP, currentLevel, cost);
-        combo.upgrade(upgrade);
+        if (!combo.upgrade(upgrade, maxLevel(combo.type, upgrade), () -> takeExperience(player, cost)))
+            return new UpgradeResult(UpgradeResult.Outcome.NEED_XP, currentLevel, cost);
         queueSave();
         plugin.structuresChanged(combo.owner());
         DebugMessages.low("[ComboManager] Upgrade applied: " + combo.type.configKey
@@ -875,14 +957,14 @@ final class ComboManager implements Listener {
                 buttons.add(new DialogButton(label, combo.type == ComboType.WARP_PAD && upgrade == ComboUpgrade.RANGE
                         ? lang.component(player, "combo.warp-pad.dialog.distance-tooltip",
                                 "from", warpReachAt(shown), "to", warpReachAt(shown + 1), "max", warpReachAt(maximumLevel))
-                        : null, action));
+                        : upgrade == ComboUpgrade.RANGE && !combo.type.fuelMachine() && !combo.type.liftOrGripper() ? Component.text(upgradeValue(player, combo.type, upgrade, shown + 1)) : null, action));
             }
         }
         if (enabled && BlockIntegrations.enabled(plugin, Feature.BLUEPRINTS) && player.hasPermission("blockintegrations.combos.upgrade")) {
             ComboPrint mine = blueprintOf(combo);
             buttons.add(new DialogButton(lang.component(player, "blueprint.save"), lang.component(player, "blueprint.save-hover"),
-                    (p, r) -> { blueprints.put(p.getUniqueId(), mine); lang.send(p, "blueprint.saved"); }));
-            ComboPrint print = blueprints.get(player.getUniqueId());
+                    (p, r) -> { p.getPersistentDataContainer().set(blueprintKey(mine.type()), org.bukkit.persistence.PersistentDataType.STRING, new com.google.gson.Gson().toJson(mine)); lang.send(p, "blueprint.saved"); }));
+            ComboPrint print = blueprint(player, combo.type);
             if (print != null && print.type() == combo.type) {
                 List<ComboUpgrade> steps = MachineBlueprints.steps(print.levels(), mine.levels());
                 boolean profile = combo.type == ComboType.HARVESTER && print.profile() != combo.harvestProfile() && mayManage(player, combo);
@@ -954,7 +1036,7 @@ final class ComboManager implements Listener {
         plugin.addWebButton(buttons, player, "combo/" + key.webId());
         buttons.add(PortableMenuButtons.back(plugin.core(), plugin::openBlockGuideMenu));
         buttons.add(PortableMenuButtons.home(plugin.core()));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "combo.dialog.title", "name", title),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "combo.dialog.title", "name", title),
                 body, List.of(), buttons,
                 p -> p.isOnline() && p.hasPermission("blockintegrations.combos") && validCombo(key) == combo
                         && (!slimeField || SlimeFieldStructure.complete(loadedControl(key))),
@@ -983,7 +1065,7 @@ final class ComboManager implements Listener {
                     }));
         }
         buttons.add(PortableMenuButtons.back(plugin.core(), p -> openComboFromChat(p, combo.key)));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "harvest-profile.title"),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "harvest-profile.title"),
                 List.of(DialogBody.plainMessage(lang.component(player, "harvest-profile.current",
                                 "profile", lang.plain(player, combo.harvestProfile().nameKey()))),
                         DialogBody.plainMessage(lang.component(player, "harvest-profile.help"))),
@@ -1069,7 +1151,7 @@ final class ComboManager implements Listener {
         if (existing != null && existing.type == detected) {
             return existing;
         }
-        Combo combo = new Combo(key, detected, Map.of(), maximumLevel);
+        Combo combo = new Combo(key, detected, Map.of(), 10);
         if (existing != null) combo.owner(existing.owner());
         combos.put(key, combo);
         queueSave();
@@ -1100,7 +1182,7 @@ final class ComboManager implements Listener {
         if (combo == null || combo.type != expectedType || !expectedType.matches(control)) {
             return 0;
         }
-        return combo.level(upgrade);
+        return Math.min(combo.level(upgrade), maxLevel(expectedType, upgrade));
     }
 
     private void validateLoadedCombos() {
@@ -1201,15 +1283,23 @@ final class ComboManager implements Listener {
         }
         nextHarvest.clear();
         if (harvesterEnabled) {
-            harvestTask = tasks.timer(40L, 20L, this::harvestCrops);
+            scheduleHarvest(40L);
             drainTask = tasks.timer(HOPPER_PERIOD_TICKS, HOPPER_PERIOD_TICKS, this::drainStorages);
         }
     }
 
     /** Composter harvesters: one pass per combo whenever its (upgradable) cooldown has passed. */
-    private void harvestCrops() {
+    private void scheduleHarvest(long delay) {
+        harvestTask = tasks.later(delay, () -> scheduleHarvest(harvestCrops()));
+    }
+
+    private long harvestCrops() {
+        long now = plugin.core().compat().platform().getCurrentTick();
+        long nextPass = now + 20;
         for (Combo combo : List.copyOf(combos.values())) {
             if (combo.type != ComboType.HARVESTER) continue;
+            Long due = nextHarvest.get(combo.key);
+            if (due != null && now < due) { nextPass = Math.min(nextPass, due); continue; }
             Block control = loadedControl(combo.key);
             // composter blown up or pushed away (no break event): forget the machine and drop its storage at once
             if (control != null && !ComboType.HARVESTER.isControl(control.getType())) {
@@ -1218,17 +1308,17 @@ final class ComboManager implements Listener {
             }
             if (combo.harvestProfile() == HarvestProfile.PAUSED) continue;
             if (control == null || !ComboType.HARVESTER.matches(control)) continue;
-            long now = control.getWorld().getGameTime();
-            Long due = nextHarvest.get(combo.key);
-            if (due != null && now < due) continue;
             if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) continue;
-            nextHarvest.put(combo.key, now + cooldown(control, ComboType.HARVESTER, plugin.comboBaseCooldown(ComboType.HARVESTER)));
+            long next = now + Math.max(1, cooldown(control, ComboType.HARVESTER, plugin.comboBaseCooldown(ComboType.HARVESTER)));
+            nextHarvest.put(combo.key, next);
+            nextPass = Math.min(nextPass, next);
             org.bukkit.inventory.Inventory own = storage.forHarvest(combo.key);
             int harvested = Harvester.run(plugin.core(), control, range(control, ComboType.HARVESTER, plugin.comboBaseRange(ComboType.HARVESTER)),
                     plugin.harvestParticles(), plugin.harvestPauseWhenFull(), combo.harvestProfile(), Harvester.Particles.core(plugin), own);
             if (harvested > 0 && own != null) queueStorageSave();
         }
         nextHarvest.keySet().retainAll(combos.keySet());
+        return nextPass - now;
     }
 
     private void startHealTask() {
@@ -1250,7 +1340,7 @@ final class ComboManager implements Listener {
             if (control == null) {
                 continue;
             }
-            long currentTick = player.getWorld().getGameTime();
+            long currentTick = plugin.core().compat().platform().getCurrentTick();
             int cooldownLevel = level(control, ComboType.HEAL, ComboUpgrade.COOLDOWN);
             long damageCooldown = ComboScaling.cooldown(healDamageCooldownTicks,
                     cooldownLevel, cooldownReductionPerLevel, minimumCooldownTicks);
@@ -1411,9 +1501,12 @@ final class ComboManager implements Listener {
     static final int STATE_SCHEMA = 1;
 
     private void loadCombos() {
+        loadCombos(store.load());
+    }
+
+    private void loadCombos(CombosState state) {
         combos.clear();
         warpGuests.clear();
-        CombosState state = store.load();
         for (Map.Entry<String, List<String>> access : state.warpAccess().entrySet()) {
             try {
                 java.util.Set<UUID> guests = new java.util.LinkedHashSet<>();
@@ -1435,7 +1528,7 @@ final class ComboManager implements Listener {
                 for (ComboUpgrade upgrade : ComboUpgrade.values()) {
                     levels.put(upgrade, record.levels().getOrDefault(upgrade.configKey, 0));
                 }
-                Combo loaded = new Combo(key, type, levels, maximumLevel);
+                Combo loaded = new Combo(key, type, levels, 10);
                 if (record.owner() != null && !record.owner().isBlank()) loaded.owner(UUID.fromString(record.owner()));
                 if (type == ComboType.WARP_PAD) {
                     loaded.name(WarpPads.cleanName(record.name()));
@@ -1524,8 +1617,20 @@ final class ComboManager implements Listener {
         }
     }
 
-    /** Blueprints saved per player this server session (machine blueprints). */
-    private final Map<UUID, ComboPrint> blueprints = new java.util.concurrent.ConcurrentHashMap<>();
+    private org.bukkit.NamespacedKey blueprintKey(ComboType type) {
+        return new org.bukkit.NamespacedKey(plugin.host(), "blueprint-" + type.configKey);
+    }
+
+    private ComboPrint blueprint(Player player, ComboType type) {
+        String json = player.getPersistentDataContainer().get(blueprintKey(type), org.bukkit.persistence.PersistentDataType.STRING);
+        if (json == null || json.length() > 2048) return null;
+        try {
+            ComboPrint print = new com.google.gson.Gson().fromJson(json, ComboPrint.class);
+            if (print == null || print.type() != type || print.profile() == null || print.levels() == null
+                    || print.levels().values().stream().anyMatch(rank -> rank == null || rank < 0 || rank > 10)) return null;
+            return print;
+        } catch (RuntimeException invalid) { return null; }
+    }
 
     private static ComboPrint blueprintOf(Combo combo) {
         EnumMap<ComboUpgrade, Integer> levels = new EnumMap<>(ComboUpgrade.class);
@@ -1535,22 +1640,49 @@ final class ComboManager implements Listener {
 
     /** Raises this combo to the player's blueprint, one paid upgrade at a time, and copies the harvest profile. */
     private void applyBlueprint(Player player, BlockKey key) {
+        applyBlueprint(player, key, -1);
+    }
+
+    private void applyBlueprint(Player player, BlockKey key, int approvedSteps) {
         Lang lang = plugin.lang();
-        ComboPrint print = blueprints.get(player.getUniqueId());
+        if (!enabled || !BlockIntegrations.enabled(plugin, Feature.BLUEPRINTS) || !player.hasPermission("blockintegrations.combos.upgrade")) return;
         Combo combo = validCombo(key);
+        ComboPrint print = combo == null ? null : blueprint(player, combo.type);
         if (print == null || combo == null || print.type() != combo.type) { lang.send(player, "combo.incomplete"); return; }
         if (!flags(plugin).tell(Key.COMBOS, player, key)) return;
         int done = 0; long spent = 0; UpgradeResult last = null;
-        for (ComboUpgrade step : MachineBlueprints.steps(print.levels(), blueprintOf(combo).levels())) {
+        var current = blueprintOf(combo).levels();
+        var steps = MachineBlueprints.steps(print.levels(), current);
+        int balance = player.getGameMode() == org.bukkit.GameMode.CREATIVE ? Integer.MAX_VALUE : FuelMachines.playerPoints(player);
+        int affordable = MachineBlueprints.affordable(steps, current, (u, l) -> upgradeCost(combo.type, u, l), balance);
+        if (approvedSteps < 0 && affordable < steps.size()) {
+            if (affordable == 0) { lang.send(player, "upgrade.need-xp", "cost", upgradeCost(combo.type, steps.getFirst(), current.getOrDefault(steps.getFirst(), 0))); return; }
+            var offeredSteps = steps.subList(0, affordable);
+            long offeredCost = MachineBlueprints.cost(offeredSteps, current, (u, l) -> upgradeCost(combo.type, u, l));
+            plugin.confirm(player, "blueprint-purchase", lang.component(player, "blueprint-partial", "count", affordable, "total", steps.size(), "cost", offeredCost),
+                    p -> ChatLinks.near(plugin, p, key, "chat.too-far.combo"), p -> {
+                        Combo live = validCombo(key);
+                        if (live != combo || !print.equals(blueprint(p, combo.type)) || !current.equals(blueprintOf(combo).levels())
+                                || MachineBlueprints.cost(offeredSteps, current, (u, l) -> upgradeCost(combo.type, u, l)) != offeredCost
+                                || p.getGameMode() != org.bukkit.GameMode.CREATIVE && FuelMachines.playerPoints(p) < offeredCost) {
+                            lang.send(p, "upgrade.offer-changed");
+                            return;
+                        }
+                        applyBlueprint(p, key, affordable);
+                    }, p -> {});
+            return;
+        }
+        int limit = approvedSteps < 0 ? steps.size() : Math.min(approvedSteps, affordable);
+        for (ComboUpgrade step : steps.subList(0, limit)) {
             last = applyUpgrade(player, key, step, -1, 0, false);
             if (!last.done()) break;
             done++; spent += last.cost();
         }
-        if (combo.type == ComboType.HARVESTER && mayManage(player, combo) && combo.harvestProfile() != print.profile()) {
+        if (done == steps.size() && (last == null || last.done()) && combo.type == ComboType.HARVESTER && mayManage(player, combo) && combo.harvestProfile() != print.profile()) {
             combo.harvestProfile(print.profile());
             queueSave();
         }
-        if (combo.type == ComboType.VACUUM && mayManage(player, combo) && automation.on() && combo.automatic() != print.automatic())
+        if (done == steps.size() && (last == null || last.done()) && combo.type == ComboType.VACUUM && mayManage(player, combo) && automation.on() && combo.automatic() != print.automatic())
             setAutomatic(player, key, print.automatic());
         if (done > 0) player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.7F, 1.35F);
         if (last == null || last.done()) lang.send(player, "blueprint.applied", "steps", done, "cost", spent);
@@ -1574,7 +1706,7 @@ final class ComboManager implements Listener {
     // XP collector
 
     private int xpCapacity(Combo combo) {
-        return XpCollector.capacity(xpBaseCapacity, xpCapacityPerLevel, combo.level(ComboUpgrade.POWER));
+        return XpCollector.capacity(xpBaseCapacity, xpCapacityPerLevel, Math.min(maximumLevel, combo.level(ComboUpgrade.POWER)));
     }
 
     private void startXpTask() {
@@ -1587,7 +1719,7 @@ final class ComboManager implements Listener {
 
     /** Every half second: each complete, loaded collector pulls the orbs around it. */
     private void collectXp() {
-        XpCollector.Particles effects = xpParticles ? XpCollector.Particles.core(plugin) : null;
+        XpCollector.Particles effects = XpCollector.Particles.core(plugin, xpParticles);
         for (Combo combo : List.copyOf(combos.values())) {
             if (combo.type != ComboType.XP_COLLECTOR) continue;
             Block control = loadedControl(combo.key);
@@ -1618,7 +1750,7 @@ final class ComboManager implements Listener {
         if (event.getDroppedExp() <= 0) return;
         Location at = event.getEntity().getLocation();
         deathOrbs.died(at.getWorld().getUID(), at.getX(), at.getY(), at.getZ(), System.currentTimeMillis());
-        Bukkit.getScheduler().runTask(plugin, () -> BukkitFeatures.markDeathOrbs(at));
+        Bukkit.getScheduler().runTask(plugin.host(), () -> BukkitFeatures.markDeathOrbs(at));
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -1715,9 +1847,9 @@ final class ComboManager implements Listener {
     /** A harvester waits (dashboard "output full"): pausing is on and neither the touching container nor its storage has a free slot. */
     boolean harvesterWaiting(Combo combo, Block control) {
         if (!plugin.harvestPauseWhenFull()) return false;
-        org.bukkit.inventory.Inventory output = Harvester.container(plugin.core(), control);
-        if (output == null && !storage.enabled()) return false;
-        boolean outputFull = output == null || Harvester.noFreeSlot(output.getStorageContents());
+        var outputs = Harvester.containers(plugin.core(), control);
+        if (outputs.isEmpty() && !storage.enabled()) return false;
+        boolean outputFull = outputs.stream().allMatch(inv -> TowerLootCapacity.isFull(inv.getStorageContents()));
         return outputFull && storage.full(combo.key);
     }
 
@@ -1729,10 +1861,12 @@ final class ComboManager implements Listener {
         };
     }
 
-    private void loadStorage() {
+    private void loadStorage() { loadStorage(storageFile.load()); }
+
+    private void loadStorage(HarvesterStorage.State state) {
         java.util.Set<BlockKey> harvesters = new java.util.HashSet<>();
         for (Combo combo : combos.values()) if (combo.type == ComboType.HARVESTER) harvesters.add(combo.key);
-        int orphans = storage.load(storageFile.load(), codec(), harvesters);
+        int orphans = storage.load(state, codec(), harvesters);
         if (orphans > 0) plugin.getLogger().warning(orphans + " item stack(s) in harvester-storage.json belong to harvesters that no longer exist"
                 + " (broken while an older version ran); they are left out.");
     }
@@ -1996,7 +2130,7 @@ final class ComboManager implements Listener {
             return;
         }
         Lang lang = plugin.lang();
-        plugin.core().dialogs().prompt(plugin, player, lang.ref("combo.warp-pad.rename.title"), lang.ref("combo.warp-pad.rename.question"),
+        plugin.core().dialogs().prompt(plugin.host(), player, lang.ref("combo.warp-pad.rename.title"), lang.ref("combo.warp-pad.rename.question"),
                 combo.name() == null ? "" : combo.name(), text -> rename(player, key, text), () -> {},
                 p -> p.isOnline() && validCombo(key) == combo);
     }
@@ -2100,9 +2234,10 @@ final class ComboManager implements Listener {
                 case PUBLIC -> lang.plain(player, "combo.warp-pad.travel.public", "owner", ownerName(target.owner()));
                 default -> lang.plain(player, "combo.warp-pad.travel.shared", "owner", ownerName(target.owner()));
             };
+            int shortfall = (int) Math.ceil(entry.distance() - warpReach(target));
             buttons.add(new DialogButton(lang.component(player, entry.access() == WarpPads.Access.PUBLIC
                             ? "combo.warp-pad.travel.button-public" : "combo.warp-pad.travel.button",
-                    "name", warpName(player, target), "distance", (int) Math.round(entry.distance())),
+                    "name", warpName(player, target), "distance", (int) Math.round(entry.distance())).append(shortfall > 0 ? Component.space().append(lang.component(player, "warp-one-way", "blocks", shortfall)) : Component.empty()),
                     lang.component(player, "combo.warp-pad.travel.tooltip", "owner", owner,
                             "x", targetKey.x(), "y", targetKey.y(), "z", targetKey.z())
                             .append(Component.newline()).append(lang.component(player, "combo.warp-pad.travel.reach-note", "blocks", reach)),
@@ -2112,7 +2247,7 @@ final class ComboManager implements Listener {
                 (p, r) -> openWarpDialog(p, source, page - 1)));
         if (page + 1 < pages) buttons.add(new DialogButton(lang.component(player, "dashboard.next"),
                 (p, r) -> openWarpDialog(p, source, page + 1)));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "combo.warp-pad.travel.title"),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "combo.warp-pad.travel.title"),
                 body, List.of(), buttons, p -> p.isOnline() && validCombo(sourceKey) == source, () -> {},
                 BlockIntegrations.CLOSE_LABEL, 2));
     }
@@ -2154,7 +2289,7 @@ final class ComboManager implements Listener {
                     if (after != null) openMenu(p, after);
                 }),
                 PortableMenuButtons.back(plugin.core(), p -> { Combo back = validCombo(key); if (back != null) openMenu(p, back); }));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player,
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player,
                 makePublic ? "combo.warp-pad.public.confirm-public-title" : "combo.warp-pad.public.confirm-private-title"),
                 body, List.of(), buttons, p -> mayManagePad(p, key, combo), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
     }
@@ -2254,7 +2389,7 @@ final class ComboManager implements Listener {
         if (page > 0) buttons.add(new DialogButton(lang.component(player, "dashboard.previous"), (p, r) -> openSharePage(p, key, page - 1)));
         if (page + 1 < pages) buttons.add(new DialogButton(lang.component(player, "dashboard.next"), (p, r) -> openSharePage(p, key, page + 1)));
         buttons.add(PortableMenuButtons.back(plugin.core(), p -> { Combo back = validCombo(key); if (back != null) openMenu(p, back); }));
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(lang.component(player, "combo.warp-pad.share-page.title", "name", name),
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, "combo.warp-pad.share-page.title", "name", name),
                 body, List.of(), buttons, p -> mayManagePad(p, key, combo), () -> {}, BlockIntegrations.CLOSE_LABEL, 2));
     }
 
@@ -2323,23 +2458,32 @@ final class ComboManager implements Listener {
         Block sourceBlock = loadedControl(sourceKey);
         if (sourceBlock == null || !flags(plugin).tell(Key.WARP_PADS, player, sourceBlock.getLocation())) return;
         long cooldown = cooldown(sourceBlock, ComboType.WARP_PAD, plugin.comboBaseCooldown(ComboType.WARP_PAD));
-        nextWarp.put(player.getUniqueId(), now + cooldown);
         UUID playerId = player.getUniqueId();
-        plugin.core().compat().platform().getChunkAtAsync(world, targetKey.chunkX(), targetKey.chunkZ()).thenAccept(chunk -> {
-            // Paper completes on the server thread, while the chunk is surely loaded; otherwise hop over.
-            if (Bukkit.isPrimaryThread()) {
-                if (plugin.isEnabled()) finishWarp(playerId, sourceKey, targetKey);
-                return;
-            }
-            try {
-                tasks.now(() -> finishWarp(playerId, sourceKey, targetKey));
-            } catch (IllegalStateException disabled) {
-                // Plugin is shutting down: no teleport.
+        long deadline = now + cooldown;
+        nextWarp.put(playerId, deadline);
+        plugin.core().compat().platform().getChunkAtAsync(world, targetKey.chunkX(), targetKey.chunkZ()).whenComplete((chunk, failure) -> {
+            Runnable finish = () -> {
+                if (!plugin.isEnabled() || !Long.valueOf(deadline).equals(nextWarp.get(playerId))) return;
+                if (failure != null || chunk == null) {
+                    nextWarp.remove(playerId, deadline);
+                    Player traveler = Bukkit.getPlayer(playerId);
+                    if (traveler != null) plugin.lang().send(traveler, "warp-failed");
+                    return;
+                }
+                finishWarp(playerId, sourceKey, targetKey, deadline);
+            };
+            if (Bukkit.isPrimaryThread()) finish.run();
+            else {
+                try {
+                    tasks.now(finish);
+                } catch (IllegalStateException disabled) {
+                    // Plugin is shutting down.
+                }
             }
         });
     }
 
-    private void finishWarp(UUID playerId, BlockKey sourceKey, BlockKey targetKey) {
+    private void finishWarp(UUID playerId, BlockKey sourceKey, BlockKey targetKey, long deadline) {
         Player player = Bukkit.getPlayer(playerId);
         if (player == null || !player.isOnline()) return;
         Lang lang = plugin.lang();
@@ -2369,13 +2513,17 @@ final class ComboManager implements Listener {
         Location to = pad.getLocation().add(0.5D, 1.0D, 0.5D);
         to.setYaw(from.getYaw());
         to.setPitch(from.getPitch());
-        effects(from);
-        plugin.core().compat().platform().teleportAsync(player, to, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(moved -> {
-            if (!Boolean.TRUE.equals(moved)) return;
+        plugin.core().compat().platform().teleportAsync(player, to, PlayerTeleportEvent.TeleportCause.PLUGIN).whenComplete((moved, failure) -> {
             try {
                 tasks.now(() -> {
                     Player arrived = Bukkit.getPlayer(playerId);
+                    if (failure != null || !Boolean.TRUE.equals(moved)) {
+                        if (!nextWarp.remove(playerId, deadline)) return;
+                        if (arrived != null) lang.send(arrived, "warp-failed");
+                        return;
+                    }
                     if (arrived == null) return;
+                    effects(from);
                     effects(to);
                     lang.send(arrived, "combo.warp-pad.arrived", "name", warpName(arrived, target));
                 });
@@ -2486,6 +2634,11 @@ final class ComboManager implements Listener {
 
     List<Combo> allCombos() {
         return combos.values().stream().sorted(COMBO_ORDER).toList();
+    }
+
+    boolean ownershipGone(BlockKey key, UUID owner) {
+        var entry = combos.get(key);
+        return !store.readOnly() && (entry == null || !owner.equals(entry.owner()));
     }
 
     Combo combo(BlockKey key) {

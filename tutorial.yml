@@ -115,9 +115,9 @@ pages:
 
       1. Stelle einen Schleifstein auf einen Lapislazuliblock. Ein normaler Rechtsklick öffnet weiterhin den Schleifstein.
       2. Schleichen + Rechtsklick mit leerer Hand, auf Eingabe klicken und Items hineinlegen, oder lass einen Trichter in ihn zeigen.
-      3. Er verbrennt sie nacheinander zu XP-Punkten im Block. Massenblöcke und Feldfrüchte geben sehr wenig (ein Stapel Bruchstein ist etwa 1 Punkt), Erze, Barren und Edelsteine mehr; verzauberte Items etwas extra. Volle Schulkerkisten und Bündel werden abgelehnt.
+      3. Pro Zyklus verarbeitet er einen Stapel. Massenblöcke und Feldfrüchte geben sehr wenig (ein Stapel Bruchstein ist etwa 1 Punkt), Erze, Barren und Edelsteine mehr; verzauberte Items etwas extra. Volle Schulkerkisten und Bündel werden abgelehnt.
       4. Entnimm im Menü 1 Level oder alles (Besitzer und Admins). Ist der Speicher voll, pausiert er.
-      5. Upgrades: Parallel (mehr Items pro Zyklus), Tempo (kürzerer Zyklus) und Kapazität. Beim Abbauen fallen die Items heraus und die XP werden verstreut.
+      5. Durchsatz erhöht die XP pro Zyklus, Tempo verkürzt den Zyklus. XP-Speicher und Inventarplätze lassen sich getrennt erweitern. Beim Abbauen fallen die Items heraus und die XP werden verstreut.
   - title: "Mega-Fackel"
     permission: blockintegrations.combos
     gif: "tutorial/key/mega-torch.gif"

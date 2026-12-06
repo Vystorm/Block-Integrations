@@ -50,6 +50,7 @@ class ChestPriorityPanelTest {
         public Result select(PanelAction a, String key) { fail("render must not act"); return Result.ok(); }
         public Result add(PanelAction a) { fail("render must not act"); return Result.ok(); }
         public Result remove(PanelAction a, String key) { fail("render must not act"); return Result.ok(); }
+        public Result overflow(PanelAction a) { fail("render must not act"); return Result.ok(); }
         public Result clear(PanelAction a) { fail("render must not act"); return Result.ok(); }
     };
 
@@ -68,7 +69,7 @@ class ChestPriorityPanelTest {
     }
 
     private BlockIntegrations plugin(ChestPreferences.Preferences[] store) throws Exception {
-        BlockIntegrations plugin = mock(BlockIntegrations.class);
+        BlockIntegrations plugin = TestCore.context();
         Lang lang = lang();
         when(plugin.lang()).thenReturn(lang);
         when(plugin.isEnabled()).thenReturn(true);
@@ -92,7 +93,7 @@ class ChestPriorityPanelTest {
         try (var core = mockStatic(CoreApi.class); var factory = mockStatic(Panels.class)) {
             core.when(() -> CoreApi.has("world-pick")).thenReturn(worldPick);
             core.when(() -> CoreApi.has("panel-fallback-context")).thenReturn(context);
-            factory.when(() -> Panels.of(plugin)).thenReturn(panels);
+            factory.when(() -> Panels.of(plugin.host())).thenReturn(panels);
             ChestPriorityPanel panel = ChestPriorityPanel.register(plugin, TestCore.api());
             var spec = ArgumentCaptor.forClass(PanelSpec.class);
             verify(panels).register(eq(ChestPriorityPanel.NAME), spec.capture());
@@ -120,7 +121,7 @@ class ChestPriorityPanelTest {
 
     @Test void givenPreferredAndOverflowChests_whenRendered_thenTheyAreListedInOrderWithGuardedButtons() throws Exception {
         var doc = render(prefs(2, true), null, true);
-        assertTrue(PanelTesting.ids(doc).containsAll(List.of("chests", "add", "remove", "clear")));
+        assertTrue(PanelTesting.ids(doc).containsAll(List.of("chests", "add", "overflow", "remove", "clear")));
         String text = doc.toString();
         assertTrue(text.contains("1. world 0 64 0") && text.contains("2. world 1 64 0") && text.contains("Overflow: world 100 64 0"), text);
         assertTrue(PanelTesting.find(doc, "remove").get("disabled").getAsBoolean(), "nothing chosen yet");
@@ -180,6 +181,16 @@ class ChestPriorityPanelTest {
         store[0] = prefs(1, false);
         assertFalse(panel.clear(action).success());
         assertEquals(1, store[0].preferred().size());
+    }
+
+    @Test void overflowButtonUsesTheCommandTargetAndRefreshesThePanel() throws Exception {
+        BlockIntegrations plugin = plugin(new ChestPreferences.Preferences[]{prefs(2, false)});
+        Player player = player();
+        ChestPriorityPanel panel = register(plugin, true, true).panel();
+        PanelAction action = action(player, session());
+        assertTrue(panel.overflow(action).success());
+        verify(plugin).chestPriorityCommand(player, new String[]{"chestpriority", "overflow"});
+        verify(action).refresh();
     }
 
     @Test void givenOldCore_whenAddIsClicked_thenTheLookedAtChestIsAddedOrThePlayerIsAskedToLookAgain() throws Exception {

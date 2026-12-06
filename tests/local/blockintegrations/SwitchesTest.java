@@ -144,7 +144,22 @@ class SwitchesTest {
         for (Feature feature : Feature.values()) if (feature != Feature.BLOCKS) assertFalse(off.on(feature), feature.name());
         assertFalse(Feature.Switches.without(Feature.TOWERS).on(Feature.TOWER_EFFECTS), "tower effects need towers");
         assertTrue(Feature.Switches.without(Feature.COMBO_UPGRADES).on(Feature.HEAL), "combos.enabled is only the upgrades now");
-        assertEquals(1, Arrays.stream(Feature.values()).filter(Feature::needsRestart).count());
+
+    }
+
+    @Test void tutorialRegistrationTracksSettingChanges() {
+        var plugin = TestCore.context(CALLS_REAL_METHODS);
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        var config = new YamlConfiguration();
+        doReturn(config).when(plugin).getConfig();
+        doReturn(core).when(plugin).core();
+        plugin.syncTutorial();
+        plugin.syncTutorial();
+        verify(core).registerTutorial(plugin.host());
+        config.set("tutorial.enabled", false);
+        when(core.gui().unregisterMenu(plugin.host(), "tutorial")).thenReturn(true);
+        plugin.syncTutorial();
+        verify(core.gui()).unregisterMenu(plugin.host(), "tutorial");
     }
 
     @Test void givenComboTypes_whenTheirMenuIsAsked_thenOnlyThoseWithMoreThanUpgradesOpenWithoutCombosEnabled() {
@@ -285,7 +300,7 @@ class SwitchesTest {
 
     /** A plugin object without a server: lang and the switches set, real methods run. */
     private static BlockIntegrations plugin(Feature... off) throws Exception {
-        BlockIntegrations plugin = mock(BlockIntegrations.class, Mockito.withSettings().defaultAnswer(Mockito.CALLS_REAL_METHODS));
+        BlockIntegrations plugin = TestCore.context(Mockito.CALLS_REAL_METHODS);
         field(plugin, "lang", mock(Lang.class));
         field(plugin, "switches", Feature.Switches.without(off));
         return plugin;

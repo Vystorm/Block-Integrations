@@ -88,8 +88,8 @@ final class Grenades implements Listener {
 
     Grenades(BlockIntegrations plugin) {
         this.plugin = plugin;
-        this.key = new NamespacedKey(plugin, "grenade");
-        this.tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/Grenades");
+        this.key = new NamespacedKey(plugin.host(), "grenade");
+        this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/Grenades");
     }
 
     // ------------------------------------------------------------------ life cycle
@@ -98,7 +98,7 @@ final class Grenades implements Listener {
         packModels = plugin.getConfig().getBoolean("grenades.pack-models", true); // read once, like the pack
         reloadSettings();
         registerRecipes();
-        Bukkit.getPluginManager().registerEvents(this, plugin);
+        Bukkit.getPluginManager().registerEvents(this, plugin.host());
         handleSharedEvents(plugin.core().priority().stages());
         tasks.timer(1L, 1L, this::tick);
         if (packModels) registerPack();
@@ -123,7 +123,7 @@ final class Grenades implements Listener {
     /** The item models go into Core's resource pack; without Core's pack (or on old clients) a grenade is a snowball. */
     private void registerPack() {
         try {
-            plugin.core().ressource().packs().register(plugin, GrenadeModels.MODULE, List.of(GrenadeModels.NAMESPACE), GrenadeModels.files(), 0);
+            plugin.core().ressource().packs().register(plugin.host(), GrenadeModels.MODULE, List.of(GrenadeModels.NAMESPACE), GrenadeModels.files(), 0);
             packRegistered = true;
         } catch (RuntimeException | LinkageError failure) {
             plugin.getLogger().info("Grenade item models not added to the resource pack (" + failure + "); grenades look like snowballs.");
@@ -211,7 +211,7 @@ final class Grenades implements Listener {
 
     private void registerRecipes() {
         for (GrenadeType type : GrenadeType.values()) {
-            NamespacedKey recipeKey = new NamespacedKey(plugin, "grenade_" + type.id());
+            NamespacedKey recipeKey = new NamespacedKey(plugin.host(), "grenade_" + type.id());
             try {
                 ShapedRecipe recipe = new ShapedRecipe(recipeKey, item(type, craftYield(type)));
                 recipe.shape("###", "#T#", "###");
@@ -255,8 +255,8 @@ final class Grenades implements Listener {
 
     void handleSharedEvents(EventStages stages) {
         // a rule of this plugin: no throw while the kind is off or without the permission; the air click comes cancelled
-        stages.handle(plugin, PlayerInteractEvent.class, EventStage.ADJUST, true, this::interact);
-        stages.handle(plugin, EntityDamageByEntityEvent.class, EventStage.ADJUST, this::damage);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, EventStage.ADJUST, true, this::interact);
+        stages.handle(plugin.host(), EntityDamageByEntityEvent.class, EventStage.ADJUST, this::damage);
     }
 
     /* Stage ADJUST (receives cancelled events), registered in handleSharedEvents */

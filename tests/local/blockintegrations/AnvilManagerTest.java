@@ -19,7 +19,7 @@ class AnvilManagerTest {
     BlockKey key = new BlockKey(worldId, 0, 0, 0);
     AnvilManager.Anvil quote = new AnvilManager.Anvil(UUID.randomUUID(), owner, Map.of());
     @SuppressWarnings("unchecked") @BeforeEach void setup() throws Exception {
-        var plugin = mock(BlockIntegrations.class);
+        var plugin = TestCore.context();
         when(plugin.getName()).thenReturn("BlockIntegrations");
         when(plugin.getDataFolder()).thenReturn(new File("build/test-anvil"));
         when(plugin.getConfig()).thenReturn(new YamlConfiguration());

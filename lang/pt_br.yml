@@ -110,7 +110,7 @@ chest-priority:
     title: "Prioridades de baús"
     button: "Ordem baús"
     tooltip: "Quais baús seu separador e seu aspirador enchem primeiro"
-    intro: "Seu separador e seu aspirador enchem estes baús primeiro, nesta ordem. O baú de excesso vem por último e só recebe itens que combinam com ele."
+    intro: "Os baús preferidos são preenchidos primeiro. Agache-se ao definir o baú de excedentes para aceitar todos os itens restantes."
     row: "{number}. {chest}"
     row-overflow: "Excesso: {chest}"
     empty: "Nenhuma prioridade de baú ainda."
@@ -329,7 +329,7 @@ combo:
     harvester-storage: "<gray>Colheitadeira: primeiro enche um baú encostado, depois o próprio armazém de <white>{slots}</white> espaços (clique direito na composteira com a mão vazia, ou o botão Armazém no menu). Um funil encostado na composteira ou no fardo de feno o esvazia. Só espera quando os dois estão cheios; quebrá-la derruba o armazém."
     vacuum-automatic: "<gray>Aspirador de itens: o dono pode pô-lo no Automático no menu; então ele coleta a cada <white>{seconds}</white> s itens caídos correspondentes para baús, nunca para um inventário (até {max} por jogador)."
     chunk-loader: "<gray>Carregador de chunks: queima XP (itens nos espaços de combustível, valendo o mesmo que no queimador de XP, ou XP da sua barra) e mantém de 1×1 até {side}×{side} chunks carregados enquanto houver XP, mesmo sem ninguém online. Um carvão mantém um chunk por um minuto. No máximo {max} por jogador."
-    xp-burner: "<gray>Queimador de XP: os itens que você coloca queimam e viram XP armazenado, devagar para blocos em massa e plantações; retire o XP no menu dele."
+    xp-burner: "<gray>Queimador de XP: os itens que você coloca queimam e viram XP armazenado, rapidamente para blocos em massa e plantações; retire o XP no menu dele."
     mega-torch: "<gray>Mega tocha: nenhum spawn natural de mobs hostis em até {radius} blocos (até {max} com melhorias). Spawners, invasões e ovos de spawn continuam funcionando."
     mega-torch-fuel: "<gray>Mega tocha: enquanto tiver combustível, nenhum spawn natural de mobs hostis em até {radius} blocos (até {max} com melhorias). Spawners, invasões e ovos de spawn continuam funcionando."
     item-lift: "<gray>Elevador de correntes (itens): coloque correntes sobre um barril e um baú, barril ou funil no topo; os itens do barril sobem pelas correntes até ele (até {max} correntes). Não é o elevador flutuante para jogadores."
@@ -388,7 +388,8 @@ combo-upgrade:
   capacity: Capacidade
   efficiency: "Eficiência"
   player-mode: "Modo jogador"
-  parallel: "Paralelo"
+  throughput: "Vazão"
+  inventory: "Capacidade do inventário"
   speed: "Velocidade"
   items-per-trip: "Itens por viagem"
   strength: "Força"
@@ -443,7 +444,7 @@ tower:
   withdrawn: <green>Você se retirou <yellow>{xp} XP pontos <green>Da torre.
   list:
     header: '<gold>Torres: <white>{count}'
-    near-header: '<gold>Torres em 48 quarteirões: <white>{count}<gray> (Mostrando mais próximo {shown})'
+    near-header: "Torres em até 48 blocos: {count} ({shown} nesta página)"
     entry: <gray> · {name} <dark_gray>@ <white>{location}{details}
     details: ' <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>|
       <gray>XP {xp}'
@@ -667,6 +668,15 @@ settings:
     launcher-cooldown-ticks:
       label: Tempo de recuperação do lançador
       description: Tiques entre dois lançamentos
+    towers-play-sound:
+      label: "Sons de disparos das torres"
+      description: "Reproduz o som próximo ao jogador no máximo uma vez por segundo."
+    combos-harvester-play-sound:
+      label: "Sons da colheita"
+      description: "Reproduz o som próximo ao jogador no máximo uma vez por segundo."
+    combos-xp-collector-play-sound:
+      label: "Sons do coletor de XP"
+      description: "Reproduz o som próximo ao jogador no máximo uma vez por segundo."
     launcher-play-sound:
       label: Som do lançador
       description: Som de foguete no lançamento
@@ -896,6 +906,15 @@ settings:
     xp-burner-input-slots:
       label: "Espaços de entrada do queimador"
       description: "Espaços do inventário de entrada (0 = nenhum)"
+    xp-burner-input-slots-per-level:
+      label: "Espaços por nível"
+      description: "Espaços extras por nível de capacidade do inventário"
+    xp-burner-xp-per-cycle:
+      label: "XP por ciclo"
+      description: "Valor processado por ciclo no nível zero"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP por nível de vazão"
+      description: "XP extra por ciclo para cada nível de vazão"
     xp-burner-cycle-ticks:
       label: "Ciclo de queima"
       description: "Ticks entre dois ciclos no nível 0"
@@ -1150,12 +1169,11 @@ tower-controls:
   change-profile: Próximo perfil do alvo
   change-redstone: Próximo modo Redstone
   share: Gerencie o acesso pessoal
-  share-help: Até 32 UUIDs. Cada botão muda um direito. Grant Use também para abrir o menu da torre. A cidade existente e
-    o acesso administrativo permanecem, os direitos pessoais nunca concedem demolição ou mudanças de propriedade.
+  share-help: "Escolha um jogador e alterne seus direitos. Conceda Uso para abrir o menu. Máximo de 32 jogadores. As permissões da cidade e da administração continuam válidas. Direitos pessoais não permitem demolir nem transferir a propriedade."
   member: Nome do jogador online ou UUID
   toggle-right: 'Comutador: {right}'
   revoke: Remova todos os direitos pessoais
-  invalid-member: Digite um nome online ou válido UUID, no máximo 32 membros podem ser armazenados.
+  invalid-member: "Você pode adicionar até 32 jogadores."
   right:
     use: Use / abra o menu
     loot: Recolha o saque e guarde XP
@@ -1290,6 +1308,8 @@ commands:
             name: mine
             aliases: []
             description: Seu próprio bloco combina com posição e distância, mais próximo primeiro
+            args:
+              page: PÁGINA
       traps:
         name: traps
         aliases: []
@@ -1305,10 +1325,13 @@ commands:
             description: 'Liste suas torres (Admins: todos, ou um jogador)'
             args:
               player: PLAYER
+              page: PÁGINA
           near:
             name: near
             aliases: []
             description: Torres dentro de 48 quarteirões, mais próximo primeiro
+            args:
+              page: PÁGINA
           remove:
             name: remove
             aliases: []
@@ -1406,8 +1429,7 @@ harvest-profile:
   title: Perfis de colheitadeira
   open: Escolha o perfil da colheita
   current: 'Perfil atual: {profile}'
-  help: Selecione o que esta máquina colhe. Mudanças se aplicam no próximo passe programado. Só o dono ou um administrador
-    podem mudar o perfil. A seleção sobrevive ao recomeço, quebrando e substituindo o compostor recomeça para todas as plantas.
+  help: "O proprietário ou um administrador escolhe as culturas da próxima colheita. A composteira mantém o perfil quando movida."
   unavailable: Você não pode mudar esta colheitadeira agora. Deve ser completo, habilitado e possuído por você (ou você deve
     ser um administrador).
   changed: 'Perfil da colheita: {profile}'
@@ -1463,7 +1485,7 @@ dashboard:
   intro: "{count} máquinas próprias. Página {page}. Escolha uma máquina para ver obstáculos e alertas opcionais."
   row: "{name} ({x}, {y}, {z}): {state}"
   detail: "{name} em {world} ({x}, {y}, {z}): {state}"
-  alert: "Alerta da máquina: {name} ({x}, {y}, {z}) — {state}"
+  alert: "Alerta da máquina: {name} ({world} {x}, {y}, {z}) — {state}"
   furnace: "Fornalha"
   previous: "Anterior"
   next: "Próxima"
@@ -1484,7 +1506,7 @@ dashboard:
   hint-unloaded: "Visite a área; o painel não carrega chunks."
   hint-incomplete: "Repare a estrutura original."
   hint-paused: "Verifique o perfil de colheita ou controles da torre."
-  hint-output: "Esvazie o recipiente de saída, o armazém da colheitadeira ou o resultado."
+  hint-output: "Esvazie o baú de saque da torre, a saída da colheitadeira ou o espaço de resultado da fornalha."
   hint-ready: "Estrutura pronta; pode exigir ativação ou alvo compatível."
   hint-idle: "Adicione um item de entrada compatível."
   hint-running: "O processamento está avançando."
@@ -1502,7 +1524,16 @@ blueprint:
   stopped: "<yellow>📋 Projeto parado após {steps} melhorias ({cost} XP)."
 feature-off: "<red>Este recurso está desligado neste servidor."
 feature-needs: "<red>Isto precisa de “{name}” ({switch}), que está desligado neste servidor."
+spawner-delay: "Espera em ticks: {ticks}"
 switch-names:
+  hive: "Abelhas guardiãs"
+  guard-survival: "Sobreviver à ferroada"
+  guard-players: "Atacar jogadores"
+  guard-pets: "Atacar animais domesticados"
+  planter: "Ejetor semeador"
+  enchanting: "Mesa de encantamentos"
+  overenchant: "Encantamentos superiores"
+  spawner: "Gerador portátil"
   grenades: "Granadas"
   grenades-fill: "Granadas de aterro"
   grenades-dig: "Granada de escavação"
@@ -1545,6 +1576,14 @@ switch-names:
   item-lift: "Elevador de correntes (itens)"
   mob-gripper: "Agarrador de mobs"
 switches:
+  hive: "Uma abelha defende seis blocos de raio. No segundo grau, duas abelhas defendem doze blocos."
+  guard-survival: "As guardiãs mantêm o ferrão ao defender a colmeia."
+  guard-players: "As guardiãs podem atacar jogadores em sobrevivência e aventura."
+  guard-pets: "As guardiãs podem atacar animais domesticados."
+  planter: "Planta trigo na frente do ejetor. O segundo grau adiciona cenoura, batata e beterraba. O dono precisa estar online."
+  enchanting: "Estantes a três blocos permitem o nível 50. O segundo grau alcança quatro blocos e o nível 100."
+  overenchant: "Permite níveis acima do normal dentro dos limites configurados."
+  spawner: "O primeiro grau mostra a espera. No segundo, quem tiver permissão pode recolher o gerador."
   grenades: "Granadas de arremesso que aterram, escavam, fazem crescer, plantam ou iluminam onde caem"
   grenades-fill: "Granadas de aterro despejam terra, areia, pedra, ardósia profunda ou grama"
   grenades-dig: "A granada de escavação aplaina um montinho de terreno natural"
@@ -1578,7 +1617,7 @@ switches:
   tower-markers: "Marcadores de torres para o mod cliente"
   portable-tooltips: "Dicas de máquinas portáteis para o mod cliente"
   rankings: "Ranking blocks:machines para painéis e placeholders (requer Vystorm Core 0.67.0)"
-  tutorial: "Tutorial no menu principal (precisa reiniciar)"
+  tutorial: "Tutorial no menu principal"
   vacuum-auto: "Aspiradores que o dono pôs no automático coletam itens caídos sozinhos"
   chunk-loader: "Carregador de chunks na âncora de renascimento"
   chunk-loader-player-mode: "Modo jogador do carregador de chunks (passagem de spawn própria, mais combustível)"
@@ -1670,8 +1709,12 @@ chunk-loader:
   deposit-full: "<yellow>A reserva de XP do carregador está cheia."
   deposited: "<green>Você colocou <white>{points}</white> pontos de XP. <gray>Armazenado: {stored}."
 xp-burner:
+  nothing-to-take: "<gray>Ainda não há XP para retirar. Saldo: {fraction} XP."
+  take-owner-only: "<gray>Somente o dono do queimador ou um administrador pode retirar o XP."
   stored: "<gray>Armazenado: <white>{stored}</white> / {capacity} pontos de XP <dark_gray>({fraction})"
-  rate: "<gray>Queima {items} item(ns) a cada {seconds} s · entrada {used}/{slots} espaços"
+  slots: "<gray>Espaços: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/min"
+  refused: "<yellow>Não pode ser queimado: {item}"
   full: "<yellow>Cheio: faz uma pausa até você retirar XP."
   input-button: "Entrada ({used}/{slots} espaços)"
   input-tooltip: "Coloque os itens a queimar. Um funil apontado para o rebolo também o enche. Itens que não dão XP não são queimados."
@@ -1771,3 +1814,48 @@ area-flag:
   anvils-desc: "Os jogadores usam as regras normais da bigorna."
   grenades: "Granadas"
   grenades-desc: "Os jogadores não podem lançar granadas aqui e as granadas não podem alterar blocos nesta área."
+
+qol:
+  workstation-click: "Agache e clique com o botão direito com a mão vazia para abrir as melhorias."
+  cancel: "Cancelar"
+  locks: "Travas do separador"
+  slot: "Espaço {slot} · {state}"
+  held: "Tipo na mão · {state}"
+  locked: "Travado"
+  unlocked: "Livre"
+  clear-locks: "Limpar travas"
+  clear-question: "Limpar todas as travas de espaços e tipos?"
+  clear-types: "Limpar as travas de tipos?"
+  clear-slots: "Limpar as travas de espaços?"
+  delete-group: "Excluir o grupo {group} e sua lista de {count} máquinas?"
+  remove-title: "Remover torre"
+  remove-drop: "Remover a torre de {owner} em {world} ({x}, {y}, {z})? As melhorias serão perdidas. O saque e a experiência cairão no local."
+  remove-loss: "Remover a torre de {owner} em {world} ({x}, {y}, {z})? As melhorias, o saque e a experiência serão perdidos."
+  owner-permission: "Filtrar por proprietário exige blockintegrations.admin."
+  overflow: "Usar o baú na mira para excedentes"
+  my-machines: "Minhas máquinas"
+  overflow-short: "Baú excedente"
+
+warp-failed: "A viagem falhou. Você pode tentar novamente."
+upgrade-storage: "Um administrador precisa reparar os dados das máquinas. Seu XP foi preservado."
+warp-one-way: "Só ida · faltam {blocks} blocos para voltar"
+anvil-claim: "Reivindicar esta bigorna?"
+trap-storage: "Peça a um administrador para reparar os dados das armadilhas."
+trap-server-limit: "Armadilhas no servidor: {count}/2048. Contate um administrador."
+trap-owner-limit: "Suas armadilhas: {count}/32. Remova uma."
+break-upgraded: "Use Toque Suave para preservar melhorias ou quebre agachado para descartá-las."
+sort-no-items: "Não há itens desbloqueados para organizar."
+sort-no-space: "Os baús correspondentes estão cheios."
+markers-hide: "Ocultar meus marcadores de torres"
+markers-show: "Mostrar meus marcadores de torres"
+vacuum-result: "{moved} movidos, {left} no chão."
+blueprint-partial: "Comprar {count} de {total} melhorias por {cost} XP?"
+restore-sharing: "Restaurar o acesso salvo? {details}"
+overflow-all: "Baú de excedentes para qualquer item: {chest}"
+transfer-furnace: "Transferir a fornalha"
+transfer-nearby: "Escolha um destinatário em até oito blocos."
+transfer-confirm: "Dar a fornalha a {name}? Você recebe os pontos de XP inteiros."
+transfer-done: "Transferida para {name}. Você recebeu {xp} XP."
+clear-watches: "Desativar alertas de máquinas indisponíveis ({count})"
+trap-incomplete: "Remover o registro desta armadilha incompleta?"
+blueprint-purchase: "Compra parcial do projeto"

@@ -110,9 +110,10 @@ final class Harvester {
             Inventory storage) {
         if (profile == HarvestProfile.PAUSED) return 0;
         World world = composter.getWorld();
-        Inventory output = container(core, composter);
-        if (pauseWhenFull && waiting(output, storage)) return -1;
-        List<ItemStack> yield = new ArrayList<>();
+        List<Inventory> outputs = containers(core, composter);
+        if (storage != null) outputs.add(storage);
+        if (pauseWhenFull && !outputs.isEmpty() && outputs.stream().allMatch(inv -> TowerLootCapacity.isFull(inv.getStorageContents()))) return -1;
+        List<ItemStack> spill = new ArrayList<>();
         List<Unseeded> unseeded = new ArrayList<>();
         int harvested = 0;
         // Protected areas (spawn/safe with building denied) stay untouched unless the harvester stands in them.
@@ -132,10 +133,14 @@ final class Harvester {
                     var here = reach.at(block.getLocation());
                     if (!MachineReach.city(here).equals(city) || reach.shut(here)) continue;
                     List<ItemStack> drops = new ArrayList<>(block.getDrops());
-                    if (crop && takeSeed(drops, seed(data.getMaterial()))) replant(block, data);
+                    boolean seeded = crop && takeSeed(drops, seed(data.getMaterial()));
+                    if (pauseWhenFull && !outputs.isEmpty() && !fits(drops, outputs)) continue;
+                    if (seeded) replant(block, data);
                     else if (crop) { block.setType(Material.AIR, true); unseeded.add(new Unseeded(block, data)); }
                     else block.setType(Material.AIR, true);
-                    for (ItemStack drop : drops) if (drop != null && drop.getAmount() > 0) yield.add(drop);
+                    List<ItemStack> rest = drops;
+                    for (Inventory output : outputs) rest = deliver(rest, output, null);
+                    spill.addAll(rest);
                     if (particles && harvested < 12) effects.spawn(block.getLocation().add(.5, .5, .5));
                     harvested++;
                 }
@@ -145,21 +150,52 @@ final class Harvester {
         // A crop whose own drops had no seed (wheat sometimes) takes one from this pass's yield or the container.
         for (Unseeded open : unseeded) {
             Material seed = seed(open.ripe().getMaterial());
-            if (seed != null && (takeSeed(yield, seed) || takeOne(output, seed) || takeOne(storage, seed))) {
+            if (seed != null && (takeSeed(spill, seed) || outputs.stream().anyMatch(output -> takeOne(output, seed)))) {
                 // Replant from the old block data so a cocoa pod keeps facing its log.
                 if (open.block().getType().isAir()) replant(open.block(), open.ripe());
             }
         }
-        Location drop = composter.getLocation().add(.5, 1.1, .5);
-        for (ItemStack rest : deliver(yield, output, storage)) world.dropItem(drop, rest);
-        effects.sound(world, drop);
+        Location dropAt = composter.getLocation().add(.5, 1.1, .5);
+        for (ItemStack rest : spill) world.dropItem(dropAt, rest);
+        effects.sound(world, dropAt);
         return harvested;
+    }
+
+    /** Simulate the complete crop before changing its block or inventories. */
+    static boolean fits(List<ItemStack> drops, List<Inventory> outputs) {
+        List<ItemStack> remaining = new ArrayList<>(drops);
+        for (Inventory output : outputs) {
+            ItemStack[] slots = output.getStorageContents().clone();
+            List<ItemStack> next = new ArrayList<>();
+            for (ItemStack drop : remaining) {
+                int left = drop.getAmount();
+                for (int i = 0; i < slots.length && left > 0; i++) {
+                    ItemStack stack = slots[i];
+                    if (HarvesterStorage.empty(stack) || !stack.isSimilar(drop)) continue;
+                    int count = Math.min(left, Math.max(0, Math.min(output.getMaxStackSize(), stack.getMaxStackSize()) - stack.getAmount()));
+                    if (count == 0) continue;
+                    slots[i] = stack.clone();
+                    slots[i].setAmount(stack.getAmount() + count);
+                    left -= count;
+                }
+                for (int i = 0; i < slots.length && left > 0; i++) if (HarvesterStorage.empty(slots[i])) {
+                    int count = Math.min(left, Math.min(output.getMaxStackSize(), drop.getMaxStackSize()));
+                    slots[i] = drop.clone();
+                    slots[i].setAmount(count);
+                    left -= count;
+                }
+                if (left > 0) { ItemStack rest = drop.clone(); rest.setAmount(left); next.add(rest); }
+            }
+            if (next.isEmpty()) return true;
+            remaining = next;
+        }
+        return remaining.isEmpty();
     }
 
     /** Waits: every place the yield could go has no free slot; with neither a container nor a storage it never waits. */
     static boolean waiting(Inventory output, Inventory storage) {
         if (output == null && storage == null) return false;
-        return (output == null || noFreeSlot(output.getStorageContents())) && (storage == null || noFreeSlot(storage.getStorageContents()));
+        return (output == null || TowerLootCapacity.isFull(output.getStorageContents())) && (storage == null || TowerLootCapacity.isFull(storage.getStorageContents()));
     }
 
     /** Touching container first, then the harvester's own inventory; returns what fits in neither (to be dropped). */
@@ -233,15 +269,25 @@ final class Harvester {
     }
 
     /** First container touching the composter (sides) or its hay bale (sides and below). */
-    static Inventory container(API core, Block composter) {
+    static List<Inventory> containers(API core, Block composter) {
+        List<Inventory> outputs = new ArrayList<>();
+        java.util.Set<Location> seen = new java.util.HashSet<>();
         Block hay = composter.getRelative(BlockFace.DOWN);
         for (Block base : new Block[] {composter, hay}) {
             for (BlockFace face : SIDES) {
                 if (base == composter && face == BlockFace.DOWN) continue;
-                if (core.compat().platform().getState(base.getRelative(face), false) instanceof Container container) return container.getInventory();
+                if (!composter.getWorld().isChunkLoaded((base.getX() + face.getModX()) >> 4, (base.getZ() + face.getModZ()) >> 4)) continue;
+                Block neighbor = base.getRelative(face);
+                if (neighbor != null && core.compat().platform().getState(neighbor, false) instanceof Container container) {
+                    if (container instanceof org.bukkit.block.Chest chest && !ChestAccess.partnerLoaded(chest)) continue;
+                    Inventory inventory = container.getInventory();
+                    Location identity = inventory instanceof org.bukkit.inventory.DoubleChestInventory pair
+                            ? pair.getLeftSide().getLocation() : neighbor.getLocation();
+                    if (seen.add(identity)) outputs.add(inventory);
+                }
             }
         }
-        return null;
+        return outputs;
     }
 
     /** Particle and sound hook so the pass can run without Core or a server registry in tests. */
@@ -254,7 +300,10 @@ final class Harvester {
         }
 
         static Particles core(BlockIntegrations plugin) {
-            return at -> plugin.core().particle().spawn(Particle.HAPPY_VILLAGER, at, 3, .3, .3, .3, 0, null);
+            return new Particles() {
+                public void spawn(Location at) { plugin.core().particle().spawn(Particle.HAPPY_VILLAGER, at, 3, .3, .3, .3, 0, null); }
+                public void sound(World world, Location at) { plugin.machineSound("combos.harvester.play-sound", at, Sound.BLOCK_COMPOSTER_FILL_SUCCESS, .7f, 1.1f); }
+            };
         }
     }
 }

@@ -85,6 +85,17 @@ final class HarvesterStorage {
     private final Map<BlockKey, ItemStack[]> stored = new HashMap<>();
     private final Map<BlockKey, Inventory> live = new HashMap<>();
     private int slots;
+    private java.util.function.ToIntFunction<BlockKey> configuredSize = key -> slots;
+    private java.util.function.Predicate<ItemStack> acceptInput;
+    private java.util.function.BiConsumer<Player, ItemStack> refusedInput;
+
+    void configureInput(java.util.function.ToIntFunction<BlockKey> size, java.util.function.Predicate<ItemStack> accept,
+            java.util.function.BiConsumer<Player, ItemStack> refused) {
+        configuredSize = size;
+        acceptInput = accept;
+        refusedInput = refused;
+    }
+
     private String title = "Harvester";
 
     HarvesterStorage(Inventories inventories, BiPredicate<Player, BlockKey> mayUse, Runnable changed, int slots) {
@@ -123,7 +134,7 @@ final class HarvesterStorage {
         int last = -1;
         for (int slot = 0; slot < contents.length; slot++) if (!empty(contents[slot])) last = slot;
         int needed = (last + 1 + 8) / 9 * 9;
-        return Math.max(slots, Math.min(MAX_SLOTS, needed));
+        return Math.max(configuredSize.applyAsInt(key), Math.min(MAX_SLOTS, needed));
     }
 
     /**
@@ -132,8 +143,16 @@ final class HarvesterStorage {
      */
     Inventory inventory(BlockKey key) {
         Inventory open = live.get(key);
-        if (open != null) return open;
+        if (open != null && acceptInput == null) return open;
         int size = sizeFor(key);
+        if (open != null) {
+            if (open.getSize() == size) return open;
+            for (HumanEntity viewer : new ArrayList<>(open.getViewers())) viewer.closeInventory();
+            stored.put(key, open.getContents().clone());
+            open.clear();
+            live.remove(key);
+            inventories.release(open);
+        }
         if (size <= 0) return null;
         Holder holder = new Holder(key);
         Inventory created = inventories.create(holder, size, title, new GuiCallbacks() {
@@ -192,7 +211,7 @@ final class HarvesterStorage {
         if (!enabled()) return true;
         Inventory open = live.get(key);
         ItemStack[] contents = open != null ? open.getStorageContents() : Arrays.copyOf(contents(key), sizeFor(key));
-        return Harvester.noFreeSlot(contents);
+        return TowerLootCapacity.isFull(contents);
     }
 
     /**
@@ -251,6 +270,15 @@ final class HarvesterStorage {
      *
      * @return the number of items left out
      */
+    static void validate(State state, Codec codec, Set<BlockKey> known) {
+        state.storage().forEach((key, slots) -> {
+            if (!known.contains(BlockKey.parse(key))) throw new IllegalArgumentException("unknown machine " + key);
+            slots.forEach((slot, encoded) -> {
+                if (slot < 0 || slot >= MAX_SLOTS || empty(codec.decode(encoded))) throw new IllegalArgumentException("invalid stored item");
+            });
+        });
+    }
+
     int load(State state, Codec codec, Set<BlockKey> harvesters) {
         for (Inventory inventory : live.values()) inventories.release(inventory);
         live.clear();
@@ -300,6 +328,37 @@ final class HarvesterStorage {
             event.getWhoClicked().closeInventory();
             return;
         }
+        if (acceptInput != null) {
+            Player player = (Player) event.getWhoClicked();
+            boolean top = event.getClickedInventory() == event.getInventory();
+            // Match by name because these bundle actions were added after 1.20.6.
+            String action = event.getAction().name();
+            if (top && (action.equals("PLACE_ALL_INTO_BUNDLE") || action.equals("PLACE_SOME_INTO_BUNDLE"))) {
+                refusedInput.accept(player, event.getCurrentItem());
+                event.setCancelled(true);
+                return;
+            }
+            if (top && action.equals("PLACE_FROM_BUNDLE")
+                    && event.getCursor().getItemMeta() instanceof org.bukkit.inventory.meta.BundleMeta bundle) {
+                for (ItemStack inside : bundle.getItems()) {
+                    if (reject(player, inside)) {
+                        event.setCancelled(true);
+                        return;
+                    }
+                }
+            }
+            ItemStack incoming = switch (event.getAction()) {
+                case MOVE_TO_OTHER_INVENTORY -> top ? null : event.getCurrentItem();
+                case PLACE_ALL, PLACE_SOME, PLACE_ONE, SWAP_WITH_CURSOR -> top ? event.getCursor() : null;
+                case HOTBAR_SWAP, HOTBAR_MOVE_AND_READD -> !top ? null : event.getHotbarButton() >= 0
+                        ? player.getInventory().getItem(event.getHotbarButton()) : player.getInventory().getItemInOffHand();
+                default -> null;
+            };
+            if (reject(player, incoming)) {
+                event.setCancelled(true);
+                return;
+            }
+        }
         changed.run();
     }
 
@@ -309,7 +368,18 @@ final class HarvesterStorage {
             event.getWhoClicked().closeInventory();
             return;
         }
+        if (acceptInput != null && event.getRawSlots().stream().anyMatch(slot -> slot < event.getInventory().getSize())
+                && reject((Player) event.getWhoClicked(), event.getOldCursor())) {
+            event.setCancelled(true);
+            return;
+        }
         changed.run();
+    }
+
+    private boolean reject(Player player, ItemStack incoming) {
+        if (empty(incoming) || acceptInput.test(incoming)) return false;
+        refusedInput.accept(player, incoming);
+        return true;
     }
 
     private void onClose(InventoryCloseEvent event, Holder holder) {

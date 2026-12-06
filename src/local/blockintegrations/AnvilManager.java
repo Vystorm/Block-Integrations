@@ -21,7 +21,6 @@ import org.bukkit.inventory.*;
 
 final class AnvilManager implements Listener {
     static final String PERMISSION = "blockintegrations.anvils";
-    static final int UPGRADE_SLOT = 18, USE_SLOT = 13;
     record Anvil(UUID identity, UUID owner, Map<String, Integer> levels) {
         Anvil { levels = Map.copyOf(levels); }
         int level(String upgrade) { return Math.clamp(levels.getOrDefault(upgrade, 0), 0, AnvilRules.maximum(upgrade)); }
@@ -41,7 +40,7 @@ final class AnvilManager implements Listener {
     private int baseCost, durabilityCost;
 
     AnvilManager(BlockIntegrations plugin) {
-        this.plugin = plugin; tasks = plugin.core().tasks().of(plugin, "BlockIntegrations/Anvils");
+        this.plugin = plugin; tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/Anvils");
         store = new StateFile<>(plugin.getDataFolder().toPath().resolve("anvils.json"), "BlockIntegrations/Anvils",
                 State.class, 1, Map.of(), () -> new State(Map.of()), plugin.core().data().files());
     }
@@ -51,12 +50,12 @@ final class AnvilManager implements Listener {
      * (OBSERVE). None of the handlers sees a cancelled event. The clicks in the plugin's own menu stay listeners.
      */
     void handleSharedEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::interact);
-        stages.handle(plugin, InventoryClickEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::take);
-        stages.handle(plugin, InventoryClickEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::protectUse);
-        stages.handle(plugin, org.bukkit.event.entity.EntityChangeBlockEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::falling);
-        stages.handle(plugin, BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::explode);
-        stages.handle(plugin, org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::entityExplode);
+        stages.handle(plugin.host(), PlayerInteractEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::interact);
+        stages.handle(plugin.host(), InventoryClickEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.ACT, this::take);
+        stages.handle(plugin.host(), InventoryClickEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::protectUse);
+        stages.handle(plugin.host(), org.bukkit.event.entity.EntityChangeBlockEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::falling);
+        stages.handle(plugin.host(), BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::explode);
+        stages.handle(plugin.host(), org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::entityExplode);
     }
     void start() {
         reloadSettings();
@@ -65,17 +64,28 @@ final class AnvilManager implements Listener {
             try { if (value != null && value.owner() != null && value.identity() != null) anvils.put(BlockKey.parse(key), value); }
             catch (RuntimeException invalid) { plugin.getLogger().warning("Invalid anvil record ignored"); }
         });
-        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin);
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host());
+        plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
         if (plugin.core().compat().server().hasClass("com.destroystokyo.paper.event.block.AnvilDamagedEvent")) {
             try {
                 var listener=(Listener)Class.forName("local.blockintegrations.PaperAnvilDamage").getConstructor(AnvilManager.class).newInstance(this);
-                plugin.getServer().getPluginManager().registerEvents(listener,plugin);
+                plugin.getServer().getPluginManager().registerEvents(listener,plugin.host());
             } catch (ReflectiveOperationException failure) { throw new IllegalStateException("Paper anvil damage listener unavailable",failure); }
         }
     }
+    void recoverStorage(List<String> results) {
+        store.recover(results, anvils::isEmpty, state -> {
+            Map<BlockKey, Anvil> repaired = new HashMap<>();
+            state.anvils().forEach((key, value) -> {
+                if (value.owner() == null || value.identity() == null) throw new IllegalArgumentException("invalid anvil");
+                repaired.put(BlockKey.parse(key), value);
+            });
+            anvils.putAll(repaired);
+        });
+    }
+
     void reloadSettings() {
         enabled = BlockIntegrations.enabled(plugin, Feature.ANVILS);
         baseCost = Math.clamp(plugin.getConfig().getInt("anvils.base-xp-cost", 100), 1, 100000);
@@ -86,7 +96,6 @@ final class AnvilManager implements Listener {
         return store.saveChecked(new State(data));
     }
     void shutdown() {
-        for (Player player : Bukkit.getOnlinePlayers()) if (plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(player.getOpenInventory())) instanceof Menu) player.closeInventory();
         tasks.close(); prepared.clear(); protectedUses.clear(); save();
     }
     private Block loaded(BlockKey key) {
@@ -107,60 +116,27 @@ final class AnvilManager implements Listener {
     /* Stage ACT, registered in handleSharedEvents */
     public void interact(PlayerInteractEvent event) {
         if (VanillaClicks.leaveToVanilla(event)) return; // sneak + item in hand: vanilla places/uses it (2.47.0)
-        if (!enabled || event.useInteractedBlock() == Event.Result.DENY || event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK
+        if (!event.getPlayer().isSneaking() || !enabled || event.useInteractedBlock() == Event.Result.DENY || event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK
                 || event.getClickedBlock() == null || !AnvilRules.supports(event.getClickedBlock().getType())
                 || !event.getPlayer().hasPermission(PERMISSION)) return;
         if (!flags(plugin).tell(Key.ANVILS, event.getPlayer(), event.getClickedBlock().getLocation())) return;
         event.setCancelled(true);
         Player player = event.getPlayer(); BlockKey key = BlockKey.of(event.getClickedBlock());
-        Menu menu = new Menu(key);
-        menu.inventory = plugin.core().compat().platform().createInventory(menu, 27, plugin.lang().component(player, "anvil.title"));
-        menu.inventory.setItem(USE_SLOT, icon(Material.ANVIL, player, "anvil.use"));
-        menu.inventory.setItem(UPGRADE_SLOT, icon(Material.EXPERIENCE_BOTTLE, player, "anvil.upgrade"));
-        player.openInventory(menu.inventory);
+        Anvil anvil = anvils.get(key);
+        if (anvil == null) {
+            plugin.confirm(player, "anvil-claim", plugin.lang().component(player, "anvil-claim"),
+                    p -> enabled && p.hasPermission(PERMISSION) && near(p, key) && loaded(key) != null && !anvils.containsKey(key)
+                            && flags(plugin).allowed(Key.ANVILS, p, loaded(key).getLocation()), p -> {
+                        Anvil claimed = new Anvil(UUID.randomUUID(), p.getUniqueId(), Map.of());
+                        if (anvils.putIfAbsent(key, claimed) != null) return;
+                        if (!save()) { anvils.remove(key, claimed); plugin.lang().send(p, "anvil.unavailable"); return; }
+                        upgrades(p, key, claimed);
+                    }, p -> {});
+            return;
+        }
+        if (!manage(player, key, anvil)) { plugin.lang().send(player, "anvil.denied"); return; }
+        upgrades(player, key, anvil);
     }
-    private ItemStack icon(Material material, Player player, String key) {
-        ItemStack item = new ItemStack(material); var meta = item.getItemMeta(); plugin.core().compat().platform().displayName(meta, plugin.lang().component(player, key)); item.setItemMeta(meta); return item;
-    }
-    private static final class Menu implements InventoryHolder {
-        final BlockKey key; Inventory inventory; Menu(BlockKey key) { this.key = key; }
-        @Override public Inventory getInventory() { return inventory; }
-    }
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void menuClick(InventoryClickEvent event) {
-        if (!(plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(event.getView())) instanceof Menu menu)) return;
-        event.setCancelled(true);
-        if (!(event.getWhoClicked() instanceof Player player) || !enabled || !near(player, menu.key) || loaded(menu.key) == null || !player.hasPermission(PERMISSION)) return;
-        int slot = event.getRawSlot();
-        if (slot != USE_SLOT && slot != UPGRADE_SLOT) return;
-        tasks.now(() -> {
-            Block block = loaded(menu.key);
-            if (block == null || !near(player, menu.key) || !enabled || !player.hasPermission(PERMISSION)) return;
-            if (!flags(plugin).tell(Key.ANVILS, player, block.getLocation())) return;
-            if (slot == USE_SLOT) { if (BukkitFeatures.openAnvil(player, block.getLocation(), plugin.lang().plain(player, "anvil.title"))) watchReach(player, menu.key); return; }
-            Anvil anvil = anvils.get(menu.key);
-            if (anvil == null) {
-                anvil = new Anvil(UUID.randomUUID(), player.getUniqueId(), Map.of()); anvils.put(menu.key, anvil);
-                if (!save()) { anvils.remove(menu.key); plugin.lang().send(player, "anvil.unavailable"); return; }
-            }
-            if (!manage(player, menu.key, anvil)) { plugin.lang().send(player, "anvil.denied"); return; }
-            upgrades(player, menu.key, anvil);
-        });
-    }
-    /**
-     * Closes an anvil screen opened by the use button once the player is out of reach or the anvil is gone. The game
-     * does that itself, except on Paper 1.20.6 for chipped and damaged anvils, which open there without its reach check.
-     */
-    private void watchReach(Player player, BlockKey key) {
-        Inventory opened = plugin.core().compat().inventory().top(player.getOpenInventory());
-        org.bukkit.scheduler.BukkitTask[] watch = new org.bukkit.scheduler.BukkitTask[1];
-        watch[0] = tasks.timer(10L, 10L, () -> {
-            if (!player.isOnline() || plugin.core().compat().inventory().top(player.getOpenInventory()) != opened) { watch[0].cancel(); return; }
-            if (!near(player, key) || loaded(key) == null) { watch[0].cancel(); player.closeInventory(); }
-        });
-    }
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void drag(InventoryDragEvent event) { if (plugin.core().compat().inventory().menuHolder(plugin.core().compat().inventory().top(event.getView())) instanceof Menu) event.setCancelled(true); }
 
     private void upgrades(Player player, BlockKey key, Anvil anvil) {
         List<DialogBody> body = new ArrayList<>(); List<DialogButton> buttons = new ArrayList<>();
@@ -177,7 +153,7 @@ final class AnvilManager implements Listener {
                 if (result.equals("upgraded")) upgrades(p, key, anvils.get(key));
             }));
         }
-        plugin.core().dialogs().open(plugin, player, new DialogRequest(plugin.lang().component(player, "anvil.upgrade"), body,
+        plugin.core().dialogs().open(plugin.host(), player, new DialogRequest(plugin.lang().component(player, "anvil.upgrade"), body,
                 List.of(), buttons, p -> manage(p, key, anvil), () -> {}, BlockIntegrations.CLOSE_LABEL, 1));
     }
     String purchase(Player player, BlockKey key, Anvil expected, String upgrade, int cost) {
@@ -289,8 +265,8 @@ final class AnvilManager implements Listener {
      * Both only keep the stored anvils in step with the world: OBSERVE, the final outcome, never a cancelled event.
      */
     void handleBlockEvents(Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages stages) {
-        stages.handle(plugin, BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::place);
-        stages.handle(plugin, BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::breakBlock);
+        stages.handle(plugin.host(), BlockPlaceEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::place);
+        stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::breakBlock);
     }
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
@@ -301,7 +277,7 @@ final class AnvilManager implements Listener {
         protectedUses.remove(key);
         var portable = plugin.portableBlocks().read(event.getItemInHand());
         Anvil value = portable != null && portable.kind().equals("anvil") && portable.owner() != null
-                ? new Anvil(UUID.randomUUID(), portable.owner(), portable.levels()) : null;
+                ? new Anvil(UUID.randomUUID(), portable.owner(), portable.levels()) : enabled ? new Anvil(UUID.randomUUID(), event.getPlayer().getUniqueId(), Map.of()) : null;
         tasks.now(() -> { if (event.isCancelled() || !event.canBuild()) return; anvils.remove(key); if (value != null && loaded(key) != null) anvils.put(key, value); save(); });
     }
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
@@ -323,7 +299,7 @@ final class AnvilManager implements Listener {
         tasks.now(() -> { if (!event.isCancelled() && loaded(key) == null) { anvils.remove(key); save(); } });
     }
 
-    private NamespacedKey fallingKey() { return new NamespacedKey(plugin, "anvil_falling"); }
+    private NamespacedKey fallingKey() { return new NamespacedKey(plugin.host(), "anvil_falling"); }
     /* Stage OBSERVE, registered in handleSharedEvents */
     public void falling(org.bukkit.event.entity.EntityChangeBlockEvent event) {
         if (!(event.getEntity() instanceof org.bukkit.entity.FallingBlock falling)) return;

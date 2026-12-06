@@ -54,15 +54,29 @@ final class PortableBlockData {
             meta.getPersistentDataContainer().set(new NamespacedKey(key.getNamespace(), levelTag(entry.getKey())), PersistentDataType.INTEGER, entry.getValue());
         List<String> lore = new ArrayList<>(meta.hasLore() ? meta.getLore() : List.of());
         lore.add(text(viewer, "portable.header", "title", text(viewer, titleKey(state))));
-        levels.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
+        levels.entrySet().stream().filter(entry -> entry.getValue() > 0).sorted(Map.Entry.comparingByKey()).forEach(entry ->
                 lore.add(text(viewer, "portable.level", "upgrade", text(viewer, upgradeKey(kind, entry.getKey())),
                         "level", entry.getValue())));
-        if (owner != null) lore.add(text(viewer, "portable.owner", "owner", owner));
+        if (owner != null) {
+            String name = org.bukkit.Bukkit.getOfflinePlayer(owner).getName();
+            lore.add(text(viewer, "portable.owner", "owner", name == null ? owner.toString().substring(0, 8) : name));
+        }
         if (experience > 0) lore.add(text(viewer, "portable.experience", "xp", experience));
         lore.add(text(viewer, "portable.footer"));
         meta.setLore(lore);
         result.setItemMeta(meta);
         return result;
+    }
+
+    void setting(ItemStack item, String path, String value) {
+        if (value == null) return;
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(new NamespacedKey(key.getNamespace(), path), PersistentDataType.STRING, value);
+        item.setItemMeta(meta);
+    }
+
+    String setting(ItemStack item, String path) {
+        return item.getItemMeta().getPersistentDataContainer().get(new NamespacedKey(key.getNamespace(), path), PersistentDataType.STRING);
     }
 
     /** Name of the readable level tag of one upgrade, e.g. {@code lvl_damage}. */

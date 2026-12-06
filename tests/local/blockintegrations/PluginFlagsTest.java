@@ -44,7 +44,7 @@ class PluginFlagsTest {
 
     @ParameterizedTest @EnumSource(Key.class)
     void registeredHandleReturnsItsOwnDenial(Key denied) {
-        var plugin = mock(BlockIntegrations.class, RETURNS_DEEP_STUBS);
+        var plugin = TestCore.context(RETURNS_DEEP_STUBS);
         var registry = plugin.core().area().flags();
         when(plugin.lang().ref(anyString())).thenAnswer(call -> call.getArgument(0));
         var player = mock(Player.class);
@@ -52,7 +52,7 @@ class PluginFlagsTest {
         for (Key key : Key.values()) {
             var handle = mock(AreaFlag.class);
             String label = "area-flag." + key.id();
-            when(registry.register(plugin, key.id(), key.playerAction ? AreaFlag.Kind.PLAYER : AreaFlag.Kind.WORLD,
+            when(registry.register(plugin.host(), key.id(), key.playerAction ? AreaFlag.Kind.PLAYER : AreaFlag.Kind.WORLD,
                     label, label + "-desc")).thenReturn(handle);
             when(handle.allowed(at)).thenReturn(key != denied);
             when(handle.allowed(player, at)).thenReturn(key != denied);

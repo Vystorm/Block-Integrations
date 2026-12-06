@@ -4,7 +4,7 @@
 language: auto
 
 # Every feature has an on/off switch (all on by default). They are listed in Vystorm Core's /vadmin features and apply
-# at once without a restart, except tutorial.enabled. A switched-off feature does nothing, its commands answer "This
+# at once without a restart. A switched-off feature does nothing, its commands answer "This
 # feature is switched off on this server." and its placeholders are empty. Machines, their upgrade levels, stored XP
 # and loot stay saved and work again when the switch is back on.
 
@@ -149,6 +149,7 @@ combos:
   # At most 64 blocks per pass; never outside the composter's city.
   # RANGE adds blocks per level, COOLDOWN shortens the time between passes.
   harvester:
+    play-sound: true
     # The harvester. Off: no harvest passes; profiles stay saved.
     enabled: true
     radius: 4
@@ -190,6 +191,7 @@ combos:
   # Orbs close to a player stay for that player, orbs in another city stay where they are.
   # Breaking the table spills the stored XP. RANGE adds blocks, POWER adds capacity.
   xp-collector:
+    play-sound: true
     enabled: true
     radius: 6
     # Stored XP points at level 0 and per capacity level (1500 points are roughly 30 levels from zero).
@@ -203,11 +205,12 @@ combos:
 # that opens the upgrade menu with sneak + right-click.
 # Towers only attack hostile mobs in already loaded chunks.
 towers:
+  play-sound: true
   # Cosmetic shot trails and hit effects, rendered through Vystorm Core.
   visual-effects: true
   enabled: true
   attack-task-period-ticks: 2
-  # Stop starting attacks when every loot slot is occupied at its item stack limit.
+  # Pause attacks when the chest is full or rejects a drop. Rejected loot stays at the kill site.
   # Projectiles already in flight can still create drops that overflow the chest.
   pause-when-loot-full: true
   # Towers belong to their builder; inside a town (Vystorm Core region of kind "city")
@@ -394,6 +397,26 @@ traps:
   sling-lift: 1.1
   spike-damage: 6.0
 
+# Bee and nest defense upgrades.
+guard-hives:
+  enabled: true
+  survive-sting: true
+  target-players: false
+  target-pets: false
+# Dispenser crop planting upgrades.
+planters:
+  enabled: true
+# Enchanting table level and bookshelf upgrades.
+enchanting-tables:
+  enabled: true
+  extra-levels: true
+  # Namespaced enchantment IDs. Unlisted enchantments use the vanilla maximum plus the table tier.
+  caps:
+    minecraft:sharpness: 7
+# Spawner inspection and pickup upgrades.
+portable-spawners:
+  enabled: true
+
 # Upgradeable anvils: cheaper use, higher enchantment caps, no wear. Off: anvils work as in vanilla; upgrades stay saved.
 anvils:
   enabled: true
@@ -402,7 +425,7 @@ anvils:
 
 # Machine blueprints: in a furnace or combo menu, "Save as blueprint" remembers its upgrade levels (and a harvester's
 # profile); "Apply blueprint" on another machine of the same type buys the missing upgrades one by one at the normal
-# price. Nothing is ever lowered. Blueprints last until the server restarts.
+# price. Nothing is ever lowered. Each player keeps a blueprint per machine type across restarts.
 machine-blueprints:
   enabled: true
 
@@ -427,7 +450,7 @@ web:
 rankings:
   enabled: true
 
-# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Needs a server restart to apply.
+# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Applies on reload.
 tutorial:
   enabled: true
 
@@ -530,18 +553,18 @@ chunk-loader:
       the_end:
         enderman: 100
 
-# Grindstone directly on a lapis block (XP burner). Its table below is also the fuel of the chunk loader. Put items in (menu or a hopper pointing into the grindstone): it burns
-# them one after another into XP points stored in the block; the owner takes the XP out in the menu. Values are XP points
-# per item and deliberately low, so cobblestone or crop farms do not become XP farms (fractions add up). Items not
-# listed are refused (default-value 0), as are containers and bundles with something inside. POWER (Parallel) burns
-# more items per cycle, COOLDOWN (Speed) shortens the cycle, DURATION (Capacity) raises the store. Full store = pause.
+# Grindstone on a lapis block. Each cycle works on one input stack. Throughput raises the
+# XP budget, Speed shortens the cycle, XP capacity raises the store, and Inventory capacity
+# adds input slots. A full store pauses the burner. Filled containers and bundles are refused.
+# Prices also determine the fuel value of items in the chunk loader and mega torch.
 xp-burner:
   enabled: true
   input-slots: 9
   cycle-ticks: 40
-  # Items per cycle at level 0 and per Parallel level.
-  parallel: 1
-  parallel-per-level: 1
+  # XP worth of work per cycle and per Throughput level.
+  xp-per-cycle: 1.28
+  xp-per-cycle-per-level: 1.28
+  input-slots-per-level: 9
   # Stored XP points at level 0 and per Capacity level.
   capacity: 1000
   capacity-per-level: 1000
@@ -551,67 +574,8 @@ xp-burner:
   enchantment-bonus-per-level: 0.25
   enchantment-bonus-max: 3.0
   play-particles: true
-  values:
-    cobblestone: 0.02
-    stone: 0.02
-    cobbled_deepslate: 0.02
-    deepslate: 0.02
-    andesite: 0.02
-    diorite: 0.02
-    granite: 0.02
-    tuff: 0.02
-    netherrack: 0.02
-    dirt: 0.02
-    sand: 0.02
-    red_sand: 0.02
-    gravel: 0.02
-    cactus: 0.02
-    sugar_cane: 0.02
-    carrot: 0.02
-    potato: 0.02
-    beetroot: 0.02
-    wheat: 0.03
-    pumpkin: 0.03
-    melon_slice: 0.01
-    kelp: 0.01
-    bamboo: 0.005
-    "*_log": 0.05
-    "*_planks": 0.01
-    rotten_flesh: 0.05
-    bone: 0.05
-    string: 0.05
-    spider_eye: 0.05
-    gunpowder: 0.08
-    ender_pearl: 0.3
-    blaze_rod: 0.3
-    coal: 0.1
-    charcoal: 0.1
-    coal_block: 0.9
-    dried_kelp_block: 0.04
-    blaze_powder: 0.15
-    "*_wood": 0.05
-    "*_stem": 0.05
-    "*_hyphae": 0.05
-    stick: 0.005
-    redstone_block: 1.8
-    lapis_block: 1.35
-    iron_block: 4.5
-    gold_block: 6.3
-    diamond_block: 7.2
-    emerald_block: 7.2
-    amethyst_shard: 0.1
-    lapis_lazuli: 0.15
-    quartz: 0.15
-    redstone: 0.2
-    copper_ingot: 0.4
-    raw_copper: 0.4
-    iron_ingot: 0.5
-    raw_iron: 0.5
-    gold_ingot: 0.7
-    raw_gold: 0.7
-    diamond: 0.8
-    emerald: 0.8
-    netherite_scrap: 1.5
+  # Overrides for the bundled xp-burner-values.yml (exact names or quoted wildcards).
+  values: {}
 
 # A cauldron filled with lava on two stacked diamond blocks (mega torch). Keeps natural hostile spawns away in an upright
 # cylinder: radius blocks around it and radius blocks up and down. Spawners, raids, patrols, trial spawners, spawn

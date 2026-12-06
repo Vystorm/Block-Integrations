@@ -51,7 +51,7 @@ final class GuideScreen {
         this.plugin = plugin;
         this.core = core;
         this.lang = lang;
-        this.tasks = core.tasks().of(plugin, "BlockIntegrations/Guide");
+        this.tasks = core.tasks().of(plugin.host(), "BlockIntegrations/Guide");
         GuideTextureSource source = null;
         try {
             source = new GuideTextureSource(plugin.getDataFolder().toPath(), core.data().files(), plugin.getLogger());
@@ -190,7 +190,7 @@ final class GuideScreen {
         String language = lang.language(player);
         State state = new State(player, entries, GuideBook.Data.of(plugin, language), texts(player), more);
         if (focus != null) focus(state, focus);
-        Screens screens = core.gui().screens().of(plugin);
+        Screens screens = core.gui().screens().of(plugin.host());
         ScreenSpec spec = ScreenSpec.builder(SCREEN_ID, build(player, state))
                 .onInput((session, input) -> {
                     state.session = session;
@@ -227,7 +227,7 @@ final class GuideScreen {
     }
 
     private ScreenLayout build(Player player, State state) {
-        ScreenProfile profile = core.gui().screens().of(plugin).profile(player);
+        ScreenProfile profile = core.gui().screens().of(plugin.host()).profile(player);
         List<String> tabs = state.groups.stream().map(group -> lang.plain(player, group.labelKey())).toList();
         List<GuideBook.Spec> inTab = state.inTab();
         List<String> names = new ArrayList<>();
@@ -384,7 +384,7 @@ final class GuideScreen {
         byte[] blank = new byte[GuidePictures.WIDTH * GuidePictures.HEIGHT];
         java.util.Arrays.fill(blank, (byte) GuideColors.BACKGROUND);
         state.session.setMap(MAP_ID, blank);
-        GuideDisplays.Model model = new GuideDisplays.Model(plugin, state.player, GuideDisplays.plan(steps, cx, cy, map.width(), map.height()));
+        GuideDisplays.Model model = new GuideDisplays.Model(plugin.host(), state.player, GuideDisplays.plan(steps, cx, cy, map.width(), map.height()));
         state.model = model;
         MODELS.add(model);
         ScreenSession session = state.session;
@@ -444,7 +444,7 @@ final class GuideScreen {
         return PICTURES.computeIfAbsent(path, key -> {
             CompletableFuture<List<GuidePictures.Frame>> future = new CompletableFuture<>();
             tasks.async(() -> {
-                try (InputStream in = plugin.getResource(key)) {
+                try (InputStream in = plugin.host().getResource(key)) {
                     if (in == null) throw new java.io.FileNotFoundException(key);
                     future.complete(GuideGif.read(in));
                 } catch (Exception failure) {

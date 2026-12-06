@@ -41,7 +41,7 @@ final class ChestPriorityPick {
     static void fromChest(BlockIntegrations plugin, API core, Player player, Object context, ChestPriorityPanel panel) {
         PickReturn back = context instanceof FallbackContext ctx ? PickReturn.panel(ctx)
                 : PickReturn.to(next -> { panel.openChest(next, null, null); });
-        core.gui().pickers().world(plugin, player, pick(plugin, player, panel), back);
+        core.gui().pickers().world(plugin.host(), player, pick(plugin, player, panel), back);
     }
 
     static WorldPick pick(BlockIntegrations plugin, Player viewer, ChestPriorityPanel panel) {

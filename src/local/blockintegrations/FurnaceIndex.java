@@ -18,6 +18,8 @@ import org.bukkit.Material;
  */
 final class FurnaceIndex {
     record Entry(UUID owner, Material type, Map<String, Integer> levels) {
+        boolean upgraded() { return levels.values().stream().anyMatch(level -> level > 0); }
+
         Entry {
             levels = Map.copyOf(levels);
         }
@@ -41,6 +43,10 @@ final class FurnaceIndex {
 
     Entry remove(BlockKey key) {
         return entries.remove(key);
+    }
+
+    int upgradedCount() {
+        return (int) entries.values().stream().filter(Entry::upgraded).count();
     }
 
     int size() {

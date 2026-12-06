@@ -272,8 +272,11 @@ class GuidePicturesTest {
 
     @Test
     void everyTutorialFileShowsThePicturesOnTheSamePages() throws Exception {
-        List<String> files = List.of("tutorial.yml", "tutorial_en.yml", "tutorial_fr.yml", "tutorial_it.yml",
-                "tutorial_pt_br.yml", "tutorial_ru.yml", "tutorial_zh_cn.yml");
+        List<String> files;
+        try (var bundles = Files.list(Path.of("lang"))) {
+            files = bundles.map(file -> file.getFileName().toString()).filter(name -> name.endsWith(".yml"))
+                    .sorted().map(name -> name.equals("de.yml") ? "tutorial.yml" : "tutorial_" + name).toList();
+        }
         List<String> reference = null;
         for (String file : files) {
             YamlConfiguration yaml = new YamlConfiguration();

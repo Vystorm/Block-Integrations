@@ -117,6 +117,9 @@ class GuideScreenTest {
 
     @Test
     void entriesFollowThePartPermissions() {
+        var anvils = GuideBook.visible(access(AnvilManager.PERMISSION::equals, Feature.Switches.without(), Set.of()));
+        assertEquals(List.of("anvils"), anvils.stream().map(GuideBook.Spec::id).toList());
+        assertTrue(GuideBook.visible(access(AnvilManager.PERMISSION::equals, Feature.Switches.without(Feature.ANVILS), Set.of())).isEmpty());
         List<GuideBook.Spec> combos = GuideBook.visible(access(GuideBook.COMBO_PERMISSION::equals, Feature.Switches.without(), Set.of()));
         assertEquals(ComboType.values().length, combos.size());
         assertTrue(combos.stream().allMatch(s -> s.group() == GuideBook.Group.COMBOS));

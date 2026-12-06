@@ -98,7 +98,11 @@ class HarvesterStorageTest {
         assertTrue(Harvester.waiting(fullChest.inventory, null), "storage switched off: as before 2.49.0");
         FakeItems.Box partial = box(1);
         partial.slots[0] = stack(Material.WHEAT, 10);
-        assertTrue(Harvester.waiting(null, partial.inventory), "a partly filled stack does not count as room (as for chests)");
+        assertFalse(Harvester.waiting(null, partial.inventory));
+        assertTrue(Harvester.fits(List.of(stack(Material.WHEAT, 54)), List.of(partial.inventory)));
+        assertFalse(Harvester.fits(List.of(stack(Material.WHEAT, 55)), List.of(partial.inventory)));
+        assertFalse(Harvester.fits(List.of(stack(Material.CARROT, 1)), List.of(partial.inventory)));
+        assertEquals(10, partial.slots[0].getAmount());
     }
 
     @Test void storageFullStateFollowsTheLiveInventory() {
@@ -109,6 +113,45 @@ class HarvesterStorageTest {
         assertTrue(storage.full(key));
         assertEquals(9, storage.used(key));
         assertTrue(storage(0).full(key), "switched off counts as full: nothing goes there");
+    }
+
+    @Test void loweringBurnerSizeKeepsOccupiedRowsAccessible() {
+        var storage = storage(9);
+        int[] size = {9};
+        storage.configureInput(k -> size[0], item -> true, (player, item) -> fail());
+        storage.inventory(key).setItem(0, stack(Material.DIAMOND, 1));
+        size[0] = 18;
+        Inventory expanded = storage.inventory(key);
+        assertEquals(18, expanded.getSize());
+        expanded.setItem(17, stack(Material.DIAMOND_BLOCK, 1));
+        size[0] = 9;
+        storage.closeAll();
+        assertEquals(Material.DIAMOND_BLOCK, storage.inventory(key).getItem(17).getType());
+        storage.inventory(key).setItem(17, null);
+        assertEquals(9, storage.inventory(key).getSize());
+        assertEquals(Material.DIAMOND, storage.inventory(key).getItem(0).getType());
+    }
+
+    @Test void burnerRejectsIncomingZeroValueAndAllowsLegacyStackRemoval() {
+        var storage = storage(9);
+        var refused = new ArrayList<Material>();
+        var values = MaterialValues.of(XpBurner.DEFAULT_VALUES);
+        storage.configureInput(k -> 9, item -> values.accepts(item.getType()), (player, item) -> refused.add(item.getType()));
+        var inventory = storage.inventory(key);
+        var click = mock(InventoryClickEvent.class);
+        when(click.getWhoClicked()).thenReturn(mock(Player.class));
+        when(click.getInventory()).thenReturn(inventory);
+        when(click.getClickedInventory()).thenReturn(inventory);
+        ItemStack bedrock = stack(Material.BEDROCK, 1);
+        when(click.getCursor()).thenReturn(bedrock);
+        when(click.getAction()).thenReturn(org.bukkit.event.inventory.InventoryAction.PLACE_ALL);
+        callbacks.get(0).click(click);
+        verify(click).setCancelled(true);
+        assertEquals(List.of(Material.BEDROCK), refused);
+        clearInvocations(click);
+        when(click.getAction()).thenReturn(org.bukkit.event.inventory.InventoryAction.PICKUP_ALL);
+        callbacks.get(0).click(click);
+        verify(click, never()).setCancelled(true);
     }
 
     // ---- hoppers

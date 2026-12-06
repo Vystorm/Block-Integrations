@@ -2,10 +2,9 @@ package local.blockintegrations;
 
 import Vystorm.vystorm_core.commands.Arg;
 import Vystorm.vystorm_core.commands.CommandSpec;
+import Vystorm.vystorm_core.commands.CommandContext;
 import java.util.ArrayList;
 import java.util.List;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 /**
  * {@code /blockintegrations} ({@code /bi}) as a Vystorm Core command tree (Core 0.45.0+). Names, root aliases, usage
@@ -28,7 +27,7 @@ final class BlockCommands {
     static CommandSpec spec(BlockIntegrations p) {
         return CommandSpec.command("blockintegrations")
                 .permission(USE)
-                .aliases("blockint", "bi")
+                .aliases("blockint", "bi", "vblocks")
                 .executes(ctx -> p.rootCommand(ctx.sender()))
                 .sub("menu", s -> gate(s, p, Feature.MENU).playerOnly().executes(ctx -> p.menuCommand(ctx.player())))
                 .sub("dashboard", s -> gate(s, p, Feature.DASHBOARD).playerOnly().executes(ctx -> p.dashboardCommand(ctx.player())))
@@ -37,14 +36,20 @@ final class BlockCommands {
                         .executes(ctx -> p.webCommand(ctx.player(), ctx.keyword(ctx.get("page"), "guide") != null)))
                 .sub("status", s -> s.permission(ADMIN).executes(ctx -> p.statusCommand(ctx.sender())))
                 .sub("combos", s -> gate(s, p, Feature.BLOCKS).permission(COMBOS).executes(ctx -> p.combosCommand(ctx.sender()))
-                        .sub("mine", t -> t.playerOnly().executes(ctx -> p.myCombosCommand(ctx.player()))))
+                        .sub("mine", t -> t.playerOnly().arg(page(ctx -> comboPages(p, ctx)))
+                                .executes(ctx -> p.myCombosCommand(ctx.player(), ctx.getOr("page", 1)))))
                 .sub("traps", s -> gate(s, p, Feature.TRAPS).permission(TrapManager.PERMISSION).executes(ctx -> p.trapsCommand(ctx.sender())))
                 .sub("towers", s -> gate(s, p, Feature.TOWERS).permission(TOWERS)
                         .executes(ctx -> p.towersCommand(ctx.sender(), args("towers")))
-                        .sub("list", t -> t.arg(Arg.playerName("player").optional().suggests((ctx, prefix) ->
-                                        ctx.sender().hasPermission(ADMIN) ? onlinePlayers() : List.of()))
-                                .executes(ctx -> p.towersCommand(ctx.sender(), args("towers", "list", ctx.get("player")))))
-                        .sub("near", t -> t.playerOnly().executes(ctx -> p.towersCommand(ctx.sender(), args("towers", "near"))))
+                        .sub("list", t -> t.arg(Arg.word("player").optional().suggests((ctx, prefix) -> {
+                            List<String> options = new ArrayList<>(List.of("*"));
+                            if (ctx.sender().hasPermission(ADMIN) && p != null && p.towerManager() != null)
+                                options.addAll(p.towerManager().ownerNames());
+                            return options;
+                        })).arg(page(ctx -> towerPages(p, ctx, false))).executes(ctx -> p.towersCommand(ctx.sender(),
+                                args("towers", "list", ctx.get("player"), ctx.input("page")))))
+                        .sub("near", t -> t.playerOnly().arg(page(ctx -> towerPages(p, ctx, true))).executes(ctx -> p.towersCommand(ctx.sender(),
+                                args("towers", "near", ctx.input("page")))))
                         .sub("remove", t -> t.permission(ADMIN).playerOnly()
                                 .executes(ctx -> p.towersCommand(ctx.sender(), args("towers", "remove")))))
                 .sub("furnaces", s -> gate(s, p, Feature.FURNACES).permission(FURNACES).executes(ctx -> p.furnacesCommand(ctx.sender())))
@@ -83,6 +88,22 @@ final class BlockCommands {
         return p == null ? sub : sub.visibleWhen(() -> BlockIntegrations.enabled(p, feature));
     }
 
+    private static int comboPages(BlockIntegrations p, CommandContext ctx) {
+        if (p == null || p.comboManager() == null || !ctx.isPlayer()) return 1;
+        int count = p.comboManager().combosOwnedBy(ctx.player().getUniqueId()).size();
+        return ChatPage.of(1, count, ComboManager.MINE_LIMIT).total();
+    }
+
+    private static int towerPages(BlockIntegrations p, CommandContext ctx, boolean nearby) {
+        if (p == null || p.towerManager() == null) return 1;
+        return p.towerManager().pageCount(ctx.sender(), ctx.get("player"), nearby);
+    }
+
+    private static Arg<Integer> page(java.util.function.ToIntFunction<CommandContext> count) {
+        return Arg.integer("page", 1, Integer.MAX_VALUE).optional().suggests((ctx, prefix) ->
+                java.util.stream.IntStream.rangeClosed(1, count.applyAsInt(ctx)).mapToObj(Integer::toString).toList());
+    }
+
     private static void chest(CommandSpec.Builder node, BlockIntegrations p, String action) {
         node.executes(ctx -> p.chestPriorityCommand(ctx.player(), args("chestpriority", action)));
     }
@@ -98,14 +119,6 @@ final class BlockCommands {
         List<String> choices = new ArrayList<>();
         for (int slot = SortSlotLocks.FIRST_SLOT; slot <= SortSlotLocks.LAST_SLOT; slot++) choices.add(Integer.toString(slot));
         return choices;
-    }
-
-    private static List<String> onlinePlayers() {
-        try {
-            return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
-        } catch (RuntimeException noServer) {
-            return List.of();
-        }
     }
 
 }

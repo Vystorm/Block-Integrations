@@ -22,7 +22,7 @@ class FuelMachinesTest {
     private static final double RATE = 0.1; // chunk-loader.xp-per-chunk-minute default
 
     private static java.util.function.ToDoubleFunction<org.bukkit.inventory.ItemStack> xp() {
-        XpBurner.Settings settings = new XpBurner.Settings(MaterialValues.of(XpBurner.DEFAULT_VALUES), 0.0, 0.25, 3.0, 40, 1, 1, 1000, 1000);
+        XpBurner.Settings settings = new XpBurner.Settings(MaterialValues.of(XpBurner.DEFAULT_VALUES), 0.0, 0.25, 3.0, 40, 1.28, 1.28, 1000, 1000, 9, 9);
         return item -> XpBurner.value(settings, item);
     }
 
@@ -31,7 +31,7 @@ class FuelMachinesTest {
         MaterialValues table = MaterialValues.of(XpBurner.DEFAULT_VALUES);
         assertEquals(RATE, table.value(Material.COAL), 1e-12, "owner: 1 coal = 1 chunk for 1 minute");
         assertEquals(RATE, table.value(Material.CHARCOAL), 1e-12);
-        assertEquals(9 * RATE, table.value(Material.COAL_BLOCK), 1e-12);
+        assertEquals(8.1 * RATE, table.value(Material.COAL_BLOCK), 1e-12);
         double perTick1 = FuelTank.perTick(1, 1, 1) * FuelTank.xpPerChunkTick(RATE);
         assertEquals(1200, FuelTank.ticksLeft(0, table.value(Material.COAL), perTick1), "1x1: 60 s");
         assertEquals(133, FuelTank.ticksLeft(0, table.value(Material.COAL), FuelTank.perTick(9, 1, 1) * FuelTank.xpPerChunkTick(RATE)), "3x3: 6.7 s");
@@ -42,7 +42,7 @@ class FuelMachinesTest {
     }
 
     @Test
-    void zeroOrNegativeEntriesAreLeftOutAndExactNamesBeatPatterns() {
+    void zeroIsRefusedAndExactNamesBeatPatterns() {
         MaterialValues table = MaterialValues.of(Map.of("*_log", 3000, "oak_log", 10, "coal", 0, "not_a_block", 5));
         assertEquals(10, table.value(Material.OAK_LOG));
         assertEquals(3000, table.value(Material.BIRCH_LOG));
@@ -67,7 +67,7 @@ class FuelMachinesTest {
     @Test
     void theStoreBurnsOneItemAtATimeWithTheBurnersValuesAndStopsWhenDry() {
         FakeItems.Box fuel = box(9);
-        fuel.slots[0] = stack(Material.FEATHER, 5);  // refused by the XP table: stays
+        fuel.slots[0] = stack(Material.BARRIER, 5);  // refused by the XP table: stays
         fuel.slots[1] = stack(Material.COAL, 2);
         FuelTank tank = new FuelTank();
         FuelTank.Source source = FuelTank.inventory(fuel.inventory, xp(), tank);
@@ -76,7 +76,7 @@ class FuelMachinesTest {
         while (tank.consume(perSecond, source)) seconds++;
         assertEquals(13, seconds, "two coal = 0.2 XP = 13 full seconds of a 3x3 square");
         assertEquals(0, fuel.count(Material.COAL));
-        assertEquals(5, fuel.count(Material.FEATHER), "items the XP table refuses are never burned");
+        assertEquals(5, fuel.count(Material.BARRIER), "items the XP table refuses are never burned");
         assertEquals(0, tank.left);
         assertNull(tank.burning);
     }
@@ -86,7 +86,7 @@ class FuelMachinesTest {
         FakeItems.Box fuel = box(9);
         fuel.slots[0] = stack(Material.COAL, 10);
         fuel.slots[3] = stack(Material.OAK_LOG, 4);
-        fuel.slots[4] = stack(Material.FEATHER, 64);
+        fuel.slots[4] = stack(Material.BARRIER, 64);
         assertEquals(10 * 0.1 + 4 * 0.05, FuelTank.stored(fuel.inventory.getContents(), xp()), 1e-9);
     }
 
@@ -200,7 +200,7 @@ class FuelMachinesTest {
     // ------------------------------------------------------------------ XP burner
 
     private static XpBurner.Settings burner() {
-        return new XpBurner.Settings(MaterialValues.of(XpBurner.DEFAULT_VALUES), 0.0, 0.25, 3.0, 40, 1, 1, 1000, 1000);
+        return new XpBurner.Settings(MaterialValues.of(XpBurner.DEFAULT_VALUES), 0.0, 0.25, 3.0, 40, 1.28, 1.28, 1000, 1000, 9, 9);
     }
 
     @Test
@@ -208,46 +208,82 @@ class FuelMachinesTest {
         XpBurner.Settings settings = burner();
         FakeItems.Box input = box(9);
         input.slots[0] = stack(Material.COBBLESTONE, 64);
-        double stored = 0;
-        int cycles = 0;
-        while (input.count(Material.COBBLESTONE) > 0) { stored = XpBurner.cycle(settings, input.inventory, stored, 1, 1000); cycles++; }
-        assertEquals(64, cycles, "one item per cycle at Parallel 0");
-        assertEquals(1.28, stored, 1e-9, "a stack of cobblestone is worth 1.28 XP points");
-        assertEquals(1, XpBurner.whole(stored));
+        input.slots[1] = stack(Material.WHEAT_SEEDS, 64);
+        var state = new FuelMachines.State();
+        XpBurner.cycle(settings, input.inventory, state, 1.28, 1000);
+        assertEquals(1.28, state.xp, 1e-9);
+        assertEquals(0, input.count(Material.COBBLESTONE));
+        assertEquals(64, input.count(Material.WHEAT_SEEDS));
+        XpBurner.cycle(settings, input.inventory, state, 1.28, 1000);
+        assertEquals(0, input.count(Material.WHEAT_SEEDS));
     }
 
     @Test
-    void parallelBurnsMorePerCycleAndAFullStorePauses() {
-        XpBurner.Settings settings = burner();
-        assertEquals(1, XpBurner.parallel(settings, 0));
-        assertEquals(4, XpBurner.parallel(settings, 3));
-        assertEquals(1000, XpBurner.capacity(settings, 0));
-        assertEquals(4000, XpBurner.capacity(settings, 3));
-        FakeItems.Box input = box(9);
+    void expensiveItemFinishesAcrossCyclesAndRefusedItemStays() {
+        var settings = burner();
+        var input = box(9);
+        input.slots[0] = stack(Material.BARRIER, 1);
+        input.slots[1] = stack(Material.DIAMOND_BLOCK, 1);
+        var state = new FuelMachines.State();
+        XpBurner.cycle(settings, input.inventory, state, 1.28, 1000);
+        assertEquals(0, state.xp);
+        assertEquals(1.28, state.progress.work());
+        for (int i = 0; i < 5; i++) XpBurner.cycle(settings, input.inventory, state, 1.28, 1000);
+        assertEquals(6.48, state.xp, 1e-9);
+        assertNull(state.progress);
+        assertEquals(1, input.count(Material.BARRIER));
+    }
+
+    @Test
+    void fullStorePausesAndSpeedChangesTheRate() {
+        var settings = burner();
+        var input = box(9);
         input.slots[0] = stack(Material.DIAMOND, 10);
-        double stored = XpBurner.cycle(settings, input.inventory, 0, 4, 1000);
-        assertEquals(3.2, stored, 1e-9, "four diamonds at 0.8");
-        assertEquals(6, input.count(Material.DIAMOND));
-        // a store that is nearly full takes only what fits and then stops burning
-        stored = XpBurner.cycle(settings, input.inventory, 999.5, 4, 1000);
-        assertEquals(1000, stored, 1e-9);
-        assertEquals(5, input.count(Material.DIAMOND), "the item that filled the store is used, the rest waits");
-        assertEquals(1000, XpBurner.cycle(settings, input.inventory, 1000, 4, 1000));
-        assertEquals(5, input.count(Material.DIAMOND), "full: nothing burns");
+        var state = new FuelMachines.State();
+        state.xp = 999.5;
+        XpBurner.cycle(settings, input.inventory, state, 1.28, 1000);
+        assertEquals(1000, state.xp);
+        assertEquals(9, input.count(Material.DIAMOND));
+        XpBurner.cycle(settings, input.inventory, state, 1.28, 1000);
+        assertEquals(9, input.count(Material.DIAMOND));
+        assertEquals(38.4, XpBurner.xpPerMinute(0.02, 64, 1.28, 40), 1e-9);
+        assertEquals(64.8, XpBurner.xpPerMinute(6.48, 64, 1.28, 20), 1e-9);
+        assertEquals(2.56, XpBurner.budget(settings, 1), 1e-9);
     }
 
     @Test
-    void unknownItemsAreRefusedAndSkippedWhileKnownOnesBurn() {
-        XpBurner.Settings settings = burner();
-        FakeItems.Box input = box(9);
-        input.slots[0] = stack(Material.SHULKER_BOX, 1, 1);
-        input.slots[1] = stack(Material.IRON_INGOT, 2);
-        assertEquals(0, XpBurner.value(settings, input.slots[0]));
-        double stored = XpBurner.cycle(settings, input.inventory, 0, 1, 1000);
-        assertEquals(0.5, stored, 1e-9);
-        assertEquals(1, input.count(Material.SHULKER_BOX));
-        XpBurner.Settings lenient = new XpBurner.Settings(MaterialValues.of(Map.of()), 0.01, 0.25, 3.0, 40, 1, 1, 1000, 1000);
-        assertEquals(0.01, XpBurner.value(lenient, stack(Material.DIRT, 1)), 1e-9, "a default value makes unlisted items burnable");
+    void migrationUsesOnlyExplicitKeysAndRunsOnce() {
+        var config = new org.bukkit.configuration.file.YamlConfiguration();
+        config.addDefault("xp-burner.xp-per-cycle", 1.28);
+        config.set("xp-burner.parallel", 3);
+        config.set("xp-burner.parallel-per-level", 4);
+        config.set("xp-burner.xp-per-cycle-per-level", 0.5);
+        assertTrue(FuelMachines.migrateParallel(config));
+        assertEquals(3.84, config.getDouble("xp-burner.xp-per-cycle"), 1e-9);
+        assertEquals(0.5, config.getDouble("xp-burner.xp-per-cycle-per-level"));
+        assertFalse(FuelMachines.migrateParallel(config));
+    }
+
+    @Test
+    void overridesKeepOtherDefaultsAndZeroBeatsFallback() {
+        var overrides = new org.bukkit.configuration.file.YamlConfiguration();
+        overrides.set("*_seeds", 0.1);
+        overrides.set("wheat_seeds", 0);
+        overrides.set("future_item", 4);
+        var values = MaterialValues.read(overrides, XpBurner.DEFAULT_VALUES);
+        assertEquals(0.02, values.value(Material.COBBLESTONE));
+        assertEquals(0.1, values.value(Material.BEETROOT_SEEDS));
+        assertEquals(0, values.value(Material.WHEAT_SEEDS, 1));
+        assertEquals(0, values.value(Material.BARRIER, 1));
+    }
+
+    @Test
+    void capacityAndInventoryUseSeparateLevels() {
+        assertEquals(2000, XpBurner.capacity(burner(), 1));
+        assertEquals(9, XpBurner.slots(burner(), 0));
+        assertEquals(1000, XpBurner.capacity(burner(), 0));
+        assertEquals(18, XpBurner.slots(burner(), 1));
+        assertEquals(54, XpBurner.slots(burner(), 10));
     }
 
     @Test

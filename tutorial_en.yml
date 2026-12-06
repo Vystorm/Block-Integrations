@@ -117,9 +117,9 @@ pages:
 
       1. Place a grindstone on a lapis block. A normal right-click still opens the grindstone.
       2. Sneak + right-click it with an empty hand, click Input and put items in, or let a hopper point into it.
-      3. It burns them one after another into XP points in the block. Bulk blocks and crops give very little (a stack of cobblestone is about 1 point), ores, ingots and gems more; enchanted items a little extra. Full shulker boxes and bundles are refused.
+      3. Each cycle works on one stack. Bulk blocks and crops give very little (a stack of cobblestone is about 1 point), ores, ingots and gems more; enchanted items a little extra. Full shulker boxes and bundles are refused.
       4. Take 1 level or everything in the menu (owner and admins). When the store is full it pauses.
-      5. Upgrades: Parallel (more items per cycle), Speed (shorter cycle) and Capacity. Breaking it drops the items and spills the XP.
+      5. Throughput increases XP per cycle and Speed shortens the cycle. Upgrade the XP store and input slots separately. Breaking it drops the items and spills the XP.
   - title: "Mega torch"
     permission: blockintegrations.combos
     gif: "tutorial/key/mega-torch.gif"

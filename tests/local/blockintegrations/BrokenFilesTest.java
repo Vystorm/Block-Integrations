@@ -37,6 +37,8 @@ class BrokenFilesTest {
 
     BlockIntegrations plugin(Lang lang) throws Exception {
         BlockIntegrations plugin = mock(BlockIntegrations.class, CALLS_REAL_METHODS);
+        BlocksPlugin host = mock(BlocksPlugin.class);
+        doReturn(host).when(plugin).host();
         FileConfiguration[] config = {null};
         File file = folder.resolve("config.yml").toFile();
         Logger logger = Logger.getAnonymousLogger();
@@ -46,11 +48,11 @@ class BrokenFilesTest {
             @Override public void flush() { }
             @Override public void close() { }
         });
-        doReturn(folder.toFile()).when(plugin).getDataFolder();
-        doReturn(logger).when(plugin).getLogger();
-        doAnswer(call -> { config[0] = bukkitLoad(file); return null; }).when(plugin).reloadConfig();
-        doAnswer(call -> { if (config[0] == null) config[0] = bukkitLoad(file); return config[0]; }).when(plugin).getConfig();
-        doAnswer(call -> { config[0].save(file); return null; }).when(plugin).saveConfig();
+        doReturn(folder.toFile()).when(host).getDataFolder();
+        doReturn(logger).when(host).getLogger();
+        doAnswer(call -> { config[0] = bukkitLoad(file); return null; }).when(host).reloadConfig();
+        doAnswer(call -> { if (config[0] == null) config[0] = bukkitLoad(file); return config[0]; }).when(host).getConfig();
+        doAnswer(call -> { config[0].save(file); return null; }).when(host).saveConfig();
         Field field = BlockIntegrations.class.getDeclaredField("lang");
         field.setAccessible(true);
         field.set(plugin, lang);
@@ -63,18 +65,18 @@ class BrokenFilesTest {
         byte[] before = Files.readAllBytes(file);
         Lang lang = mock(Lang.class);
         BlockIntegrations plugin = plugin(lang);
-        assertNotNull(BlockIntegrations.readConfig(plugin, false));
+        assertNotNull(BlockIntegrations.readConfig(plugin.host(), false));
         assertArrayEquals(before, Files.readAllBytes(file), "start changed config.yml");
         logged.clear();
         CommandSender admin = mock(CommandSender.class);
         plugin.reloadCommand(admin);
         verify(lang).send(eq(admin), eq("config-error"), eq("problem"), argThat(p -> p.toString().startsWith("line 4, column ")));
         verify(lang, never()).send(admin, "general.reloaded");
-        verify(plugin, never()).reloadConfig();
-        verify(plugin, never()).saveConfig();
+        verify(plugin.host(), never()).reloadConfig();
+        verify(plugin.host(), never()).saveConfig();
         assertArrayEquals(before, Files.readAllBytes(file), "reload changed config.yml");
         assertEquals(1, logged.stream().filter(r -> r.getLevel() == Level.SEVERE).count());
-        assertFalse(YamlCheck.saveConfig(plugin), "the settings menu does not save over it");
+        assertFalse(YamlCheck.saveConfig(plugin.host()), "the settings menu does not save over it");
         assertArrayEquals(before, Files.readAllBytes(file));
         for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn"))
             assertTrue(YamlConfiguration.loadConfiguration(new File("lang/" + code + ".yml")).getString("config-error", "").contains("{problem}"), code);
@@ -83,14 +85,14 @@ class BrokenFilesTest {
     @Test void givenValidOldConfig_whenRead_thenTheComboMigrationIsStillSaved() throws Exception {
         Path file = folder.resolve("config.yml");
         Files.writeString(file, "combos:\n  enabled: false\n  upgrades: false\n", StandardCharsets.UTF_8);
-        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)), false));
+        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)).host(), false));
         assertTrue(YamlConfiguration.loadConfiguration(file.toFile()).contains(Feature.HEAL.path));
     }
 
     @Test void givenOldDefaultWarpDistances_whenRead_thenTheyAreRaisedOnceWithABackup() throws Exception {
         Path file = folder.resolve("config.yml");
         Files.writeString(file, "combos:\n  warp-pad:\n    base-distance: 256\n    distance-per-level: 128\n", StandardCharsets.UTF_8);
-        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)), false));
+        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)).host(), false));
         YamlConfiguration saved = YamlConfiguration.loadConfiguration(file.toFile());
         assertEquals(1500, saved.getInt("combos.warp-pad.base-distance"));
         assertEquals(850, saved.getInt("combos.warp-pad.distance-per-level"));

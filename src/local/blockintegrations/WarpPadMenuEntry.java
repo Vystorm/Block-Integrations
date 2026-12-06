@@ -15,7 +15,7 @@ final class WarpPadMenuEntry {
     }
 
     static void register(PlayerMenuInterface menu, BlockIntegrations plugin, ComboManager combos) {
-        menu.register(plugin, PlayerMenuEntry.builder("warp-pad-access")
+        menu.register(plugin.host(), PlayerMenuEntry.builder("warp-pad-access")
                 .priority(150)
                 .visibleWhen((viewer, target) -> combos.warpPadsEnabled() && viewer.hasPermission(ComboManager.WARP_PERMISSION)
                         && !viewer.getUniqueId().equals(target.getUniqueId())

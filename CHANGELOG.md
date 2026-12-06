@@ -1,4 +1,36 @@
-## 2.52.1-26.2 — unreleased
+## 2.54.0-26.2 — 2026-12-06
+
+- Sneak and right-click with an empty hand to spend XP on a hive, dispenser, enchanting table or spawner.
+- Hive bees can defend against nearby monsters. Planter dispensers sow wheat, then carrots, potatoes and beetroot at the second tier.
+- Extra bookshelves can raise the third enchanting offer to level 50 or 100. Server owners can set a separate limit for each enchantment.
+- Upgraded spawners show their spawn timer. With pickup permission, players can mine a top-tier spawner without Silk Touch and place it again with its mob and settings.
+
+## 2.53.0-26.2 — unreleased
+
+- Tower loot that does not fit stays at the kill site. Towers wait for room and notify their owner once. City access checks town membership.
+- Moving machines preserves more of their setup. Returning owners can review tower sharing and warp pad invitations. Sneak to discard an empty furnace’s ownership or deliberately mine an upgraded ice booster or campfire without Silk Touch.
+- Furnace owners can transfer a smelter to a nearby player and collect its whole XP points. Ordinary furnaces no longer increase the upgraded-furnace count.
+- Blueprints survive restarts and are saved per machine type. A purchase beyond your XP balance shows the affordable part before spending.
+- Harvesters try adjacent containers and leave crops standing when their drops cannot fit. Warp pads show one-way trips and allow a retry after a failed teleport.
+- Sneak when designating an overflow chest to accept unmatched items. Sneak on a vacuum plate to collect leftovers in your inventory. Freshly thrown and reserved items stay on the ground.
+- Dashboard alerts include the world and machine type. Players can hide tower markers, and admins can adjust tower, harvester and XP collector sounds. Tutorial visibility updates on reload.
+- A syntax error in the startup configuration suspends gameplay. Stored tower and combo ranks survive a lower configured cap.
+- Right-click an anvil or brewing stand for ordinary use. Sneak-right-click with an empty hand for upgrades.
+- Blocks & Upgrades shows enabled guides, including anvils, plus My Machines, sorter slot and item locks, and chest priorities. You can set an overflow chest from the menu.
+- Page through your combos, nearby towers and tower owners’ lists. Admins can complete offline owner names. Use `/vblocks` as another name for `/bi`.
+- Tower sharing lets you pick online players and existing offline members. Tower removal and group deletion now ask first. Machine details return to the page or group you opened them from.
+
+- BlockIntegrations now starts even when Vystorm Core is missing or older than 0.65.0. In Lite mode, jump on a slime block above a redstone block to launch in the direction you are looking. A flat 3×3 slime pad also works with redstone under its centre. Install Core 0.65.0 or newer and restart to use the other machines, upgrades, commands and menus.
+
+## 2.52.2-26.2 — unreleased
+
+- The XP burner now prices all 26.3 items, including seeds. One cycle works on one stack. At default speed, 64 cobblestone finish in two seconds and a diamond block takes twelve. The menu shows progress and XP per minute. Unfinished work survives restarts.
+- Upgrade the XP store and the input inventory separately. Input starts at nine slots and can grow to 54. Speed shortens cycles and Throughput raises the work per cycle. Existing Parallel levels carry over.
+- Set price overrides in `xp-burner.values`. A value of zero refuses insertion by players and hoppers. Previously inserted items can still be removed.
+
+- Sneak-right-click the XP burner's grindstone with an empty hand to open its menu. “Take 1 level” and “Take all” are always visible. If the burner has less than one XP point, it tells you how much it has stored. The owner and admins can withdraw whole points, and the burner keeps the fraction for later.
+
+## 2.52.1-26.2 — 2026-11-29
 
 - Building guide (`/bi menu`): the build pictures can now show the **real block textures** (copper, diamond, magma, nether bricks, end stone bricks and so on) instead of flat colours, still built up step by step on the same map picture. No Minecraft files come with the plugin. The textures are read from `plugins/BlockIntegrations/textures.zip` (your own copy of a client jar's block textures, models and blockstates), or from Vystorm Snapshot's texture zip when Snapshot is installed on the same server (no second opt-in needed), or the plugin downloads them from Mojang once you set both `guide.vanilla-textures.download` and `guide.vanilla-textures.accept-download` to `true` (accepting the Minecraft EULA; the same flow as Vystorm Snapshot: the client jar is checked against Mojang's SHA-1, only the block files are kept, the jar is deleted again). Without textures the pictures stay exactly as before. `guide.textures: false` keeps the flat colours.
 - Each picture is drawn once per texture set, off the main thread, and kept in `cache/guide-pictures/`. Heads, skulls, chests and the thin chains and lightning rods keep their flat colour (the game draws them without block textures). The legend beside the picture is unchanged (colour swatch, the block as drawn by the player's game, count).

@@ -118,9 +118,9 @@ pages:
 
     1. Coloque um rebolo sobre um bloco de lápis-lazúli. Um clique direito normal ainda abre o rebolo.
     2. Agachar + clique direito com a mão vazia, clique em Entrada e coloque itens, ou aponte um funil para ele.
-    3. Ele os queima um após o outro em pontos de XP dentro do bloco. Blocos em massa e plantações dão muito pouco (uma pilha de pedregulho vale cerca de 1 ponto), minérios, barras e gemas mais; itens encantados um pouco extra. Shulker boxes cheias e bundles são recusados.
+    3. Cada ciclo processa uma pilha. Blocos em massa e plantações dão muito pouco (uma pilha de pedregulho vale cerca de 1 ponto), minérios, barras e gemas mais; itens encantados um pouco extra. Shulker boxes cheias e bundles são recusados.
     4. Retire 1 nível ou tudo no menu (dono e admins). Quando o armazenamento está cheio, ele faz uma pausa.
-    5. Melhorias: Paralelo (mais itens por ciclo), Velocidade (ciclo mais curto) e Capacidade. Quebrá-lo derruba os itens e espalha o XP.
+    5. A vazão aumenta o XP por ciclo e a velocidade reduz a duração do ciclo. O depósito de XP e os espaços de entrada têm melhorias separadas. Quebrá-lo derruba os itens e espalha o XP.
 - title: "Mega tocha"
   permission: blockintegrations.combos
   gif: "tutorial/key/mega-torch.gif"

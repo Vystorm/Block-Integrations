@@ -118,9 +118,9 @@ pages:
 
     1. Posiziona una mola su un blocco di lapislazzuli. Un normale clic destro apre ancora la mola.
     2. Sneak + clic destro a mano vuota, clicca su Ingresso e inserisci gli oggetti, oppure punta una tramoggia verso di essa.
-    3. Li brucia uno dopo l'altro in punti XP nel blocco. I blocchi comuni e le coltivazioni ne danno pochissimi (una pila di ciottoli vale circa 1 punto), minerali, lingotti e gemme di più; gli oggetti incantati un po' di più. Le shulker box piene e i bundle vengono rifiutati.
+    3. Ogni ciclo elabora una sola pila. I blocchi comuni e le coltivazioni ne danno pochissimi (una pila di ciottoli vale circa 1 punto), minerali, lingotti e gemme di più; gli oggetti incantati un po' di più. Le shulker box piene e i bundle vengono rifiutati.
     4. Ritira 1 livello o tutto nel menu (proprietario e admin). Quando il deposito è pieno, si ferma.
-    5. Potenziamenti: Parallelo (più oggetti per ciclo), Velocità (ciclo più breve) e Capacità. Romperlo fa cadere gli oggetti e disperde l'XP.
+    5. Il rendimento aumenta i PE per ciclo e la velocità abbrevia il ciclo. Il deposito di PE e gli spazi di ingresso si potenziano separatamente. Romperlo fa cadere gli oggetti e disperde l'XP.
 - title: "Mega torcia"
   permission: blockintegrations.combos
   gif: "tutorial/key/mega-torch.gif"

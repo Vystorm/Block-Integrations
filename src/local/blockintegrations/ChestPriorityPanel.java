@@ -37,7 +37,7 @@ final class ChestPriorityPanel {
     /** Session key of the selected row (a position key, see {@link ChestPreferences.Position#key()}). */
     static final String KEY_SELECTED = "selected";
     /** Chest slots (27): preferred chests 0-7, overflow 8, add 18, status 22, clear 26. */
-    static final int SLOT_OVERFLOW = 8, SLOT_ADD = 18, SLOT_STATUS = 22, SLOT_CLEAR = 26;
+    static final int SLOT_OVERFLOW = 8, SLOT_ADD = 18, SLOT_SET_OVERFLOW = 20, SLOT_STATUS = 22, SLOT_CLEAR = 26;
 
     /** One row: the position's key (row id) and its label ("world x y z"). */
     record Row(String key, String label, boolean overflow) {}
@@ -50,6 +50,7 @@ final class ChestPriorityPanel {
         Result add(PanelAction action);
         Result remove(PanelAction action, String key);
         Result clear(PanelAction action);
+        Result overflow(PanelAction action);
     }
 
     private final BlockIntegrations plugin;
@@ -62,11 +63,13 @@ final class ChestPriorityPanel {
     }
 
     static ChestPriorityPanel register(BlockIntegrations plugin, API core) {
-        ChestPriorityPanel panel = new ChestPriorityPanel(plugin, core, core.gui().panels().of(plugin), has("world-pick"));
+        ChestPriorityPanel panel = new ChestPriorityPanel(plugin, core, core.gui().panels().of(plugin.host()), has("world-pick"));
         PanelSpec.Builder spec = PanelSpec.builder(plugin.lang().ref("chest-priority.menu.title"))
                 .access(player -> plugin.isEnabled() && player.hasPermission(BlockCommands.USE)
                         && BlockIntegrations.enabled(plugin, Feature.SORT_LOCKS))
                 .render(panel::render);
+        try { spec.dialogFallback(true); }
+        catch (NoSuchMethodError olderCore) { /* the registered chest fallback handles older Core */ }
         if (has("panel-fallback-context")) ChestPriorityPick.contextFallback(spec, panel);
         else spec.fallback(player -> { panel.openChest(player, null, null); });
         panel.panels.register(NAME, spec.build());
@@ -131,6 +134,9 @@ final class ChestPriorityPanel {
         Object selected = ctx.session() == null ? null : ctx.session().get(KEY_SELECTED);
         View view = new View(rows(prefs, ChestPriorityPanel::label), selected == null ? null : selected.toString(), prefs.preferred().size(), worldPick);
         return panel(ctx, view, new Actions() {
+            @Override public Result overflow(PanelAction action) {
+                return ChestPriorityPanel.this.overflow(action);
+            }
             @Override public Result select(PanelAction action, String key) { return ChestPriorityPanel.this.select(action, key); }
             @Override public Result add(PanelAction action) { return ChestPriorityPanel.this.add(action); }
             @Override public Result remove(PanelAction action, String key) { return ChestPriorityPanel.this.remove(action, key); }
@@ -158,6 +164,7 @@ final class ChestPriorityPanel {
                 .child(Ui.text(ctx.text(view.worldPick() ? "chest-priority.menu.pick-hint" : "chest-priority.menu.look-hint")))
                 .footer(Ui.button("add").label(ctx.text("chest-priority.menu.add")).icon(Ui.item(Material.HOPPER)).primary()
                                 .disabled(view.preferred() >= ChestPreferences.MAX_PREFERRED).onClick(actions::add),
+                        Ui.button("overflow").label(ctx.text("qol.overflow-short")).tooltip(ctx.text("qol.overflow")).icon(Ui.item(Material.BARREL)).onClick(actions::overflow),
                         Ui.button("remove").label(ctx.text("chest-priority.menu.remove")).icon(Ui.item(Material.BARRIER)).danger()
                                 .disabled(chosen == null)
                                 .confirm(ctx.text("chest-priority.menu.remove"), ctx.text("chest-priority.menu.remove-confirm"))
@@ -173,6 +180,13 @@ final class ChestPriorityPanel {
     }
 
     private Result denied() { return Result.error(plugin.lang().ref("feature-off")); }
+
+    Result overflow(PanelAction action) {
+        if (!allowed(action.player())) return denied();
+        plugin.chestPriorityCommand(action.player(), new String[]{"chestpriority", "overflow"});
+        action.refresh();
+        return Result.ok();
+    }
 
     Result select(PanelAction action, String key) {
         if (!allowed(action.player())) return denied();
@@ -229,12 +243,12 @@ final class ChestPriorityPanel {
         List<Row> rows = rows(prefs, ChestPriorityPanel::label);
         Inventory inventory;
         try {
-            inventory = core.gui().createInventory(plugin, null, player.getUniqueId(), 27, plugin.lang().plain(player, "chest-priority.menu.title"), new GuiCallbacks() {
+            inventory = core.gui().createInventory(plugin.host(), null, player.getUniqueId(), 27, plugin.lang().plain(player, "chest-priority.menu.title"), new GuiCallbacks() {
                 @Override public void click(InventoryClickEvent event) {
                     event.setCancelled(true);
                     if (event.getClickedInventory() != event.getView().getTopInventory()) return;
                     int slot = event.getRawSlot();
-                    Bukkit.getScheduler().runTask(plugin, () -> chestClick(player, context, rows, slot));
+                    Bukkit.getScheduler().runTask(plugin.host(), () -> chestClick(player, context, rows, slot));
                 }
             });
         } catch (RuntimeException failure) {
@@ -254,6 +268,7 @@ final class ChestPriorityPanel {
             if (row.overflow()) out.put(SLOT_OVERFLOW, item(Material.BARREL, text(player, "chest-priority.menu.row-overflow", "chest", row.label()), text(player, "chest-priority.menu.chest-remove")));
             else { out.put(number, item(Material.CHEST, text(player, "chest-priority.menu.row", "number", number + 1, "chest", row.label()), text(player, "chest-priority.menu.chest-remove"))); number++; }
         }
+        out.put(SLOT_SET_OVERFLOW, item(Material.BARREL, text(player, "qol.overflow")));
         out.put(SLOT_ADD, item(Material.HOPPER, text(player, "chest-priority.menu.add"),
                 text(player, worldPick ? "chest-priority.menu.pick-hint" : "chest-priority.menu.look-hint"),
                 text(player, "chest-priority.menu.count", "count", preferred, "max", ChestPreferences.MAX_PREFERRED)));
@@ -279,6 +294,10 @@ final class ChestPriorityPanel {
             return;
         }
         switch (slot) {
+            case SLOT_SET_OVERFLOW -> {
+                plugin.chestPriorityCommand(player, new String[]{"chestpriority", "overflow"});
+                openChest(player, context, null);
+            }
             case SLOT_ADD -> {
                 if (plugin.chestPriorities(player).preferred().size() >= ChestPreferences.MAX_PREFERRED) {
                     openChest(player, context, Result.error(plugin.lang().plain(player, "chest-priority.limit")));
@@ -313,7 +332,7 @@ final class ChestPriorityPanel {
     private void confirm(Player player, String titleKey, String questionKey, Object context, java.util.function.Supplier<Result> yes) {
         Lang lang = plugin.lang();
         player.closeInventory();
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, titleKey),
+        core.dialogs().open(plugin.host(), player, new DialogRequest(lang.component(player, titleKey),
                 List.of(DialogBody.plainMessage(lang.component(player, questionKey))), List.of(),
                 List.of(new DialogButton(lang.component(player, "chest-priority.menu.confirm-button"), (p, response) -> openChest(p, context, yes.get()))),
                 this::allowed, () -> openChest(player, context, null), BlockIntegrations.CLOSE_LABEL, 2));

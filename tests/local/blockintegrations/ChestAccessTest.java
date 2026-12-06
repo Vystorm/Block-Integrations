@@ -37,6 +37,21 @@ class ChestAccessTest {
    assertFalse(ChestAccess.cityAllows(java.util.UUID.randomUUID(),new Location(mock(World.class),0,64,0)));
   }
  }
+ @Test void singleChestAtBorderNeedsOnlyItsOwnChunkButDoubleChestNeedsItsPartner() {
+  var state = mock(Chest.class);
+  var data = mock(org.bukkit.block.data.type.Chest.class);
+  World world = mock(World.class);
+  when(state.getWorld()).thenReturn(world);
+  when(state.getBlockData()).thenReturn(data);
+  when(state.getX()).thenReturn(15);
+  when(data.getFacing()).thenReturn(org.bukkit.block.BlockFace.NORTH);
+  when(data.getType()).thenReturn(org.bukkit.block.data.type.Chest.Type.SINGLE);
+  assertTrue(ChestAccess.partnerLoaded(state));
+  when(data.getType()).thenReturn(org.bukkit.block.data.type.Chest.Type.LEFT);
+  assertFalse(ChestAccess.partnerLoaded(state));
+  when(world.isChunkLoaded(1,0)).thenReturn(true);
+  assertTrue(ChestAccess.partnerLoaded(state));
+ }
  @Test void doubleChestRequiresBothLocations() {
   var pair=mock(DoubleChestInventory.class); var half=mock(Inventory.class);
   when(pair.getLeftSide()).thenReturn(half); when(pair.getRightSide()).thenReturn(half);
