@@ -1,11 +1,11 @@
 name: BlockIntegrations
 version: '${version}'
 main: local.blockintegrations.BlocksPlugin
-website: https://www.spigotmc.org/resources/vystorm-core.139848/
 api-version: '1.20.6'
 description: Physical sorting, transport, movement, lift, heal, furnace and attack tower structures with tower loot.
 author: Esoren
-softdepend: [vystorm_core, VystormSkills]
+depend: [vystorm_core]
+softdepend: [VystormSkills]
 permissions:
   blockintegrations.*:
     description: Alle Rechte von BlockIntegrations

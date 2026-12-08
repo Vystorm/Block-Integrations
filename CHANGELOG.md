@@ -1,3 +1,7 @@
+## 2.54.1-26.2
+
+- Requires Vystorm Core again (the no-Core Lite mode was removed).
+
 ## 2.54.0-26.2 — 2026-12-06
 
 - Sneak and right-click with an empty hand to spend XP on a hive, dispenser, enchanting table or spawner.

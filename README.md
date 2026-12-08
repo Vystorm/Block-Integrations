@@ -154,11 +154,11 @@ With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins → BlockI
 
 ## Installation
 
-For all machines, menus and upgrades, use **Vystorm Core 0.65.0 or newer**. If Core is missing, disabled or older, Lite mode runs the directional slime launcher with fixed defaults. The optional client mod has separate version requirements.
+Use **Vystorm Core 0.65.0 or newer** (placeholders). The optional client mod has separate version requirements.
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server release). See [compatibility checks](COMPATIBILITY.md).
-- Full mode requires [Vystorm Core](https://github.com/Vystorm/VystormCore) 0.65.0 or newer.
+- [Vystorm Core](https://github.com/Vystorm/VystormCore) 0.65.0 or newer, including its portable dialogs and compatibility helpers.
 - Optional: Vystorm Skills (furnace skill XP), VystormCityClaim (sorter and vacuum respect its chest permissions)
 
 Drop the jar into `plugins/` and start the server.

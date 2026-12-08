@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "local.blockintegrations"
-version = "2.54.0-26.2"
+version = "2.54.1-26.2"
 
 val vystormCoreJar = providers.gradleProperty("vystormCoreJar")
     .orElse("libs/Vystorm_Core.jar")
@@ -49,7 +49,6 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.test {
-    exclude("**/LiteModeTest.class")
     useJUnitPlatform()
 }
 
@@ -118,14 +117,6 @@ val test1206 by tasks.registering(Test::class) {
     systemProperty("compat1206", "true")
 }
 tasks.check { dependsOn(test1206) }
-
-val testLite by tasks.registering(Test::class) {
-    testClassesDirs = sourceSets.test.get().output.classesDirs
-    classpath = test1206.get().classpath.minus(files(vystormCoreJar))
-    useJUnitPlatform()
-    include("**/LiteModeTest.class")
-}
-tasks.check { dependsOn(testLite) }
 
 // Bootstrap only the item registries, using exactly the library versions in the distribution.
 val purpur263Home = file(providers.gradleProperty("purpur263Home")

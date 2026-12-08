@@ -1,42 +1,30 @@
 package local.blockintegrations;
 
-import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
+/** Bukkit entry point. Checks the Core version and starts the Core-backed implementation. */
 public final class BlocksPlugin extends JavaPlugin {
     static final String MIN_CORE_VERSION = "0.65.0";
     private BlockIntegrations full;
 
-    /** Returns the Core-backed implementation, or null in Lite mode or after shutdown. */
+    /** Returns the Core-backed implementation, or null before it started or after shutdown. */
     public Object fullPlugin() {
         return full;
     }
 
-    /** Main-thread soft hook for rune enchanting. Zero for vanilla tables, disabled upgrades or Lite mode. */
+    /** Main-thread soft hook for rune enchanting. Zero for vanilla tables, disabled upgrades or before startup. */
     public int enchantingTableTier(org.bukkit.block.Block table) {
         return full == null ? 0 : full.enchantingTableTier(table);
     }
 
     @Override public void onEnable() {
-        Plugin core = getServer().getPluginManager().getPlugin("vystorm_core");
-        if (core != null && core.isEnabled() && supports(core.getDescription().getVersion())) {
-            full = new BlockIntegrations(this);
-            full.onEnable();
-        } else {
-            new LiteMode().enable(this);
+        if (!Vystorm.vystorm_core.CoreApi.atLeast(MIN_CORE_VERSION)) {
+            getLogger().severe("Vystorm Core " + MIN_CORE_VERSION + " or newer is required; please update Core first. Plugin disabled.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
         }
-    }
-
-    static boolean supports(String version) {
-        String release = version.split("[-+]", 2)[0];
-        if (!release.matches("[0-9]+(\\.[0-9]+){1,2}")) return false;
-        String[] parts = release.split("\\.");
-        String[] minimum = MIN_CORE_VERSION.split("\\.");
-        for (int i = 0; i < parts.length; i++) {
-            int order = new java.math.BigInteger(parts[i]).compareTo(new java.math.BigInteger(minimum[i]));
-            if (order != 0) return order > 0;
-        }
-        return true;
+        full = new BlockIntegrations(this);
+        full.onEnable();
     }
 
     @Override public void onDisable() {
