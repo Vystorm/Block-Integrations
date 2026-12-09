@@ -180,5 +180,278 @@
         }
       ]
     }
-  ]
+  ],
+  "gameplay": {
+    "groups": [
+      {
+        "id": "transport",
+        "label": {
+          "en": "Transport",
+          "de": "Transport",
+          "fr": "Transport",
+          "it": "Trasporto",
+          "pt_br": "Transporte",
+          "ru": "Транспорт",
+          "zh_cn": "运输"
+        },
+        "description": {
+          "en": "Launchers, sprint boosters, float lifts, warp pads and chain item lifts move players and items.",
+          "de": "Werfer, Sprint-Booster, Schwebelifte, Warp-Pads und Ketten-Itemlifte bewegen Spieler und Gegenstände.",
+          "fr": "Lanceurs, accélérateurs de sprint, ascenseurs flottants, plateformes de téléportation et monte-objets à chaînes déplacent joueurs et objets.",
+          "it": "Lanciatori, booster di corsa, ascensori fluttuanti, piattaforme di teletrasporto e montacarichi a catena spostano giocatori e oggetti.",
+          "pt_br": "Lançadores, impulsionadores de corrida, elevadores flutuantes, plataformas de teleporte e elevadores de itens com correntes movem jogadores e itens.",
+          "ru": "Пусковые блоки, ускорители бега, парящие лифты, телепорт-платформы и цепные лифты для предметов перемещают игроков и предметы.",
+          "zh_cn": "弹射器、冲刺加速器、漂浮升降梯、传送垫和锁链物品升降机可移动玩家和物品。"
+        },
+        "recommended": true,
+        "switches": [
+          "launcher.enabled",
+          "booster.enabled",
+          "float-launcher.enabled",
+          "combos.warp-pad.enabled",
+          "combos.warp-pad.public.enabled",
+          "item-lift.enabled"
+        ]
+      },
+      {
+        "id": "storage",
+        "label": {
+          "en": "Sorting and vacuum",
+          "de": "Sortierer und Staubsauger",
+          "fr": "Tri et aspirateur",
+          "it": "Smistamento e aspiratore",
+          "pt_br": "Organizador e aspirador",
+          "ru": "Сортировка и пылесос",
+          "zh_cn": "整理与吸取"
+        },
+        "description": {
+          "en": "Pressure plates on copper sort nearby chests and pull in dropped items, also automatically.",
+          "de": "Druckplatten auf Kupfer sortieren Truhen in der Nähe und saugen liegende Gegenstände ein, auch automatisch.",
+          "fr": "Des plaques de pression sur du cuivre trient les coffres proches et aspirent les objets au sol, aussi automatiquement.",
+          "it": "Piastre a pressione sul rame ordinano le casse vicine e aspirano gli oggetti a terra, anche in automatico.",
+          "pt_br": "Placas de pressão sobre cobre organizam baús próximos e puxam itens no chão, também automaticamente.",
+          "ru": "Нажимные плиты на меди сортируют ближайшие сундуки и собирают выпавшие предметы, в том числе автоматически.",
+          "zh_cn": "铜块上的压力板会整理附近的箱子并吸取掉落物，也可自动运行。"
+        },
+        "recommended": true,
+        "switches": [
+          "sorter.enabled",
+          "sort-locks.enabled",
+          "vacuum.enabled",
+          "vacuum.automatic.enabled"
+        ]
+      },
+      {
+        "id": "farming",
+        "label": {
+          "en": "Farming",
+          "de": "Landwirtschaft",
+          "fr": "Agriculture",
+          "it": "Agricoltura",
+          "pt_br": "Agricultura",
+          "ru": "Фермерство",
+          "zh_cn": "农业"
+        },
+        "description": {
+          "en": "Harvesters, crop planters, XP collectors and burners, mob grippers and portable spawners.",
+          "de": "Erntemaschinen, Pflanz-Spender, XP-Sammler und -Verbrenner, Mobgreifer und tragbare Spawner.",
+          "fr": "Moissonneuses, planteurs de cultures, collecteurs et brûleurs d’XP, attrape-monstres et générateurs portables.",
+          "it": "Mietitrici, piantatrici, raccoglitori e bruciatori di XP, pinze per mob e generatori portatili.",
+          "pt_br": "Colheitadeiras, plantadeiras, coletores e queimadores de XP, garras de mobs e geradores portáteis.",
+          "ru": "Комбайны, сеялки, сборщики и сжигатели опыта, захваты для мобов и переносные спавнеры.",
+          "zh_cn": "收割机、播种器、经验收集器与焚化器、生物抓取器和便携刷怪笼。"
+        },
+        "recommended": true,
+        "switches": [
+          "combos.harvester.enabled",
+          "planters.enabled",
+          "combos.xp-collector.enabled",
+          "xp-burner.enabled",
+          "mob-gripper.enabled",
+          "portable-spawners.enabled"
+        ]
+      },
+      {
+        "id": "defence",
+        "label": {
+          "en": "Defence",
+          "de": "Verteidigung",
+          "fr": "Défense",
+          "it": "Difesa",
+          "pt_br": "Defesa",
+          "ru": "Оборона",
+          "zh_cn": "防御"
+        },
+        "description": {
+          "en": "Attack towers, monster traps, guard hives, heal blocks and mega torches that keep hostile mobs away.",
+          "de": "Angriffstürme, Monsterfallen, Wächter-Bienenstöcke, Heilblöcke und Mega-Fackeln, die feindliche Mobs fernhalten.",
+          "fr": "Tours d’attaque, pièges à monstres, ruches gardiennes, blocs de soin et méga-torches qui éloignent les monstres hostiles.",
+          "it": "Torri d’attacco, trappole per mostri, alveari guardiani, blocchi di cura e mega torce che tengono lontani i mob ostili.",
+          "pt_br": "Torres de ataque, armadilhas de monstros, colmeias guardiãs, blocos de cura e megatochas que afastam mobs hostis.",
+          "ru": "Боевые башни, ловушки для монстров, ульи-стражи, лечебные блоки и мегафакелы, отгоняющие враждебных мобов.",
+          "zh_cn": "攻击塔、怪物陷阱、守卫蜂巢、治疗方块以及驱赶敌对生物的巨型火把。"
+        },
+        "recommended": true,
+        "switches": [
+          "towers.enabled",
+          "traps.enabled",
+          "guard-hives.enabled",
+          "guard-hives.survive-sting",
+          "combos.heal.enabled",
+          "mega-torch.enabled"
+        ]
+      },
+      {
+        "id": "workstations",
+        "label": {
+          "en": "Workstations",
+          "de": "Arbeitsblöcke",
+          "fr": "Postes de travail",
+          "it": "Postazioni di lavoro",
+          "pt_br": "Estações de trabalho",
+          "ru": "Рабочие блоки",
+          "zh_cn": "工作方块"
+        },
+        "description": {
+          "en": "Upgradable furnaces, anvils, enchanting tables, brewing stands and campfires. Off: they work as in vanilla.",
+          "de": "Ausbaubare Öfen, Ambosse, Zaubertische, Braustände und Lagerfeuer. Aus: Sie funktionieren wie in Vanilla.",
+          "fr": "Fourneaux, enclumes, tables d’enchantement, alambics et feux de camp améliorables. Désactivé : ils fonctionnent comme en vanilla.",
+          "it": "Fornaci, incudini, tavoli per incantesimi, alambicchi e falò potenziabili. Disattivo: funzionano come in vanilla.",
+          "pt_br": "Fornalhas, bigornas, mesas de encantamento, suportes de poções e fogueiras melhoráveis. Desligado: funcionam como no vanilla.",
+          "ru": "Улучшаемые печи, наковальни, столы зачарований, варочные стойки и костры. Выкл.: работают как в ванильной игре.",
+          "zh_cn": "可升级的熔炉、铁砧、附魔台、酿造台和营火。关闭时按原版方式工作。"
+        },
+        "recommended": true,
+        "switches": [
+          "furnaces.enabled",
+          "anvils.enabled",
+          "enchanting-tables.enabled",
+          "enchanting-tables.extra-levels",
+          "workstations.brewing-stands",
+          "workstations.campfires"
+        ]
+      },
+      {
+        "id": "upgrades",
+        "label": {
+          "en": "Machine upgrades",
+          "de": "Maschinen-Upgrades",
+          "fr": "Améliorations des machines",
+          "it": "Potenziamenti delle macchine",
+          "pt_br": "Melhorias de máquinas",
+          "ru": "Улучшения машин",
+          "zh_cn": "机器升级"
+        },
+        "description": {
+          "en": "Players buy permanent upgrade levels for block combos with XP and copy them with blueprints. Off: machines run at their base level.",
+          "de": "Spieler kaufen mit XP dauerhafte Ausbaustufen für Block-Combos und kopieren sie mit Bauplänen. Aus: Maschinen laufen auf Grundstufe.",
+          "fr": "Les joueurs achètent avec de l’XP des niveaux d’amélioration permanents pour les combos et les copient avec des plans. Désactivé : les machines tournent à leur niveau de base.",
+          "it": "I giocatori comprano con XP livelli di potenziamento permanenti per le combo e li copiano con i progetti. Disattivo: le macchine funzionano al livello base.",
+          "pt_br": "Os jogadores compram com XP níveis de melhoria permanentes para combos e os copiam com projetos. Desligado: as máquinas funcionam no nível básico.",
+          "ru": "Игроки покупают за опыт постоянные уровни улучшений для комбинаций блоков и копируют их чертежами. Выкл.: машины работают на базовом уровне.",
+          "zh_cn": "玩家用经验为方块组合购买永久升级等级，并可用蓝图复制。关闭时机器以基础等级运行。"
+        },
+        "recommended": true,
+        "switches": [
+          "combos.enabled",
+          "machine-blueprints.enabled"
+        ]
+      },
+      {
+        "id": "chunk-loaders",
+        "label": {
+          "en": "Chunk loaders",
+          "de": "Chunk-Lader",
+          "fr": "Chargeurs de chunks",
+          "it": "Caricatori di chunk",
+          "pt_br": "Carregadores de chunks",
+          "ru": "Загрузчики чанков",
+          "zh_cn": "区块加载器"
+        },
+        "description": {
+          "en": "Player-built loaders keep chunks loaded for XP fuel; player mode also spawns hostile mobs there. Adds server load.",
+          "de": "Von Spielern gebaute Lader halten Chunks gegen XP-Brennstoff geladen; der Spielermodus lässt dort auch feindliche Mobs erscheinen. Erhöht die Serverlast.",
+          "fr": "Des chargeurs construits par les joueurs gardent des chunks chargés contre du carburant XP ; le mode joueur y fait aussi apparaître des monstres hostiles. Augmente la charge du serveur.",
+          "it": "Caricatori costruiti dai giocatori tengono caricati i chunk in cambio di carburante XP; la modalità giocatore vi genera anche mob ostili. Aumenta il carico del server.",
+          "pt_br": "Carregadores construídos por jogadores mantêm chunks carregados com combustível de XP; o modo jogador também gera mobs hostis lá. Aumenta a carga do servidor.",
+          "ru": "Построенные игроками загрузчики держат чанки загруженными за топливо-опыт; режим игрока также порождает там враждебных мобов. Повышает нагрузку на сервер.",
+          "zh_cn": "玩家建造的加载器消耗经验燃料保持区块加载；玩家模式还会在那里生成敌对生物。会增加服务器负载。"
+        },
+        "recommended": false,
+        "switches": [
+          "chunk-loader.enabled",
+          "chunk-loader.player-mode.enabled"
+        ]
+      },
+      {
+        "id": "grenades",
+        "label": {
+          "en": "Grenades",
+          "de": "Granaten",
+          "fr": "Grenades",
+          "it": "Granate",
+          "pt_br": "Granadas",
+          "ru": "Гранаты",
+          "zh_cn": "手榴弹"
+        },
+        "description": {
+          "en": "Craftable throwing grenades that fill holes, dig, grow plants, plant seeds or place torches where they land.",
+          "de": "Herstellbare Wurfgranaten, die am Aufschlagort Löcher füllen, graben, Pflanzen wachsen lassen, Samen pflanzen oder Fackeln setzen.",
+          "fr": "Grenades à lancer fabricables qui comblent des trous, creusent, font pousser des plantes, sèment ou posent des torches là où elles tombent.",
+          "it": "Granate da lancio fabbricabili che riempiono buche, scavano, fanno crescere piante, seminano o piazzano torce dove atterrano.",
+          "pt_br": "Granadas de arremesso fabricáveis que enchem buracos, cavam, fazem plantas crescer, plantam sementes ou colocam tochas onde caem.",
+          "ru": "Создаваемые гранаты, которые там, куда упали, засыпают ямы, копают, ускоряют рост растений, сажают семена или ставят факелы.",
+          "zh_cn": "可合成的投掷手榴弹，落地处会填坑、挖掘、催生植物、播种或放置火把。"
+        },
+        "recommended": false,
+        "switches": [
+          "grenades.enabled",
+          "grenades.fill.enabled",
+          "grenades.dig.enabled",
+          "grenades.growth.enabled",
+          "grenades.seeds.enabled",
+          "grenades.light.enabled"
+        ]
+      }
+    ],
+    "inert": {
+      "config.yml:blocks.enabled": false
+    },
+    "presets": [
+      {
+        "id": "workstations",
+        "label": {
+          "en": "Only better workstations",
+          "de": "Nur bessere Arbeitsblöcke",
+          "fr": "Seulement de meilleurs postes de travail",
+          "it": "Solo postazioni di lavoro migliori",
+          "pt_br": "Apenas estações de trabalho melhores",
+          "ru": "Только улучшенные рабочие блоки",
+          "zh_cn": "仅增强工作方块"
+        },
+        "groups": [
+          "workstations"
+        ]
+      },
+      {
+        "id": "no-defence",
+        "label": {
+          "en": "Machines without defence (no towers, traps, chunk loaders or grenades)",
+          "de": "Maschinen ohne Verteidigung (keine Türme, Fallen, Chunk-Lader oder Granaten)",
+          "fr": "Machines sans défense (ni tours, pièges, chargeurs de chunks ou grenades)",
+          "it": "Macchine senza difesa (niente torri, trappole, caricatori di chunk o granate)",
+          "pt_br": "Máquinas sem defesa (sem torres, armadilhas, carregadores de chunks ou granadas)",
+          "ru": "Машины без обороны (без башен, ловушек, загрузчиков чанков и гранат)",
+          "zh_cn": "无防御的机器（无攻击塔、陷阱、区块加载器或手榴弹）"
+        },
+        "groups": [
+          "transport",
+          "storage",
+          "farming",
+          "workstations",
+          "upgrades"
+        ]
+      }
+    ]
+  }
 }

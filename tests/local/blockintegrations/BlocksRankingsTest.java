@@ -119,7 +119,7 @@ class BlocksRankingsTest {
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("config.yml"));
         assertTrue(config.getBoolean("rankings.enabled", false), "on by default");
-        assertEquals("0.65.0", BlockIntegrations.MIN_CORE_VERSION, "the minimum Core version stays");
+        assertEquals("0.84.0", BlockIntegrations.MIN_CORE_VERSION, "the minimum Core version stays");
     }
 
     /** Only BlocksRankings may name Core's ranking types: on an older Core a class that does fails to load. */

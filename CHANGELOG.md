@@ -1,3 +1,8 @@
+## 2.55.0-26.2 — 2026-12-09
+
+- New installs start with all gameplay features off. They switch on when you run the setup wizard: Vystorm Core shows admins a "Click to set it up" line when they join, or type `/vadmin setup BlockIntegrations` (from the console `/vadmin setup BlockIntegrations all`). Existing servers keep their current settings.
+- Needs Vystorm Core 0.84.0.
+
 ## 2.54.1-26.2
 
 - Requires Vystorm Core again (the no-Core Lite mode was removed).
