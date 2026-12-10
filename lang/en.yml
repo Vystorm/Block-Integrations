@@ -646,7 +646,7 @@ settings:
       label: "Trapped chests"
       description: "Also sort into trapped chests"
     messages-show-when-nothing-moved:
-      label: "Sorter: empty message"
+      label: "Sorter: chat line when nothing was sorted"
       description: "Message when nothing was sorted"
     vacuum-radius:
       label: "Vacuum radius"
@@ -655,7 +655,7 @@ settings:
       label: "Vacuum cooldown"
       description: "Ticks between two activations"
     vacuum-messages-show-when-nothing-moved:
-      label: "Vacuum: empty message"
+      label: "Vacuum: chat line when nothing was picked up"
       description: "Message when nothing was picked up"
     launcher-velocity:
       label: "Launcher power"

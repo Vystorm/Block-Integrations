@@ -1042,7 +1042,7 @@ public final class BlockIntegrations implements Listener {
         sortRadius = boundedRadius(getConfig().getInt("radius", 10));
         cooldownTicks = Math.max(0L, getConfig().getLong("cooldown-ticks", 20L));
         includeTrappedChests = getConfig().getBoolean("include-trapped-chests", true);
-        showNothingMessage = getConfig().getBoolean("messages.show-when-nothing-moved", true);
+        showNothingMessage = getConfig().getBoolean("messages.show-when-nothing-moved", false);
 
         vacuumRadius = boundedRadius(getConfig().getInt("vacuum.radius", 10));
         vacuumCooldownTicks = Math.max(0L, getConfig().getLong("vacuum.cooldown-ticks", 20L));
@@ -1052,7 +1052,7 @@ public final class BlockIntegrations implements Listener {
         harvestPauseWhenFull = getConfig().getBoolean("combos.harvester.pause-when-full", true);
         warpPadCooldownTicks = Math.max(0L, Math.min(12000L, getConfig().getLong("combos.warp-pad.cooldown-ticks", 100L)));
         xpCollectorRadius = Math.max(1, Math.min(16, getConfig().getInt("combos.xp-collector.radius", 6)));
-        showVacuumNothingMessage = getConfig().getBoolean("vacuum.messages.show-when-nothing-moved", true);
+        showVacuumNothingMessage = getConfig().getBoolean("vacuum.messages.show-when-nothing-moved", false);
 
         launchVelocity = boundedDouble(getConfig().getDouble("launcher.velocity", 1.70D), 0.1D, 4.0D);
         launchMinimumUpwardVelocity = boundedDouble(

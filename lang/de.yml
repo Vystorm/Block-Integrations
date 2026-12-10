@@ -645,7 +645,7 @@ settings:
       label: "Redstone-Truhen"
       description: "Auch Redstone-Truhen einsortieren"
     messages-show-when-nothing-moved:
-      label: "Sortierer: Leer-Meldung"
+      label: "Sortierer: Chatzeile, wenn nichts einsortiert wurde"
       description: "Meldung, wenn nichts einsortiert wurde"
     vacuum-radius:
       label: "Vakuum-Radius"
@@ -654,7 +654,7 @@ settings:
       label: "Vakuum-Abklingzeit"
       description: "Ticks zwischen zwei Auslösungen"
     vacuum-messages-show-when-nothing-moved:
-      label: "Vakuum: Leer-Meldung"
+      label: "Vakuum: Chatzeile, wenn nichts eingesaugt wurde"
       description: "Meldung, wenn nichts eingesaugt wurde"
     launcher-velocity:
       label: "Launcher-Stärke"

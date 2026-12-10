@@ -33,7 +33,8 @@ sort-locks:
 
 # The message texts themselves are in lang/<code>.yml (sorter.* and vacuum.*).
 messages:
-  show-when-nothing-moved: true
+  # Chat line "nothing was sorted" after a sorter click that moved nothing. Off by default (noisy).
+  show-when-nothing-moved: false
 
 # Heavy weighted (iron) pressure plate on a full copper block:
 # pulls in dropped items. If chests are nearby, only chests that already contain
@@ -45,7 +46,8 @@ vacuum:
   radius: 20
   cooldown-ticks: 20
   messages:
-    show-when-nothing-moved: true
+    # Chat line "nothing was picked up" when a vacuum found nothing. Off by default (noisy).
+    show-when-nothing-moved: false
   # Automatic mode (2.49.0): the owner switches a vacuum to "Automatic" in its menu (sneak + right-click the plate);
   # it then collects matching dropped items in its radius by itself, into the same chests as a jump on the plate
   # (chest order, protected areas and city rules unchanged), never into a player's inventory and without chat lines.
