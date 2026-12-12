@@ -128,6 +128,27 @@ class LangBundleTest {
         assertEquals(lang.lines("en", "guide.body").size(), chinese.lines("zh_cn", "guide.body").size());
     }
 
+    /** Warp pad texts once came from a machine translation ("warts", "cushions", "Click:"); keep one plain term per language. */
+    @Test
+    void warpPadTextsUseOnePlainTermPerLanguage() throws IOException {
+        Map<String, Pattern> leftovers = Map.of(
+                "fr", Pattern.compile("(?i)distorsion|tapis de cha|coussinet|plaquette|tampons? de"),
+                "it", Pattern.compile("(?i)curvatura|cuscinett|rivestiment|rilievi|le tue verruche"),
+                "pt_br", Pattern.compile("(?i)dobra|almofad"),
+                "ru", Pattern.compile("(?i)прокладк|подушк|колодк|деформатор|плейд|варп-пад|лодестоун"));
+        Map<String, String> term = Map.of("fr", "Plaque de téléportation", "it", "Piastra di teletrasporto",
+                "pt_br", "Placa de teletransporte", "ru", "Варп-площадка");
+        for (var entry : leftovers.entrySet()) {
+            String code = entry.getKey(), text = Files.readString(Path.of("lang", code + ".yml"));
+            Matcher bad = entry.getValue().matcher(text);
+            if (bad.find()) throw new AssertionError(code + ".yml still says \"" + bad.group() + "\"");
+            assertFalse(text.contains("Click:") || text.contains("lodestone"), code + ".yml has untranslated English");
+            YamlConfiguration yaml = YamlConfiguration.loadConfiguration(Path.of("lang", code + ".yml").toFile());
+            assertEquals(term.get(code), yaml.getString("combo.warp-pad.name"), code);
+            assertEquals(term.get(code), yaml.getString("combo.warp-pad.travel.title"), code);
+        }
+    }
+
     private static void check(Set<String> english, Set<String> missing, String key) {
         if (!english.contains(key)) missing.add(key);
     }

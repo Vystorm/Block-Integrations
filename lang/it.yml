@@ -191,28 +191,26 @@ combo:
     name: Harvester
     structure: composto su una balla di fieno
   warp-pad:
-    name: Rivestimento
-    structure: lodestone su pianto obsidian
-    unnamed: Pad {x} {y} {z}
-    limit: <red>Hai già il massimo di <white>{max}</white> Pacchetti di curvatura. <gray>Prima rompi uno dei tuoi.
-    disabled: <red>I cuscinetti di curvatura sono spenti su questo server.
-    no-access: <red>Non è consentito usare questo cuscinetto di curvatura. <gray>Il suo proprietario può condividerlo con
-      voi.
-    no-destinations: <yellow>Nessun altro cuscinetto di curvatura che potete usare è dentro <white>{blocks}</white> blocchi
-      in questo mondo. <gray>Costruire un secondo pad o chiedere ad un amico di condividere il loro.
-    gone: <red>Quella curvatura e' sparita o incompleta.
-    stand-on-pad: <yellow>In piedi sulla piattaforma di curvatura per viaggiare.
-    too-far: <red>Quel pad è fuori portata (<white>{blocks}</white> blocchi). <gray>Aggiorna la distanza di questo pad.
-    cooldown: '<yellow>La vostra curvatura sta ricaricando: <white>{seconds}</white> S.'
-    blocked: '<red>{name} è bloccato: <gray>i due blocchi sopra di esso devono essere liberi.'
-    arrived: <light_purple>Avvertito <white>{name}</white>.
-    not-yours: <red>Solo il proprietario di questo cuscinetto di curvatura può farlo.
+    name: "Piastra di teletrasporto"
+    structure: "magnetite su ossidiana piangente"
+    unnamed: "Piastra {x} {y} {z}"
+    limit: "<red>Hai già il massimo di <white>{max}</white> piastre di teletrasporto. <gray>Prima rompine una delle tue."
+    disabled: "<red>Le piastre di teletrasporto sono disattivate su questo server."
+    no-access: "<red>Non puoi usare questa piastra di teletrasporto. <gray>Il proprietario può condividerla con te."
+    no-destinations: "<yellow>Nessun'altra piastra che puoi usare entro <white>{blocks}</white> blocchi in questo mondo. <gray>Costruisci una seconda piastra o chiedi a un amico di condividere la sua."
+    gone: "<red>Quella piastra di teletrasporto non c'è più o è incompleta."
+    stand-on-pad: "<yellow>Sali sulla piastra di teletrasporto per viaggiare."
+    too-far: "<red>Quella piastra è fuori portata (<white>{blocks}</white> blocchi). <gray>Potenzia la distanza di questa piastra."
+    cooldown: "<yellow>Il teletrasporto si sta ricaricando: <white>{seconds}</white> s."
+    blocked: "<red>{name} è bloccata: <gray>i due blocchi sopra devono essere liberi."
+    arrived: "<light_purple>Teletrasportato a <white>{name}</white>."
+    not-yours: "<red>Solo il proprietario di questa piastra può farlo."
     usage: '<yellow>Utilizzo: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Nome: <white>{name}'
       use: "<gray>Stai sulla piastra e accovacciati per viaggiare. Condivisa con <white>{guests}</white> giocatore(i) per tutte le piastre, <white>{pad_guests}</white> solo per questa piastra."
       rename: Rinomina
-      rename-tooltip: Dare a questo pad un nome per il menu di viaggio (solo proprietario)
+      rename-tooltip: "Dai a questa piastra un nome per il menu di viaggio (solo il proprietario)"
       public-yes: "<gray>Pubblica: <green>sì</green>. Chiunque possa usare le piastre di teletrasporto può venire qui."
       public-no: "<gray>Pubblica: <white>no</white>"
       public-off: "<gray>Pubblica: <yellow>disattivato su questo server</yellow>. La piastra conta come privata finché l'opzione resta disattivata."
@@ -225,54 +223,50 @@ combo:
       share-tooltip: "Scegli i giocatori che possono viaggiare solo verso questa piastra o verso tutte le tue piastre"
       distance-tooltip: "Portata {from} → {to} blocchi (livello massimo: {max}). La piastra su cui stai decide quanto lontano puoi viaggiare."
     rename:
-      title: Rinominare la guarnizione
+      title: "Rinomina piastra di teletrasporto"
       question: 'Nuovo nome (lettere, cifre, spazi):'
-      invalid: <red>Quel nome e' vuoto o non valido. <gray>Utilizzare fino a {max} lettere, cifre e spazi.
-      done: <green>Rinominato il cuscinetto Warp <white>{name}</white>.
+      invalid: "<red>Il nome è vuoto o non valido. <gray>Usa fino a {max} lettere, cifre e spazi."
+      done: "<green>Piastra di teletrasporto rinominata in <white>{name}</white>."
     travel:
-      title: Rivestimento
-      body: '<gray>Da <white>{name}</white> <gray>| raggiungere <white>{blocks}</white> blocchi. Scegli la tua destinazione:'
+      title: "Piastra di teletrasporto"
+      body: "<gray>Da <white>{name}</white> <gray>| portata <white>{blocks}</white> blocchi. Scegli la destinazione:"
       button: '{name} ({distance} m)'
       tooltip: '{owner} | {x} {y} {z}'
-      own: Il tuo pad
-      shared: Condividi da {owner}
+      own: "La tua piastra"
+      shared: "Condivisa da {owner}"
       page: "<gray>Pagina {page}/{pages} ({count})"
       button-public: "[Pubblica] {name} ({distance} m)"
       shared-pad: "Condivisa da {owner} (questa piastra)"
       public: "Piastra pubblica di {owner}"
       reach-note: "Portata della piastra su cui stai: {blocks} blocchi"
     state:
-      active: attivo
-      incomplete: incompleto
-      unloaded: non caricato
+      active: "attiva"
+      incomplete: "incompleta"
+      unloaded: "non caricata"
     list:
-      header: '<light_purple>Le tue verruche <gray>({count}/{max}):'
-      empty: '<gray>Non ancora. Costruire uno: lodestone su obsidian piangente.'
-      entry: <gray>• <white>{name}</white> <gray>| raggiungere {blocks} blocchi | {state}
-      guests: '<gray>Condividi con: <white>{players}'
-      no-guests: <gray>Non condiviso con nessuno.
-      hint: '<gray>Condividi con un giocatore: sneak + click destro → Cuscinetti, o /bi warppads share NAME.'
+      header: "<light_purple>Le tue piastre di teletrasporto <gray>({count}/{max}):"
+      empty: "<gray>Ancora nessuna. Costruiscine una: magnetite su ossidiana piangente."
+      entry: "<gray>• <white>{name}</white> <gray>| portata {blocks} blocchi | {state}"
+      guests: "<gray>Condivisa con: <white>{players}"
+      no-guests: "<gray>Non condivisa con nessuno."
+      hint: "<gray>Condividi con un giocatore: accovacciati + clic destro su di lui → Piastre di teletrasporto, oppure /bi warppads share NAME."
       public: "<gray>  pubblica: tutti possono venire qui"
       pad-guests: "<gray>  solo questa piastra: <white>{players}"
     share:
-      added: <green>{player} può ora utilizzare tutti i cuscinetti di curvatura.
-      removed: <yellow>{player} non può più utilizzare i cuscinetti di curvatura.
+      added: "<green>{player} ora può usare tutte le tue piastre di teletrasporto."
+      removed: "<yellow>{player} non può più usare le tue piastre di teletrasporto."
       unchanged: <gray>Niente è cambiato per {player}.
-      full: <red>Condividi già i tuoi pad con {max} giocatori.
-      self: <red>I tuoi pad sono sempre tuoi.
+      full: "<red>Condividi già le tue piastre con {max} giocatori."
+      self: "<red>Le tue piastre sono sempre tue."
       unknown: <red>Nessun giocatore di nome {player} ha giocato qui.
       pad-added: "<green>{player} ora può viaggiare verso {name}."
       pad-removed: "<yellow>{player} non può più viaggiare verso {name}."
       pad-full: "<red>Questa piastra è già condivisa con {max} giocatori."
     menu:
-      shared: '<light_purple>Rilievi: condivisi'
-      not-shared: '<gray>Rilievi: non condivisi'
-      lore-shared: |-
-        <gray>{player} può viaggiare sul tuo pad {pads} curvatura.
-        <yellow>Fare clic su: prendere l'accesso indietro
-      lore-not-shared: |-
-        <gray>Lasciate {player} viaggiare sul vostro pad {pads} curvatura.
-        <yellow>Fare clic su: condivisione
+      shared: "<light_purple>Piastre di teletrasporto: condivise"
+      not-shared: "<gray>Piastre di teletrasporto: non condivise"
+      lore-shared: "<gray>{player} può viaggiare sulle tue {pads} piastre di teletrasporto.\n<yellow>Clic: togli l'accesso"
+      lore-not-shared: "<gray>Lascia viaggiare {player} sulle tue {pads} piastre di teletrasporto.\n<yellow>Clic: condividi"
     public:
       confirm-public-title: "Rendere pubblica la piastra?"
       confirm-public: "<white>{name}</white> <gray>diventa pubblica: chiunque possa usare le piastre può venire qui da una piastra a portata. Solo tu o un admin potete rinominarla, potenziarla, romperla e renderla di nuovo privata."
@@ -322,8 +316,7 @@ combo:
     float: <gray>L'ascensore galleggiante dà già cinque secondi di Levitazione I al livello 0.
     heal: '<gray>Il blocco guarisce lentamente i giocatori all''interno della sua aura. Dopo aver subito danni attende {seconds}
       secondi; distanza minima: <white>{distance} blocchi<gray>.'
-    warp: '<gray>Warp pad: stand on the lodestone e sneak per scegliere una destinazione. Condividi i tuoi pad con gli amici
-      attraverso il menu del giocatore o /bi warppads.'
+    warp: "<gray>Piastra di teletrasporto: sali sulla magnetite e accovacciati per scegliere una destinazione. Condividi le tue piastre con gli amici dal menu giocatore o con /bi warppads."
     xp: '<gray>XP collettore: raccoglie orbs che nessun giocatore è in piedi accanto; prendere il XP nel suo menu. Romperlo
       rovescia i XP memorizzati.'
     harvester-storage: "<gray>Harvester: prima si riempie una cassa adiacente, poi il suo deposito di <white>{slots}</white> slot (clic destro sulla compostiera a mano vuota, o il pulsante Deposito nel menu). Una tramoggia a contatto con la compostiera o la balla di fieno lo svuota. Aspetta solo quando entrambi sono pieni; romperlo fa cadere il deposito."
@@ -553,7 +546,7 @@ settings:
     combos:
       title: Blocco combo
       header: 'BlockIntegrations: Blocco combo'
-      description: Aggiornamenti Combo, blocco di guarigione, pad di curvatura e XP collettore
+      description: "Potenziamenti delle combo, blocco cura, piastre di teletrasporto e raccoglitore di XP"
     towers:
       title: Torri d'attacco
       header: 'BlockIntegrations: Torri d''attacco'
@@ -747,19 +740,19 @@ settings:
       label: Heal suono
       description: Suono quando guarisce
     combos-warp-pad-enabled:
-      label: Rivestimenti
-      description: Lodestone sul pianto teletrasporto ossidiano tra pads
+      label: "Piastre di teletrasporto"
+      description: "Una magnetite su ossidiana piangente teletrasporta tra le piastre"
     combos-warp-pad-base-distance:
-      label: Portata di curvatura
-      description: Blocca un pad raggiunge il livello 0
+      label: "Portata del teletrasporto"
+      description: "Blocchi che una piastra raggiunge al livello 0"
     combos-warp-pad-distance-per-level:
-      label: Portata di curvatura per livello
-      description: Blocchi aggiuntivi per l'aggiornamento a distanza
+      label: "Portata per livello"
+      description: "Blocchi in più per ogni potenziamento della distanza"
     combos-warp-pad-cooldown-ticks:
-      label: Tempo di recupero Warp
-      description: Calzini tra due verruche di un giocatore
+      label: "Ricarica del teletrasporto"
+      description: "Tick tra due teletrasporti di un giocatore"
     combos-warp-pad-max-per-player:
-      label: Cuscinetti per giocatore
+      label: "Piastre di teletrasporto per giocatore"
       description: 0 = illimitato; gli amministratori sono esenti
     combos-warp-pad-public-enabled:
       label: "Piastre pubbliche"
@@ -768,8 +761,8 @@ settings:
       label: "Piastre pubbliche per giocatore"
       description: "-1 = illimitato, 0 = nessuna; gli amministratori sono esenti"
     combos-warp-pad-play-particles:
-      label: Le particelle di calore
-      description: Particelle portali quando si diffondono
+      label: "Particelle del teletrasporto"
+      description: "Particelle del portale durante il teletrasporto"
     combos-xp-collector-enabled:
       label: XP collezionisti
       description: Tavolo incantante su lapis raccoglie XP orbs
@@ -1075,8 +1068,7 @@ web:
       float-launcher: Terra sulla terracotta per galleggiare verso l'alto con Levitazione.
       heal: Lentamente guarisce i giocatori all'interno della sua aura dopo che non hanno preso danni per un po '.
       harvester: "Raccoglie grano maturo, carote, patate, barbabietole, verruche del Nether, cacao, meloni, zucche, canna da zucchero e bambù intorno a sé e ripianta. Il raccolto riempie prima una cassa adiacente, poi il deposito della macchina; aspetta solo quando entrambi sono pieni."
-      warp-pad: 'Mettiti su e sgattaiolare: scegli uno dei tuoi altri pad (o un pad un amico condiviso con te) nello stesso
-        mondo e teletrasporti lì.'
+      warp-pad: "Salici sopra e accovacciati: scegli un'altra delle tue piastre (o una piastra che un amico ha condiviso con te) nello stesso mondo e teletrasportati lì."
       xp-collector: Tira l'esperienza orbs intorno al blocco fino a quando non è pieno. Il proprietario prende il XP fuori
         nel suo menu.
       chunk-loader: "Brucia XP per mantenere caricato un quadrato di chunk (1×1, 3×3 o 5×5), anche mentre il proprietario è offline: gli oggetti nei suoi slot valgono tanta XP quanto nel bruciatore di XP, e il proprietario può inserire XP dalla sua barra. Un carbone mantiene un chunk per un minuto. Blocchi, tramogge, forni ed entità continuano a funzionare; lo spawn naturale dei mob e gli spawner richiedono comunque un vero giocatore nelle vicinanze, a meno che la costosa modalità giocatore sia attiva."
@@ -1293,7 +1285,7 @@ anvil:
     durability: Durata illimitata
 commands:
   blockintegrations:
-    description: 'Bloccare combo, torri, forni e postazioni di lavoro: guide, menu, tamponi di curvatura, cerniere e stato'
+    description: "Combo di blocchi, torri, fornaci e postazioni di lavoro: guide, menu, piastre di teletrasporto, smistamento delle casse e stato"
     aliases: []
     values:
       guide: guida
@@ -1360,22 +1352,22 @@ commands:
       warppads:
         name: warppads
         aliases: []
-        description: Le tue verruche e i giocatori con cui li condividi
+        description: "Le tue piastre di teletrasporto e i giocatori con cui le condividi"
         sub:
           list:
             name: list
             aliases: []
-            description: Elenca i tuoi pad e gli ospiti
+            description: "Elenca le tue piastre di teletrasporto e gli ospiti"
           share:
             name: share
             aliases: []
-            description: Lasciate che un giocatore usi tutti i vostri cuscinetti di curvatura
+            description: "Lascia che un giocatore usi tutte le tue piastre di teletrasporto"
             args:
               player: PLAYER
           unshare:
             name: unshare
             aliases: []
-            description: Riprendere l'accesso di un giocatore ai vostri pad di curvatura
+            description: "Togli a un giocatore l'accesso alle tue piastre di teletrasporto"
             args:
               player: PLAYER
       sortlock:
@@ -1659,7 +1651,7 @@ harvester-storage:
   line: "<gray>Deposito: <white>{used}/{slots}</white> slot occupati"
   button: "📦 Deposito ({used}/{slots})"
   button-tooltip: "Apre ciò che questa macchina ha immagazzinato. Anche: clic destro sulla compostiera a mano vuota."
-  no-access: "<red>Solo {owner}, gli admin e i giocatori con cui {owner} condivide tutti i warp pad possono aprire il deposito di questa macchina."
+  no-access: "<red>Solo {owner}, gli admin e i giocatori con cui {owner} condivide tutte le piastre di teletrasporto possono aprire il deposito di questa macchina."
   unavailable: "<red>Questa macchina è incompleta o disattivata; il suo deposito non si può aprire."
 vacuum-auto:
   line-on: "<gray>Automatico: <green>attivo</green> · raccoglie ogni <white>{seconds}</white> s"
@@ -1676,7 +1668,7 @@ vacuum-auto:
 fuel-machines:
   fuel-title: "Combustibile"
   input-title: "Ingresso del bruciatore di XP"
-  owner-only: "<gray>Solo il proprietario (e i giocatori con cui il proprietario condivide tutti i warp pad) può usarlo."
+  owner-only: "<gray>Solo il proprietario (e i giocatori con cui condivide tutte le piastre di teletrasporto) può usarlo."
   limit: "<red>Ne hai già il massimo ({name}: {max}). <gray>Rompine prima uno."
   fuel-button: "Combustibile ({used}/{slots} slot)"
   fuel-tooltip: "Inserisci gli oggetti che il bruciatore di XP accetta (carbone, legna, minerali, lingotti ...): bruciano in XP per il caricatore. Anche una tramoggia rivolta verso il blocco lo riempie."

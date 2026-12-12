@@ -81,7 +81,7 @@ status:
   harvester-storage: "<gray>Stockages des Harvester : <white>{moves}</white> objets pris par des entonnoirs"
 chat:
   upgrades: Améliorations
-  upgrades-hover: 'Cliquez sur : ouvrir les mises à jour'
+  upgrades-hover: "Clic : ouvrir les améliorations"
   location: ' <gray>Lieu: '
   too-far:
     combo: <yellow>Tu es trop loin de ce combo.
@@ -193,29 +193,26 @@ combo:
     name: Harvester
     structure: composteur sur une balle de foin
   warp-pad:
-    name: Plaque de distorsion
-    structure: lodestone sur les pleurs obsidiens
-    unnamed: Pad {x} {y} {z}
-    limit: <red>Vous possédez déjà le maximum de <white>{max}</white> Des plaquettes de distorsion. <gray>D'abord casse un
-      des tiens.
-    disabled: <red>Les tampons de distorsion sont désactivés sur ce serveur.
-    no-access: <red>Vous n'êtes pas autorisé à utiliser ce tapis de distorsion. <gray>Son propriétaire peut le partager avec
-      vous.
-    no-destinations: <yellow>Aucun autre tampon de distorsion que vous pouvez utiliser ne se trouve dans <white>{blocks}</white>
-      Des blocs dans ce monde. <gray>Construisez un deuxième pad ou demandez à un ami de partager le leur.
-    gone: <red>Ce tapis de distorsion est parti ou incomplet.
-    stand-on-pad: <yellow>Tenez-vous sur le tapis de distorsion pour voyager.
-    too-far: <red>Ce tampon est hors de portée (<white>{blocks}</white> les blocs). <gray>Améliorez la distance de ce tampon.
-    cooldown: '<yellow>Votre chaîne se recharge : <white>{seconds}</white> Par.'
-    blocked: '<red>{name} est bloqué: <gray>les deux blocs au-dessus doivent être libres.'
-    arrived: <light_purple>Détruites <white>{name}</white>.
-    not-yours: <red>Seul le propriétaire de cette chaîne peut le faire.
+    name: "Plaque de téléportation"
+    structure: "magnétite sur obsidienne pleureuse"
+    unnamed: "Plaque {x} {y} {z}"
+    limit: "<red>Vous avez déjà le maximum de <white>{max}</white> plaques de téléportation. <gray>Cassez d'abord une des vôtres."
+    disabled: "<red>Les plaques de téléportation sont désactivées sur ce serveur."
+    no-access: "<red>Vous ne pouvez pas utiliser cette plaque de téléportation. <gray>Son propriétaire peut la partager avec vous."
+    no-destinations: "<yellow>Aucune autre plaque utilisable à moins de <white>{blocks}</white> blocs dans ce monde. <gray>Construisez une deuxième plaque ou demandez à un ami de partager la sienne."
+    gone: "<red>Cette plaque de téléportation n'existe plus ou est incomplète."
+    stand-on-pad: "<yellow>Montez sur la plaque de téléportation pour voyager."
+    too-far: "<red>Cette plaque est hors de portée (<white>{blocks}</white> blocs). <gray>Améliorez la distance de cette plaque."
+    cooldown: "<yellow>Votre téléportation se recharge : <white>{seconds}</white> s."
+    blocked: "<red>{name} est bloquée : <gray>les deux blocs au-dessus doivent être libres."
+    arrived: "<light_purple>Téléporté vers <white>{name}</white>."
+    not-yours: "<red>Seul le propriétaire de cette plaque peut faire cela."
     usage: '<yellow>Utilisation: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Nom: <white>{name}'
       use: "<gray>Tenez-vous sur la plaque et accroupissez-vous pour voyager. Partagée avec <white>{guests}</white> joueur(s) pour toutes les plaques, <white>{pad_guests}</white> pour cette plaque seulement."
       rename: Renommer
-      rename-tooltip: Donnez à ce pad un nom pour le menu Voyage (propriétaire seulement)
+      rename-tooltip: "Donner un nom à cette plaque pour le menu de voyage (propriétaire seulement)"
       public-yes: "<gray>Publique : <green>oui</green>. Tous ceux qui peuvent utiliser les plaques de téléportation peuvent venir ici."
       public-no: "<gray>Publique : <white>non</white>"
       public-off: "<gray>Publique : <yellow>désactivé sur ce serveur</yellow>. La plaque compte comme privée tant que l'option reste désactivée."
@@ -228,16 +225,16 @@ combo:
       share-tooltip: "Choisir les joueurs qui peuvent voyager vers cette plaque seulement ou vers toutes vos plaques"
       distance-tooltip: "Portée {from} → {to} blocs (niveau maximal : {max}). La plaque sur laquelle vous êtes fixe la distance du voyage."
     rename:
-      title: Renommer le tapis de distorsion
+      title: "Renommer la plaque de téléportation"
       question: 'Nouveau nom (lettres, chiffres, espaces):'
       invalid: <red>Ce nom est vide ou invalide. <gray>Utilisez jusqu'à {max} lettres, chiffres et espaces.
-      done: <green>Plaque de distorsion rebaptisée <white>{name}</white>.
+      done: "<green>Plaque de téléportation renommée en <white>{name}</white>."
     travel:
-      title: Plaque de distorsion
-      body: '<gray>de <white>{name}</white> <gray>Portée <white>{blocks}</white> Des blocs. Choisissez votre destination:'
+      title: "Plaque de téléportation"
+      body: "<gray>Depuis <white>{name}</white> <gray>| portée <white>{blocks}</white> blocs. Choisissez votre destination :"
       button: '{name} ({distance} m)'
       tooltip: '{owner} | {x} {y} {z}'
-      own: Votre pad
+      own: "Votre plaque"
       shared: Partagé par {owner}
       page: "<gray>Page {page}/{pages} ({count})"
       button-public: "[Publique] {name} ({distance} m)"
@@ -245,38 +242,33 @@ combo:
       public: "Plaque publique de {owner}"
       reach-note: "Portée de la plaque sur laquelle vous êtes : {blocks} blocs"
     state:
-      active: actif
-      incomplete: incomplète
-      unloaded: non chargé
+      active: "active"
+      incomplete: "incomplète"
+      unloaded: "non chargée"
     list:
-      header: '<light_purple>Vos tapis de distorsion <gray>({count}/{max}):'
-      empty: '<gray>Pas encore. Construire un: lodestone sur pleurer obsidian.'
-      entry: <gray>• <white>{name}</white> <gray>Portée {blocks} blocs {state}
-      guests: '<gray>Partager avec : <white>{players}'
-      no-guests: <gray>Pas partagé avec personne.
-      hint: '<gray>Partager avec un joueur: sneak + droit-cliquez dessus → les coussinets de chaîne, ou /bi warppads share
-        NAME.'
+      header: "<light_purple>Vos plaques de téléportation <gray>({count}/{max}) :"
+      empty: "<gray>Aucune pour l'instant. Construisez-en une : magnétite sur obsidienne pleureuse."
+      entry: "<gray>• <white>{name}</white> <gray>| portée {blocks} blocs | {state}"
+      guests: "<gray>Partagée avec : <white>{players}"
+      no-guests: "<gray>Partagée avec personne."
+      hint: "<gray>Partager avec un joueur : accroupi + clic droit sur lui → Plaques de téléportation, ou /bi warppads share NAME."
       public: "<gray>  publique : tout le monde peut venir ici"
       pad-guests: "<gray>  cette plaque seulement : <white>{players}"
     share:
-      added: <green>{player} peut maintenant utiliser tous vos tampons de chaîne.
-      removed: <yellow>{player} ne peut plus utiliser vos tampons de chaîne.
+      added: "<green>{player} peut maintenant utiliser toutes vos plaques de téléportation."
+      removed: "<yellow>{player} ne peut plus utiliser vos plaques de téléportation."
       unchanged: <gray>Rien n'a changé pour {player}.
-      full: <red>Vous partagez déjà vos pads avec {max} joueurs.
-      self: <red>Tes propres coussinets sont toujours à toi.
+      full: "<red>Vous partagez déjà vos plaques avec {max} joueurs."
+      self: "<red>Vos propres plaques sont toujours à vous."
       unknown: <red>Aucun joueur nommé {player} n'a joué ici.
       pad-added: "<green>{player} peut maintenant voyager vers {name}."
       pad-removed: "<yellow>{player} ne peut plus voyager vers {name}."
       pad-full: "<red>Cette plaque est déjà partagée avec {max} joueurs."
     menu:
-      shared: '<light_purple>Plaquettes de distorsion: partagées'
-      not-shared: '<gray>Plaquettes de distorsion: non partagées'
-      lore-shared: |-
-        <gray>{player} peuvent voyager sur votre ou vos tapis de chaîne {pads}.
-        <yellow>Cliquez sur : récupérer l'accès
-      lore-not-shared: |-
-        <gray>Laissez {player} voyager sur votre tapis de chaîne {pads}.
-        <yellow>Cliquez sur: partager
+      shared: "<light_purple>Plaques de téléportation : partagées"
+      not-shared: "<gray>Plaques de téléportation : non partagées"
+      lore-shared: "<gray>{player} peut voyager sur vos {pads} plaque(s) de téléportation.\n<yellow>Clic : retirer l'accès"
+      lore-not-shared: "<gray>Laisser {player} voyager sur vos {pads} plaque(s) de téléportation.\n<yellow>Clic : partager"
     public:
       confirm-public-title: "Rendre la plaque publique ?"
       confirm-public: "<white>{name}</white> <gray>devient publique : tous ceux qui peuvent utiliser les plaques peuvent venir ici depuis une plaque à portée. Seuls vous ou un admin pouvez la renommer, l'améliorer, la casser et la rendre de nouveau privée."
@@ -326,8 +318,7 @@ combo:
     float: <gray>L'ascenseur de flotteur donne déjà cinq secondes de Levitation I au niveau 0.
     heal: '<gray>Le bloc de guérison guérit lentement les joueurs à l''intérieur de son aura. Après avoir pris des dommages
       il attend {seconds} secondes; distance minimale: <white>{distance} blocs<gray>.'
-    warp: '<gray>Plaque de distorsion: se tenir sur le lodestone et se faufiler pour choisir une destination. Partagez vos
-      pads avec des amis via le menu joueur ou /bi warppads.'
+    warp: "<gray>Plaque de téléportation : montez sur la magnétite et accroupissez-vous pour choisir une destination. Partagez vos plaques avec vos amis via le menu joueur ou /bi warppads."
     xp: '<gray>XP collector: collectionne des orbes qu''aucun joueur n''est à côté; prenez le XP dans son menu. La briser
       déverse le XP stocké.'
     harvester-storage: "<gray>Harvester : un coffre adjacent se remplit d'abord, puis son propre stockage de <white>{slots}</white> emplacements (clic droit sur le composteur main vide, ou le bouton Stockage de son menu). Un entonnoir contre le composteur ou la botte de foin le vide. Il n'attend que si les deux sont pleins ; le casser fait tomber le stockage."
@@ -556,7 +547,7 @@ settings:
     combos:
       title: Combos bloc
       header: 'BlockIntegrations: Combos de blocs'
-      description: Améliorations Combo, bloc de guérison, plaquettes de distorsion et collecteur XP
+      description: "Améliorations des combos, bloc de soin, plaques de téléportation et collecteur d'XP"
     towers:
       title: Tours d'attaque
       header: 'BlockIntegrations: Tours d''attaque'
@@ -750,19 +741,19 @@ settings:
       label: Son de guérison
       description: Son en guérison
     combos-warp-pad-enabled:
-      label: Plaquettes de distorsion
-      description: Lodestone sur les téléportations obsidiennes en pleurs entre les coussinets
+      label: "Plaques de téléportation"
+      description: "Une magnétite sur obsidienne pleureuse téléporte entre les plaques"
     combos-warp-pad-base-distance:
-      label: Portée de la chaîne
-      description: Blocs un pad atteint au niveau 0
+      label: "Portée de téléportation"
+      description: "Blocs qu'une plaque atteint au niveau 0"
     combos-warp-pad-distance-per-level:
-      label: Portée de la chaîne par niveau
+      label: "Portée par niveau"
       description: Blocs supplémentaires par mise à niveau de distance
     combos-warp-pad-cooldown-ticks:
-      label: Temps de récupération de la chaîne
-      description: Clics entre deux guêpes d'un joueur
+      label: "Recharge de téléportation"
+      description: "Ticks entre deux téléportations d'un joueur"
     combos-warp-pad-max-per-player:
-      label: Plaquettes de distorsion par joueur
+      label: "Plaques de téléportation par joueur"
       description: 0 = illimité; les administrateurs sont exemptés
     combos-warp-pad-public-enabled:
       label: "Plaques publiques"
@@ -771,8 +762,8 @@ settings:
       label: "Plaques publiques par joueur"
       description: "-1 = illimité, 0 = aucune ; les administrateurs sont exemptés"
     combos-warp-pad-play-particles:
-      label: Particules de distorsion
-      description: Particules du portail en cas de déroutement
+      label: "Particules de téléportation"
+      description: "Particules de portail lors de la téléportation"
     combos-xp-collector-enabled:
       label: XP collecteurs
       description: Enchanteur table sur lapis collecte XP orbes
@@ -1079,8 +1070,7 @@ web:
       heal: Lentement guérit les joueurs à l'intérieur de son aura après qu'ils n'ont pas pris de dommages pendant un certain
         temps.
       harvester: "Récolte le blé mûr, les carottes, les pommes de terre, les betteraves, les verrues du Nether, le cacao, les melons, les citrouilles, la canne à sucre et le bambou autour de lui et replante. La récolte remplit d'abord un coffre adjacent, puis son propre stockage ; il n'attend que si les deux sont pleins."
-      warp-pad: 'Levez-vous et fauchez-vous : choisissez un de vos autres coussinets (ou un coussin qu''un ami partage avec
-        vous) dans le même monde et téléportez-vous là.'
+      warp-pad: "Montez dessus et accroupissez-vous : choisissez une de vos autres plaques (ou une plaque qu'un ami partage avec vous) dans le même monde et téléportez-vous."
       xp-collector: Tire l'expérience des orbes autour dans le bloc jusqu'à ce qu'il soit plein. Le propriétaire prend le
         XP dans son menu.
       chunk-loader: "Brûle de l'XP pour garder un carré de chunks chargé (1×1, 3×3 ou 5×5), même quand le propriétaire est hors ligne : les objets dans ses emplacements valent autant d'XP que dans le brûleur d'XP, et le propriétaire peut y verser de l'XP de sa barre. Un charbon tient un chunk pendant une minute. Les blocs, entonnoirs, fours et entités continuent de fonctionner ; l'apparition naturelle de monstres et les spawners ont toujours besoin d'un vrai joueur à proximité, sauf si le coûteux mode joueur est activé."
@@ -1295,7 +1285,7 @@ anvil:
     durability: Durabilité illimitée
 commands:
   blockintegrations:
-    description: 'Combos, tours, fours et postes de travail : guides, menus, plaquettes de chaîne, tri de poitrine et état'
+    description: "Combos de blocs, tours, fours et postes de travail : guides, menu, plaques de téléportation, tri des coffres et état"
     aliases: []
     values:
       guide: guide
@@ -1362,22 +1352,22 @@ commands:
       warppads:
         name: warppads
         aliases: []
-        description: Vos tampons de distorsion et les joueurs avec lesquels vous les partagez
+        description: "Vos plaques de téléportation et les joueurs avec qui vous les partagez"
         sub:
           list:
             name: list
             aliases: []
-            description: Listez vos tapis de chaîne et vos invités
+            description: "Lister vos plaques de téléportation et vos invités"
           share:
             name: share
             aliases: []
-            description: Laissez un joueur utiliser tous vos tampons de chaîne
+            description: "Laisser un joueur utiliser toutes vos plaques de téléportation"
             args:
               player: PLAYER
           unshare:
             name: unshare
             aliases: []
-            description: Reprenez l'accès d'un joueur à vos plaquettes de distorsion
+            description: "Retirer à un joueur l'accès à vos plaques de téléportation"
             args:
               player: PLAYER
       sortlock:
@@ -1661,7 +1651,7 @@ harvester-storage:
   line: "<gray>Stockage : <white>{used}/{slots}</white> emplacements occupés"
   button: "📦 Stockage ({used}/{slots})"
   button-tooltip: "Ouvre ce que cette machine a stocké. Aussi : clic droit sur le composteur, main vide."
-  no-access: "<red>Seuls {owner}, les admins et les joueurs avec qui {owner} partage tous ses pads de téléportation peuvent ouvrir le stockage de cette machine."
+  no-access: "<red>Seuls {owner}, les admins et les joueurs avec qui {owner} partage toutes ses plaques de téléportation peuvent ouvrir le stockage de cette machine."
   unavailable: "<red>Cette machine est incomplète ou désactivée ; son stockage ne peut pas être ouvert."
 vacuum-auto:
   line-on: "<gray>Automatique : <green>activé</green> · ramasse toutes les <white>{seconds}</white> s"
@@ -1678,7 +1668,7 @@ vacuum-auto:
 fuel-machines:
   fuel-title: "Combustible"
   input-title: "Entrée du brûleur d'XP"
-  owner-only: "<gray>Seul le propriétaire (et les joueurs avec qui il partage tous ses warp pads) peut l'utiliser."
+  owner-only: "<gray>Seul le propriétaire (et les joueurs avec qui il partage toutes ses plaques de téléportation) peut l'utiliser."
   limit: "<red>Vous en avez déjà le maximum ({name} : {max}). <gray>Cassez-en un d'abord."
   fuel-button: "Combustible ({used}/{slots} emplacements)"
   fuel-tooltip: "Mettez-y les objets que le brûleur d'XP accepte (charbon, bois, minerais, lingots ...) : ils brûlent en XP pour le chargeur. Un entonnoir pointé vers le bloc le remplit aussi."

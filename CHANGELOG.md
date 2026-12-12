@@ -1,3 +1,8 @@
+## 2.55.2-26.2 — 2026-12-12
+
+- Warp pads read properly in French, Italian, Brazilian Portuguese and Russian: the old machine translation ("warts", "cushions", "distortion pads") is replaced by one plain name per language in chat, menus, the config editor, the web guide and the command help.
+- A few click hints that were still English ("Click:") or garbled in Russian and Portuguese now read in the player's language.
+
 ## 2.55.1-26.2 — 2026-12-10
 
 - Everything is on by default again (with Vystorm Core 0.85.0 or newer): a new install starts with all features on, exactly as shipped, and there is no "click to set it up" line any more. Switch off what you do not want in `/vadmin features BlockIntegrations` or in the setup wizard (`/vadmin setup BlockIntegrations`), which is now optional. Noisy chat messages are off by default. A server that installed this plugin with Core 0.84.0 and never changed it gets its features switched on once when Core 0.85.0 starts; anything you chose yourself stays as it is.

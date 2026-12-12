@@ -81,7 +81,7 @@ status:
   harvester-storage: "<gray>Armazéns de colheitadeiras: <white>{moves}</white> itens retirados por funis"
 chat:
   upgrades: Atualizações
-  upgrades-hover: 'Clique: abra as atualizações'
+  upgrades-hover: "Clique: abrir as melhorias"
   location: ' <gray>Localização: '
   too-far:
     combo: <yellow>Você está muito longe desta combinação de blocos.
@@ -191,27 +191,26 @@ combo:
     name: Colheitadeira
     structure: Adubo em um fardo de feno
   warp-pad:
-    name: Dobra Pad
-    structure: Lodestone em obsidiana chorando
-    unnamed: Pad {x} {y} {z}
-    limit: <red>Você já possui o máximo de <white>{max}</white> Padrões de dobra. <gray>Quebre um dos seus primeiro.
-    disabled: <red>As almofadas de dobra estão desligadas neste servidor.
-    no-access: <red>Você não pode usar esta plataforma de dobra. <gray>Seu dono pode compartilhar com você.
-    no-destinations: <yellow>Nenhuma outra plataforma de dobra que você pode usar está dentro <white>{blocks}</white> blocos
-      neste mundo. <gray>Construa um segundo bloco ou peça a um amigo para compartilhar o deles.
-    gone: <red>Essa plataforma de dobra sumiu ou está incompleta.
-    stand-on-pad: <yellow>Fique na plataforma de dobra para viajar.
-    too-far: <red>Esse bloco está fora de alcance<white>{blocks}</white> Bloqueios). <gray>Aumente a distância deste bloco.
-    cooldown: <yellow>Sua dobra está recarregando. <white>{seconds}</white> S.
-    blocked: <red>{name} está bloqueado. <gray>Os dois quarteirões acima devem ser livres.
-    arrived: <light_purple>Warped para <white>{name}</white>.
-    not-yours: <red>Só o dono desta plataforma de dobra pode fazer isso.
+    name: "Placa de teletransporte"
+    structure: "magnetita sobre obsidiana chorona"
+    unnamed: "Placa {x} {y} {z}"
+    limit: "<red>Você já tem o máximo de <white>{max}</white> placas de teletransporte. <gray>Quebre uma das suas primeiro."
+    disabled: "<red>As placas de teletransporte estão desligadas neste servidor."
+    no-access: "<red>Você não pode usar esta placa de teletransporte. <gray>O dono pode compartilhá-la com você."
+    no-destinations: "<yellow>Nenhuma outra placa que você pode usar está a menos de <white>{blocks}</white> blocos neste mundo. <gray>Construa uma segunda placa ou peça a um amigo para compartilhar a dele."
+    gone: "<red>Essa placa de teletransporte sumiu ou está incompleta."
+    stand-on-pad: "<yellow>Fique em cima da placa de teletransporte para viajar."
+    too-far: "<red>Essa placa está fora de alcance (<white>{blocks}</white> blocos). <gray>Melhore a distância desta placa."
+    cooldown: "<yellow>Seu teletransporte está recarregando: <white>{seconds}</white> s."
+    blocked: "<red>{name} está bloqueada: <gray>os dois blocos acima dela precisam estar livres."
+    arrived: "<light_purple>Teletransportado para <white>{name}</white>."
+    not-yours: "<red>Só o dono desta placa pode fazer isso."
     usage: '<yellow>Uso: /bi warppads list | share NAME | unshare NAME'
     dialog:
       name: '<gray>Nome: <white>{name}'
       use: "<gray>Fique na placa e agache para viajar. Compartilhada com <white>{guests}</white> jogador(es) para todas as placas, <white>{pad_guests}</white> só para esta placa."
       rename: Renomear
-      rename-tooltip: Dê a este bloco um nome para o menu de viagem
+      rename-tooltip: "Dê um nome a esta placa para o menu de viagem (só o dono)"
       public-yes: "<gray>Pública: <green>sim</green>. Todos que podem usar placas de teletransporte podem vir para cá."
       public-no: "<gray>Pública: <white>não</white>"
       public-off: "<gray>Pública: <yellow>desligado neste servidor</yellow>. A placa conta como privada enquanto a opção estiver desligada."
@@ -224,16 +223,16 @@ combo:
       share-tooltip: "Escolher jogadores que podem viajar só para esta placa ou para todas as suas placas"
       distance-tooltip: "Alcance {from} → {to} blocos (nível máximo: {max}). A placa em que você está define até onde você pode viajar."
     rename:
-      title: Renomeie a plataforma de dobra
-      question: 'Nome novo (cartas, dígitos, espaços):'
+      title: "Renomear placa de teletransporte"
+      question: "Novo nome (letras, dígitos, espaços):"
       invalid: <red>Esse nome é vazio ou inválido. <gray>Use até {max} letras, dígitos e espaços.
-      done: <green>Warp Pad renomeado para <white>{name}</white>.
+      done: "<green>Placa de teletransporte renomeada para <white>{name}</white>."
     travel:
-      title: Dobra Pad
-      body: '<gray>De <white>{name}</white> <gray># Alcance <white>{blocks}</white> Blocos. Escolha seu destino:'
+      title: "Placa de teletransporte"
+      body: "<gray>De <white>{name}</white> <gray>| alcance <white>{blocks}</white> blocos. Escolha seu destino:"
       button: '{name} ({distance} m)'
       tooltip: '{owner} | {x} {y} {z}'
-      own: Seu apartamento
+      own: "Sua placa"
       shared: Compartilhado por {owner}
       page: "<gray>Página {page}/{pages} ({count})"
       button-public: "[Pública] {name} ({distance} m)"
@@ -241,38 +240,33 @@ combo:
       public: "Placa pública de {owner}"
       reach-note: "Alcance da placa em que você está: {blocks} blocos"
     state:
-      active: ativo
-      incomplete: incompleto
-      unloaded: não carregado
+      active: "ativa"
+      incomplete: "incompleta"
+      unloaded: "não carregada"
     list:
-      header: '<light_purple>Suas almofadas de dobra <gray>({count}/{max}):'
-      empty: '<gray>Nenhum ainda. Construa um: Lodestone em obsidiano chorando.'
-      entry: <gray>• <white>{name}</white> <gray>Alcance {blocks} blocos {state}
-      guests: '<gray>Compartilhado com: <white>{players}'
-      no-guests: <gray>Não compartilhado com ninguém.
-      hint: '<gray>Compartilhe com um jogador: Sleak + clique com o botão direito → Blocos de dobra, ou /bi warppads share
-        NAME.'
+      header: "<light_purple>Suas placas de teletransporte <gray>({count}/{max}):"
+      empty: "<gray>Nenhuma ainda. Construa uma: magnetita sobre obsidiana chorona."
+      entry: "<gray>• <white>{name}</white> <gray>| alcance {blocks} blocos | {state}"
+      guests: "<gray>Compartilhada com: <white>{players}"
+      no-guests: "<gray>Não compartilhada com ninguém."
+      hint: "<gray>Compartilhar com um jogador: agache + clique direito nele → Placas de teletransporte, ou /bi warppads share NAME."
       public: "<gray>  pública: todos podem vir para cá"
       pad-guests: "<gray>  só esta placa: <white>{players}"
     share:
-      added: <green>{player} agora podem usar todas as suas almofadas de dobra.
-      removed: <yellow>{player} não podem mais usar suas plataformas de dobra.
+      added: "<green>{player} agora pode usar todas as suas placas de teletransporte."
+      removed: "<yellow>{player} não pode mais usar suas placas de teletransporte."
       unchanged: <gray>Nada mudou para {player}.
-      full: <red>Você já compartilha suas almofadas com {max} jogadores.
-      self: <red>Suas próprias almofadas são sempre suas.
+      full: "<red>Você já compartilha suas placas com {max} jogadores."
+      self: "<red>Suas próprias placas são sempre suas."
       unknown: <red>Nenhum jogador chamado {player} jogou aqui.
       pad-added: "<green>{player} agora pode viajar para {name}."
       pad-removed: "<yellow>{player} não pode mais viajar para {name}."
       pad-full: "<red>Esta placa já está compartilhada com {max} jogadores."
     menu:
-      shared: '<light_purple>Dobradores: compartilhados'
-      not-shared: '<gray>Dobradores: não compartilhados'
-      lore-shared: |-
-        <gray>{player} podem viajar em seus {pads} dobradores.
-        <yellow>Clique: pegue o acesso de volta
-      lore-not-shared: |-
-        <gray>Deixe {player} viajar em suas {pads} almofadas de dobra.
-        <yellow>Clique: compartilhe
+      shared: "<light_purple>Placas de teletransporte: compartilhadas"
+      not-shared: "<gray>Placas de teletransporte: não compartilhadas"
+      lore-shared: "<gray>{player} pode viajar nas suas {pads} placa(s) de teletransporte.\n<yellow>Clique: tirar o acesso"
+      lore-not-shared: "<gray>Deixar {player} viajar nas suas {pads} placa(s) de teletransporte.\n<yellow>Clique: compartilhar"
     public:
       confirm-public-title: "Tornar a placa pública?"
       confirm-public: "<white>{name}</white> <gray>fica pública: todos que podem usar placas podem vir para cá de uma placa ao alcance. Só você ou um admin podem renomear, melhorar, quebrar e torná-la privada de novo."
@@ -322,8 +316,7 @@ combo:
     float: <gray>O elevador alegórico já dá cinco segundos de Levitação I no nível 0.
     heal: '<gray>O bloco cura lentamente cura os jogadores dentro de sua aura. Depois de sofrer danos, espera {seconds} segundos,
       distância mínima: <white>{distance} quarteirões<gray>.'
-    warp: '<gray>Dobra: levante-se na pedra e esgueira-se para escolher um destino. Compartilhe suas almofadas com amigos
-      através do menu do jogador ou /bi warppads.'
+    warp: "<gray>Placa de teletransporte: fique na magnetita e agache para escolher um destino. Compartilhe suas placas com amigos pelo menu do jogador ou /bi warppads."
     xp: '<gray>XP colecionadores: coleciona orbes que nenhum jogador está ao lado; pegue o XP em seu menu. Quebrando-o derrama
       o XP armazenado.'
     harvester-storage: "<gray>Colheitadeira: primeiro enche um baú encostado, depois o próprio armazém de <white>{slots}</white> espaços (clique direito na composteira com a mão vazia, ou o botão Armazém no menu). Um funil encostado na composteira ou no fardo de feno o esvazia. Só espera quando os dois estão cheios; quebrá-la derruba o armazém."
@@ -422,7 +415,7 @@ tower:
       de excesso estão perdidas.
     ring: '<gray>O anel consiste em quatro blocos na altura da fundação: norte, sul, leste e oeste.'
   built: '<green>Torre de ataque construída e atribuída a você. <gray>Sneak + clique com o botão direito da cabeça para abri-lo. '
-  open-hover: 'Click: abra a torre'
+  open-hover: "Clique: abrir a torre"
   incomplete-structure: <red>Nenhuma estrutura completa da torre reconhecida.
   no-use: <red>Você não pode usar torres de ataque.
   no-build: <red>Você não pode construir torres de ataque.
@@ -547,7 +540,7 @@ settings:
     combos:
       title: Block combos
       header: BlockIntegrationsBlock combos
-      description: Combo upgrades, bloco de cura, almofadas de dobra e XP coletores
+      description: "Melhorias dos combos, bloco de cura, placas de teletransporte e coletor de XP"
     towers:
       title: Torres de ataque
       header: BlockIntegrationsTorres de ataque
@@ -741,19 +734,19 @@ settings:
       label: Som de cura
       description: Som quando cura
     combos-warp-pad-enabled:
-      label: Blocos de dobra
-      description: Lodestone em choro teletransporte obsidiana entre almofadas
+      label: "Placas de teletransporte"
+      description: "Magnetita sobre obsidiana chorona teletransporta entre placas"
     combos-warp-pad-base-distance:
-      label: Alcance de dobra
-      description: Bloqueia uma almofada alcança o nível 0
+      label: "Alcance do teletransporte"
+      description: "Blocos que uma placa alcança no nível 0"
     combos-warp-pad-distance-per-level:
-      label: Dobra por nível
-      description: Blocos extras por distância
+      label: "Alcance por nível"
+      description: "Blocos extras por melhoria de distância"
     combos-warp-pad-cooldown-ticks:
-      label: Tempo de recuperação da dobra
-      description: Tiques entre duas dobras de um jogador
+      label: "Recarga do teletransporte"
+      description: "Ticks entre dois teletransportes de um jogador"
     combos-warp-pad-max-per-player:
-      label: Blocos de dobra por jogador
+      label: "Placas de teletransporte por jogador"
       description: 0 = ilimitado; administradores estão isentos
     combos-warp-pad-public-enabled:
       label: "Placas públicas"
@@ -762,8 +755,8 @@ settings:
       label: "Placas públicas por jogador"
       description: "-1 = sem limite, 0 = nenhuma; admins não contam"
     combos-warp-pad-play-particles:
-      label: Partículas de dobra
-      description: Partículas portais quando dobram
+      label: "Partículas do teletransporte"
+      description: "Partículas de portal ao teletransportar"
     combos-xp-collector-enabled:
       label: XP colecionadores
       description: Mesa encantadora em Lapis coleta XP orbs
@@ -1068,7 +1061,7 @@ web:
       float-launcher: Pouse na terracota para flutuar para cima com Levitation.
       heal: Lentamente cura os jogadores dentro de sua aura depois de não terem sofrido danos por um tempo.
       harvester: "Colhe trigo maduro, cenouras, batatas, beterrabas, fungos do Nether, cacau, melancias, abóboras, cana-de-açúcar e bambu ao redor e replanta. A colheita enche primeiro um baú encostado, depois o armazém da colheitadeira; só espera quando os dois estão cheios."
-      warp-pad: Pegue uma de suas outras almofadas no mesmo mundo e se teletransporte lá.
+      warp-pad: "Fique em cima e agache: escolha outra das suas placas (ou uma placa que um amigo compartilhou com você) no mesmo mundo e teletransporte-se para lá."
       xp-collector: Puxa a experiência orbita em torno dele no bloco até que esteja cheio. O dono leva os XP no menu.
       chunk-loader: "Queima XP para manter um quadrado de chunks carregado (1×1, 3×3 ou 5×5), mesmo com o dono offline: os itens nos espaços dele valem tanto XP quanto no queimador de XP, e o dono pode colocar XP da própria barra. Um carvão mantém um chunk por um minuto. Blocos, funis, fornos e entidades continuam funcionando ali; o spawn natural de mobs e os spawners ainda precisam de um jogador de verdade por perto, a menos que o caro modo jogador esteja ligado."
       xp-burner: "Queima os itens colocados nele e os transforma em pontos de XP armazenados, um pouco por item: blocos em massa e plantações dão muito pouco, itens valiosos mais. O dono retira o XP no menu dele."
@@ -1280,7 +1273,7 @@ anvil:
     durability: Longitude ilimitada
 commands:
   blockintegrations:
-    description: 'Combos, torres, fornos e estações de trabalho: guias, menu, dobradores, triagem do baú e status'
+    description: "Combos de blocos, torres, fornos e estações de trabalho: guias, menu, placas de teletransporte, organização de baús e status"
     aliases: []
     values:
       guide: guia
@@ -1347,22 +1340,22 @@ commands:
       warppads:
         name: warppads
         aliases: []
-        description: Suas almofadas de dobra e os jogadores com quem você as divide
+        description: "Suas placas de teletransporte e os jogadores com quem você as compartilha"
         sub:
           list:
             name: list
             aliases: []
-            description: Liste suas almofadas de dobra e convidados
+            description: "Listar suas placas de teletransporte e convidados"
           share:
             name: share
             aliases: []
-            description: Deixe um jogador usar todas as suas almofadas de dobra
+            description: "Deixar um jogador usar todas as suas placas de teletransporte"
             args:
               player: PLAYER
           unshare:
             name: unshare
             aliases: []
-            description: Leve o acesso de um jogador para suas almofadas de dobra de volta
+            description: "Tirar o acesso de um jogador às suas placas de teletransporte"
             args:
               player: PLAYER
       sortlock:
@@ -1646,7 +1639,7 @@ harvester-storage:
   line: "<gray>Armazém: <white>{used}/{slots}</white> espaços ocupados"
   button: "📦 Armazém ({used}/{slots})"
   button-tooltip: "Abre o que esta colheitadeira guardou. Também: clique direito na composteira com a mão vazia."
-  no-access: "<red>Só {owner}, admins e jogadores com quem {owner} compartilha todos os warp pads podem abrir o armazém desta colheitadeira."
+  no-access: "<red>Só {owner}, admins e jogadores com quem {owner} compartilha todas as placas de teletransporte podem abrir o armazém desta colheitadeira."
   unavailable: "<red>Esta colheitadeira está incompleta ou desligada; o armazém não pode ser aberto."
 vacuum-auto:
   line-on: "<gray>Automático: <green>ligado</green> · coleta a cada <white>{seconds}</white> s"
@@ -1663,7 +1656,7 @@ vacuum-auto:
 fuel-machines:
   fuel-title: "Combustível"
   input-title: "Entrada do queimador de XP"
-  owner-only: "<gray>Somente o dono (e jogadores com quem o dono compartilha todos os warp pads) pode usar isto."
+  owner-only: "<gray>Só o dono (e jogadores com quem o dono compartilha todas as placas de teletransporte) pode usar isto."
   limit: "<red>Você já tem o máximo disso ({name}: {max}). <gray>Quebre um primeiro."
   fuel-button: "Combustível ({used}/{slots} espaços)"
   fuel-tooltip: "Coloque itens que o queimador de XP aceita (carvão, madeira, minérios, lingotes ...): eles queimam em XP para o carregador. Um funil apontado para o bloco também o enche."
