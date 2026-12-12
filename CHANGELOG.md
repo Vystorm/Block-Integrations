@@ -1,3 +1,7 @@
+## 2.55.3-26.2 — 2026-12-12
+
+- Minecraft 1.20.6 only: the "Sorter Locks" and "Chest priorities" menus in `/bi menu` work again. Their buttons did nothing and every click wrote an error to the console.
+
 ## 2.55.2-26.2 — 2026-12-12
 
 - Warp pads read properly in French, Italian, Brazilian Portuguese and Russian: the old machine translation ("warts", "cushions", "distortion pads") is replaced by one plain name per language in chat, menus, the config editor, the web guide and the command help.

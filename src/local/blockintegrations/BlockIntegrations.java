@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core.compat.InventoryCompat;
 import local.blockintegrations.PluginFlags.Key;
 
 import Vystorm.vystorm_core.API;
@@ -1536,11 +1537,11 @@ public final class BlockIntegrations implements Listener {
                 new Vystorm.vystorm_core._uiMethods.autoGui.GuiCallbacks() {
                     @Override public void click(org.bukkit.event.inventory.InventoryClickEvent event) {
                         event.setCancelled(true);
-                        if (!normalMenuClick(event, player) || event.getClickedInventory() != event.getView().getTopInventory()) return;
+                        if (!normalMenuClick(event, player) || event.getClickedInventory() != InventoryCompat.top(event.getView())) return;
                         int slot = event.getRawSlot();
-                        var top = event.getView().getTopInventory();
+                        var top = InventoryCompat.top(event.getView());
                         Bukkit.getScheduler().runTask(host(), () -> {
-                            if (mayEditLocks(player) && player.getOpenInventory().getTopInventory() == top) sorterClick(player, slot);
+                            if (mayEditLocks(player) && InventoryCompat.top(player.getOpenInventory()) == top) sorterClick(player, slot);
                         });
                     }
                     @Override public void drag(org.bukkit.event.inventory.InventoryDragEvent event) { event.setCancelled(true); }

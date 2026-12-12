@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "local.blockintegrations"
-version = "2.55.2-26.2"
+version = "2.55.3-26.2"
 
 val vystormCoreJar = providers.gradleProperty("vystormCoreJar")
     .orElse("libs/Vystorm_Core.jar")
@@ -139,3 +139,15 @@ val checkBurnerValues263 by tasks.registering(JavaExec::class) {
     }
 }
 if (purpur263Home.resolve("server.jar").isFile) tasks.check { dependsOn(checkBurnerValues263) }
+
+// compat1206 compiles the sources again, so it cannot see that the released classes call InventoryView, Art, Biome ... in
+// the way of the newer API (class or interface). This reads the calls out of the jar itself.
+val apiKinds1206 by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Fails when the jar contains calls that end in an IncompatibleClassChangeError on Paper 1.20.6."
+    dependsOn(tasks.jar)
+    commandLine(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }.get().executablePath.asFile.path,
+        file("gradle/ApiKindCheck.java").path, tasks.jar.get().archiveFile.get().asFile.path,
+        providers.gradleProperty("paper1206Libraries").getOrElse(System.getProperty("user.home") + "/source/tools/smoke-1206/libraries"))
+}
+tasks.check { dependsOn(apiKinds1206) }
