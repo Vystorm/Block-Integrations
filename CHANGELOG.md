@@ -1,3 +1,9 @@
+## 2.56.0-26.2 — 2026-12-16
+
+- Runs on Folia: machines, towers, traps, furnaces, guard hives and grenades work on the thread of the area they stand in. On Folia the web page lists your machines with their saved state, and upgrades and taking tower loot happen in the game only. Paper, Purpur and Spigot keep everything as before.
+- Requires Vystorm Core 0.88.0 or newer.
+- Machine guard (`combos.guard.enabled`, on): no block of a finished combo, neither the top block nor the blocks under it that belong to the build, can be blown up, moved by pistons, washed away or burnt, so a machine keeps its upgrades, stored items and XP. Blocks around the build stay ordinary; breaking a machine by hand works as before.
+
 ## 2.55.3-26.2 — 2026-12-12
 
 - Minecraft 1.20.6 only: the "Sorter Locks" and "Chest priorities" menus in `/bi menu` work again. Their buttons did nothing and every click wrote an error to the console.
@@ -28,7 +34,7 @@
 - Extra bookshelves can raise the third enchanting offer to level 50 or 100. Server owners can set a separate limit for each enchantment.
 - Upgraded spawners show their spawn timer. With pickup permission, players can mine a top-tier spawner without Silk Touch and place it again with its mob and settings.
 
-## 2.53.0-26.2 — unreleased
+## 2.53.0-26.2 — released with 2.54.0-26.2 (2026-12-06)
 
 - Tower loot that does not fit stays at the kill site. Towers wait for room and notify their owner once. City access checks town membership.
 - Moving machines preserves more of their setup. Returning owners can review tower sharing and warp pad invitations. Sneak to discard an empty furnace’s ownership or deliberately mine an upgraded ice booster or campfire without Silk Touch.
@@ -45,7 +51,7 @@
 
 - BlockIntegrations now starts even when Vystorm Core is missing or older than 0.65.0. In Lite mode, jump on a slime block above a redstone block to launch in the direction you are looking. A flat 3×3 slime pad also works with redstone under its centre. Install Core 0.65.0 or newer and restart to use the other machines, upgrades, commands and menus.
 
-## 2.52.2-26.2 — unreleased
+## 2.52.2-26.2 — released with 2.54.0-26.2 (2026-12-06)
 
 - The XP burner now prices all 26.3 items, including seeds. One cycle works on one stack. At default speed, 64 cobblestone finish in two seconds and a diamond block takes twelve. The menu shows progress and XP per minute. Unfinished work survives restarts.
 - Upgrade the XP store and the input inventory separately. Input starts at nine slots and can grow to 54. Speed shortens cycles and Throughput raises the work per cycle. Existing Parallel levels carry over.
@@ -60,7 +66,7 @@
 - The tutorial pages in the Vystorm Core menu keep the flat pictures.
 - With Vystorm Core 0.74.0 or newer and Vystorm Protect, admins can allow or deny BlockIntegrations features per area under **Plugins** in Protect's menu. The flags cover combo placement and upgrades, machine operation, tower construction and attacks, traps, workstation and furnace bonuses, anvil rules and grenades. Without this integration, all features follow their existing settings.
 
-## 2.52.0-26.2 — unreleased
+## 2.52.0-26.2 — released with 2.52.1-26.2 (2026-11-29)
 
 - Building guide (`/bi menu`): every build picture now has a **legend on its left**. One row per block of the build: a colour swatch in exactly the colour the picture draws that block, the block itself as an icon drawn by the player's own game, and how many you need, for example "2× Diamond Block". Block names come from the game in the player's language; blocks where the exact type or state matters get their own names ("Any full copper block", "Cauldron with lava", "Respawn Anchor (uncharged)", "Any chain", "Any container", "Any button", the optional slime field of the launcher). Numbered tower pictures say which number the rows belong to.
 - So that no two blocks of one build share a colour, a few blocks are drawn in new colours: the chain lift's chest, the zombie tower's crafting table, the recruit tower's stone, the cannon tower's blast furnace, the flame tower's magma block and wither skull, the heal block's honey and the traps' button.
@@ -68,11 +74,11 @@
 - The text guide without the resource pack (dialogs, chat, Spigot, Paper 1.20.6) lists the blocks of every combo, tower and trap with their counts.
 - Experimental: `guide.picture-style: displays` shows the selected build as small real blocks in front of the picture area instead of the flat picture (only for the viewer, removed when the screen closes). Default `map` (the flat picture). Still requires Vystorm Core 0.65.0 or newer.
 
-## 2.51.1-26.2 — unreleased
+## 2.51.1-26.2 — released with 2.52.1-26.2 (2026-11-29)
 
 - Fixed: the **Use anvil** button in the anvil menu did nothing on a chipped or damaged anvil, so once an anvil chipped through use (or was placed or fell as a chipped or damaged one) players could not use it at all while BlockIntegrations was running. Chipped and damaged anvils now open the normal anvil screen like a fresh one; owner, upgrades, cheaper repairs, higher enchantment caps and the no-wear upgrade apply to them as before.
 
-## 2.51.0-26.2 — unreleased
+## 2.51.0-26.2 — released with 2.52.1-26.2 (2026-11-29)
 
 - Five new machines, built like the other block combos (sneak + right-click the top block with an empty hand for the menu, upgrades with XP, owner, dashboard, building guide with picture, web page).
 - **Chunk loader**: a respawn anchor on crying obsidian. It burns XP to keep its own chunk, or with the Range upgrade a 3×3 or 5×5 square of chunks around it, loaded. Put items into its fuel slots through the menu or a hopper pointing into the anchor: each is worth exactly the XP the XP burner gives for it (same table, same refusals). The owner can also put XP from his own bar in (**Put 1 level in**, **Put all my XP in**); nothing comes back out, and breaking the anchor drops the items and the stored XP as orbs. It keeps working while the owner is offline and comes back after a restart (the chunks are loaded again a few per tick, not all at once).
@@ -89,7 +95,7 @@
 - Hoppers feed the fuel and input slots only when they point into the block (from above or a side) and stand in the same city and not in a protected area the machine does not stand in, as with the harvester's hoppers. The slots can be opened by the owner, players the owner shares all warp pads with, and admins.
 - New switches in `/vadmin features`: `chunk-loader.enabled`, `chunk-loader.player-mode.enabled`, `xp-burner.enabled`, `mega-torch.enabled`, `item-lift.enabled`, `mob-gripper.enabled`. New config sections `chunk-loader`, `xp-burner`, `mega-torch`, `item-lift` and `mob-gripper` (the last two in the config editor only) (all in the config editor and a new "Fuel machines" settings page except the value table and the mob list). The new data file `fuel-machines.json` holds fuel items, inputs and stored XP; an older version does not read it. `/bi status` shows the held chunks, torches and blocked spawns. All seven languages, five new tutorial pages and guide pictures (the respawn anchor is drawn purple and the lava cauldron orange, so the pictures read). Still requires Vystorm Core 0.65.0 or newer.
 
-## 2.50.0-26.2 — unreleased
+## 2.50.0-26.2 — released with 2.52.1-26.2 (2026-11-29)
 
 - New: throwable grenades. Craft one TNT in the middle of the crafting grid with eight of the same item around it and you get one grenade. Throw them with right-click like a snowball (same arc, same sound, same range); dispensers shoot them too. A grenade hurts and pushes nobody and only changes the ground where it lands. Grenades stack to 16 and are recognised by their item data, never by their name.
 - **Fill grenades** (8 dirt, sand, stone, deepslate or grass blocks around the TNT): each pours 32 blocks of its material like loose earth within 4 blocks of where it lands. A hole is filled first, up to its rim; on flat ground the ground rises as a low mound with steps of one block; thrown at the foot of a slope the material leans against it and raises the foot. A grenade that hits a wall pours in front of the wall. Every block rests on solid ground, so sand never falls and nothing floats. The pile never rises more than 3 blocks above the ground around it, only fills air, water and replaceable plants (grass, flowers, snow layers), never goes under a roof it did not land under and never into a cave below, and leaves the cells where players or animals stand free. The grass grenade pours dirt with a grass block on top of every column. Blocks that find no room are given back at the landing point, but never more than the 8 blocks the grenade was made of: the unplaced share of those 8 (16 of 32 unplaced gives 4 back, nothing placed gives all 8). One fill grenade from 8 blocks places up to 32 on purpose; lower `grenades.fill.blocks` for less.
@@ -104,7 +110,7 @@
 - New permissions: `blockintegrations.grenade.use` (throw) and `blockintegrations.grenade.craft` (craft), both for everyone by default.
 - New config keys under `grenades:` with the numbers above: `max-per-tick`, `pack-models`, and per kind `yield` (grenades per craft, 1), `blocks`/`applications`/`plants`/`torches` (what one grenade does), `radius`, `fill.max-rise`, `fill.drop-leftovers`, `dig.ores`, `dig.materials`, `growth.grass-spots`, `growth.dirt-to-grass-chance`, `light.light-below`, `light.spacing`, `light.drop-leftovers`. All seven languages. Still requires Vystorm Core 0.65.0 or newer.
 
-## 2.49.0-26.2 — unreleased
+## 2.49.0-26.2 — released with 2.52.1-26.2 (2026-11-29)
 
 - The harvester has its own storage. What it harvests goes into a chest (or barrel, hopper or other container) touching the composter or the hay bale first, as before, and then into the harvester's own inventory of 27 slots. Only what fits in neither drops on top. A harvester without any chest now works on its own instead of dropping everything on the ground.
 - Open the storage with a plain right-click on the composter with an empty hand, or with the new **Storage** button at the top of the harvester's menu (sneak + right-click the composter with an empty hand). The menu and the machine dashboard show how many slots are in use. Right-clicking the composter with an item still composts it, a full composter still gives its bone meal, and sneak + right-click with an item in hand stays vanilla.

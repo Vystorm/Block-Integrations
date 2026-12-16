@@ -101,13 +101,19 @@ final class FuelMachines implements Listener {
     private final StateFile<FileState> file;
     private final HarvesterStorage fuelStore;
     private final HarvesterStorage inputStore;
-    private final Map<BlockKey, State> states = new HashMap<>();
+    private final Map<BlockKey, State> states = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Mega torch areas as each torch's last check found them (Folia: the checks run on the torches' own threads). */
+    private final Map<BlockKey, TorchIndex.Area> torchAreas = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Guards {@link #lastAreas} and the index rebuild, which torch checks on several threads may start (Folia). */
+    private final Object torchLock = new Object();
+    /** Folia: each machine's work runs on the thread of its chunk (inline on Paper, as before). */
+    private final Places places;
     private final ChunkTickets tickets;
     private final TorchIndex torches = new TorchIndex();
     private final NamespacedKey spawnedTag;
     private final Random random = new Random();
-    private List<TorchIndex.Area> lastAreas = List.of();
-    private boolean saveQueued;
+    private volatile List<TorchIndex.Area> lastAreas = List.of();
+    private final java.util.concurrent.atomic.AtomicBoolean saveQueued = new java.util.concurrent.atomic.AtomicBoolean();
     private long revision, written;
 
     // settings
@@ -131,14 +137,15 @@ final class FuelMachines implements Listener {
     private Set<String> torchReasons = TorchIndex.DEFAULT_REASONS;
 
     // counters for /bi status and the debug dump
-    private long torchBlocked, playerModeSpawned, playerModePasses, playerModeNanos, hopperFeeds, playerModeTorchSkips;
+    private volatile long torchBlocked, playerModeSpawned, playerModePasses, playerModeNanos, hopperFeeds, playerModeTorchSkips;
     /** Where the last player-mode mobs were spawned (debug dump). */
-    private final java.util.ArrayDeque<String> lastSpawns = new java.util.ArrayDeque<>();
+    private final java.util.concurrent.ConcurrentLinkedDeque<String> lastSpawns = new java.util.concurrent.ConcurrentLinkedDeque<>();
 
     FuelMachines(BlockIntegrations plugin, ComboManager combos, TaskGroup tasks) {
         this.plugin = plugin;
         this.combos = combos;
         this.tasks = tasks;
+        this.places = new Places(tasks);
         this.spawnedTag = new NamespacedKey("blockintegrations", "loader-mob"); // the plugin's own namespace (also with a test stand-in)
         this.file = new StateFile<>(new File(plugin.getDataFolder(), "fuel-machines.json").toPath(), "BlockIntegrations/FuelMachines",
                 FileState.class, STATE_SCHEMA, Map.of(), FileState::empty, plugin.core().data().files());
@@ -390,22 +397,32 @@ final class FuelMachines implements Listener {
     private void everySecond() {
         List<TorchIndex.Area> areas = new ArrayList<>();
         Set<BlockKey> present = new HashSet<>();
-        for (Combo combo : combos.fuelCombos()) {
+        List<Combo> machines = combos.fuelCombos();
+        for (Combo combo : machines) {
             present.add(combo.key);
-            if (combo.type == ComboType.CHUNK_LOADER) loaderSecond(combo);
-            else if (combo.type == ComboType.MEGA_TORCH) {
+            if (combo.type == ComboType.CHUNK_LOADER) places.due(combo.key, combo.key, () -> loaderSecond(combo));
+            else if (combo.type == ComboType.MEGA_TORCH) places.due(combo.key, combo.key, () -> {
                 TorchIndex.Area area = torchSecond(combo);
-                if (area != null) areas.add(area);
-            }
+                if (area != null) torchAreas.put(combo.key, area);
+                else torchAreas.remove(combo.key);
+            });
         }
         // machines that vanished without a break event (older data, a removed world): let go of their chunks
         for (BlockKey loader : tickets.loaders()) if (!present.contains(loader)) {
             endPlayerMobs(loader, false);
             tickets.release(loader);
         }
-        if (!areas.equals(lastAreas)) {
-            lastAreas = List.copyOf(areas);
-            torches.rebuild(areas);
+        // On Paper the torches above ran inline; on Folia this uses what their threads found last time.
+        torchAreas.keySet().retainAll(present);
+        for (Combo combo : machines) {
+            TorchIndex.Area area = combo.type == ComboType.MEGA_TORCH ? torchAreas.get(combo.key) : null;
+            if (area != null) areas.add(area);
+        }
+        synchronized (torchLock) {
+            if (!areas.equals(lastAreas)) {
+                lastAreas = List.copyOf(areas);
+                torches.rebuild(areas);
+            }
         }
     }
 
@@ -520,9 +537,17 @@ final class FuelMachines implements Listener {
             if (now < state.nextCycle) continue;
             state.nextCycle = now + 5; // idle or unloaded machines only need occasional checks
             if (!inputStore.hasItems(key)) continue;
+            places.due(key, key, () -> burnerCycle(combo, state, now));
+        }
+    }
+
+    /** One XP burner cycle, on the thread of its chunk. */
+    private void burnerCycle(Combo combo, State state, long now) {
+        BlockKey key = combo.key;
+        {
             Block control = combos.loadedBlock(key);
-            if (control == null || !ComboType.XP_BURNER.matches(control)) continue;
-            if (!flags(plugin).allowed(Key.XP_BURNER, control.getLocation())) continue;
+            if (control == null || !ComboType.XP_BURNER.matches(control)) return;
+            if (!flags(plugin).allowed(Key.XP_BURNER, control.getLocation())) return;
             state.nextCycle = now + cycleTicks(combos.effectiveLevel(combo, ComboUpgrade.COOLDOWN));
             int capacity = XpBurner.capacity(burner, combos.effectiveLevel(combo, ComboUpgrade.DURATION));
             double before = state.xp;
@@ -547,15 +572,17 @@ final class FuelMachines implements Listener {
             boolean usesFuel = combo.type == ComboType.CHUNK_LOADER && loaderOn || combo.type == ComboType.MEGA_TORCH && torchOn && torchNeedsFuel;
             boolean usesInput = combo.type == ComboType.XP_BURNER && burnerOn;
             if (!usesFuel && !usesInput) continue;
-            Block control = combos.loadedBlock(combo.key);
-            if (control == null || !combo.type.matches(control)) continue;
-            Key flag = usesInput ? Key.XP_BURNER : combo.type == ComboType.CHUNK_LOADER ? Key.CHUNK_LOADER : Key.MEGA_TORCH;
-            if (!flags(plugin).allowed(flag, control.getLocation())) continue;
-            if (feed(combo, control, usesFuel ? fuelStore : inputStore,
-                    item -> XpBurner.value(burner, item) > 0.0D)) {
-                hopperFeeds++;
-                queueSave();
-            }
+            places.due(combo.key, combo.key, () -> {
+                Block control = combos.loadedBlock(combo.key);
+                if (control == null || !combo.type.matches(control)) return;
+                Key flag = usesInput ? Key.XP_BURNER : combo.type == ComboType.CHUNK_LOADER ? Key.CHUNK_LOADER : Key.MEGA_TORCH;
+                if (!flags(plugin).allowed(flag, control.getLocation())) return;
+                if (feed(combo, control, usesFuel ? fuelStore : inputStore,
+                        item -> XpBurner.value(burner, item) > 0.0D)) {
+                    hopperFeeds++;
+                    queueSave();
+                }
+            });
         }
     }
 
@@ -589,9 +616,11 @@ final class FuelMachines implements Listener {
         for (BlockKey key : tickets.loaders()) {
             State state = states.get(key);
             if (state == null || !"running".equals(state.status) && !"capped".equals(state.status)) continue;
-            Block control = combos.loadedBlock(key);
-            if (control == null) continue;
-            plugin.core().particle().spawn(Particle.REVERSE_PORTAL, control.getLocation().add(0.5D, 1.1D, 0.5D), 6, 0.25D, 0.2D, 0.25D, 0.01D, null);
+            places.due(key, key, () -> {
+                Block control = combos.loadedBlock(key);
+                if (control == null) return;
+                plugin.core().particle().spawn(Particle.REVERSE_PORTAL, control.getLocation().add(0.5D, 1.1D, 0.5D), 6, 0.25D, 0.2D, 0.25D, 0.01D, null);
+            });
         }
     }
 
@@ -609,7 +638,8 @@ final class FuelMachines implements Listener {
             State state = states.get(key);
             if (combo == null || state == null || !playerModeActive(combo, state) || !"running".equals(state.status) && !"capped".equals(state.status)) continue;
             if (!flags(plugin).allowed(Key.CHUNK_LOADER, key)) continue;
-            spawnPass(key, tickets.chunks(key));
+            // A loader's chunks are loaded side by side, so they belong to the loader's region on Folia.
+            places.due(key, key, () -> spawnPass(key, tickets.chunks(key)));
         }
         playerModeNanos += System.nanoTime() - start;
     }
@@ -621,7 +651,7 @@ final class FuelMachines implements Listener {
         List<LoaderSpawns.Weighted> list = playerModeMobs.getOrDefault(world.getEnvironment(), List.of());
         if (list.isEmpty()) return;
         List<ChunkTickets.ChunkRef> ready = new ArrayList<>();
-        for (ChunkTickets.ChunkRef chunk : held) if (tickets.placed(chunk) && world.isChunkLoaded(chunk.x(), chunk.z())) ready.add(chunk);
+        for (ChunkTickets.ChunkRef chunk : held) if (tickets.placed(chunk) && Places.readable(world, chunk.x(), chunk.z())) ready.add(chunk);
         if (ready.isEmpty()) return;
         playerModePasses++;
         int cap = LoaderSpawns.cap(ready.size(), playerModeMobsPerChunk, playerModeMaxMobs);
@@ -689,7 +719,10 @@ final class FuelMachines implements Listener {
         }
         BoundingBox box = new BoundingBox(minX << 4, world.getMinHeight(), minZ << 4, (maxX + 1) << 4, world.getMaxHeight(), (maxZ + 1) << 4);
         int count = 0;
-        for (Entity entity : world.getNearbyEntities(box, entity -> entity instanceof LivingEntity && MobKinds.hostile(entity.getType()))) count++;
+        java.util.function.Predicate<Entity> hostile = entity -> entity instanceof LivingEntity && MobKinds.hostile(entity.getType());
+        Location middle = new Location(world, box.getCenterX(), box.getCenterY(), box.getCenterZ());
+        for (Entity entity : Places.nearby(Entity.class, middle, box.getWidthX() / 2, box.getHeight() / 2, box.getWidthZ() / 2, hostile,
+                () -> world.getNearbyEntities(box, hostile))) count++;
         return count;
     }
 
@@ -704,8 +737,11 @@ final class FuelMachines implements Listener {
         String tag = loader.serialize();
         for (ChunkTickets.ChunkRef ref : tickets.chunks(loader)) {
             if (!world.isChunkLoaded(ref.x(), ref.z())) continue;
-            Chunk chunk = world.getChunkAt(ref.x(), ref.z());
-            for (Entity entity : chunk.getEntities()) release(entity, tag);
+            places.chunk(world, ref.x(), ref.z(), () -> {
+                if (!world.isChunkLoaded(ref.x(), ref.z())) return;
+                Chunk chunk = world.getChunkAt(ref.x(), ref.z());
+                for (Entity entity : chunk.getEntities()) release(entity, tag);
+            });
         }
     }
 
@@ -874,7 +910,7 @@ final class FuelMachines implements Listener {
         // no more lava: off in this same moment, not one tick later
         if (known && event.getNewState().getType() != Material.LAVA_CAULDRON) switchOff(torch);
         if (!known && (player == null || event.getNewState().getType() != Material.LAVA_CAULDRON)) return;
-        tasks.now(() -> {
+        tasks.region(block.getLocation(), () -> {
             if (!known && player.isOnline() && ComboType.MEGA_TORCH.matches(block)) combos.playerFormed(player, block);
             refreshTorches();
         });
@@ -889,7 +925,7 @@ final class FuelMachines implements Listener {
             Combo torch = torchAt(block.getRelative(0, up, 0));
             if (torch != null) switchOff(torch);
         }
-        tasks.now(this::refreshTorches);
+        tasks.region(block.getLocation(), this::refreshTorches);
     }
 
     /** A torch that lost its lava or a diamond block stops now (index rebuilt at once). */
@@ -897,10 +933,13 @@ final class FuelMachines implements Listener {
         State state = state(torch.key);
         if (!state.torchActive) return;
         state.torchActive = false;
-        List<TorchIndex.Area> areas = new ArrayList<>();
-        for (TorchIndex.Area area : lastAreas) if (!area.key().equals(torch.key)) areas.add(area);
-        lastAreas = List.copyOf(areas);
-        torches.rebuild(areas);
+        torchAreas.remove(torch.key);
+        synchronized (torchLock) {
+            List<TorchIndex.Area> areas = new ArrayList<>();
+            for (TorchIndex.Area area : lastAreas) if (!area.key().equals(torch.key)) areas.add(area);
+            lastAreas = List.copyOf(areas);
+            torches.rebuild(areas);
+        }
     }
 
     /** Re-checks every loaded torch's blocks now and rebuilds the index (no fuel is used here). */
@@ -914,9 +953,11 @@ final class FuelMachines implements Listener {
             else if (control != null && torchOn && !torchNeedsFuel) state.torchActive = true;
             if (torchOn && state.torchActive && flags(plugin).allowed(Key.MEGA_TORCH, combo.key)) areas.add(new TorchIndex.Area(combo.key, torchRadius(combos.effectiveLevel(combo, ComboUpgrade.RANGE))));
         }
-        if (!areas.equals(lastAreas)) {
-            lastAreas = List.copyOf(areas);
-            torches.rebuild(areas);
+        synchronized (torchLock) {
+            if (!areas.equals(lastAreas)) {
+                lastAreas = List.copyOf(areas);
+                torches.rebuild(areas);
+            }
         }
     }
 
@@ -1124,7 +1165,7 @@ final class FuelMachines implements Listener {
             return;
         }
         if (!ChatLinks.near(plugin, player, key, "chat.too-far.combo")) return;
-        tasks.now(() -> {
+        tasks.entity(player, () -> {
             Inventory inventory = store.inventory(key);
             if (!player.isOnline() || inventory == null || combos.valid(key) != combo) return;
             org.bukkit.inventory.InventoryView view = player.openInventory(inventory);
@@ -1167,7 +1208,7 @@ final class FuelMachines implements Listener {
                 int cx = key.chunkX() + dx, cz = key.chunkZ() + dz;
                 Location middle = new Location(world, (cx << 4) + 8.5D, key.y(), (cz << 4) + 8.5D);
                 boolean denied = reach.shut(middle);
-                if (!denied && world.isChunkLoaded(cx, cz) && !player.hasPermission(BlockIntegrations.ADMIN_PERMISSION))
+                if (!denied && Places.readable(world, cx, cz) && !player.hasPermission(BlockIntegrations.ADMIN_PERMISSION))
                     denied = !BuildProbeEvent.mayBuild(player, world.getBlockAt(middle));
                 if (denied) skip.add(dx + "," + dz);
             }
@@ -1400,10 +1441,9 @@ final class FuelMachines implements Listener {
     }
 
     private void queueSave() {
-        if (saveQueued || !plugin.isEnabled()) return;
-        saveQueued = true;
+        if (!plugin.isEnabled() || !saveQueued.compareAndSet(false, true)) return;
         tasks.later(40L, () -> {
-            saveQueued = false;
+            saveQueued.set(false);
             FileState state = snapshot();
             long mine = ++revision;
             tasks.async(() -> write(mine, state));

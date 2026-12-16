@@ -19,13 +19,13 @@ final class MachineDashboard {
     static final int MAX_WATCHED = 32;
     private final BlockIntegrations plugin;
     private final NamespacedKey watches, groupsKey, pausedKey;
-    private final Map<UUID, Map<String, Observation>> previous = new HashMap<>();
+    private final Map<UUID, Map<String, Observation>> previous = new java.util.concurrent.ConcurrentHashMap<>();
     private BukkitTask task;
     MachineDashboard(BlockIntegrations plugin) {
         this.plugin = plugin; watches = new NamespacedKey(plugin.host(), "machine-watches");
         groupsKey = new NamespacedKey(plugin.host(), "machine-groups"); pausedKey = new NamespacedKey(plugin.host(), "machine-group-paused");
     }
-    void start() { task = Bukkit.getScheduler().runTaskTimer(plugin.host(), this::poll, 200, 200); }
+    void start() { task = plugin.uiTasks().timer(200, 200, this::poll); }
     void stop() { if (task != null) task.cancel(); previous.clear(); }
     List<Machine> machines(Player p) {
         List<Machine> result = new ArrayList<>();
@@ -40,7 +40,7 @@ final class MachineDashboard {
     }
     String state(Machine machine) {
         BlockKey key = machine.key(); World world = Bukkit.getWorld(key.worldId());
-        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ())) return "unloaded";
+        if (world == null || !Places.readable(world, key.chunkX(), key.chunkZ())) return "unloaded";
         var block = world.getBlockAt(key.x(), key.y(), key.z());
         if (machine.kind().equals("furnace")) return block.getState() instanceof Furnace f ? furnaceState(f) : "incomplete";
         if (machine.kind().equals("combo")) {
@@ -51,7 +51,7 @@ final class MachineDashboard {
             if (combo.type == ComboType.HARVESTER) {
                 if (combo.harvestProfile() == HarvestProfile.PAUSED) return "paused";
                 for (int[] offset : new int[][] {{1,0},{-1,0},{0,1},{0,-1}})
-                    if (!world.isChunkLoaded((key.x() + offset[0]) >> 4, (key.z() + offset[1]) >> 4)) return "unloaded";
+                    if (!Places.readable(world, (key.x() + offset[0]) >> 4, (key.z() + offset[1]) >> 4)) return "unloaded";
                 // 2.49.0: waits only when the touching container and the harvester's own storage are both full
                 if (plugin.comboManager().harvesterWaiting(combo, block)) return "output";
             }
@@ -372,26 +372,44 @@ final class MachineDashboard {
             selected.add(machine.id());
         }
         p.getPersistentDataContainer().set(watches, PersistentDataType.STRING, String.join("\n", selected));
-        previous.computeIfAbsent(p.getUniqueId(), id -> new HashMap<>()).remove(machine.id());
+        previous.computeIfAbsent(p.getUniqueId(), id -> new java.util.concurrent.ConcurrentHashMap<>()).remove(machine.id());
     }
+    /**
+     * Every 10 seconds: each player's watched machines are looked at, each one on the thread of its chunk (Folia; on
+     * Paper all of it runs inline on the main thread, as before), and a change is reported to the player.
+     */
     void poll() {
         if (!BlockIntegrations.enabled(plugin, Feature.DASHBOARD)) return; // dashboard.enabled off: no alerts
         Set<UUID> online = new HashSet<>(); long now = System.currentTimeMillis();
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            online.add(p.getUniqueId());
-            if (!p.hasPermission(BlockCommands.USE)) { previous.remove(p.getUniqueId()); continue; }
-            Set<String> selected = watched(p); if (selected.isEmpty()) { previous.remove(p.getUniqueId()); continue; }
-            Map<String, Observation> known = previous.computeIfAbsent(p.getUniqueId(), id -> new HashMap<>());
-            known.keySet().retainAll(selected);
-            for (Machine machine : machines(p)) if (selected.contains(machine.id())) {
-                String state = state(machine); Observation old = known.get(machine.id());
-                boolean notify = shouldNotify(old, state, now);
-                if (notify) plugin.lang().send(p, "dashboard.alert", "world", Optional.ofNullable(Bukkit.getWorld(machine.key().worldId())).map(World::getName).orElse(machine.key().worldId().toString()), "name", plugin.lang().component(p, machine.nameKey()),
-                        "x", machine.key().x(), "y", machine.key().y(), "z", machine.key().z(), "state", plugin.lang().component(p, "dashboard.state-" + state));
-                if (notify || old == null) known.put(machine.id(), new Observation(state, notify ? now : 0));
-            }
-        }
+        for (Player p : Bukkit.getOnlinePlayers()) online.add(p.getUniqueId());
+        plugin.uiTasks().eachPlayer(p -> poll(p, now));
         previous.keySet().retainAll(online);
+    }
+
+    private void poll(Player p, long now) {
+        if (!p.hasPermission(BlockCommands.USE)) { previous.remove(p.getUniqueId()); return; }
+        Set<String> selected = watched(p); if (selected.isEmpty()) { previous.remove(p.getUniqueId()); return; }
+        Map<String, Observation> known = previous.computeIfAbsent(p.getUniqueId(), id -> new java.util.concurrent.ConcurrentHashMap<>());
+        known.keySet().retainAll(selected);
+        for (Machine machine : machines(p)) if (selected.contains(machine.id())) {
+            if (!Places.loaded(machine.key())) observe(p, known, machine, "unloaded", now);
+            else places().at(machine.key(), () -> observe(p, known, machine, state(machine), now));
+        }
+    }
+
+    private void observe(Player p, Map<String, Observation> known, Machine machine, String state, long now) {
+        Observation old = known.get(machine.id());
+        boolean notify = shouldNotify(old, state, now);
+        if (notify) plugin.lang().send(p, "dashboard.alert", "world", Optional.ofNullable(Bukkit.getWorld(machine.key().worldId())).map(World::getName).orElse(machine.key().worldId().toString()), "name", plugin.lang().component(p, machine.nameKey()),
+                "x", machine.key().x(), "y", machine.key().y(), "z", machine.key().z(), "state", plugin.lang().component(p, "dashboard.state-" + state));
+        if (notify || old == null) known.put(machine.id(), new Observation(state, notify ? now : 0));
+    }
+
+    private Places places;
+
+    private synchronized Places places() {
+        if (places == null) places = new Places(plugin.uiTasks());
+        return places;
     }
     static boolean shouldNotify(Observation old, String state, long now) {
         return old != null && !old.state().equals(state) && now - old.notified() >= 120_000;

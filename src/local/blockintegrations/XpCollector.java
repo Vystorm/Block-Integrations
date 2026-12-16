@@ -61,7 +61,8 @@ final class XpCollector {
         Optional<String> city = reach.city();
         long now = System.currentTimeMillis();
         int before = stored;
-        for (ExperienceOrb orb : core.compat().platform().getNearbyEntitiesByType(world, ExperienceOrb.class, center, radius)) {
+        for (ExperienceOrb orb : Places.nearby(ExperienceOrb.class, center, radius, radius, radius, null,
+                () -> core.compat().platform().getNearbyEntitiesByType(world, ExperienceOrb.class, center, radius))) {
             if (stored >= capacity) break;
             if (!orb.isValid() || nearPlayer(core, orb.getLocation(), playerSafeRadius)) continue;
             if (BukkitFeatures.deathOrb(orb)) continue;

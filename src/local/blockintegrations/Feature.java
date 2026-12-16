@@ -45,6 +45,11 @@ enum Feature {
     ITEM_LIFT("item-lift.enabled", null),
     /** Lightning rod on a lodestone pulls hostile mobs toward itself (2.51.0). */
     MOB_GRIPPER("mob-gripper.enabled", null),
+    /**
+     * 2.56.0: the control block of a finished machine combo cannot be blown up, pushed or pulled by pistons or washed
+     * away; its upgrades, stored items and XP stay with it (a machine is only taken apart by breaking it by hand).
+     */
+    MACHINE_GUARD("combos.guard.enabled", null),
     TOWERS("towers.enabled", null),
     /** Older key that keeps its name; declared as a feature. */
     TOWER_EFFECTS("towers.visual-effects", TOWERS),

@@ -92,7 +92,7 @@ class AnvilManagerTest {
         var event=mock(org.bukkit.event.inventory.InventoryClickEvent.class);when(event.getView()).thenReturn(view);
         when(event.getRawSlot()).thenReturn(2);when(event.getAction()).thenReturn(org.bukkit.event.inventory.InventoryAction.PICKUP_ALL);
         List<Runnable> scheduled=new ArrayList<>();var tasks=mock(Vystorm.vystorm_core.schedule.TaskGroup.class);
-        doAnswer(a->{scheduled.add(a.getArgument(0));return null;}).when(tasks).now(any(Runnable.class));
+        doAnswer(a->{scheduled.add(a.getArgument(1));return null;}).when(tasks).region(nullable(org.bukkit.Location.class),any(Runnable.class));
         var field=AnvilManager.class.getDeclaredField("tasks");field.setAccessible(true);field.set(manager,tasks);
         try(var bukkit=mockStatic(Bukkit.class)) {
             bukkit.when(()->Bukkit.getWorld(worldId)).thenReturn(world);

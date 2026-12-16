@@ -1029,6 +1029,7 @@ web:
     not-yours: Esta estrutura não pertence a você.
     offline: Junte-se ao jogo para fazer isso.
     not-loaded: A área desta estrutura não está carregada agora. Chegue perto e tente de novo.
+    in-game-only: "Neste servidor, melhorias e saque das torres só funcionam dentro do jogo."
     bad-request: Pedido inválido.
     loot-changed: O baú de saques mudou enquanto isso. A lista foi recarregada.
     inventory-full: Seu inventário está completo.
@@ -1519,6 +1520,7 @@ feature-off: "<red>Este recurso está desligado neste servidor."
 feature-needs: "<red>Isto precisa de “{name}” ({switch}), que está desligado neste servidor."
 spawner-delay: "Espera em ticks: {ticks}"
 switch-names:
+  machine-guard: "Proteção das máquinas"
   hive: "Abelhas guardiãs"
   guard-survival: "Sobreviver à ferroada"
   guard-players: "Atacar jogadores"
@@ -1569,6 +1571,7 @@ switch-names:
   item-lift: "Elevador de correntes (itens)"
   mob-gripper: "Agarrador de mobs"
 switches:
+  machine-guard: "Máquinas resistem a explosões, pistões e água"
   hive: "Uma abelha defende seis blocos de raio. No segundo grau, duas abelhas defendem doze blocos."
   guard-survival: "As guardiãs mantêm o ferrão ao defender a colmeia."
   guard-players: "As guardiãs podem atacar jogadores em sobrevivência e aventura."

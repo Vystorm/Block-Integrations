@@ -67,7 +67,7 @@ final class Combo {
     /** Warp pad: the owner made it public (2.46.0); it counts only while the switch is on. */
     private boolean publicPad;
     /** Warp pad: players who may travel to this one pad only (2.46.0), next to the owner's guests for all pads. */
-    private final java.util.Set<java.util.UUID> padGuests = new java.util.LinkedHashSet<>();
+    private final java.util.Set<java.util.UUID> padGuests = new java.util.concurrent.CopyOnWriteArraySet<>();
 
     boolean publicPad() {
         return publicPad;

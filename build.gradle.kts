@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "local.blockintegrations"
-version = "2.55.3-26.2"
+version = "2.56.0-26.2"
 
 val vystormCoreJar = providers.gradleProperty("vystormCoreJar")
     .orElse("libs/Vystorm_Core.jar")

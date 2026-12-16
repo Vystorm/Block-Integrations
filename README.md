@@ -135,6 +135,8 @@ Furnaces, blast furnaces and smokers belong to whoever places them (existing one
 
 Break the main block (combo top, tower head, furnace) and it keeps its upgrade levels as an item. Place it again and the upgrades are back; the rest you rebuild by hand.
 
+Since 2.56.0 every block of a finished combo (the top block and the blocks under it that belong to the build) cannot be blown up, moved by pistons, washed away or burnt (`combos.guard.enabled`), so creepers, TNT, fire and piston contraptions can neither destroy its upgrades and storage nor take the machine apart. Blocks around the build stay ordinary.
+
 ### More
 
 - With the Vystorm client mod you get waypoints over your towers, a toast when a loot chest is full, and tooltips on carried upgrade blocks.
@@ -154,7 +156,7 @@ With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins → BlockI
 
 ## Installation
 
-Use **Vystorm Core 0.65.0 or newer** (placeholders). The optional client mod has separate version requirements.
+Use **Vystorm Core 0.88.0 or newer**. The optional client mod has separate version requirements.
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server release). See [compatibility checks](COMPATIBILITY.md).
@@ -222,7 +224,7 @@ are empty. Machines, upgrade levels, stored XP and loot stay saved.
 - The whole plugin: `blocks.enabled`.
 - Combos: `sorter.enabled`, `sort-locks.enabled`, `vacuum.enabled`, `launcher.enabled`, `booster.enabled`,
   `float-launcher.enabled`, `combos.heal.enabled`, `combos.harvester.enabled`, `combos.warp-pad.enabled`,
-  `combos.warp-pad.public.enabled`, `combos.xp-collector.enabled`, and `combos.enabled` for the combo upgrades only. A config from 2.43.0 or older with
+  `combos.warp-pad.public.enabled`, `combos.xp-collector.enabled`, `combos.guard.enabled` (2.56.0), and `combos.enabled` for the combo upgrades only. A config from 2.43.0 or older with
   `combos.enabled: false` keeps the heal block, harvester, warp pads and XP collector off.
 - Machines: `towers.enabled`, `towers.visual-effects`, `traps.enabled`, `furnaces.enabled`,
   `workstations.brewing-stands`, `workstations.campfires`, `anvils.enabled`, `machine-blueprints.enabled`.

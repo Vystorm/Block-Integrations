@@ -249,7 +249,7 @@ final class ChestPriorityPanel {
                     event.setCancelled(true);
                     if (event.getClickedInventory() != InventoryCompat.top(event.getView())) return;
                     int slot = event.getRawSlot();
-                    Bukkit.getScheduler().runTask(plugin.host(), () -> chestClick(player, context, rows, slot));
+                    plugin.uiTasks().entity(player, () -> chestClick(player, context, rows, slot));
                 }
             });
         } catch (RuntimeException failure) {

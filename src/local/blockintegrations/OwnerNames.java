@@ -17,8 +17,8 @@ import java.util.function.Function;
  */
 final class OwnerNames {
     private final Map<UUID, String> names = new ConcurrentHashMap<>();
-    private final Deque<UUID> pending = new ArrayDeque<>();
-    private final Set<UUID> queued = new HashSet<>();
+    private final Deque<UUID> pending = new java.util.concurrent.ConcurrentLinkedDeque<>();
+    private final Set<UUID> queued = ConcurrentHashMap.newKeySet();
 
     /** The known name, or null (then the UUID is queued for {@link #resolve}). */
     String name(UUID player) {

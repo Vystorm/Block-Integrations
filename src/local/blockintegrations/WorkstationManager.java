@@ -66,13 +66,13 @@ final class WorkstationManager implements Listener {
 
     private TileState state(Block block) {
         if (block == null || !WorkstationStats.supports(block.getType())
-                || !block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)) return null;
+                || !Places.readable(block.getWorld(), block.getX() >> 4, block.getZ() >> 4)) return null;
         return block.getState() instanceof TileState tile ? tile : null;
     }
 
     private TileState loaded(BlockKey key) {
         World world = Bukkit.getWorld(key.worldId());
-        return world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) ? null
+        return world == null || !Places.readable(world, key.chunkX(), key.chunkZ()) ? null
                 : state(world.getBlockAt(key.x(), key.y(), key.z()));
     }
 

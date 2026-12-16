@@ -17,14 +17,14 @@ final class FurnaceMetrics {
 
     FurnaceMetrics(LongSupplier clock) { this.clock = clock; }
 
-    void smelt(BlockKey key, int outputItems, boolean yieldBonus) {
+    synchronized void smelt(BlockKey key, int outputItems, boolean yieldBonus) {
         record(key, new Sample(clock.getAsLong(), 1, 0,
                 Math.max(0, outputItems), yieldBonus ? 1 : 0));
     }
 
-    void fuel(BlockKey key) { record(key, new Sample(clock.getAsLong(), 0, 1, 0, 0)); }
+    synchronized void fuel(BlockKey key) { record(key, new Sample(clock.getAsLong(), 0, 1, 0, 0)); }
 
-    Snapshot snapshot(BlockKey key) {
+    synchronized Snapshot snapshot(BlockKey key) {
         Window window = windows.get(key);
         if (window == null) {
             return Snapshot.EMPTY;
@@ -37,14 +37,14 @@ final class FurnaceMetrics {
         return window.snapshot;
     }
 
-    void remove(BlockKey key) { windows.remove(key); }
+    synchronized void remove(BlockKey key) { windows.remove(key); }
 
-    void removeChunk(java.util.UUID worldId, int chunkX, int chunkZ) {
+    synchronized void removeChunk(java.util.UUID worldId, int chunkX, int chunkZ) {
         windows.keySet().removeIf(key -> key.worldId().equals(worldId)
                 && (key.x() >> 4) == chunkX && (key.z() >> 4) == chunkZ);
     }
 
-    void clear() { windows.clear(); }
+    synchronized void clear() { windows.clear(); }
 
     private void record(BlockKey key, Sample sample) {
         Window window = windows.get(key);

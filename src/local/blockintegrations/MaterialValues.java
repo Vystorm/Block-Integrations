@@ -19,7 +19,7 @@ import org.bukkit.configuration.ConfigurationSection;
 final class MaterialValues {
     private final Map<Material, Double> exact = new EnumMap<>(Material.class);
     private final Map<String, Double> patterns = new LinkedHashMap<>();
-    private final Map<Material, Double> resolved = new EnumMap<>(Material.class);
+    private final Map<Material, Double> resolved = java.util.Collections.synchronizedMap(new EnumMap<>(Material.class));
 
     private Map<Material, Double> defaults = Map.of();
 

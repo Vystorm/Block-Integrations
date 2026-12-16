@@ -95,7 +95,7 @@ final class SlimeFieldStructure {
     }
 
     private static Block blockAt(World world, int x, int y, int z) {
-        if (y < world.getMinHeight() || y >= world.getMaxHeight() || !world.isChunkLoaded(x >> 4, z >> 4)) {
+        if (y < world.getMinHeight() || y >= world.getMaxHeight() || !Places.readable(world, x >> 4, z >> 4)) {
             return null;
         }
         return world.getBlockAt(x, y, z);

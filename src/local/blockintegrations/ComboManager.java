@@ -58,12 +58,12 @@ final class ComboManager implements Listener {
     private final BlockIntegrations plugin;
     /** {@code combos.json} as Core VersionedStore (atomic writes, schema envelope). */
     private final StateFile<CombosState> store;
-    private final Map<BlockKey, Combo> combos = new HashMap<>();
+    private final Map<BlockKey, Combo> combos = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<ComboUpgrade, List<Integer>> upgradeCosts =
             new EnumMap<>(ComboUpgrade.class);
     private final Map<ComboType, Double> powerPerLevel = new EnumMap<>(ComboType.class);
-    private final Map<UUID, Long> lastDamageTick = new HashMap<>();
-    private final Map<UUID, Long> lastHealTick = new HashMap<>();
+    private final Map<UUID, Long> lastDamageTick = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastHealTick = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** combos.enabled: the upgrade menus and the effect of bought upgrades (stored levels stay). */
     private boolean enabled;
@@ -71,6 +71,8 @@ final class ComboManager implements Listener {
     private boolean tracking = true;
     private boolean healEnabled = true;
     private boolean harvesterEnabled = true;
+    /** combos.guard.enabled (2.56.0). */
+    private boolean guardEnabled = true;
     private int maximumLevel;
     private int rangeBlocksPerLevel;
     private int durationTicksPerLevel;
@@ -88,18 +90,20 @@ final class ComboManager implements Listener {
     private final TaskGroup tasks;
     private BukkitTask healTask;
     private BukkitTask harvestTask;
-    private final Map<BlockKey, Long> nextHarvest = new HashMap<>();
-    private boolean saveQueued;
+    private final Map<BlockKey, Long> nextHarvest = new java.util.concurrent.ConcurrentHashMap<>();
+    private final java.util.concurrent.atomic.AtomicBoolean saveQueued = new java.util.concurrent.atomic.AtomicBoolean();
+    /** Folia: each machine's work runs on the thread of its chunk (inline on Paper, as before). */
+    private final Places places;
     private BukkitTask xpTask;
     /** Places where players recently died and dropped XP: collectors leave those orbs alone. */
     private final DeathOrbGuard deathOrbs = new DeathOrbGuard();
     /** XP collectors change often: their saves are batched with a delay. */
-    private boolean xpSaveQueued;
+    private final java.util.concurrent.atomic.AtomicBoolean xpSaveQueued = new java.util.concurrent.atomic.AtomicBoolean();
     /** Warp pad guests per owner: who may travel on that owner's pads. */
-    private final Map<UUID, java.util.Set<UUID>> warpGuests = new HashMap<>();
+    private final Map<UUID, java.util.Set<UUID>> warpGuests = new java.util.concurrent.ConcurrentHashMap<>();
     /** Server tick from which a player may warp again / sneak-open the travel dialog again. */
-    private final Map<UUID, Long> nextWarp = new HashMap<>();
-    private final Map<UUID, Long> nextWarpPrompt = new HashMap<>();
+    private final Map<UUID, Long> nextWarp = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> nextWarpPrompt = new java.util.concurrent.ConcurrentHashMap<>();
     private boolean warpPadsEnabled;
     private int warpBaseDistance;
     private int warpDistancePerLevel;
@@ -118,19 +122,20 @@ final class ComboManager implements Listener {
     /** The harvesters' own inventories (2.49.0) and their file {@code harvester-storage.json}. */
     private final HarvesterStorage storage;
     private final StateFile<HarvesterStorage.State> storageFile;
-    private boolean storageSaveQueued;
+    private final java.util.concurrent.atomic.AtomicBoolean storageSaveQueued = new java.util.concurrent.atomic.AtomicBoolean();
     private long storageRevision, storageWritten;
     private BukkitTask drainTask;
     /** Rotating start of the hopper pass, so a long list is served fairly within its per-run bound. */
     private int drainCursor;
     /** Hopper steps of harvester storages since start (for /bi status). */
-    private long hopperMoves;
+    private final java.util.concurrent.atomic.AtomicLong hopperMoves = new java.util.concurrent.atomic.AtomicLong();
     /** Automatic item vacuums (2.49.0). */
     private final VacuumAutomation automation;
 
     ComboManager(BlockIntegrations plugin) {
         this.plugin = plugin;
         this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/ComboManager");
+        this.places = new Places(tasks);
         this.store = new StateFile<>(new File(plugin.getDataFolder(), "combos.json").toPath(), "BlockIntegrations/ComboManager",
                 CombosState.class, STATE_SCHEMA, Map.of(), CombosState::empty, plugin.core().data().files());
         this.storageFile = new StateFile<>(new File(plugin.getDataFolder(), "harvester-storage.json").toPath(), "BlockIntegrations/ComboManager",
@@ -487,7 +492,48 @@ final class ComboManager implements Listener {
         stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::protectPortableDrop);
         // 2.46.0: a public warp pad belongs to its owner even though everybody may stand on it
         stages.handle(plugin.host(), BlockBreakEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT, this::onPublicPadBreak);
+        // 2.56.0: explosions, pistons and water fire no break or drop event; without this the machine would lose its
+        // upgrades and its storage would stay behind at the old place
+        var protect = Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.PROTECT;
+        stages.handle(plugin.host(), org.bukkit.event.entity.EntityExplodeEvent.class, protect, event -> event.blockList().removeIf(this::guarded));
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockExplodeEvent.class, protect, event -> event.blockList().removeIf(this::guarded));
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockPistonExtendEvent.class, protect, event -> {
+            if (event.getBlocks().stream().anyMatch(this::guarded)) event.setCancelled(true);
+        });
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockPistonRetractEvent.class, protect, event -> {
+            if (event.getBlocks().stream().anyMatch(this::guarded)) event.setCancelled(true);
+        });
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockFromToEvent.class, protect, event -> {
+            if (guarded(event.getToBlock())) event.setCancelled(true);
+        });
+        // the hay under a harvester burns: fire would take the machine apart without a break event as well
+        stages.handle(plugin.host(), org.bukkit.event.block.BlockBurnEvent.class, protect, event -> {
+            if (guarded(event.getBlock())) event.setCancelled(true);
+        });
     }
+
+    /**
+     * Any block of a registered, still complete combo while combos.guard.enabled is on (2.56.0): the control block and
+     * the blocks under it that belong to the build (the hay under a harvester, the diamond blocks under a mega torch).
+     * Losing a lower block breaks the machine just as surely as losing the top one.
+     */
+    boolean guarded(Block block) {
+        if (!guardEnabled || !tracking || combos.isEmpty() || block == null) return false;
+        Combo combo = combos.get(BlockKey.of(block));
+        if (combo != null && combo.type.isControl(block.getType())) return true;
+        World world = block.getWorld();
+        if (world == null) return false;
+        for (int above = 1; above < MAX_COMBO_HEIGHT; above++) {
+            Combo over = combos.get(new BlockKey(world.getUID(), block.getX(), block.getY() + above, block.getZ()));
+            if (over == null || over.type.height <= above) continue;
+            Block control = world.getBlockAt(block.getX(), block.getY() + above, block.getZ());
+            if (over.type.matches(control)) return true;
+        }
+        return false;
+    }
+
+    /** The tallest combo (mega torch, float launcher: three blocks). */
+    static final int MAX_COMBO_HEIGHT = java.util.Arrays.stream(ComboType.values()).mapToInt(type -> type.height).max().orElse(3);
 
     private void protectPortableDrop(BlockBreakEvent event) {
         if (!tracking || event.isCancelled() || event.getPlayer().isSneaking()) return;
@@ -548,7 +594,7 @@ final class ComboManager implements Listener {
         BlockKey placedKey = BlockKey.of(event.getBlockPlaced());
         Combo previous = combos.get(placedKey);
         Combo restored = restorePortable(event.getBlockPlaced(), placedItem);
-        tasks.now(() -> {
+        tasks.region(event.getBlockPlaced().getLocation(), () -> {
             World world = Bukkit.getWorld(worldId);
             Player player = Bukkit.getPlayer(playerId);
             if (event.isCancelled() || !event.canBuild()) {
@@ -606,7 +652,7 @@ final class ComboManager implements Listener {
         BlockKey key = BlockKey.of(event.getBlock());
         Combo broken = combos.get(key);
         if (broken == null) return;
-        tasks.now(() -> {
+        tasks.region(event.getBlock().getLocation(), () -> {
             if (!event.isCancelled() && combos.remove(key, broken)) {
                 spillContents(broken);
                 queueSave();
@@ -702,7 +748,7 @@ final class ComboManager implements Listener {
     /* Stage OBSERVE, registered in handleSharedEvents */
     public void onPlayerDamaged(EntityDamageEvent event) {
         if (healEnabled && event.getEntity() instanceof Player player && event.getFinalDamage() > 0.0D) {
-            lastDamageTick.put(player.getUniqueId(), (long) plugin.core().compat().platform().getCurrentTick());
+            lastDamageTick.put(player.getUniqueId(), (long) Places.tick(plugin));
         }
     }
 
@@ -1185,21 +1231,24 @@ final class ComboManager implements Listener {
         return Math.min(combo.level(upgrade), maxLevel(expectedType, upgrade));
     }
 
+    /** Forgets machines whose control block is gone; each one is checked on the thread of its chunk. */
     private void validateLoadedCombos() {
-        boolean changed = combos.entrySet().removeIf(entry -> {
-            Block control = loadedControl(entry.getKey());
-            boolean gone = control != null && !entry.getValue().type.isControl(control.getType());
-            if (gone) spillContents(entry.getValue());
-            return gone;
-        });
-        if (changed) {
-            queueSave();
+        for (Combo combo : List.copyOf(combos.values())) {
+            if (!Places.loaded(combo.key)) continue;
+            places.at(combo.key, () -> {
+                Block control = loadedControl(combo.key);
+                if (control != null && !combo.type.isControl(control.getType()) && combos.remove(combo.key, combo)) {
+                    spillContents(combo);
+                    queueSave();
+                }
+            });
         }
     }
 
+    /** {@code null} when not loaded, and on Folia also when another thread owns the chunk (it counts as unloaded there). */
     private Block loadedControl(BlockKey key) {
         World world = Bukkit.getWorld(key.worldId());
-        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ())) {
+        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) || !Places.mine(key)) {
             return null;
         }
         return world.getBlockAt(key.x(), key.y(), key.z());
@@ -1211,6 +1260,7 @@ final class ComboManager implements Listener {
         tracking = BlockIntegrations.enabled(plugin, Feature.BLOCKS);
         healEnabled = BlockIntegrations.enabled(plugin, Feature.HEAL);
         harvesterEnabled = BlockIntegrations.enabled(plugin, Feature.HARVESTER);
+        guardEnabled = BlockIntegrations.enabled(plugin, Feature.MACHINE_GUARD);
         storage.slots(config.getInt("combos.harvester.storage-slots", HarvesterStorage.DEFAULT_SLOTS));
         if (plugin.lang() != null) storage.title(plugin.lang().text(Bukkit.getConsoleSender(), "harvester-storage.title", "name",
                 plugin.lang().plain(Bukkit.getConsoleSender(), ComboType.HARVESTER.nameKey())));
@@ -1293,32 +1343,43 @@ final class ComboManager implements Listener {
         harvestTask = tasks.later(delay, () -> scheduleHarvest(harvestCrops()));
     }
 
+    /**
+     * One pass: each harvester whose cooldown is over harvests on the thread of its chunk. On Paper that is inline and
+     * the next pass comes when the earliest cooldown ends; on Folia the harvesters report their cooldowns a tick later,
+     * so the pass runs at least once a second, as it always did at the latest.
+     */
     private long harvestCrops() {
-        long now = plugin.core().compat().platform().getCurrentTick();
-        long nextPass = now + 20;
+        long now = Places.tick(plugin);
+        java.util.concurrent.atomic.AtomicLong nextPass = new java.util.concurrent.atomic.AtomicLong(now + 20);
         for (Combo combo : List.copyOf(combos.values())) {
             if (combo.type != ComboType.HARVESTER) continue;
             Long due = nextHarvest.get(combo.key);
-            if (due != null && now < due) { nextPass = Math.min(nextPass, due); continue; }
-            Block control = loadedControl(combo.key);
-            // composter blown up or pushed away (no break event): forget the machine and drop its storage at once
-            if (control != null && !ComboType.HARVESTER.isControl(control.getType())) {
-                validCombo(combo.key);
-                continue;
-            }
-            if (combo.harvestProfile() == HarvestProfile.PAUSED) continue;
-            if (control == null || !ComboType.HARVESTER.matches(control)) continue;
-            if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) continue;
-            long next = now + Math.max(1, cooldown(control, ComboType.HARVESTER, plugin.comboBaseCooldown(ComboType.HARVESTER)));
-            nextHarvest.put(combo.key, next);
-            nextPass = Math.min(nextPass, next);
-            org.bukkit.inventory.Inventory own = storage.forHarvest(combo.key);
-            int harvested = Harvester.run(plugin.core(), control, range(control, ComboType.HARVESTER, plugin.comboBaseRange(ComboType.HARVESTER)),
-                    plugin.harvestParticles(), plugin.harvestPauseWhenFull(), combo.harvestProfile(), Harvester.Particles.core(plugin), own);
-            if (harvested > 0 && own != null) queueStorageSave();
+            if (due != null && now < due) { nextPass.accumulateAndGet(due, Math::min); continue; }
+            places.due(combo.key, combo.key, () -> harvest(combo, now, nextPass));
         }
         nextHarvest.keySet().retainAll(combos.keySet());
-        return nextPass - now;
+        return nextPass.get() - now;
+    }
+
+    /** One harvester, on the thread of its chunk. */
+    private void harvest(Combo combo, long now, java.util.concurrent.atomic.AtomicLong nextPass) {
+        if (combos.get(combo.key) != combo) return;
+        Block control = loadedControl(combo.key);
+        // composter blown up or pushed away (no break event): forget the machine and drop its storage at once
+        if (control != null && !ComboType.HARVESTER.isControl(control.getType())) {
+            validCombo(combo.key);
+            return;
+        }
+        if (combo.harvestProfile() == HarvestProfile.PAUSED) return;
+        if (control == null || !ComboType.HARVESTER.matches(control)) return;
+        if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) return;
+        long next = now + Math.max(1, cooldown(control, ComboType.HARVESTER, plugin.comboBaseCooldown(ComboType.HARVESTER)));
+        nextHarvest.put(combo.key, next);
+        nextPass.accumulateAndGet(next, Math::min);
+        org.bukkit.inventory.Inventory own = storage.forHarvest(combo.key);
+        int harvested = Harvester.run(plugin.core(), control, range(control, ComboType.HARVESTER, plugin.comboBaseRange(ComboType.HARVESTER)),
+                plugin.harvestParticles(), plugin.harvestPauseWhenFull(), combo.harvestProfile(), Harvester.Particles.core(plugin), own);
+        if (harvested > 0 && own != null) queueStorageSave();
     }
 
     private void startHealTask() {
@@ -1331,33 +1392,38 @@ final class ComboManager implements Listener {
         }
     }
 
+    /** Each player on his own thread; heal blocks another thread owns are too far away to count there (Folia). */
     private void healPlayers() {
-        for (Player player : Bukkit.getOnlinePlayers()) {
+        tasks.eachPlayer(this::healPlayer);
+    }
+
+    private void healPlayer(Player player) {
+        {
             if (player.isDead() || !player.hasPermission("blockintegrations.use")) {
-                continue;
+                return;
             }
             Block control = findHealingAura(player);
             if (control == null) {
-                continue;
+                return;
             }
-            long currentTick = plugin.core().compat().platform().getCurrentTick();
+            long currentTick = Places.tick(plugin);
             int cooldownLevel = level(control, ComboType.HEAL, ComboUpgrade.COOLDOWN);
             long damageCooldown = ComboScaling.cooldown(healDamageCooldownTicks,
                     cooldownLevel, cooldownReductionPerLevel, minimumCooldownTicks);
             Long damagedAt = lastDamageTick.get(player.getUniqueId());
             if (damagedAt != null && currentTick - damagedAt < damageCooldown) {
-                continue;
+                return;
             }
             long pulseCooldown = ComboScaling.cooldown(healPulseCooldownTicks,
                     cooldownLevel, cooldownReductionPerLevel, minimumCooldownTicks);
             Long healedAt = lastHealTick.get(player.getUniqueId());
             if (healedAt != null && currentTick - healedAt < pulseCooldown) {
-                continue;
+                return;
             }
             AttributeInstance maximumHealth = player.getAttribute(plugin.core().compat().server().attribute("max_health", "generic.max_health"));
             if (maximumHealth == null || player.getHealth() <= 0.0D
                     || player.getHealth() >= maximumHealth.getValue()) {
-                continue;
+                return;
             }
             double amount = power(control, ComboType.HEAL, healAmount);
             player.setHealth(Math.min(maximumHealth.getValue(), player.getHealth() + amount));
@@ -1434,7 +1500,7 @@ final class ComboManager implements Listener {
                     }
                     int blockX = control.getX() + x;
                     int blockZ = control.getZ() + z;
-                    if (!world.isChunkLoaded(blockX >> 4, blockZ >> 4)) {
+                    if (!Places.readable(world, blockX >> 4, blockZ >> 4)) {
                         continue;
                     }
                     if (ComboType.HEAL.matches(world.getBlockAt(blockX, blockY, blockZ))) {
@@ -1509,7 +1575,7 @@ final class ComboManager implements Listener {
         warpGuests.clear();
         for (Map.Entry<String, List<String>> access : state.warpAccess().entrySet()) {
             try {
-                java.util.Set<UUID> guests = new java.util.LinkedHashSet<>();
+                java.util.Set<UUID> guests = new java.util.concurrent.CopyOnWriteArraySet<>();
                 if (access.getValue() != null) for (String guest : access.getValue()) guests.add(UUID.fromString(guest));
                 if (!guests.isEmpty()) warpGuests.put(UUID.fromString(access.getKey()), guests);
             } catch (RuntimeException exception) {
@@ -1551,12 +1617,11 @@ final class ComboManager implements Listener {
     }
 
     private void queueSave() {
-        if (saveQueued || !plugin.isEnabled()) {
+        if (!plugin.isEnabled() || !saveQueued.compareAndSet(false, true)) {
             return;
         }
-        saveQueued = true;
         tasks.now(() -> {
-            saveQueued = false;
+            saveQueued.set(false);
             saveCombos();
         });
     }
@@ -1722,24 +1787,25 @@ final class ComboManager implements Listener {
         XpCollector.Particles effects = XpCollector.Particles.core(plugin, xpParticles);
         for (Combo combo : List.copyOf(combos.values())) {
             if (combo.type != ComboType.XP_COLLECTOR) continue;
-            Block control = loadedControl(combo.key);
-            if (control == null || !ComboType.XP_COLLECTOR.matches(control)) continue;
-            if (!flags(plugin).allowed(Key.XP_COLLECTOR, control.getLocation())) continue;
-            int before = combo.storedXp();
-            int after = XpCollector.run(plugin.core(), control, range(control, ComboType.XP_COLLECTOR, plugin.comboBaseRange(ComboType.XP_COLLECTOR)),
-                    before, xpCapacity(combo), xpPlayerSafeRadius, deathOrbs, effects);
-            if (after != before) {
-                combo.storedXp(after);
-                queueXpSave();
-            }
+            places.due(combo.key, combo.key, () -> {
+                Block control = loadedControl(combo.key);
+                if (control == null || !ComboType.XP_COLLECTOR.matches(control)) return;
+                if (!flags(plugin).allowed(Key.XP_COLLECTOR, control.getLocation())) return;
+                int before = combo.storedXp();
+                int after = XpCollector.run(plugin.core(), control, range(control, ComboType.XP_COLLECTOR, plugin.comboBaseRange(ComboType.XP_COLLECTOR)),
+                        before, xpCapacity(combo), xpPlayerSafeRadius, deathOrbs, effects);
+                if (after != before) {
+                    combo.storedXp(after);
+                    queueXpSave();
+                }
+            });
         }
     }
 
     private void queueXpSave() {
-        if (xpSaveQueued || !plugin.isEnabled()) return;
-        xpSaveQueued = true;
+        if (!plugin.isEnabled() || !xpSaveQueued.compareAndSet(false, true)) return;
         tasks.later(100L, () -> {
-            xpSaveQueued = false;
+            xpSaveQueued.set(false);
             saveCombos();
         });
     }
@@ -1750,7 +1816,7 @@ final class ComboManager implements Listener {
         if (event.getDroppedExp() <= 0) return;
         Location at = event.getEntity().getLocation();
         deathOrbs.died(at.getWorld().getUID(), at.getX(), at.getY(), at.getZ(), System.currentTimeMillis());
-        Bukkit.getScheduler().runTask(plugin.host(), () -> BukkitFeatures.markDeathOrbs(at));
+        tasks.region(at, () -> BukkitFeatures.markDeathOrbs(at));
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -1772,7 +1838,7 @@ final class ComboManager implements Listener {
     }
 
     long hopperMoves() {
-        return hopperMoves;
+        return hopperMoves.get();
     }
 
     /**
@@ -1830,7 +1896,7 @@ final class ComboManager implements Listener {
             lang.send(player, "harvester-storage.unavailable");
             return;
         }
-        tasks.now(() -> {
+        tasks.entity(player, () -> {
             if (!player.isOnline() || validCombo(key) != combo || !mayOpenStorage(player, combo)) return;
             org.bukkit.inventory.Inventory inventory = storage.inventory(key);
             if (inventory == null) return;
@@ -1873,10 +1939,9 @@ final class ComboManager implements Listener {
 
     /** Batched: a click, a close or a harvest pass saves within two seconds; the file is written off the server thread. */
     private void queueStorageSave() {
-        if (storageSaveQueued || !plugin.isEnabled()) return;
-        storageSaveQueued = true;
+        if (!plugin.isEnabled() || !storageSaveQueued.compareAndSet(false, true)) return;
         tasks.later(40L, () -> {
-            storageSaveQueued = false;
+            storageSaveQueued.set(false);
             saveStorage(true);
         });
     }
@@ -1915,16 +1980,16 @@ final class ComboManager implements Listener {
         if (keys.isEmpty()) return;
         int count = keys.size(), limit = Math.min(count, DRAIN_PER_RUN), start = Math.floorMod(drainCursor, count);
         drainCursor = start + limit;
-        boolean moved = false;
         for (int i = 0; i < limit; i++) {
             Combo combo = combos.get(keys.get((start + i) % count));
             if (combo == null || combo.type != ComboType.HARVESTER) continue;
-            Block control = loadedControl(combo.key);
-            if (control == null || !ComboType.HARVESTER.matches(control)) continue;
-            if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) continue;
-            moved |= drainInto(combo, control);
+            places.due(combo.key, combo.key, () -> {
+                Block control = loadedControl(combo.key);
+                if (control == null || !ComboType.HARVESTER.matches(control)) return;
+                if (!flags(plugin).allowed(Key.HARVESTER, control.getLocation())) return;
+                if (drainInto(combo, control)) queueStorageSave();
+            });
         }
-        if (moved) queueStorageSave();
     }
 
     /**
@@ -1936,7 +2001,7 @@ final class ComboManager implements Listener {
         MachineReach reach = null;
         boolean moved = false;
         for (Block spot : Harvester.hopperSpots(control)) {
-            if (!spot.getWorld().isChunkLoaded(spot.getX() >> 4, spot.getZ() >> 4) || spot.getType() != Material.HOPPER) continue;
+            if (!Places.readable(spot.getWorld(), spot.getX() >> 4, spot.getZ() >> 4) || spot.getType() != Material.HOPPER) continue;
             if (spot.isBlockPowered() || spot.isBlockIndirectlyPowered()) continue;
             if (!(plugin.core().compat().platform().getState(spot, false) instanceof org.bukkit.block.Hopper hopper)) continue;
             if (reach == null) reach = new MachineReach(plugin.core().area().regions(), control.getLocation());
@@ -1946,7 +2011,7 @@ final class ComboManager implements Listener {
             org.bukkit.inventory.Inventory source = storage.inventory(combo.key);
             if (source == null) return moved;
             if (Harvester.pullOne(source, hopper.getInventory(), item -> true)) {
-                hopperMoves++;
+                hopperMoves.incrementAndGet();
                 moved = true;
             }
         }
@@ -2158,7 +2223,7 @@ final class ComboManager implements Listener {
         Block below = player.getLocation().getBlock().getRelative(0, -1, 0);
         Combo pad = combos.get(BlockKey.of(below));
         if (pad == null || pad.type != ComboType.WARP_PAD || !WarpPads.standingOn(player.getLocation(), pad.key)) return;
-        long now = plugin.core().compat().platform().getCurrentTick();
+        long now = Places.tick(plugin);
         Long next = nextWarpPrompt.get(player.getUniqueId());
         if (next != null && now < next) return;
         if (!flags(plugin).allowed(Key.WARP_PADS, player, below.getLocation())) return;
@@ -2444,7 +2509,7 @@ final class ComboManager implements Listener {
             lang.send(player, "combo.warp-pad.too-far", "blocks", warpReach(source));
             return;
         }
-        long now = plugin.core().compat().platform().getCurrentTick();
+        long now = Places.tick(plugin);
         Long ready = nextWarp.get(player.getUniqueId());
         if (ready != null && now < ready) {
             lang.send(player, "combo.warp-pad.cooldown", "seconds", decimal(player, (ready - now) / 20.0D));
@@ -2472,10 +2537,13 @@ final class ComboManager implements Listener {
                 }
                 finishWarp(playerId, sourceKey, targetKey, deadline);
             };
-            if (Bukkit.isPrimaryThread()) finish.run();
+            // The target pad is read on the thread of its chunk (Folia); on Paper on the main thread, as before.
+            Location targetAt = new Location(world, targetKey.x(), targetKey.y(), targetKey.z());
+            if (Places.folia() ? TaskGroup.owns(targetAt) : Bukkit.isPrimaryThread()) finish.run();
             else {
                 try {
-                    tasks.now(finish);
+                    if (Places.folia()) tasks.region(targetAt, finish);
+                    else tasks.now(finish);
                 } catch (IllegalStateException disabled) {
                     // Plugin is shutting down.
                 }
@@ -2499,6 +2567,15 @@ final class ComboManager implements Listener {
             lang.send(player, "combo.warp-pad.blocked", "name", warpName(player, target));
             return;
         }
+        Location padTop = pad.getLocation().add(0.5D, 1.0D, 0.5D);
+        // The traveller and the source pad belong to his thread (Folia); on Paper this runs at once.
+        tasks.runFor(player, () -> departWarp(player, sourceKey, target, padTop, deadline));
+    }
+
+    private void departWarp(Player player, BlockKey sourceKey, Combo target, Location padTop, long deadline) {
+        UUID playerId = player.getUniqueId();
+        Lang lang = plugin.lang();
+        if (!player.isOnline()) return;
         if (!WarpPads.standingOn(player.getLocation(), sourceKey)) {
             nextWarp.remove(playerId);
             lang.send(player, "combo.warp-pad.stand-on-pad");
@@ -2510,7 +2587,7 @@ final class ComboManager implements Listener {
             return;
         }
         Location from = player.getLocation();
-        Location to = pad.getLocation().add(0.5D, 1.0D, 0.5D);
+        Location to = padTop.clone();
         to.setYaw(from.getYaw());
         to.setPitch(from.getPitch());
         plugin.core().compat().platform().teleportAsync(player, to, PlayerTeleportEvent.TeleportCause.PLUGIN).whenComplete((moved, failure) -> {
@@ -2523,8 +2600,8 @@ final class ComboManager implements Listener {
                         return;
                     }
                     if (arrived == null) return;
-                    effects(from);
-                    effects(to);
+                    places.at(from, () -> effects(from));
+                    places.at(to, () -> effects(to));
                     lang.send(arrived, "combo.warp-pad.arrived", "name", warpName(arrived, target));
                 });
             } catch (IllegalStateException disabled) {
@@ -2561,7 +2638,7 @@ final class ComboManager implements Listener {
 
     /** Lets {@code guest} travel on all pads of {@code owner} (or takes it back). */
     WarpPads.ShareResult shareWarpPads(UUID owner, UUID guest, boolean allow) {
-        java.util.Set<UUID> guests = warpGuests.computeIfAbsent(owner, id -> new java.util.LinkedHashSet<>());
+        java.util.Set<UUID> guests = warpGuests.computeIfAbsent(owner, id -> new java.util.concurrent.CopyOnWriteArraySet<>());
         WarpPads.ShareResult result = WarpPads.share(guests, owner, guest, allow);
         if (guests.isEmpty()) warpGuests.remove(owner);
         if (result == WarpPads.ShareResult.ADDED || result == WarpPads.ShareResult.REMOVED) queueSave();

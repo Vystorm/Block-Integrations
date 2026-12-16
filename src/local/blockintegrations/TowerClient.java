@@ -38,9 +38,9 @@ final class TowerClient implements Listener {
     private final ClientUi ui;
     private final TaskGroup tasks;
     /** Marker id → label last sent, per player. */
-    private final Map<UUID, Map<String, String>> sent = new HashMap<>();
+    private final Map<UUID, Map<String, String>> sent = new java.util.concurrent.ConcurrentHashMap<>();
     /** Owners whose markers refresh within the next second (tower kills change the XP label often: coalesced). */
-    private final java.util.Set<UUID> dirty = new HashSet<>();
+    private final java.util.Set<UUID> dirty = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     TowerClient(BlockIntegrations plugin) {
         this.plugin = plugin;
@@ -89,12 +89,12 @@ final class TowerClient implements Listener {
         if (player == null || !sent.containsKey(owner) || !dirty.add(owner)) return;
         tasks.later(20L, () -> {
             dirty.remove(owner);
-            if (player.isOnline()) sync(player);
+            if (player.isOnline()) tasks.runFor(player, () -> sync(player));
         });
     }
 
     private void syncAll() {
-        for (Player player : Bukkit.getOnlinePlayers()) sync(player);
+        tasks.eachPlayer(this::sync);
     }
 
     void sync(Player player) {
@@ -173,9 +173,11 @@ final class TowerClient implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onReady(VystormClientReadyEvent event) {
         Player player = event.getPlayer();
-        sent.remove(player.getUniqueId());
-        if (event.has(ClientServices.CAP_TOOLTIPS)) sendTooltips(player);
-        sync(player);
+        tasks.runFor(player, () -> {
+            sent.remove(player.getUniqueId());
+            if (event.has(ClientServices.CAP_TOOLTIPS)) sendTooltips(player);
+            sync(player);
+        });
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

@@ -64,10 +64,10 @@ final class TowerManager implements Listener {
     void registerStorageDiagnostics() { store.registerDiagnostics(plugin.core().admin().diagnostics(), plugin.host()); }
 
     private final BlockIntegrations plugin;
-    private final Map<BlockKey, Tower> towers = new HashMap<>();
-    private final Map<BlockKey, Inventory> lootInventories = new HashMap<>();
-    private final Map<UUID, TowerDamageCredit> towerDamageCredits = new HashMap<>();
-    private final Set<UUID> towerDamageInProgress = new HashSet<>();
+    private final Map<BlockKey, Tower> towers = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<BlockKey, Inventory> lootInventories = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, TowerDamageCredit> towerDamageCredits = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Set<UUID> towerDamageInProgress = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final Map<TowerType, TowerCombatStats> combatStats = new EnumMap<>(TowerType.class);
     private final Map<TowerUpgrade, List<Integer>> upgradeCosts = new EnumMap<>(TowerUpgrade.class);
     /** {@code towers.json} as Core VersionedStore (atomic writes, schema envelope). */
@@ -91,19 +91,21 @@ final class TowerManager implements Listener {
     private boolean ignoreNamedMobs;
     private long saveDelayTicks;
     /** Wer zuletzt einen Turmkopf gesetzt hat (für den Besitz bei der Erkennung). */
-    private final Map<BlockKey, UUID> recentPlacers = new HashMap<>();
-    private final java.util.Set<BlockKey> lootFullNotices = new java.util.HashSet<>();
-    private final Map<BlockKey, ItemStack> rejectedLoot = new HashMap<>();
+    private final Map<BlockKey, UUID> recentPlacers = new java.util.concurrent.ConcurrentHashMap<>();
+    private final java.util.Set<BlockKey> lootFullNotices = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final Map<BlockKey, ItemStack> rejectedLoot = new java.util.concurrent.ConcurrentHashMap<>();
     /** Core task group of this manager (attack loop, deferred block checks, batched saves); closed on shutdown. */
     private final TaskGroup tasks;
     private final TowerEffects effects;
     private BukkitTask attackTask;
-    private boolean saveQueued;
+    private final java.util.concurrent.atomic.AtomicBoolean saveQueued = new java.util.concurrent.atomic.AtomicBoolean();
+    /** Folia: each tower attacks on the thread of its chunk (inline on Paper, as before). */
+    private final Places places;
     private long nextSaveRevision;
     private long lastWrittenRevision;
-    private long towerTick;
-    private long attackCycles;
-    private long attacksFired;
+    private volatile long towerTick;
+    private volatile long attackCycles;
+    private final java.util.concurrent.atomic.AtomicLong attacksFired = new java.util.concurrent.atomic.AtomicLong();
 
     private record TowerDamageCredit(BlockKey towerKey, long expiresAtTick) {
     }
@@ -112,6 +114,7 @@ final class TowerManager implements Listener {
         this.plugin = plugin;
         this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/TowerManager");
         this.effects = new TowerEffects(plugin);
+        this.places = new Places(tasks);
         this.store = new StateFile<>(new File(plugin.getDataFolder(), "towers.json").toPath(), "BlockIntegrations/TowerManager",
                 TowersState.class, STATE_SCHEMA, STATE_MIGRATIONS, TowersState::empty, plugin.core().data().files());
     }
@@ -184,7 +187,7 @@ final class TowerManager implements Listener {
     }
 
     long attacksFired() {
-        return attacksFired;
+        return attacksFired.get();
     }
 
     int maximumUpgradeLevel() {
@@ -270,7 +273,8 @@ final class TowerManager implements Listener {
             recentPlacers.put(placedKey, event.getPlayer().getUniqueId());
         Tower previous = towers.get(placedKey);
         Tower restored = restorePortable(event.getBlockPlaced(), item);
-        tasks.now(() -> {
+        Location placedAt = event.getBlockPlaced().getLocation();
+        tasks.region(placedAt, () -> {
             if (event.isCancelled() || !event.canBuild()) {
                 if (restored != null && towers.remove(placedKey, restored)) {
                     if (previous != null) towers.put(placedKey, previous);
@@ -279,7 +283,7 @@ final class TowerManager implements Listener {
                 return;
             }
             scheduleScanAround(event.getBlockPlaced());
-            tasks.now(() -> {
+            tasks.region(placedAt, () -> {
                 recentPlacers.remove(placedKey);
                 if (restored != null) reviewSharing(event.getPlayer(), restored, item);
                 if (towers.size() > before) {
@@ -300,7 +304,7 @@ final class TowerManager implements Listener {
         if (!enabled || event.isCancelled()) return;
         BlockKey key = BlockKey.of(event.getBlock());
         Tower broken = towers.get(key);
-        tasks.now(() -> {
+        tasks.region(event.getBlock().getLocation(), () -> {
             if (event.isCancelled()) return;
             if (broken != null && towers.get(key) == broken) removeTower(key);
             scheduleScanAround(event.getBlock());
@@ -383,7 +387,8 @@ final class TowerManager implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onChunkLoad(ChunkLoadEvent event) {
         if (enabled) {
-            tasks.now(() -> scanChunk(event.getChunk()));
+            Chunk chunk = event.getChunk();
+            tasks.region(chunk.getWorld(), chunk.getX(), chunk.getZ(), () -> scanChunk(chunk));
         }
     }
 
@@ -551,42 +556,55 @@ final class TowerManager implements Listener {
         towerDamageCredits.values().removeIf(credit -> towerTick > credit.expiresAtTick()
                 || !towers.containsKey(credit.towerKey()));
         List<BlockKey> invalid = new ArrayList<>();
+        long tick = towerTick, cycles = attackCycles;
         for (Tower tower : List.copyOf(towers.values())) {
-            Block core = loadedCore(tower.key);
-            if (core == null) {
-                continue;
-            }
-            if (TowerType.detect(core) != tower.type) {
-                if (core.getType() != tower.type.core) invalid.add(tower.key);
-                else if (attackCycles % 20 == 0) // Unvollständiger Turm: sichtbarer Hinweis statt stiller Pause.
-                    plugin.core().particle().spawn(Particle.SMOKE, core.getLocation().add(0.5D, 1.0D, 0.5D), 4, 0.15D, 0.1D, 0.15D, 0.0D, null);
-                continue;
-            }
-            if (!redstoneActive(tower, core)) continue;
-            if (towerTick < tower.nextAttackTick) {
-                continue;
-            }
-            if (!flags(plugin).allowed(Key.TOWERS, core.getLocation())) continue;
-            boolean blocked = lootBlocked(tower);
-            if (!blocked) lootFullNotices.remove(tower.key);
-            if (pauseWhenLootFull && blocked) {
-                notifyLootFull(tower);
-                continue;
-            }
-            TowerCombatStats stats = combatStats.get(tower.type);
-            double range = stats.range(activeLevel(tower, TowerUpgrade.RANGE));
-            LivingEntity target = findTarget(tower, core, range);
-            if (target == null) {
-                continue;
-            }
-            attack(tower, core, target, stats);
-            attacksFired++;
-            tower.nextAttackTick = towerTick
-                    + stats.cooldownTicks(activeLevel(tower, TowerUpgrade.SPEED));
+            places.due(tower.key, tower.key, () -> {
+                if (towers.get(tower.key) == tower) attackTick(tower, tick, cycles, invalid);
+            });
         }
         for (BlockKey key : invalid) {
             removeTower(key);
         }
+    }
+
+    /**
+     * One tower, on the thread of its chunk. A broken tower goes to {@code invalid} and is removed after the pass, as
+     * always; on Folia the pass is long over when this runs, so it is removed at once.
+     */
+    private void attackTick(Tower tower, long towerTick, long attackCycles, List<BlockKey> invalid) {
+        Block core = loadedCore(tower.key);
+        if (core == null) {
+            return;
+        }
+        if (TowerType.detect(core) != tower.type) {
+            if (core.getType() != tower.type.core) {
+                if (Places.folia()) removeTower(tower.key);
+                else invalid.add(tower.key);
+            } else if (attackCycles % 20 == 0) // Unvollständiger Turm: sichtbarer Hinweis statt stiller Pause.
+                plugin.core().particle().spawn(Particle.SMOKE, core.getLocation().add(0.5D, 1.0D, 0.5D), 4, 0.15D, 0.1D, 0.15D, 0.0D, null);
+            return;
+        }
+        if (!redstoneActive(tower, core)) return;
+        if (towerTick < tower.nextAttackTick) {
+            return;
+        }
+        if (!flags(plugin).allowed(Key.TOWERS, core.getLocation())) return;
+        boolean blocked = lootBlocked(tower);
+        if (!blocked) lootFullNotices.remove(tower.key);
+        if (pauseWhenLootFull && blocked) {
+            notifyLootFull(tower);
+            return;
+        }
+        TowerCombatStats stats = combatStats.get(tower.type);
+        double range = stats.range(activeLevel(tower, TowerUpgrade.RANGE));
+        LivingEntity target = findTarget(tower, core, range);
+        if (target == null) {
+            return;
+        }
+        attack(tower, core, target, stats);
+        attacksFired.incrementAndGet();
+        tower.nextAttackTick = towerTick
+                + stats.cooldownTicks(activeLevel(tower, TowerUpgrade.SPEED));
     }
 
     /** Separate input at head +3 east, outside all existing tower patterns. Never loads a chunk. */
@@ -594,7 +612,7 @@ final class TowerManager implements Listener {
         if (tower.redstoneMode == TowerControls.RedstoneMode.ALWAYS) return true;
         if (tower.redstoneMode == TowerControls.RedstoneMode.DISABLED) return false;
         int x = core.getX() + 3;
-        if (!core.getWorld().isChunkLoaded(x >> 4, core.getZ() >> 4)) return false;
+        if (!Places.readable(core.getWorld(), x >> 4, core.getZ() >> 4)) return false;
         Block input = core.getWorld().getBlockAt(x, core.getY(), core.getZ());
         return tower.redstoneMode.active(input.isBlockPowered() || input.isBlockIndirectlyPowered() || input.getBlockPower() > 0);
     }
@@ -662,7 +680,7 @@ final class TowerManager implements Listener {
         java.util.Optional<String> towerCity = cityAt(core.getLocation());
         LivingEntity closest = null;
         double closestDistance = Double.MAX_VALUE;
-        for (Entity entity : core.getWorld().getNearbyEntities(source, range, range, range)) {
+        for (Entity entity : Places.nearby(Entity.class, source, range, range, range, null, () -> core.getWorld().getNearbyEntities(source, range, range, range))) {
             if (!(entity instanceof Enemy enemy) || enemy.isDead() || !enemy.isValid()) {
                 continue;
             }
@@ -731,7 +749,8 @@ final class TowerManager implements Listener {
                 damageFromTower(tower, target, damage);
                 double radius = stats.areaRadius();
                 double radiusSquared = radius * radius;
-                for (Entity nearby : world.getNearbyEntities(targetLocation, radius, radius, radius)) {
+                for (Entity nearby : Places.nearby(Entity.class, targetLocation, radius, radius, radius, null,
+                        () -> world.getNearbyEntities(targetLocation, radius, radius, radius))) {
                     if (nearby instanceof Enemy enemy && enemy != target
                             && enemy.isValid() && !enemy.isDead()
                             && tower.targetProfile.includes(enemy.getType())
@@ -822,7 +841,7 @@ final class TowerManager implements Listener {
 
         if (captureNearbyPluginDrops) {
             Location deathLocation = event.getEntity().getLocation().clone();
-            tasks.now(() -> collectNearbyPluginDrops(credit.towerKey(), deathLocation));
+            tasks.region(deathLocation, () -> collectNearbyPluginDrops(credit.towerKey(), deathLocation));
         }
     }
 
@@ -833,8 +852,9 @@ final class TowerManager implements Listener {
         }
         List<ItemStack> itemDrops = new ArrayList<>();
         int experience = 0;
-        for (Entity entity : deathLocation.getWorld().getNearbyEntities(deathLocation,
-                nearbyPluginDropRadius, nearbyPluginDropRadius, nearbyPluginDropRadius)) {
+        double dropRadius = nearbyPluginDropRadius;
+        for (Entity entity : Places.nearby(Entity.class, deathLocation, dropRadius, dropRadius, dropRadius, null,
+                () -> deathLocation.getWorld().getNearbyEntities(deathLocation, dropRadius, dropRadius, dropRadius))) {
             if (entity.getTicksLived() > 5) {
                 continue;
             }
@@ -1574,7 +1594,7 @@ final class TowerManager implements Listener {
             plugin.lang().send(player, "tower.not-complete");
             return;
         }
-        tasks.now(() -> {
+        tasks.entity(player, () -> {
             if (player.isOnline() && player.hasPermission("blockintegrations.towers") && towers.get(key) == tower && validTower(key)
                     && mayAccess(player, tower, TowerControls.Right.LOOT, false)) {
                 openLootMenu(player, tower);
@@ -1759,7 +1779,7 @@ final class TowerManager implements Listener {
         int x = changedBlock.getX();
         int y = changedBlock.getY();
         int z = changedBlock.getZ();
-        tasks.now(() -> {
+        tasks.region(changedBlock.getLocation(), () -> {
             World world = Bukkit.getWorld(worldId);
             if (world == null) {
                 return;
@@ -1808,19 +1828,18 @@ final class TowerManager implements Listener {
         if (!enabled) {
             return;
         }
-        for (World world : Bukkit.getWorlds()) {
-            for (Chunk chunk : world.getLoadedChunks()) {
-                scanChunk(chunk);
-            }
-        }
+        places.eachLoadedChunk(this::scanChunk);
     }
 
     private void validateLoadedTowers() {
         for (Tower tower : List.copyOf(towers.values())) {
-            Block core = loadedCore(tower.key);
-            if (core != null && core.getType() != tower.type.core) {
-                removeTower(tower.key);
-            }
+            if (!Places.loaded(tower.key)) continue;
+            places.at(tower.key, () -> {
+                Block core = loadedCore(tower.key);
+                if (core != null && core.getType() != tower.type.core && towers.get(tower.key) == tower) {
+                    removeTower(tower.key);
+                }
+            });
         }
     }
 
@@ -1832,9 +1851,10 @@ final class TowerManager implements Listener {
         }
     }
 
+    /** {@code null} when not loaded, and on Folia also when another thread owns the chunk (it counts as unloaded there). */
     private Block loadedCore(BlockKey key) {
         World world = Bukkit.getWorld(key.worldId());
-        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ())) {
+        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) || !Places.mine(key)) {
             return null;
         }
         return world.getBlockAt(key.x(), key.y(), key.z());
@@ -1865,15 +1885,18 @@ final class TowerManager implements Listener {
             if (world != null && world.isChunkLoaded(key.chunkX(), key.chunkZ())) {
                 Location location = new Location(world, key.x() + 0.5D,
                         key.y() + 0.5D, key.z() + 0.5D);
-                for (ItemStack item : tower.lootContents(lootSize(tower))) {
-                    if (item != null && !item.getType().isAir() && item.getAmount() > 0) {
-                        world.dropItemNaturally(location, item);
+                // Folia: dropped on the thread of the tower's chunk (on Paper at once, as before).
+                places.at(location, () -> {
+                    for (ItemStack item : tower.lootContents(lootSize(tower))) {
+                        if (item != null && !item.getType().isAir() && item.getAmount() > 0) {
+                            world.dropItemNaturally(location, item);
+                        }
                     }
-                }
-                int storedExperience = tower.withdrawStoredExperience();
-                if (storedExperience > 0) {
-                    world.spawn(location, ExperienceOrb.class).setExperience(storedExperience);
-                }
+                    int storedExperience = tower.withdrawStoredExperience();
+                    if (storedExperience > 0) {
+                        world.spawn(location, ExperienceOrb.class).setExperience(storedExperience);
+                    }
+                });
             }
         }
         queueSave();
@@ -1964,13 +1987,12 @@ final class TowerManager implements Listener {
     }
 
     private void queueSave() {
-        if (saveQueued || !plugin.isEnabled()) {
+        if (!plugin.isEnabled() || !saveQueued.compareAndSet(false, true)) {
             return;
         }
-        saveQueued = true;
         // Batched (not after every kill); the file itself is written asynchronously.
         tasks.later(saveDelayTicks, () -> {
-            saveQueued = false;
+            saveQueued.set(false);
             saveTowers(true);
         });
     }

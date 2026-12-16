@@ -1036,6 +1036,7 @@ web:
     not-yours: Cette structure ne vous appartient pas.
     offline: Rejoignez le jeu pour le faire.
     not-loaded: La zone de cette structure n'est pas chargée en ce moment. Approchez-vous et essayez encore.
+    in-game-only: "Sur ce serveur, les améliorations et le butin des tours se gèrent uniquement en jeu."
     bad-request: Demande non valable.
     loot-changed: La poitrine à butin a changé entre-temps. La liste a été rechargée.
     inventory-full: Votre inventaire est complet.
@@ -1531,6 +1532,7 @@ feature-off: "<red>Cette fonctionnalité est désactivée sur ce serveur."
 feature-needs: "<red>Cela nécessite « {name} » ({switch}), qui est désactivé sur ce serveur."
 spawner-delay: "Délai en ticks : {ticks}"
 switch-names:
+  machine-guard: "Protection des machines"
   hive: "Abeilles de garde"
   guard-survival: "Survie après piqûre"
   guard-players: "Attaque des joueurs"
@@ -1581,6 +1583,7 @@ switch-names:
   item-lift: "Ascenseur à chaînes (objets)"
   mob-gripper: "Agrippeur de monstres"
 switches:
+  machine-guard: "Les machines résistent aux explosions, pistons et à l'eau"
   hive: "Une abeille protège un rayon de six blocs. Au rang deux, deux abeilles protègent douze blocs."
   guard-survival: "Les gardiennes conservent leur dard après une attaque."
   guard-players: "Les gardiennes peuvent attaquer les joueurs en survie ou en aventure."

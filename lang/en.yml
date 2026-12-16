@@ -1034,6 +1034,7 @@ web:
     not-yours: "This structure does not belong to you."
     offline: "Join the game to do this."
     not-loaded: "The area of this structure is not loaded right now. Go near it and try again."
+    in-game-only: "On this server, upgrades and tower loot are handled in the game only."
     bad-request: "Invalid request."
     loot-changed: "The loot chest has changed in the meantime. The list was reloaded."
     inventory-full: "Your inventory is full."
@@ -1512,6 +1513,7 @@ feature-off: "<red>This feature is switched off on this server."
 feature-needs: "<red>This needs “{name}” ({switch}), which is switched off on this server."
 spawner-delay: "Spawn delay in ticks: {ticks}"
 switch-names:
+  machine-guard: "Machine guard"
   hive: "Guard bees"
   guard-survival: "Survive guard stings"
   guard-players: "Target players"
@@ -1562,6 +1564,7 @@ switch-names:
   item-lift: "Chain lift (items)"
   mob-gripper: "Mob gripper"
 switches:
+  machine-guard: "Machines survive explosions, pistons and water"
   hive: "One bee guards within six blocks. At tier two, two bees guard within twelve."
   guard-survival: "Guard bees keep their stingers after defending the hive."
   guard-players: "Guard bees may attack survival and adventure players."

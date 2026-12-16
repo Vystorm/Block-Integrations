@@ -1033,6 +1033,7 @@ web:
     not-yours: "Diese Struktur gehört dir nicht."
     offline: "Dafür musst du im Spiel sein."
     not-loaded: "Der Bereich dieser Struktur ist gerade nicht geladen. Geh in die Nähe und versuch es erneut."
+    in-game-only: "Auf diesem Server gehen Upgrades und Turmbeute nur im Spiel."
     bad-request: "Ungültige Anfrage."
     loot-changed: "Die Beutekiste hat sich inzwischen geändert. Die Liste wurde neu geladen."
     inventory-full: "Dein Inventar ist voll."
@@ -1511,6 +1512,7 @@ feature-off: "<red>Diese Funktion ist auf diesem Server ausgeschaltet."
 feature-needs: "<red>Dafür braucht es „{name}“ ({switch}), das auf diesem Server ausgeschaltet ist."
 spawner-delay: "Wartezeit in Ticks: {ticks}"
 switch-names:
+  machine-guard: "Maschinenschutz"
   hive: "Wachbienen"
   guard-survival: "Stiche überleben"
   guard-players: "Spieler angreifen"
@@ -1561,6 +1563,7 @@ switch-names:
   item-lift: "Kettenlift (Items)"
   mob-gripper: "Mob-Greifer"
 switches:
+  machine-guard: "Maschinen überstehen Explosionen, Kolben und Wasser"
   hive: "Eine Biene bewacht sechs Blöcke Umkreis. Auf Stufe zwei bewachen zwei Bienen zwölf Blöcke."
   guard-survival: "Wachbienen behalten nach der Verteidigung ihren Stachel."
   guard-players: "Wachbienen dürfen Spieler im Überlebens- und Abenteuermodus angreifen."

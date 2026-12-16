@@ -8,10 +8,10 @@ import org.bukkit.scheduler.BukkitTask;
 /** Tower-specific palettes composed through Core's shared particle budget and animation scheduler. */
 final class TowerEffects {
     private final BlockIntegrations plugin;
-    private final java.util.Set<BukkitTask> active = new java.util.HashSet<>();
+    private final java.util.Set<BukkitTask> active = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static final int FRAMES = 4;
     private static final int MAX_ANIMATIONS = 128;
-    private long nextWarning;
+    private volatile long nextWarning;
 
     TowerEffects(BlockIntegrations plugin) { this.plugin = plugin; }
 
@@ -39,7 +39,7 @@ final class TowerEffects {
         var particles = plugin.core().particle();
         particles.spawn(palette.muzzle(), source, type == TowerType.ARCHER ? 1 : 5, .10, .10, .10, .01, null);
         Location start = source.clone(), end = destination.clone();
-        animate(frame -> {
+        animate(start, frame -> {
             Location from = point(start, end, (frame - 1.0) / FRAMES, type);
             Location to = point(start, end, (double) frame / FRAMES, type);
             if (loaded(from) && loaded(to)) {
@@ -60,7 +60,7 @@ final class TowerEffects {
         plugin.core().particle().spawn(palette.hit(), at, type == TowerType.CANNON ? 1 : 10,
                 .20, .25, .20, .025, null);
         if (type.attackStyle == TowerType.AttackStyle.AREA || type == TowerType.FLAME) {
-            animate(frame -> {
+            animate(at, frame -> {
                 if (loaded(at)) plugin.core().particle().circle(palette.trail(), at, .20 + frame * .22, 12, null);
             });
         }
@@ -72,11 +72,12 @@ final class TowerEffects {
         return point;
     }
 
-    private void animate(java.util.function.IntConsumer frame) {
+    /** Frames run on the thread that owns {@code at} (Folia: its region; Paper: the main thread, as before). */
+    private void animate(Location at, java.util.function.IntConsumer frame) {
         if (active.size() >= MAX_ANIMATIONS) return;
         int[] index = {0};
         BukkitTask[] scheduled = {null};
-        BukkitTask task = plugin.core().particle().repeat(plugin.host(), () -> {
+        BukkitTask task = plugin.core().particle().repeat(plugin.host(), at, () -> {
             try {
                 int current = ++index[0];
                 if (enabled() && current <= FRAMES) frame.accept(current);
@@ -84,7 +85,7 @@ final class TowerEffects {
                 if (scheduled[0] != null) { active.remove(scheduled[0]); scheduled[0].cancel(); }
                 throw failure;
             } finally {
-                if (index[0] >= FRAMES) active.remove(scheduled[0]);
+                if (index[0] >= FRAMES && scheduled[0] != null) active.remove(scheduled[0]);
             }
         }, 1, FRAMES);
         scheduled[0] = task;
@@ -112,6 +113,6 @@ final class TowerEffects {
         return plugin.isEnabled() && plugin.getConfig().getBoolean("towers.visual-effects", true) && BlockIntegrations.enabled(plugin, Feature.TOWER_EFFECTS);
     }
     private static boolean loaded(Location location) {
-        return location.getWorld() != null && location.getWorld().isChunkLoaded(location.getBlockX() >> 4, location.getBlockZ() >> 4);
+        return location.getWorld() != null && Places.readable(location.getWorld(), location.getBlockX() >> 4, location.getBlockZ() >> 4);
     }
 }

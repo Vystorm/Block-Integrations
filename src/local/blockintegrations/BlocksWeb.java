@@ -216,6 +216,7 @@ final class BlocksWeb implements StructureWeb {
             throw WebException.badRequest(lang.plain(language, "web.error.bad-request"));
         return WebResponse.json(req.sync(() -> {
             Player player = online(req, language);
+            inGameOnly(language);
             Tower tower = plugin.towerManager().tower(key);
             if (tower == null) throw WebException.notFound(lang.plain(language, "web.error.unknown"));
             TowerManager.LootTake result = plugin.towerManager().takeLoot(player, key, all ? -1 : body.slot(),
@@ -246,6 +247,7 @@ final class BlocksWeb implements StructureWeb {
             throw WebException.badRequest(lang.plain(language, "web.error.bad-request"));
         return WebResponse.json(req.sync(() -> {
             Player player = online(req, language);
+            inGameOnly(language);
             UpgradeResult result;
             String upgradeKey;
             switch (kind) {
@@ -337,6 +339,14 @@ final class BlocksWeb implements StructureWeb {
         Player player = Bukkit.getPlayer(req.playerId());
         if (player == null) throw WebException.conflict(lang.plain(language, "web.error.offline"));
         return player;
+    }
+
+    /**
+     * Folia: web requests run on the global thread, which may not touch the machines' blocks or a tower's loot in a
+     * region. The page still lists everything with its stored state; upgrades and taking loot stay in the game there.
+     */
+    private void inGameOnly(String language) {
+        if (Places.folia()) throw WebException.conflict(lang.plain(language, "web.error.in-game-only"));
     }
 
     private static boolean loaded(BlockKey key) {

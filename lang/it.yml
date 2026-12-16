@@ -1035,6 +1035,7 @@ web:
     not-yours: Questa struttura non ti appartiene.
     offline: Unisciti al gioco per farlo.
     not-loaded: L'area di questa struttura non è caricata in questo momento. Avvicinatevi e riprovate.
+    in-game-only: "Su questo server potenziamenti e bottino delle torri si gestiscono solo nel gioco."
     bad-request: Richiesta non valida.
     loot-changed: Nel frattempo è cambiato il torace. La lista è stata ricaricata.
     inventory-full: Il tuo inventario e' pieno.
@@ -1531,6 +1532,7 @@ feature-off: "<red>Questa funzione è disattivata su questo server."
 feature-needs: "<red>Questo richiede «{name}» ({switch}), che è disattivato su questo server."
 spawner-delay: "Attesa in tick: {ticks}"
 switch-names:
+  machine-guard: "Protezione macchine"
   hive: "Api guardiane"
   guard-survival: "Sopravvivenza dopo la puntura"
   guard-players: "Attacco ai giocatori"
@@ -1581,6 +1583,7 @@ switch-names:
   item-lift: "Ascensore a catene (oggetti)"
   mob-gripper: "Afferra-mob"
 switches:
+  machine-guard: "Le macchine resistono a esplosioni, pistoni e acqua"
   hive: "Un’ape difende un raggio di sei blocchi. Al secondo grado due api difendono dodici blocchi."
   guard-survival: "Le api guardiane conservano il pungiglione dopo la difesa."
   guard-players: "Le guardiane possono attaccare i giocatori in sopravvivenza e avventura."

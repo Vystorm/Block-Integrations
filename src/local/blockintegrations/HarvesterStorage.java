@@ -111,11 +111,11 @@ final class HarvesterStorage {
         return Math.min(MAX_SLOTS, Math.max(9, (configured + 8) / 9 * 9));
     }
 
-    void slots(int configured) {
+    synchronized void slots(int configured) {
         slots = boundedSlots(configured);
     }
 
-    int slots() {
+    synchronized int slots() {
         return slots;
     }
 
@@ -129,7 +129,7 @@ final class HarvesterStorage {
     }
 
     /** Configured size, but never smaller than the slots in use (a smaller setting never loses items). */
-    int sizeFor(BlockKey key) {
+    synchronized int sizeFor(BlockKey key) {
         ItemStack[] contents = contents(key);
         int last = -1;
         for (int slot = 0; slot < contents.length; slot++) if (!empty(contents[slot])) last = slot;
@@ -141,7 +141,7 @@ final class HarvesterStorage {
      * The live inventory of a harvester, created on first use; null while storage is switched off and nothing is
      * stored there. Every caller gets the same object until {@link #takeAll} or {@link #closeAll}.
      */
-    Inventory inventory(BlockKey key) {
+    synchronized Inventory inventory(BlockKey key) {
         Inventory open = live.get(key);
         if (open != null && acceptInput == null) return open;
         int size = sizeFor(key);
@@ -168,17 +168,17 @@ final class HarvesterStorage {
     }
 
     /** The inventory a harvest pass may fill, or null when storage is switched off. */
-    Inventory forHarvest(BlockKey key) {
+    synchronized Inventory forHarvest(BlockKey key) {
         return enabled() ? inventory(key) : null;
     }
 
     /** True while the inventory is in memory as a live object (tests and status). */
-    boolean isLive(BlockKey key) {
+    synchronized boolean isLive(BlockKey key) {
         return live.containsKey(key);
     }
 
     /** A copy of the current contents (live or stored), never null. */
-    ItemStack[] contents(BlockKey key) {
+    synchronized ItemStack[] contents(BlockKey key) {
         Inventory open = live.get(key);
         if (open != null) return open.getContents().clone();
         ItemStack[] contents = stored.get(key);
@@ -186,18 +186,18 @@ final class HarvesterStorage {
     }
 
     /** Occupied slots. */
-    int used(BlockKey key) {
+    synchronized int used(BlockKey key) {
         int used = 0;
         for (ItemStack item : contents(key)) if (!empty(item)) used++;
         return used;
     }
 
-    boolean hasItems(BlockKey key) {
+    synchronized boolean hasItems(BlockKey key) {
         return used(key) > 0;
     }
 
     /** Keys that hold at least one item (for the hopper pass). */
-    List<BlockKey> keysWithItems() {
+    synchronized List<BlockKey> keysWithItems() {
         List<BlockKey> keys = new ArrayList<>();
         for (Map.Entry<BlockKey, Inventory> entry : live.entrySet()) if (!entry.getValue().isEmpty()) keys.add(entry.getKey());
         for (Map.Entry<BlockKey, ItemStack[]> entry : stored.entrySet()) {
@@ -207,7 +207,7 @@ final class HarvesterStorage {
     }
 
     /** Full: no empty slot left (partly filled stacks do not count as room), as for the touching container. */
-    boolean full(BlockKey key) {
+    synchronized boolean full(BlockKey key) {
         if (!enabled()) return true;
         Inventory open = live.get(key);
         ItemStack[] contents = open != null ? open.getStorageContents() : Arrays.copyOf(contents(key), sizeFor(key));
@@ -219,7 +219,7 @@ final class HarvesterStorage {
      * viewer as with any closed chest), then emptied; the items are returned exactly once. Later closes or clicks of
      * the old inventory change nothing.
      */
-    List<ItemStack> takeAll(BlockKey key) {
+    synchronized List<ItemStack> takeAll(BlockKey key) {
         List<ItemStack> items = new ArrayList<>();
         Inventory open = live.remove(key);
         if (open != null) {
@@ -235,7 +235,7 @@ final class HarvesterStorage {
     }
 
     /** Server stop and reload: every viewer is closed, the contents are kept as stored arrays, the inventories freed. */
-    void closeAll() {
+    synchronized void closeAll() {
         for (Map.Entry<BlockKey, Inventory> entry : List.copyOf(live.entrySet())) {
             Inventory inventory = entry.getValue();
             for (HumanEntity viewer : new ArrayList<>(inventory.getViewers())) viewer.closeInventory();
@@ -247,7 +247,7 @@ final class HarvesterStorage {
     }
 
     /** Snapshot for the file (server thread). */
-    State snapshot(Codec codec) {
+    synchronized State snapshot(Codec codec) {
         Map<String, Map<Integer, String>> out = new TreeMap<>();
         Map<BlockKey, ItemStack[]> all = new LinkedHashMap<>(stored);
         for (Map.Entry<BlockKey, Inventory> entry : live.entrySet()) all.put(entry.getKey(), entry.getValue().getContents());
@@ -279,7 +279,7 @@ final class HarvesterStorage {
         });
     }
 
-    int load(State state, Codec codec, Set<BlockKey> harvesters) {
+    synchronized int load(State state, Codec codec, Set<BlockKey> harvesters) {
         for (Inventory inventory : live.values()) inventories.release(inventory);
         live.clear();
         stored.clear();

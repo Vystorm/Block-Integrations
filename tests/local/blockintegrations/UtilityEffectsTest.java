@@ -72,7 +72,7 @@ class UtilityEffectsTest {
         when(tile.getInventory()).thenReturn(inventory);
         doReturn(1).when(manager).tier(block, UtilityUpgrade.PLANTER);
         var next = new ArrayList<Runnable>();
-        doAnswer(call -> { next.add(call.getArgument(0)); return null; }).when(manager.tasks).now(any());
+        doAnswer(call -> { next.add(call.getArgument(1)); return null; }).when(manager.tasks).region(any(org.bukkit.Location.class), any(Runnable.class));
         try (var bukkit = mockStatic(Bukkit.class); var probe = mockStatic(BuildProbeEvent.class)) {
             bukkit.when(() -> Bukkit.getPlayer(id)).thenReturn(player);
             probe.when(() -> BuildProbeEvent.mayBuild(player, block)).thenReturn(true);

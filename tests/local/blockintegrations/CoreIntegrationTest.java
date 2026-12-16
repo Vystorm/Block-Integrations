@@ -56,7 +56,7 @@ class CoreIntegrationTest {
         effects.shot(TowerType.ARCHER, from, to);
         var frame = org.mockito.ArgumentCaptor.forClass(Runnable.class);
         var owner = plugin.host();
-        verify(particles).repeat(eq(owner), frame.capture(), eq(1L), eq(4));
+        verify(particles).repeat(eq(owner), any(Location.class), frame.capture(), eq(1L), eq(4));
         for (int i = 0; i < 4; i++) frame.getValue().run();
         verify(particles, times(4)).line(eq(Particle.CRIT), any(Location.class), any(Location.class), eq(2), isNull());
         assertEquals(new Location(world, 0, 1, 0), from);

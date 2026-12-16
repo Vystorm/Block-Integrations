@@ -25,10 +25,10 @@ final class UtilityUpgradeManager {
     private final NamespacedKey levelKey, ownerKey;
     private final GuardBees guards;
     private record Pickup(BlockBreakEvent event, ItemStack item) {}
-    private final Map<BlockKey, Pickup> pendingBreaks = new HashMap<>();
+    private final Map<BlockKey, Pickup> pendingBreaks = new java.util.concurrent.ConcurrentHashMap<>();
     private record TableOffer(BlockKey table, ItemStack item, int tier, int vanillaCost, int cost,
                               Enchantment hint, int vanillaLevel, int shownLevel) {}
-    private final Map<Player, TableOffer> offers = new WeakHashMap<>();
+    private final Map<Player, TableOffer> offers = java.util.Collections.synchronizedMap(new WeakHashMap<>());
 
     UtilityUpgradeManager(BlockIntegrations plugin) {
         this.plugin = plugin;
@@ -56,7 +56,7 @@ final class UtilityUpgradeManager {
     }
 
     int tier(Block block, UtilityUpgrade path) {
-        if (block == null || !block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
+        if (block == null || !Places.readable(block.getWorld(), block.getX() >> 4, block.getZ() >> 4)
                 || UtilityUpgrade.forBlock(block.getType()) != path || !plugin.on(path.feature)) return 0;
         return level((TileState) block.getState());
     }
@@ -146,17 +146,17 @@ final class UtilityUpgradeManager {
         Material crop = UtilityUpgrade.crop(tier(block, UtilityUpgrade.PLANTER), event.getItem().getType());
         if (crop == null || event.getItem().hasItemMeta()) return;
         var face = ((Directional) block.getBlockData()).getFacing();
-        if (!block.getWorld().isChunkLoaded((block.getX() + face.getModX()) >> 4, (block.getZ() + face.getModZ()) >> 4)) return;
+        if (!Places.readable(block.getWorld(), (block.getX() + face.getModX()) >> 4, (block.getZ() + face.getModZ()) >> 4)) return;
         Block target = block.getRelative(face);
         if (!farmland(target)) return;
         ItemStack seed = event.getItem().clone();
         seed.setAmount(1);
         event.setCancelled(true);
         // Bukkit restores its selected stack after a cancelled dispense. Consume one live seed after that.
-        tasks.now(() -> {
+        tasks.region(block.getLocation(), () -> {
             if (!event.isCancelled() || UtilityUpgrade.crop(tier(block, UtilityUpgrade.PLANTER), seed.getType()) != crop
                     || !((Directional) block.getBlockData()).getFacing().equals(face)
-                    || !target.getWorld().isChunkLoaded(target.getX() >> 4, target.getZ() >> 4) || !farmland(target)) return;
+                    || !Places.readable(target.getWorld(), target.getX() >> 4, target.getZ() >> 4) || !farmland(target)) return;
             Dispenser dispenser = (Dispenser) block.getState();
             String id = owner(dispenser);
             Player actor = id == null ? null : Bukkit.getPlayer(UUID.fromString(id));
@@ -192,7 +192,7 @@ final class UtilityUpgradeManager {
     private int extraShelves(Block table, int tier) {
         int radius = 2 + tier, shelves = 0;
         for (int x = -radius; x <= radius; x++) for (int z = -radius; z <= radius; z++) {
-            if (Math.max(Math.abs(x), Math.abs(z)) <= 2 || !table.getWorld().isChunkLoaded((table.getX()+x)>>4,(table.getZ()+z)>>4)) continue;
+            if (Math.max(Math.abs(x), Math.abs(z)) <= 2 || !Places.readable(table.getWorld(), (table.getX()+x)>>4,(table.getZ()+z)>>4)) continue;
             for (int y = 0; y <= 1; y++) {
                 if (table.getY()+y < table.getWorld().getMaxHeight() && table.getRelative(x,y,z).getType() == Material.BOOKSHELF) shelves++;
             }
@@ -242,7 +242,7 @@ final class UtilityUpgradeManager {
         pendingBreaks.put(key, pickup);
         event.setDropItems(false);
         event.setExpToDrop(0);
-        tasks.now(() -> finishPickup(key, pickup));
+        tasks.region(block.getLocation(), () -> finishPickup(key, pickup));
     }
 
     private void finishPickup(BlockKey key, Pickup pickup) {
@@ -266,8 +266,8 @@ final class UtilityUpgradeManager {
         Block block = event.getBlockPlaced();
         if (UtilityUpgrade.forBlock(block.getType()) == UtilityUpgrade.HIVE) {
             // A hive carried with its tile data can move to a previously unmarked chunk.
-            tasks.now(() -> {
-                if (!event.isCancelled() && block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
+            tasks.region(block.getLocation(), () -> {
+                if (!event.isCancelled() && Places.readable(block.getWorld(), block.getX() >> 4, block.getZ() >> 4)
                         && block.getState() instanceof Beehive hive && level(hive) > 0) guards.remember(block);
             });
             return;

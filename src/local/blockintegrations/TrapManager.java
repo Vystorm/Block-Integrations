@@ -34,9 +34,12 @@ final class TrapManager {
     private final BlockIntegrations plugin;
     private final TaskGroup tasks;
     private final StateFile<State> store;
-    private final Map<BlockKey, Entry> traps = new LinkedHashMap<>();
-    private final Map<BlockKey, Long> disarmedUntil = new HashMap<>();
-    private boolean enabled, saveQueued;
+    private final Map<BlockKey, Entry> traps = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<BlockKey, Long> disarmedUntil = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Folia: each trap is checked on the thread of its chunk (on Paper inline, as before). */
+    private final Places places;
+    private final java.util.concurrent.atomic.AtomicBoolean saveQueued = new java.util.concurrent.atomic.AtomicBoolean();
+    private volatile boolean enabled;
     private boolean defaultAutomatic;
     private int defaultCooldown;
     private double power, damage;
@@ -45,6 +48,7 @@ final class TrapManager {
     TrapManager(BlockIntegrations plugin) {
         this.plugin = plugin;
         tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/Traps");
+        places = new Places(tasks);
         store = new StateFile<>(plugin.getDataFolder().toPath().resolve("traps.json"), "BlockIntegrations/Traps",
                 State.class, 1, Map.of(), () -> new State(List.of()), plugin.core().data().files());
     }
@@ -102,9 +106,8 @@ final class TrapManager {
 
     void shutdown() { tasks.close(); store.save(snapshot()); }
     private void save() {
-        if (saveQueued) return;
-        saveQueued = true;
-        tasks.now(() -> { saveQueued = false; store.save(snapshot()); });
+        if (!saveQueued.compareAndSet(false, true)) return;
+        tasks.now(() -> { saveQueued.set(false); store.save(snapshot()); });
     }
 
     /**
@@ -206,23 +209,32 @@ final class TrapManager {
         long now = System.currentTimeMillis();
         disarmedUntil.values().removeIf(until -> until <= now);
         for (var pair : List.copyOf(traps.entrySet())) {
-            Entry entry = pair.getValue();
-            if (!ready(entry, now)) continue;
+            if (!ready(pair.getValue(), now)) continue;
+            places.due(pair.getKey(), pair.getKey(), () -> tickTrap(pair.getKey(), now));
+        }
+    }
+
+    /** One trap, on the thread of its chunk. */
+    private void tickTrap(BlockKey key, long now) {
+        Entry entry = traps.get(key);
+        if (entry == null || !ready(entry, now)) return;
+        var pair = Map.entry(key, entry);
+        {
             Block core = loaded(pair.getKey());
-            if (core == null) continue;
-            if (TrapStructure.type(core.getType()) != entry.type()) { traps.remove(pair.getKey()); save(); continue; }
+            if (core == null) return;
+            if (TrapStructure.type(core.getType()) != entry.type()) { traps.remove(pair.getKey()); save(); return; }
             var shape = TrapStructure.detect(core, entry.facing());
             if (shape == null || shape.type() != entry.type()) {
                 // A missing frame is conclusive only when every possible frame and button chunk is loaded.
                 boolean loaded = true;
                 for (int x : new int[]{core.getX() - 2, core.getX() + 2})
                     for (int z : new int[]{core.getZ() - 2, core.getZ() + 2})
-                        loaded &= core.getWorld().isChunkLoaded(x >> 4, z >> 4);
+                        loaded &= Places.readable(core.getWorld(), x >> 4, z >> 4);
                 if (loaded) { traps.remove(pair.getKey()); save(); }
-                continue;
+                return;
             }
-            if (!entry.automatic()) continue;
-            if (!flags(plugin).allowed(Key.TRAPS, core.getLocation())) continue;
+            if (!entry.automatic()) return;
+            if (!flags(plugin).allowed(Key.TRAPS, core.getLocation())) return;
             fire(pair.getKey(), entry, shape, now, false);
         }
     }
@@ -234,7 +246,7 @@ final class TrapManager {
         Location center = shape.core().getLocation().add(.5, .5, .5);
         if (!allowedRegion(plugin.core().area().regions(), center, center)) return false;
         boolean fired = false;
-        for (Entity entity : center.getWorld().getNearbyEntities(center, 4, 4, 4)) {
+        for (Entity entity : Places.nearby(Entity.class, center, 4, 4, 4, null, () -> center.getWorld().getNearbyEntities(center, 4, 4, 4))) {
             if (!(entity instanceof LivingEntity mob) || !hostile(mob)) continue;
             Vector point = mob.getBoundingBox().getCenter();
             if (!TrapStructure.inFront(point.clone().subtract(center.toVector()), shape.facing(), 3)
@@ -292,7 +304,7 @@ final class TrapManager {
 
     private static Block loaded(BlockKey key) {
         World world = Bukkit.getWorld(key.worldId());
-        return world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) || key.y() < world.getMinHeight()
+        return world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) || !Places.mine(key) || key.y() < world.getMinHeight()
                 || key.y() >= world.getMaxHeight() ? null : world.getBlockAt(key.x(), key.y(), key.z());
     }
 

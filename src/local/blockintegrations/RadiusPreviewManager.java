@@ -28,8 +28,8 @@ final class RadiusPreviewManager implements Listener {
 
     private final BlockIntegrations plugin;
     private final TaskGroup tasks;
-    private final Map<UUID, Preview> active = new HashMap<>();
-    private final Map<UUID, Long> nextRequest = new HashMap<>();
+    private final Map<UUID, Preview> active = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> nextRequest = new java.util.concurrent.ConcurrentHashMap<>();
     private BukkitTask tickTask;
 
     RadiusPreviewManager(BlockIntegrations plugin) {
@@ -71,38 +71,47 @@ final class RadiusPreviewManager implements Listener {
         if (active.isEmpty()) stopTask();
     }
 
-    private void ensureTask() {
+    private synchronized void ensureTask() {
         if (tickTask == null || tickTask.isCancelled()) {
             tickTask = tasks.timer(1L, FRAME_PERIOD_TICKS, this::tick);
         }
     }
 
-    private void stopTask() {
+    private synchronized void stopTask() {
         if (tickTask != null) {
             tickTask.cancel();
             tickTask = null;
         }
     }
 
+    /** Every frame: each preview is drawn on its viewer's thread (Folia); on Paper inline, as before. */
     private void tick() {
-        Iterator<Map.Entry<UUID, Preview>> iterator = active.entrySet().iterator();
-        while (iterator.hasNext()) {
-            Map.Entry<UUID, Preview> entry = iterator.next();
-            Player player = plugin.getServer().getPlayer(entry.getKey());
+        for (Map.Entry<UUID, Preview> entry : java.util.List.copyOf(active.entrySet())) {
+            UUID playerId = entry.getKey();
             Preview preview = entry.getValue();
-            if (player == null || !player.isOnline() || preview.framesLeft() <= 0
-                    || !player.getWorld().equals(preview.center().getWorld())
-                    || player.getLocation().distanceSquared(preview.center()) > MAX_VIEW_DISTANCE_SQUARED
-                    || !preview.authorized().test(player)) {
-                iterator.remove();
+            Player player = plugin.getServer().getPlayer(playerId);
+            if (player == null || !player.isOnline()) {
+                active.remove(playerId, preview);
                 continue;
             }
-            draw(player, preview.center(), preview.radius());
-            if (preview.framesLeft() == 1) iterator.remove();
-            else entry.setValue(new Preview(preview.center(), preview.radius(), preview.framesLeft() - 1,
-                    preview.authorized()));
+            tasks.runFor(player, () -> frame(player, playerId, preview));
         }
         if (active.isEmpty()) stopTask();
+    }
+
+    private void frame(Player player, UUID playerId, Preview preview) {
+        if (active.get(playerId) != preview) return;
+        if (!player.isOnline() || preview.framesLeft() <= 0
+                || !player.getWorld().equals(preview.center().getWorld())
+                || player.getLocation().distanceSquared(preview.center()) > MAX_VIEW_DISTANCE_SQUARED
+                || !preview.authorized().test(player)) {
+            active.remove(playerId, preview);
+            return;
+        }
+        draw(player, preview.center(), preview.radius());
+        if (preview.framesLeft() == 1) active.remove(playerId, preview);
+        else active.replace(playerId, preview, new Preview(preview.center(), preview.radius(), preview.framesLeft() - 1,
+                preview.authorized()));
     }
 
     private void draw(Player player, Location center, double radius) {

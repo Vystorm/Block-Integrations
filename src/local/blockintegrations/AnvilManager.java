@@ -31,11 +31,11 @@ final class AnvilManager implements Listener {
     private final BlockIntegrations plugin;
     private final TaskGroup tasks;
     private final StateFile<State> store;
-    private final Map<BlockKey, Anvil> anvils = new HashMap<>();
-    private final Map<UUID, Prepared> prepared = new HashMap<>();
+    private final Map<BlockKey, Anvil> anvils = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Prepared> prepared = new java.util.concurrent.ConcurrentHashMap<>();
     private record CompletedUse(InventoryClickEvent event,Inventory inventory,ItemStack before) {}
     private record ProtectedUse(Block block,org.bukkit.block.data.BlockData before,Anvil anvil,List<CompletedUse> uses) {}
-    private final Map<BlockKey,ProtectedUse> protectedUses = new HashMap<>();
+    private final Map<BlockKey,ProtectedUse> protectedUses = new java.util.concurrent.ConcurrentHashMap<>();
     private boolean enabled;
     private int baseCost, durabilityCost;
 
@@ -91,7 +91,7 @@ final class AnvilManager implements Listener {
         baseCost = Math.clamp(plugin.getConfig().getInt("anvils.base-xp-cost", 100), 1, 100000);
         durabilityCost = Math.clamp(plugin.getConfig().getInt("anvils.unbreakable-xp-cost", 2500), 1, 1000000);
     }
-    private boolean save() {
+    private synchronized boolean save() {
         Map<String, Anvil> data = new HashMap<>(); anvils.forEach((key, value) -> data.put(key.serialize(), value));
         return store.saveChecked(new State(data));
     }
@@ -100,7 +100,7 @@ final class AnvilManager implements Listener {
     }
     private Block loaded(BlockKey key) {
         World world = Bukkit.getWorld(key.worldId());
-        if (world == null || key.y() < world.getMinHeight() || key.y() >= world.getMaxHeight() || !world.isChunkLoaded(key.chunkX(), key.chunkZ())) return null;
+        if (world == null || key.y() < world.getMinHeight() || key.y() >= world.getMaxHeight() || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) || !Places.mine(key)) return null;
         Block block = world.getBlockAt(key.x(), key.y(), key.z());
         return AnvilRules.supports(block.getType()) ? block : null;
     }
@@ -212,7 +212,7 @@ final class AnvilManager implements Listener {
         boolean allowed = event.getAction() == InventoryAction.PICKUP_ALL && cursorEmpty
                 || event.getAction() == InventoryAction.MOVE_TO_OTHER_INVENTORY && player.getInventory().firstEmpty() >= 0;
         if (!allowed) { event.setCancelled(true); return; }
-        tasks.now(() -> {
+        tasks.entity(player, () -> {
             if (event.isCancelled() || Objects.equals(quote.left(), plugin.core().compat().inventory().top(view).getItem(0))) return;
             if (!AnvilItemsBridge.commit(plugin.core().items(), quote.result(), player)) plugin.getLogger().warning("Managed anvil result could not be committed for " + player.getUniqueId());
         });
@@ -244,7 +244,7 @@ final class AnvilManager implements Listener {
         if(pending==null) {
             pending=new ProtectedUse(block,block.getBlockData().clone(),anvils.get(key),new ArrayList<>());
             protectedUses.put(key,pending);ProtectedUse expected=pending;
-            tasks.now(()->finishProtectedUse(key,expected));
+            tasks.region(block.getLocation(),()->finishProtectedUse(key,expected));
         }
         pending.uses().add(new CompletedUse(event,inventory,before.clone()));
     }
@@ -278,7 +278,7 @@ final class AnvilManager implements Listener {
         var portable = plugin.portableBlocks().read(event.getItemInHand());
         Anvil value = portable != null && portable.kind().equals("anvil") && portable.owner() != null
                 ? new Anvil(UUID.randomUUID(), portable.owner(), portable.levels()) : enabled ? new Anvil(UUID.randomUUID(), event.getPlayer().getUniqueId(), Map.of()) : null;
-        tasks.now(() -> { if (event.isCancelled() || !event.canBuild()) return; anvils.remove(key); if (value != null && loaded(key) != null) anvils.put(key, value); save(); });
+        tasks.region(event.getBlockPlaced().getLocation(), () -> { if (event.isCancelled() || !event.canBuild()) return; anvils.remove(key); if (value != null && loaded(key) != null) anvils.put(key, value); save(); });
     }
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void drop(BlockDropItemEvent event) {
@@ -296,7 +296,7 @@ final class AnvilManager implements Listener {
         BlockKey key = BlockKey.of(event.getBlock());
         protectedUses.remove(key);
         if (!anvils.containsKey(key)) return;
-        tasks.now(() -> { if (!event.isCancelled() && loaded(key) == null) { anvils.remove(key); save(); } });
+        tasks.region(event.getBlock().getLocation(), () -> { if (!event.isCancelled() && loaded(key) == null) { anvils.remove(key); save(); } });
     }
 
     private NamespacedKey fallingKey() { return new NamespacedKey(plugin.host(), "anvil_falling"); }
@@ -310,14 +310,14 @@ final class AnvilManager implements Listener {
             if (value == null || !AnvilRules.supports(event.getBlock().getType())) return;
             var portable = new PortableBlockData.State(event.getBlock().getType(), "anvil", event.getBlock().getType().name(), value.levels(), value.owner(), 0);
             falling.getPersistentDataContainer().set(fallingKey(), org.bukkit.persistence.PersistentDataType.BYTE_ARRAY, PortableBlockData.encode(portable));
-            tasks.now(() -> { if (!event.isCancelled()) { anvils.remove(key, value); save(); } });
+            tasks.region(event.getBlock().getLocation(), () -> { if (!event.isCancelled()) { anvils.remove(key, value); save(); } });
         } else if (AnvilRules.supports(event.getTo())) {
             byte[] bytes = falling.getPersistentDataContainer().get(fallingKey(), org.bukkit.persistence.PersistentDataType.BYTE_ARRAY);
             if (bytes == null) return;
             try {
                 var portable = PortableBlockData.decode(bytes);
                 if (!portable.kind().equals("anvil")) return;
-                tasks.now(() -> {
+                tasks.region(event.getBlock().getLocation(), () -> {
                     if (event.isCancelled() || loaded(key) == null) return;
                     anvils.put(key, new Anvil(UUID.randomUUID(), portable.owner(), portable.levels())); save();
                 });
@@ -339,7 +339,7 @@ final class AnvilManager implements Listener {
     private void exploded(List<Block> blocks) {
         blocks.forEach(block->protectedUses.remove(BlockKey.of(block)));
         var keys = blocks.stream().map(BlockKey::of).filter(anvils::containsKey).toList();
-        if (!keys.isEmpty()) tasks.now(() -> { for (BlockKey key : keys) if (loaded(key) == null) anvils.remove(key); save(); });
+        if (!keys.isEmpty()) tasks.region(blocks.get(0).getLocation(), () -> { for (BlockKey key : keys) if (loaded(key) == null) anvils.remove(key); save(); });
     }
     /* Stage OBSERVE, registered in handleSharedEvents */
     public void explode(BlockExplodeEvent event) { exploded(event.blockList()); }

@@ -75,7 +75,9 @@ final class GuideScreen {
     void shutdown() {
         if (textures != null) textures.close();
         tasks.close();
-        for (GuideDisplays.Model model : MODELS) model.remove();
+        for (GuideDisplays.Model model : MODELS) {
+            try { model.remove(); } catch (RuntimeException notThisThread) { /* Folia: the displays are not persistent */ }
+        }
         MODELS.clear();
         PICTURES.clear();
     }
@@ -339,7 +341,7 @@ final class GuideScreen {
         if (displaysStyle()) {
             // Core draws the screen (and knows whether the map shows) two ticks after opening
             ScreenSession session = state.session;
-            tasks.later(4L, () -> {
+            tasks.entityLater(state.player, 4L, () -> {
                 if (!session.isOpen() || state.session != session || !picture.equals(state.shownPicture) || state.playback != null) return;
                 if (session.showsMap(MAP_ID)) {
                     try {
@@ -360,14 +362,14 @@ final class GuideScreen {
 
     /** The animated flat-colour picture on the map widget. */
     private void startMapPicture(State state, String picture) {
-        pictures(picture).whenComplete((frames, failure) -> tasks.now(() -> {
+        pictures(picture).whenComplete((frames, failure) -> tasks.entity(state.player, () -> {
             if (failure != null) {
                 Vystorm.vystorm_core._parsersDebuggerEtc.debugger.DebugMessages.high("[BlockIntegrations/Guide] Picture " + picture + " unreadable: " + failure);
                 return;
             }
             if (state.session == null || !state.session.isOpen() || !picture.equals(state.shownPicture)) return;
             if (state.playback != null) state.playback.cancel();
-            state.playback = play(state.session, frames);
+            state.playback = play(state.player, state.session, frames);
         }));
     }
 
@@ -390,23 +392,28 @@ final class GuideScreen {
         ScreenSession session = state.session;
         long[] due = {System.currentTimeMillis() + 150};
         BukkitTask[] task = {null};
+        Player viewer = state.player;
         task[0] = tasks.timer(3L, 1L, () -> {
             if (!session.isOpen() || state.model != model) {
-                model.remove();
+                removeModel(model);
                 MODELS.remove(model);
                 if (task[0] != null) task[0].cancel();
                 return;
             }
             long now = System.currentTimeMillis();
             if (now < due[0]) return;
-            model.next();
-            due[0] = now + (model.finished() ? GuidePictures.HOLD_APART_MILLIS + GuidePictures.HOLD_TOGETHER_MILLIS : GuidePictures.STEP_MILLIS) - 25;
+            due[0] = Long.MAX_VALUE; // set again by the step below (Folia: on the viewer's next tick)
+            tasks.runFor(viewer, () -> {
+                if (!session.isOpen() || state.model != model) return;
+                model.next();
+                due[0] = System.currentTimeMillis() + (model.finished() ? GuidePictures.HOLD_APART_MILLIS + GuidePictures.HOLD_TOGETHER_MILLIS : GuidePictures.STEP_MILLIS) - 25;
+            });
         });
         state.playback = task[0];
     }
 
     /** Plays the frames on the map widget at their own pace, looping, until the session closes or the task is cancelled. */
-    private BukkitTask play(ScreenSession session, List<GuidePictures.Frame> frames) {
+    private BukkitTask play(Player viewer, ScreenSession session, List<GuidePictures.Frame> frames) {
         int[] index = {0};
         long[] due = {0};
         BukkitTask[] task = {null};
@@ -418,11 +425,19 @@ final class GuideScreen {
             long now = System.currentTimeMillis();
             if (now < due[0]) return;
             GuidePictures.Frame frame = frames.get(index[0]);
-            session.setMap(MAP_ID, frame.pixels());
             due[0] = now + frame.delayMillis() - 25; // the timer runs every tick; keep the GIF's pace
             index[0] = (index[0] + 1) % frames.size();
+            // the map goes to the viewer from his own thread (Folia); on Paper at once
+            tasks.runFor(viewer, () -> { if (session.isOpen()) session.setMap(MAP_ID, frame.pixels()); });
         });
         return task[0];
+    }
+
+    /** Removes a model's displays, each on its own thread (Folia); on Paper at once, as before. */
+    private void removeModel(GuideDisplays.Model model) {
+        if (!Places.folia()) { model.remove(); return; }
+        for (org.bukkit.entity.BlockDisplay display : model.spawned())
+            if (display.isValid()) tasks.runFor(display, () -> { if (display.isValid()) display.remove(); });
     }
 
     /**

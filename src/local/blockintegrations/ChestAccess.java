@@ -20,7 +20,7 @@ final class ChestAccess {
         var facing = data.getFacing();
         int direction = data.getType() == org.bukkit.block.data.type.Chest.Type.LEFT ? 1 : -1;
         int x = chest.getX() - direction * facing.getModZ(), z = chest.getZ() + direction * facing.getModX();
-        return chest.getWorld().isChunkLoaded(x >> 4, z >> 4);
+        return Places.readable(chest.getWorld(), x >> 4, z >> 4);
     }
 
     static boolean allowed(Player player, Inventory inventory) {
@@ -44,7 +44,7 @@ final class ChestAccess {
         }
         for (Location at : locations) {
             if (at.getWorld() == null || at.getWorld() != world
-                    || !at.getWorld().isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4)) return false;
+                    || !Places.readable(at.getWorld(), at.getBlockX() >> 4, at.getBlockZ() >> 4)) return false;
             if (!(at.getBlock().getState() instanceof Chest chest) || chest.isLocked()) return false;
             if (!cityAllows(actor, at)) return false;
         }

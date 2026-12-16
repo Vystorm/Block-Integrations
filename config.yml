@@ -107,6 +107,11 @@ float-launcher:
 # honey block. Upgrades are paid with real XP points.
 combos:
   enabled: true
+  # Finished machines (harvester, XP collector, warp pad, launcher ...): none of their blocks can be blown up, moved
+  # by pistons, washed away or burnt; upgrades, stored items and XP stay. Breaking them by hand works as before.
+  # false = vanilla.
+  guard:
+    enabled: true
   upgrades:
     maximum-level: 10
     range-costs: [50, 75, 110, 150, 200, 275, 375, 500, 650, 850]

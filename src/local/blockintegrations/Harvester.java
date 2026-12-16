@@ -124,7 +124,7 @@ final class Harvester {
             for (int dx = -radius; dx <= radius && harvested < MAX_PER_RUN; dx++) {
                 for (int dz = -radius; dz <= radius && harvested < MAX_PER_RUN; dz++) {
                     int x = composter.getX() + dx, y = composter.getY() + dy, z = composter.getZ() + dz;
-                    if (y < world.getMinHeight() || y >= world.getMaxHeight() || !world.isChunkLoaded(x >> 4, z >> 4)) continue;
+                    if (y < world.getMinHeight() || y >= world.getMaxHeight() || !Places.readable(world, x >> 4, z >> 4)) continue;
                     Block block = world.getBlockAt(x, y, z);
                     if (!profile.accepts(block.getType())) continue;
                     BlockData data = block.getBlockData();
@@ -276,7 +276,7 @@ final class Harvester {
         for (Block base : new Block[] {composter, hay}) {
             for (BlockFace face : SIDES) {
                 if (base == composter && face == BlockFace.DOWN) continue;
-                if (!composter.getWorld().isChunkLoaded((base.getX() + face.getModX()) >> 4, (base.getZ() + face.getModZ()) >> 4)) continue;
+                if (!Places.readable(composter.getWorld(), (base.getX() + face.getModX()) >> 4, (base.getZ() + face.getModZ()) >> 4)) continue;
                 Block neighbor = base.getRelative(face);
                 if (neighbor != null && core.compat().platform().getState(neighbor, false) instanceof Container container) {
                     if (container instanceof org.bukkit.block.Chest chest && !ChestAccess.partnerLoaded(chest)) continue;

@@ -19,14 +19,14 @@ final class DeathOrbGuard {
     private final Deque<Place> places = new ArrayDeque<>();
 
     /** A player died here and dropped XP. */
-    void died(UUID world, double x, double y, double z, long now) {
+    synchronized void died(UUID world, double x, double y, double z, long now) {
         prune(now);
         places.addLast(new Place(world, x, y, z, now + MILLIS));
         while (places.size() > MAX_PLACES) places.removeFirst();
     }
 
     /** Whether an orb at this spot may belong to a recent death drop. */
-    boolean protects(UUID world, double x, double y, double z, long now) {
+    synchronized boolean protects(UUID world, double x, double y, double z, long now) {
         prune(now);
         for (Place place : places) {
             if (!place.world().equals(world)) continue;
@@ -36,9 +36,9 @@ final class DeathOrbGuard {
         return false;
     }
 
-    boolean isEmpty() { return places.isEmpty(); }
+    synchronized boolean isEmpty() { return places.isEmpty(); }
 
-    void clear() { places.clear(); }
+    synchronized void clear() { places.clear(); }
 
     private void prune(long now) {
         // Entries are added in time order with the same lifetime, so the expired ones are at the front.

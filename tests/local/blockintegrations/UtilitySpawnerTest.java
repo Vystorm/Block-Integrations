@@ -46,7 +46,7 @@ class UtilitySpawnerTest {
         when(source.getSpawnCount()).thenReturn(7);
         manager = spy(new UtilityUpgradeManager(plugin));
         doReturn(true).when(manager).region(location, location);
-        doAnswer(call -> { nextTick.add(call.getArgument(0)); return null; }).when(manager.tasks).now(any());
+        doAnswer(call -> { nextTick.add(call.getArgument(1)); return null; }).when(manager.tasks).region(any(org.bukkit.Location.class), any(Runnable.class));
     }
 
     @Test void finalBreakDropsOneSnapshotAndPlacementRestoresItsMobSettingsAndUpgradeData() {

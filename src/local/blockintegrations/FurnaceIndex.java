@@ -33,27 +33,27 @@ final class FurnaceIndex {
     private final Map<BlockKey, Entry> entries = new HashMap<>();
 
     /** Stores or replaces an entry; {@code true} if anything changed. */
-    boolean put(BlockKey key, Entry entry) {
+    synchronized boolean put(BlockKey key, Entry entry) {
         return !entry.equals(entries.put(key, entry));
     }
 
-    Entry get(BlockKey key) {
+    synchronized Entry get(BlockKey key) {
         return entries.get(key);
     }
 
-    Entry remove(BlockKey key) {
+    synchronized Entry remove(BlockKey key) {
         return entries.remove(key);
     }
 
-    int upgradedCount() {
+    synchronized int upgradedCount() {
         return (int) entries.values().stream().filter(Entry::upgraded).count();
     }
 
-    int size() {
+    synchronized int size() {
         return entries.size();
     }
 
-    List<Map.Entry<BlockKey, Entry>> of(UUID owner) {
+    synchronized List<Map.Entry<BlockKey, Entry>> of(UUID owner) {
         List<Map.Entry<BlockKey, Entry>> list = new ArrayList<>();
         for (Map.Entry<BlockKey, Entry> entry : entries.entrySet())
             if (owner.equals(entry.getValue().owner())) list.add(Map.entry(entry.getKey(), entry.getValue()));
@@ -61,7 +61,7 @@ final class FurnaceIndex {
         return list;
     }
 
-    List<Map.Entry<BlockKey, Entry>> all() {
+    synchronized List<Map.Entry<BlockKey, Entry>> all() {
         List<Map.Entry<BlockKey, Entry>> list = new ArrayList<>();
         for (Map.Entry<BlockKey, Entry> entry : entries.entrySet()) list.add(Map.entry(entry.getKey(), entry.getValue()));
         list.sort(ORDER);
@@ -87,7 +87,7 @@ final class FurnaceIndex {
 
     static final int SCHEMA = 1;
 
-    State save() {
+    synchronized State save() {
         Map<String, Saved> saved = new LinkedHashMap<>();
         for (Map.Entry<BlockKey, Entry> entry : entries.entrySet()) {
             Map<String, Integer> levels = new java.util.TreeMap<>();
@@ -98,7 +98,7 @@ final class FurnaceIndex {
     }
 
     /** Replaces the contents with the saved index; invalid entries are skipped. */
-    void load(State state) {
+    synchronized void load(State state) {
         entries.clear();
         for (Map.Entry<String, Saved> saved : state.furnaces().entrySet()) {
             try {

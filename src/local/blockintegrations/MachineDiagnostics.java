@@ -29,7 +29,7 @@ final class MachineDiagnostics {
 
     static Report combo(ComboType type, Block control) {
         World world = control.getWorld();
-        if (!world.isChunkLoaded(control.getX() >> 4, control.getZ() >> 4)) {
+        if (!Places.readable(world, control.getX() >> 4, control.getZ() >> 4)) {
             return new Report(State.UNLOADED, List.of());
         }
         Material[] canonical = type.layout();
@@ -52,7 +52,7 @@ final class MachineDiagnostics {
 
     /** Helps avoid treating every piece of ice or redstone as a machine attempt. */
     static boolean hasComboEvidence(ComboType type, Block control) {
-        if (!control.getWorld().isChunkLoaded(control.getX() >> 4, control.getZ() >> 4)) return false;
+        if (!Places.readable(control.getWorld(), control.getX() >> 4, control.getZ() >> 4)) return false;
         Material[] canonical = type.layout();
         for (int depth = 1; depth < canonical.length; depth++) {
             Material actual = control.getRelative(0, -depth, 0).getType();
@@ -77,7 +77,7 @@ final class MachineDiagnostics {
         int[][] offsets = {{0, 0, 0}, {0, -1, 0}, {0, -2, 0}, {1, -2, 0}, {-1, -2, 0}, {0, -2, 1}, {0, -2, -1}};
         for (int[] offset : offsets) {
             int x = core.getX() + offset[0], z = core.getZ() + offset[2];
-            if (!world.isChunkLoaded(x >> 4, z >> 4)) return new Report(State.UNLOADED, List.of());
+            if (!Places.readable(world, x >> 4, z >> 4)) return new Report(State.UNLOADED, List.of());
         }
         if (type.matches(core)) return new Report(State.COMPLETE, List.of());
         Material[] expected = {type.core, type.pedestal, type.foundation,
@@ -100,7 +100,7 @@ final class MachineDiagnostics {
         int[][] offsets = {{0, -1, 0}, {0, -2, 0}, {1, -2, 0}, {-1, -2, 0}, {0, -2, 1}, {0, -2, -1}};
         for (int[] offset : offsets) {
             int x = core.getX() + offset[0], z = core.getZ() + offset[2];
-            if (!world.isChunkLoaded(x >> 4, z >> 4)) continue;
+            if (!Places.readable(world, x >> 4, z >> 4)) continue;
             Material actual = core.getRelative(offset[0], offset[1], offset[2]).getType();
             if (offset[1] == -1 && actual == type.pedestal) return true;
             if (offset[1] == -2 && (offset[0] == 0 && offset[2] == 0

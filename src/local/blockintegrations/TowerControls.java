@@ -36,21 +36,21 @@ final class TowerControls {
         }
     }
     private final Map<UUID, Integer> grants = new LinkedHashMap<>();
-    boolean allows(UUID player, Right right) { return (grants.getOrDefault(player, 0) & right.bit) != 0; }
-    boolean toggle(UUID player, Right right) {
+    synchronized boolean allows(UUID player, Right right) { return (grants.getOrDefault(player, 0) & right.bit) != 0; }
+    synchronized boolean toggle(UUID player, Right right) {
         int current = grants.getOrDefault(player, 0);
         if (current == 0 && grants.size() >= 32) return false;
         int changed = current ^ right.bit;
         if (changed == 0) grants.remove(player); else grants.put(player, changed);
         return true;
     }
-    void remove(UUID player) { grants.remove(player); }
-    Map<String, Integer> snapshot() {
+    synchronized void remove(UUID player) { grants.remove(player); }
+    synchronized Map<String, Integer> snapshot() {
         Map<String, Integer> result = new LinkedHashMap<>();
         grants.forEach((id, bits) -> result.put(id.toString(), bits));
         return Map.copyOf(result);
     }
-    void load(Map<String, Integer> saved) {
+    synchronized void load(Map<String, Integer> saved) {
         grants.clear();
         if (saved == null) return;
         for (var entry : saved.entrySet()) {

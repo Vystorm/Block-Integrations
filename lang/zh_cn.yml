@@ -1034,6 +1034,7 @@ web:
     not-yours: "该结构不属于你。"
     offline: "请进入游戏后再执行此操作。"
     not-loaded: "该结构所在区域当前未加载。请靠近它后再试。"
+    in-game-only: "在此服务器上，升级和塔的战利品只能在游戏中处理。"
     bad-request: "无效请求。"
     loot-changed: "战利品箱在此期间已发生变化。列表已重新加载。"
     inventory-full: "你的物品栏已满。"
@@ -1512,6 +1513,7 @@ feature-off: "<red>此功能在本服务器上已关闭。"
 feature-needs: "<red>这需要 “{name}”（{switch}），但它已在本服务器上关闭。"
 spawner-delay: "生成等待时间（刻）：{ticks}"
 switch-names:
+  machine-guard: "机器保护"
   hive: "守卫蜜蜂"
   guard-survival: "蜇刺后存活"
   guard-players: "攻击玩家"
@@ -1562,6 +1564,7 @@ switch-names:
   item-lift: "锁链升降机（物品）"
   mob-gripper: "生物抓取器"
 switches:
+  machine-guard: "机器不受爆炸、活塞和水流影响"
   hive: "一只蜜蜂守卫六格范围。二阶时两只蜜蜂守卫十二格范围。"
   guard-survival: "守卫蜜蜂在保护蜂巢后保留蜂刺。"
   guard-players: "允许守卫蜜蜂攻击生存或冒险模式的玩家。"

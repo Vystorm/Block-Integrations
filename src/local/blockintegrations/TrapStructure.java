@@ -84,7 +84,7 @@ final class TrapStructure {
     static Block loaded(Block origin, int dx, int dy, int dz) {
         int x = origin.getX() + dx, y = origin.getY() + dy, z = origin.getZ() + dz;
         var world = origin.getWorld();
-        if (y < world.getMinHeight() || y >= world.getMaxHeight() || !world.isChunkLoaded(x >> 4, z >> 4)) return null;
+        if (y < world.getMinHeight() || y >= world.getMaxHeight() || !Places.readable(world, x >> 4, z >> 4)) return null;
         return world.getBlockAt(x, y, z);
     }
 

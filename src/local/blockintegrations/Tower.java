@@ -79,11 +79,11 @@ final class Tower {
         }
     }
 
-    int storedExperience() {
+    synchronized int storedExperience() {
         return storedExperience;
     }
 
-    void addStoredExperience(int amount) {
+    synchronized void addStoredExperience(int amount) {
         if (amount <= 0) {
             return;
         }
@@ -91,7 +91,7 @@ final class Tower {
                 (long) storedExperience + amount);
     }
 
-    int withdrawStoredExperience() {
+    synchronized int withdrawStoredExperience() {
         int payout = storedExperience;
         storedExperience = 0;
         return payout;

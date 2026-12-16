@@ -69,12 +69,12 @@ final class FurnaceManager implements Listener {
             new EnumMap<>(FurnaceUpgrade.class);
     private final Map<FurnaceUpgrade, List<Integer>> upgradeCosts =
             new EnumMap<>(FurnaceUpgrade.class);
-    private final Map<String, Double> pendingSkillExperience = new HashMap<>();
+    private final Map<String, Double> pendingSkillExperience = new java.util.concurrent.ConcurrentHashMap<>();
     private final FurnaceMetrics metrics = new FurnaceMetrics();
     private final Set<FurnaceSmeltEvent> pendingManagedSmelts =
-            java.util.Collections.newSetFromMap(new IdentityHashMap<>());
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new IdentityHashMap<>()));
     private final Set<FurnaceSmeltEvent> pendingYieldBonuses =
-            java.util.Collections.newSetFromMap(new IdentityHashMap<>());
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new IdentityHashMap<>()));
     /** Pending Vystorm Skills furnace XP ({@code pending-furnace-skill-xp.json}, Core VersionedStore). */
     private final StateFile<PendingState> pendingStore;
     private final File legacyPendingFile;
@@ -87,11 +87,13 @@ final class FurnaceManager implements Listener {
     private FurnaceUpgradeStats stats;
     /** Core task group of this manager (deferred checks, XP delivery, batched saves); closed on shutdown. */
     private final TaskGroup tasks;
-    private BukkitTask pendingSaveTask;
+    private final java.util.concurrent.atomic.AtomicBoolean pendingSaveQueued = new java.util.concurrent.atomic.AtomicBoolean();
+    /** Folia: start-up scan per chunk on the chunk's own thread (inline on Paper). */
+    private final Places places;
     /** Owned furnaces for the web page ({@code furnaces.json}); the furnace state itself stays in the block. */
     private final FurnaceIndex index = new FurnaceIndex();
     private final StateFile<FurnaceIndex.State> indexStore;
-    private boolean indexSaveQueued;
+    private final java.util.concurrent.atomic.AtomicBoolean indexSaveQueued = new java.util.concurrent.atomic.AtomicBoolean();
 
     FurnaceManager(BlockIntegrations plugin) {
         this.plugin = plugin;
@@ -99,6 +101,7 @@ final class FurnaceManager implements Listener {
         this.experienceRemainderKey = new NamespacedKey(plugin.host(),
                 "furnace_experience_remainder");
         this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/FurnaceManager");
+        this.places = new Places(tasks);
         this.pendingStore = new StateFile<>(new File(plugin.getDataFolder(), "pending-furnace-skill-xp.json").toPath(),
                 "BlockIntegrations/FurnaceManager", PendingState.class, PENDING_SCHEMA, Map.of(), PendingState::empty, plugin.core().data().files());
         this.legacyPendingFile = new File(plugin.getDataFolder(),
@@ -129,11 +132,7 @@ final class FurnaceManager implements Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin.host());
         handleBlockEvents(plugin.core().priority().stages());
         handleSharedEvents(plugin.core().priority().stages());
-        tasks.later(20L, () -> {
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                deliverPendingSkillExperience(player.getUniqueId());
-            }
-        });
+        tasks.later(20L, () -> tasks.eachPlayer(player -> deliverPendingSkillExperience(player.getUniqueId())));
         tasks.now(this::scanLoadedChunks);
     }
 
@@ -142,7 +141,7 @@ final class FurnaceManager implements Listener {
         metrics.clear();
         pendingManagedSmelts.clear();
         pendingYieldBonuses.clear();
-        pendingSaveTask = null;
+        pendingSaveQueued.set(false);
         savePendingSkillExperience();
         indexStore.save(index.save());
     }
@@ -724,9 +723,10 @@ final class FurnaceManager implements Listener {
         return furnace != null && fixedOwner(furnace) != null ? furnace : null;
     }
 
+    /** {@code null} when not loaded, and on Folia also when another thread owns the chunk (it counts as unloaded there). */
     private Furnace loadedFurnace(BlockKey key) {
         org.bukkit.World world = Bukkit.getWorld(key.worldId());
-        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ())) {
+        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ()) || !Places.mine(key)) {
             return null;
         }
         return furnace(world.getBlockAt(key.x(), key.y(), key.z()));
@@ -985,7 +985,7 @@ final class FurnaceManager implements Listener {
         if (vanillaExperience <= 0.0D && skillExperience <= 0.0D) {
             return;
         }
-        tasks.now(() -> {
+        tasks.region(furnace.getLocation(), () -> {
             if (event.isCancelled()) {
                 return;
             }
@@ -1029,11 +1029,17 @@ final class FurnaceManager implements Listener {
         return total;
     }
 
+    /** Skills XP is given on the owner's own thread (Folia); on Paper at once, as before. */
     private void deliverPendingSkillExperience(UUID owner) {
         Player player = Bukkit.getPlayer(owner);
         if (player == null || !player.isOnline()) {
             return;
         }
+        tasks.runFor(player, () -> deliverPendingSkillExperience(owner, player));
+    }
+
+    private void deliverPendingSkillExperience(UUID owner, Player player) {
+        if (!player.isOnline()) return;
         String prefix = owner + ":";
         for (String key : new ArrayList<>(pendingSkillExperience.keySet())) {
             if (!key.startsWith(prefix)) {
@@ -1138,11 +1144,11 @@ final class FurnaceManager implements Listener {
     }
 
     private void schedulePendingSkillSave() {
-        if (pendingSaveTask != null) {
+        if (!pendingSaveQueued.compareAndSet(false, true)) {
             return;
         }
-        pendingSaveTask = tasks.later(20L, () -> {
-            pendingSaveTask = null;
+        tasks.later(20L, () -> {
+            pendingSaveQueued.set(false);
             savePendingSkillExperience();
         });
     }
@@ -1223,7 +1229,7 @@ final class FurnaceManager implements Listener {
     private void recheck(BlockKey key) {
         if (index.get(key) == null) return;
         org.bukkit.World world = Bukkit.getWorld(key.worldId());
-        if (world == null || !world.isChunkLoaded(key.chunkX(), key.chunkZ())) return;
+        if (world == null || !Places.readable(world, key.chunkX(), key.chunkZ())) return;
         Furnace furnace = furnace(world.getBlockAt(key.x(), key.y(), key.z()));
         if (furnace == null || fixedOwner(furnace) == null) forget(key);
         else remember(furnace);
@@ -1234,7 +1240,7 @@ final class FurnaceManager implements Listener {
         if (!isFurnace(event.getBlock().getType())) return;
         BlockKey key = BlockKey.of(event.getBlock());
         metrics.remove(key);
-        if (index.get(key) != null) tasks.now(() -> recheck(key));
+        if (index.get(key) != null) tasks.region(event.getBlock().getLocation(), () -> recheck(key));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -1264,20 +1270,19 @@ final class FurnaceManager implements Listener {
             metrics.remove(key);
             if (index.get(key) != null) keys.add(key);
         }
-        if (!keys.isEmpty()) tasks.now(() -> keys.forEach(this::recheck));
+        if (!keys.isEmpty()) tasks.region(blocks.get(0).getLocation(), () -> keys.forEach(this::recheck));
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onChunkLoad(org.bukkit.event.world.ChunkLoadEvent event) {
         if (!enabled) return;
         org.bukkit.Chunk chunk = event.getChunk();
-        tasks.now(() -> scanChunk(chunk));
+        tasks.region(chunk.getWorld(), chunk.getX(), chunk.getZ(), () -> scanChunk(chunk));
     }
 
     private void scanLoadedChunks() {
         if (!enabled) return;
-        for (org.bukkit.World world : Bukkit.getWorlds())
-            for (org.bukkit.Chunk chunk : world.getLoadedChunks()) scanChunk(chunk);
+        places.eachLoadedChunk(this::scanChunk);
     }
 
     /** Indexes the owned furnaces of a loaded chunk (only furnace block entities are looked at). */
@@ -1296,10 +1301,9 @@ final class FurnaceManager implements Listener {
     }
 
     private void queueIndexSave() {
-        if (indexSaveQueued || !plugin.isEnabled()) return;
-        indexSaveQueued = true;
+        if (!plugin.isEnabled() || !indexSaveQueued.compareAndSet(false, true)) return;
         tasks.later(100L, () -> {
-            indexSaveQueued = false;
+            indexSaveQueued.set(false);
             if (indexStore.readOnly()) return;
             FurnaceIndex.State state = index.save();
             tasks.async(() -> indexStore.save(state));
@@ -1338,7 +1342,8 @@ final class FurnaceManager implements Listener {
     com.google.gson.JsonObject webView(BlockKey key, FurnaceIndex.Entry entry, String language) {
         Lang lang = plugin.lang();
         org.bukkit.World world = Bukkit.getWorld(key.worldId());
-        boolean loaded = world != null && world.isChunkLoaded(key.chunkX(), key.chunkZ());
+        // Folia: the web request runs on the global thread, which may not read blocks; it shows the stored state.
+        boolean loaded = world != null && world.isChunkLoaded(key.chunkX(), key.chunkZ()) && Places.mine(key);
         Furnace furnace = loaded ? loadedFurnace(key) : null;
         if (loaded && (furnace == null || fixedOwner(furnace) == null)) {
             forget(key);

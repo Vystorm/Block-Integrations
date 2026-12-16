@@ -89,26 +89,26 @@ public final class BlockIntegrations implements Listener {
             Material.BLUE_ICE
     );
 
-    private final Set<UUID> airbornePlayers = new HashSet<>();
-    private final Map<UUID, Long> lastActivationTick = new HashMap<>();
-    private final Map<UUID, Long> lastLaunchTick = new HashMap<>();
+    private final Set<UUID> airbornePlayers = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Long> lastActivationTick = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastLaunchTick = new java.util.concurrent.ConcurrentHashMap<>();
     private record BoosterCheck(BlockKey block, long tick, boolean allowed) {}
-    private final Map<UUID, BoosterCheck> boosterChecks = new HashMap<>();
-    private final Map<UUID, Long> lastBoosterTick = new HashMap<>();
-    private final Map<UUID, Long> lastFloatLaunchTick = new HashMap<>();
+    private final Map<UUID, BoosterCheck> boosterChecks = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastBoosterTick = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastFloatLaunchTick = new java.util.concurrent.ConcurrentHashMap<>();
 
     private int sortRadius;
     private long cooldownTicks;
     private boolean includeTrappedChests;
     private boolean showNothingMessage;
 
-    private final Map<Player, Map<String, Long>> recentMachineSounds = new java.util.WeakHashMap<>();
+    private final Map<Player, Map<String, Long>> recentMachineSounds = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
     void machineSound(String setting, Location at, Sound sound, float volume, float pitch) {
         if (!getConfig().getBoolean(setting, true)) return;
-        long tick = core().compat().platform().getCurrentTick();
+        long tick = Places.tick(this);
         for (Player listener : core().compat().platform().getNearbyPlayers(at, 16)) {
-            Map<String, Long> recent = recentMachineSounds.computeIfAbsent(listener, ignored -> new HashMap<>());
+            Map<String, Long> recent = recentMachineSounds.computeIfAbsent(listener, ignored -> new java.util.concurrent.ConcurrentHashMap<>());
             Long previous = recent.get(setting);
             if (previous != null && tick >= previous && tick - previous < 20) continue;
             recent.put(setting, tick);
@@ -150,6 +150,13 @@ public final class BlockIntegrations implements Listener {
     private long floatLaunchCooldownTicks;
     private boolean floatLaunchSound;
     private API core;
+    /** Menu follow-ups and the dashboard poll (Core task group, made on first use, closed in onDisable). */
+    private Vystorm.vystorm_core.schedule.TaskGroup uiTasks;
+
+    synchronized Vystorm.vystorm_core.schedule.TaskGroup uiTasks() {
+        if (uiTasks == null) uiTasks = core().tasks().of(host(), "BlockIntegrations/ui");
+        return uiTasks;
+    }
     PluginFlags areaFlags = PluginFlags.NONE;
 
     static PluginFlags flags(BlockIntegrations plugin) {
@@ -311,6 +318,7 @@ public final class BlockIntegrations implements Listener {
 
     public void onDisable() {
         if (dashboard != null) dashboard.stop();
+        synchronized (this) { if (uiTasks != null) { uiTasks.close(); uiTasks = null; } }
         if (guideScreen != null) {
             try { guideScreen.shutdown(); } catch (RuntimeException ignored) { /* Core already stopped */ }
             guideScreen = null;
@@ -1110,7 +1118,7 @@ public final class BlockIntegrations implements Listener {
         Block copperBlock = pressurePlate.getRelative(0, -1, 0);
         if (!CopperMaterials.isFullBuildingBlock(copperBlock.getType())) return;
 
-        long currentTick = core().compat().platform().getCurrentTick();
+        long currentTick = Places.tick(this);
         Long previousTick = lastActivationTick.get(playerId);
         ComboType comboType = vacuum ? ComboType.VACUUM : ComboType.SORTER;
         long baseCooldown = vacuum ? vacuumCooldownTicks : cooldownTicks;
@@ -1139,7 +1147,7 @@ public final class BlockIntegrations implements Listener {
         if (slimeBlock == null) return;
 
         UUID playerId = player.getUniqueId();
-        long currentTick = core().compat().platform().getCurrentTick();
+        long currentTick = Places.tick(this);
         long effectiveCooldown = comboManager == null ? launchCooldownTicks
                 : comboManager.cooldown(slimeBlock, ComboType.LAUNCHER, launchCooldownTicks);
         Long previousTick = lastLaunchTick.get(playerId);
@@ -1161,7 +1169,7 @@ public final class BlockIntegrations implements Listener {
         if (!player.hasPermission("blockintegrations.use")) return;
 
         UUID playerId = player.getUniqueId();
-        long currentTick = core().compat().platform().getCurrentTick();
+        long currentTick = Places.tick(this);
         long effectiveCooldown = comboManager == null ? boosterCooldownTicks
                 : comboManager.cooldown(iceBlock, ComboType.BOOSTER, boosterCooldownTicks);
         Long previousTick = lastBoosterTick.get(playerId);
@@ -1199,7 +1207,7 @@ public final class BlockIntegrations implements Listener {
         if (topBlock == null || !FloatLauncherStructure.matches(topBlock)) return false;
 
         UUID playerId = player.getUniqueId();
-        long currentTick = core().compat().platform().getCurrentTick();
+        long currentTick = Places.tick(this);
         long effectiveCooldown = comboManager == null ? floatLaunchCooldownTicks
                 : comboManager.cooldown(topBlock, ComboType.FLOAT_LAUNCHER,
                 floatLaunchCooldownTicks);
@@ -1383,8 +1391,8 @@ public final class BlockIntegrations implements Listener {
         double radiusSquared = (double) effectiveRadius * effectiveRadius;
         List<Item> droppedItems = new ArrayList<>();
         MachineReach reach = null;
-        for (org.bukkit.entity.Entity entity : copperBlock.getWorld().getNearbyEntities(
-                center, effectiveRadius, effectiveRadius, effectiveRadius)) {
+        for (org.bukkit.entity.Entity entity : Places.nearby(org.bukkit.entity.Entity.class, center, effectiveRadius, effectiveRadius, effectiveRadius,
+                null, () -> copperBlock.getWorld().getNearbyEntities(center, effectiveRadius, effectiveRadius, effectiveRadius))) {
             if (!(entity instanceof Item item) || !item.isValid() || item.getLocation().distanceSquared(center) > radiusSquared) continue;
             if (item.getOwner() != null || item.getThrower() != null && item.getTicksLived() < 40) continue;
             if (reach == null) reach = new MachineReach(core.area().regions(), copperBlock.getLocation());
@@ -1428,7 +1436,7 @@ public final class BlockIntegrations implements Listener {
     }
 
     /** Last known chest order of machine owners (read while they are online; automatic vacuums use it offline too). */
-    private final Map<UUID, ChestPreferences.Preferences> ownerChestOrders = new HashMap<>();
+    private final Map<UUID, ChestPreferences.Preferences> ownerChestOrders = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
      * One automatic vacuum run (2.49.0): the same items and chests as a jump on the plate, the owner's chest order and
@@ -1455,7 +1463,7 @@ public final class BlockIntegrations implements Listener {
     private ChestPreferences.Preferences ownerChestOrder(UUID owner) {
         if (!on(Feature.SORT_LOCKS)) return new ChestPreferences.Preferences(List.of(), null);
         Player online = Bukkit.getPlayer(owner);
-        if (online != null) ownerChestOrders.put(owner, chestPreferences.read(online.getPersistentDataContainer()));
+        if (online != null && Places.mine(online)) ownerChestOrders.put(owner, chestPreferences.read(online.getPersistentDataContainer()));
         return ownerChestOrders.getOrDefault(owner, new ChestPreferences.Preferences(List.of(), null));
     }
 
@@ -1540,7 +1548,7 @@ public final class BlockIntegrations implements Listener {
                         if (!normalMenuClick(event, player) || event.getClickedInventory() != InventoryCompat.top(event.getView())) return;
                         int slot = event.getRawSlot();
                         var top = InventoryCompat.top(event.getView());
-                        Bukkit.getScheduler().runTask(host(), () -> {
+                        uiTasks().entity(player, () -> {
                             if (mayEditLocks(player) && InventoryCompat.top(player.getOpenInventory()) == top) sorterClick(player, slot);
                         });
                     }
@@ -1650,7 +1658,7 @@ public final class BlockIntegrations implements Listener {
         for (int step = 0; step <= 30; step++) {
             Location sample = eye.clone().add(direction.clone().multiply(step * 0.2));
             int x = sample.getBlockX(), y = sample.getBlockY(), z = sample.getBlockZ();
-            if (y < world.getMinHeight() || y >= world.getMaxHeight() || !world.isChunkLoaded(x >> 4, z >> 4)) return null;
+            if (y < world.getMinHeight() || y >= world.getMaxHeight() || !Places.readable(world, x >> 4, z >> 4)) return null;
             Block block = world.getBlockAt(x, y, z);
             if (!block.getType().isAir()) return block;
         }
@@ -1719,7 +1727,7 @@ public final class BlockIntegrations implements Listener {
         // about 33,000 blocks per jump, up to 37 ms); the same chests come out.
         for (int chunkX = (origin.getX() - searchRadius) >> 4; chunkX <= (origin.getX() + searchRadius) >> 4; chunkX++) {
             for (int chunkZ = (origin.getZ() - searchRadius) >> 4; chunkZ <= (origin.getZ() + searchRadius) >> 4; chunkZ++) {
-                if (!world.isChunkLoaded(chunkX, chunkZ)) continue;
+                if (!Places.readable(world, chunkX, chunkZ)) continue;
                 for (org.bukkit.block.BlockState state : BukkitFeatures.chestStates(world.getChunkAt(chunkX, chunkZ))) {
                     int x = state.getX() - origin.getX(), y = state.getY() - origin.getY(), z = state.getZ() - origin.getZ();
                     int distanceSquared = x * x + y * y + z * z;
@@ -1744,7 +1752,7 @@ public final class BlockIntegrations implements Listener {
     private ChestTarget chestTarget(Block block, int distanceSquared, UUID actor, MachineReach reach) {
         World world = block.getWorld();
         int blockX = block.getX(), blockZ = block.getZ();
-        if (!world.isChunkLoaded(blockX >> 4, blockZ >> 4)) return null;
+        if (!Places.readable(world, blockX >> 4, blockZ >> 4)) return null;
         if (!isAllowedChest(block.getType()) || !(block.getState() instanceof Chest chest)) return null;
         if (reach.shut(block.getLocation())) return null;
         // A double chest may resolve its other half; do not let this access load a neighboring chunk.
@@ -1767,7 +1775,7 @@ public final class BlockIntegrations implements Listener {
 
     /** A block /bi chestpriority accepts: a chest (trapped chests when configured) in a loaded chunk. */
     boolean priorityChest(Block block) {
-        return block != null && block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
+        return block != null && Places.readable(block.getWorld(), block.getX() >> 4, block.getZ() >> 4)
                 && isAllowedChest(block.getType()) && block.getState() instanceof Chest;
     }
 

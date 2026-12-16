@@ -45,44 +45,44 @@ final class ChunkTickets {
         cap(cap);
     }
 
-    void cap(int cap) {
+    synchronized void cap(int cap) {
         this.cap = Math.max(0, cap);
     }
 
-    int cap() {
+    synchronized int cap() {
         return cap;
     }
 
     /** Distinct chunks held (or about to be held) by all loaders. */
-    int heldChunks() {
+    synchronized int heldChunks() {
         return holders.size();
     }
 
     /** Tickets that are really on the server now. */
-    int placedTickets() {
+    synchronized int placedTickets() {
         return placed.size();
     }
 
-    int pendingTickets() {
+    synchronized int pendingTickets() {
         return pending.size();
     }
 
     /** The chunks granted to a loader (centre first); empty when it holds nothing. */
-    List<ChunkRef> chunks(BlockKey loader) {
+    synchronized List<ChunkRef> chunks(BlockKey loader) {
         return List.copyOf(granted.getOrDefault(loader, List.of()));
     }
 
-    boolean holds(BlockKey loader) {
+    synchronized boolean holds(BlockKey loader) {
         return granted.containsKey(loader);
     }
 
     /** Whether the chunk's ticket is on the server (not only granted). */
-    boolean placed(ChunkRef chunk) {
+    synchronized boolean placed(ChunkRef chunk) {
         return placed.contains(chunk);
     }
 
     /** Loaders that hold something. */
-    Set<BlockKey> loaders() {
+    synchronized Set<BlockKey> loaders() {
         return Set.copyOf(granted.keySet());
     }
 
@@ -92,7 +92,7 @@ final class ChunkTickets {
      *
      * @return the number of chunks the loader now holds
      */
-    int request(BlockKey loader, List<ChunkRef> wanted) {
+    synchronized int request(BlockKey loader, List<ChunkRef> wanted) {
         Set<ChunkRef> want = new LinkedHashSet<>(wanted);
         List<ChunkRef> before = granted.getOrDefault(loader, List.of());
         for (ChunkRef chunk : before) if (!want.contains(chunk)) letGo(loader, chunk);
@@ -117,7 +117,7 @@ final class ChunkTickets {
     }
 
     /** The loader lets go of everything (fuel out, switched off, broken). */
-    void release(BlockKey loader) {
+    synchronized void release(BlockKey loader) {
         List<ChunkRef> before = granted.remove(loader);
         if (before != null) for (ChunkRef chunk : before) letGo(loader, chunk);
     }
@@ -133,7 +133,7 @@ final class ChunkTickets {
     }
 
     /** Places up to {@code budget} queued tickets; returns how many were placed. */
-    int tick(int budget) {
+    synchronized int tick(int budget) {
         int done = 0;
         while (done < budget && !pending.isEmpty()) {
             ChunkRef chunk = pending.poll();
@@ -146,7 +146,7 @@ final class ChunkTickets {
     }
 
     /** Server stop or plugin disable: every ticket is removed, nothing is held any more. */
-    void releaseAll() {
+    synchronized void releaseAll() {
         for (ChunkRef chunk : placed) server.remove(chunk);
         placed.clear();
         pending.clear();

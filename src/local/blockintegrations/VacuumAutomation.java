@@ -90,7 +90,9 @@ final class VacuumAutomation {
     private final BlockIntegrations plugin;
     private final ComboManager combos;
     private final Schedule schedule = new Schedule();
-    private final Map<BlockKey, Chests> chestCaches = new HashMap<>();
+    private final Map<BlockKey, Chests> chestCaches = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Folia: each run on the thread of the vacuum's chunk; inline on Paper (and in tests before start). */
+    private Places places = new Places(null);
     private Runner runner;
     private LongSupplier clock = System::nanoTime;
     private LongSupplier ticks;
@@ -103,19 +105,19 @@ final class VacuumAutomation {
     private long budgetNanos = (long) (DEFAULT_BUDGET_MILLIS * 1_000_000L);
 
     private List<Combo> active = List.of();
-    private boolean dirty = true;
+    private volatile boolean dirty = true;
     private long rebuiltAt = Long.MIN_VALUE;
     private int cursor;
 
     // counters for /bi status (since start)
-    private long runs, moved, deferred, noPlayer, unloaded, nanos, maxNanos;
+    private volatile long runs, moved, deferred, noPlayer, unloaded, nanos, maxNanos;
 
     VacuumAutomation(BlockIntegrations plugin, ComboManager combos) {
         this.plugin = plugin;
         this.combos = combos;
         this.runner = (vacuum, plate, chests, now) -> plugin.vacuumAutomatic(plate.getRelative(0, -1, 0),
                 combos.range(plate, ComboType.VACUUM, plugin.comboBaseRange(ComboType.VACUUM)), vacuum.owner(), chests, now);
-        this.ticks = () -> plugin.core().compat().platform().getCurrentTick();
+        this.ticks = () -> Places.tick(plugin);
     }
 
     /** Tests: other runner, clock and tick source. */
@@ -182,6 +184,7 @@ final class VacuumAutomation {
         schedule.clear();
         chestCaches.clear();
         dirty = true;
+        places = new Places(tasks);
         // runs every tick while the switch is on; with nothing due a tick costs one map lookup per automatic vacuum
         task = tasks.timer(20L, 1L, this::tick);
     }
@@ -211,7 +214,7 @@ final class VacuumAutomation {
                 return;
             }
             schedule.ran(vacuum.key, now, intervalTicks);
-            runOne(vacuum, now);
+            places.due(vacuum.key, vacuum.key, () -> runOne(vacuum, now));
             ran++;
         }
         cursor = index;

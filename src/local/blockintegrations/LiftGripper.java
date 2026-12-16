@@ -70,8 +70,10 @@ final class LiftGripper implements Listener {
     private final BlockIntegrations plugin;
     private final ComboManager combos;
     private final TaskGroup tasks;
-    private final Map<BlockKey, LiftState> lifts = new HashMap<>();
+    private final Map<BlockKey, LiftState> lifts = new java.util.concurrent.ConcurrentHashMap<>();
     private long clock;
+    /** Folia: each lift and gripper works on the thread of its chunk (inline on Paper, as before). */
+    private final Places places;
 
     // settings
     private boolean liftOn, gripperOn;
@@ -83,12 +85,13 @@ final class LiftGripper implements Listener {
     private boolean gripperAnimals;
 
     // counters (debug dump, status)
-    long liftTrips, liftItems, liftReturned, gripperPulls, gripperNanos, gripperPasses;
+    volatile long liftTrips, liftItems, liftReturned, gripperPulls, gripperNanos, gripperPasses;
 
     LiftGripper(BlockIntegrations plugin, ComboManager combos, TaskGroup tasks) {
         this.plugin = plugin;
         this.combos = combos;
         this.tasks = tasks;
+        this.places = new Places(tasks);
     }
 
     void start() {
@@ -104,7 +107,10 @@ final class LiftGripper implements Listener {
 
     /** Server stop: everything on its way goes back into its barrel. */
     void shutdown() {
-        for (Map.Entry<BlockKey, LiftState> entry : lifts.entrySet()) returnAll(entry.getKey(), entry.getValue(), true);
+        for (Map.Entry<BlockKey, LiftState> entry : lifts.entrySet()) {
+            try { returnAll(entry.getKey(), entry.getValue(), true); }
+            catch (RuntimeException notThisThread) { /* Folia: the barrel's region is no longer reachable while stopping */ }
+        }
         lifts.clear();
     }
 
@@ -237,11 +243,23 @@ final class LiftGripper implements Listener {
             if (combo.type != ComboType.ITEM_LIFT) continue;
             BlockKey key = combo.key;
             LiftState state = lifts.computeIfAbsent(key, k -> new LiftState());
+            places.due(key, key, () -> liftTrip(combo, state));
+        }
+        lifts.keySet().removeIf(key -> {
+            LiftState state = lifts.get(key);
+            return combos.combo(key) == null && (state == null || state.transit.isEmpty());
+        });
+    }
+
+    /** One lift, on the thread of its chunk. */
+    private void liftTrip(Combo combo, LiftState state) {
+        BlockKey key = combo.key;
+        {
             Block lowest = combos.loadedBlock(key);
-            if (lowest == null) continue;
+            if (lowest == null) return;
             if (!ComboType.ITEM_LIFT.isControl(lowest.getType())) {
                 combos.valid(key); // gone: removed and spilled
-                continue;
+                return;
             }
             Block base = lowest.getRelative(0, -1, 0);
             int height = columnHeight(lowest, liftMaxHeight);
@@ -249,12 +267,12 @@ final class LiftGripper implements Listener {
             // a chain was taken out (or added): what travels on the old column comes back
             if (!state.transit.isEmpty() && (height != state.height || !complete)) returnAll(key, state, false);
             state.height = height;
-            if (!complete) { state.status = liftOn ? "incomplete" : "off"; continue; }
+            if (!complete) { state.status = liftOn ? "incomplete" : "off"; return; }
             Block topBlock = lowest.getRelative(0, height, 0);
             Inventory top = container(topBlock);
             Inventory bottom = container(base);
-            if (top == null || bottom == null || height >= liftMaxHeight && Chains.is(topBlock.getType())) { state.status = "no-target"; continue; }
-            if (!mayUse(combo, lowest, topBlock) || !mayUse(combo, lowest, base)) { state.status = "denied"; continue; }
+            if (top == null || bottom == null || height >= liftMaxHeight && Chains.is(topBlock.getType())) { state.status = "no-target"; return; }
+            if (!mayUse(combo, lowest, topBlock) || !mayUse(combo, lowest, base)) { state.status = "denied"; return; }
             long now = lowest.getWorld().getGameTime();
             // arrivals
             for (var it = state.transit.iterator(); it.hasNext(); ) {
@@ -300,7 +318,6 @@ final class LiftGripper implements Listener {
                 }
             }
         }
-        lifts.keySet().removeIf(key -> combos.combo(key) == null && lifts.get(key).transit.isEmpty());
     }
 
     private void giveBack(Block base, Inventory bottom, ItemStack items) {
@@ -361,8 +378,8 @@ final class LiftGripper implements Listener {
             if (combo.type != ComboType.MOB_GRIPPER) continue;
             int slot = Math.floorMod(combo.key.hashCode(), 20);
             // spread over the second: each gripper looks for mobs on its own tick, and pushes them every 5 ticks
-            if (slot == clockTick()) { any = true; grip(combo); }
-            if (slot % 5 == clockTick() % 5) { any = true; push(combo); }
+            if (slot == clockTick()) { any = true; places.due(new GripJob(combo.key, true), combo.key, () -> grip(combo)); }
+            if (slot % 5 == clockTick() % 5) { any = true; places.due(new GripJob(combo.key, false), combo.key, () -> push(combo)); }
         }
         targets.keySet().removeIf(key -> combos.combo(key) == null);
         if (any) { gripperNanos += System.nanoTime() - start; gripperPasses++; }
@@ -370,7 +387,9 @@ final class LiftGripper implements Listener {
 
     private long gripClock;
     /** The mobs a gripper found in its last search, pushed until the next search. */
-    private final Map<BlockKey, List<LivingEntity>> targets = new HashMap<>();
+    private final Map<BlockKey, List<LivingEntity>> targets = new java.util.concurrent.ConcurrentHashMap<>();
+    /** A search ({@code grip}) or a push of one gripper, for {@link Places#due}. */
+    private record GripJob(BlockKey key, boolean grip) {}
 
     private int clockTick() {
         return (int) Math.floorMod(gripClock, 20L);
@@ -386,7 +405,8 @@ final class LiftGripper implements Listener {
         int radius = gripperRadius(combos.effectiveLevel(combo, ComboUpgrade.RANGE));
         MachineReach reach = null;
         List<LivingEntity> found = new ArrayList<>();
-        for (Entity entity : world.getNearbyEntities(centre, radius, radius, radius, e -> e instanceof LivingEntity)) {
+        for (Entity entity : Places.nearby(Entity.class, centre, radius, radius, radius, e -> e instanceof LivingEntity,
+                () -> world.getNearbyEntities(centre, radius, radius, radius, e -> e instanceof LivingEntity))) {
             LivingEntity mob = (LivingEntity) entity;
             Location at = mob.getLocation();
             if (at.distanceSquared(centre) > (double) radius * radius || at.distanceSquared(centre) < 2.25D) continue;

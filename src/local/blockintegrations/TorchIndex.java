@@ -27,21 +27,24 @@ final class TorchIndex {
     /** Spawn reasons that count as natural by default (names of Bukkit's SpawnReason). */
     static final Set<String> DEFAULT_REASONS = Set.of("NATURAL", "JOCKEY");
 
-    private final Map<UUID, Map<Long, List<Area>>> byWorld = new HashMap<>();
-    private int areas;
+    /** Replaced as a whole on every rebuild, so spawn checks on other threads (Folia) always read a finished index. */
+    private volatile Map<UUID, Map<Long, List<Area>>> byWorld = new HashMap<>();
+    private volatile int areas;
 
     void rebuild(Collection<Area> active) {
-        byWorld.clear();
-        areas = 0;
+        Map<UUID, Map<Long, List<Area>>> built = new HashMap<>();
+        int count = 0;
         for (Area area : active) {
             if (area.radius() <= 0) continue;
-            areas++;
-            Map<Long, List<Area>> chunks = byWorld.computeIfAbsent(area.key().worldId(), id -> new HashMap<>());
+            count++;
+            Map<Long, List<Area>> chunks = built.computeIfAbsent(area.key().worldId(), id -> new HashMap<>());
             int minX = (area.key().x() - area.radius()) >> 4, maxX = (area.key().x() + area.radius()) >> 4;
             int minZ = (area.key().z() - area.radius()) >> 4, maxZ = (area.key().z() + area.radius()) >> 4;
             for (int cx = minX; cx <= maxX; cx++)
                 for (int cz = minZ; cz <= maxZ; cz++) chunks.computeIfAbsent(pack(cx, cz), k -> new ArrayList<>(1)).add(area);
         }
+        byWorld = built;
+        areas = count;
     }
 
     int size() {

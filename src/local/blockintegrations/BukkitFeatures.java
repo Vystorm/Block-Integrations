@@ -32,7 +32,8 @@ final class BukkitFeatures {
     static void markDeathOrb(ExperienceOrb orb) { orb.getPersistentDataContainer().set(DEATH_XP,PersistentDataType.BYTE,(byte)1); }
     static void markDeathOrbs(Location death) {
         if(death.getWorld()==null)return;
-        for(Entity entity:death.getWorld().getNearbyEntities(death,DeathOrbGuard.RADIUS,DeathOrbGuard.RADIUS,DeathOrbGuard.RADIUS))
+        for(Entity entity:Places.nearby(Entity.class,death,DeathOrbGuard.RADIUS,DeathOrbGuard.RADIUS,DeathOrbGuard.RADIUS,null,
+                ()->death.getWorld().getNearbyEntities(death,DeathOrbGuard.RADIUS,DeathOrbGuard.RADIUS,DeathOrbGuard.RADIUS)))
             if(entity instanceof ExperienceOrb orb && entity.getLocation().distanceSquared(death)<=DeathOrbGuard.RADIUS*DeathOrbGuard.RADIUS)markDeathOrb(orb);
     }
     static boolean consumesFuel(FurnaceBurnEvent event) { try{return event.willConsumeFuel();}catch(NoSuchMethodError missing){return event.isBurning();} }

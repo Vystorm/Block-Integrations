@@ -79,8 +79,11 @@ final class Grenades implements Listener {
     private final NamespacedKey key;
     private final TaskGroup tasks;
     private final Map<GrenadeType, NamespacedKey> recipes = new EnumMap<>(GrenadeType.class);
-    private final ArrayDeque<Impact> queue = new ArrayDeque<>();
-    private final Map<java.util.UUID, Long> lastRefusal = new HashMap<>();
+    /** Landed grenades; written by the landing grenade's region, taken by the one-tick pass. */
+    private final java.util.concurrent.ConcurrentLinkedQueue<Impact> queue = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    private final Map<java.util.UUID, Long> lastRefusal = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Folia: each impact runs on the thread of the chunk it landed in (inline on Paper, as before). */
+    private final Places places;
     private int maxPerTick = 4;
     private boolean packModels = true;
     private boolean packRegistered;
@@ -90,6 +93,7 @@ final class Grenades implements Listener {
         this.plugin = plugin;
         this.key = new NamespacedKey(plugin.host(), "grenade");
         this.tasks = plugin.core().tasks().of(plugin.host(), "BlockIntegrations/Grenades");
+        this.places = new Places(tasks);
     }
 
     // ------------------------------------------------------------------ life cycle
@@ -102,7 +106,7 @@ final class Grenades implements Listener {
         handleSharedEvents(plugin.core().priority().stages());
         tasks.timer(1L, 1L, this::tick);
         if (packModels) registerPack();
-        for (Player online : Bukkit.getOnlinePlayers()) discover(online);
+        tasks.eachPlayer(this::discover);
     }
 
     void reloadSettings() {
@@ -307,24 +311,31 @@ final class Grenades implements Listener {
     private void tick() {
         for (int n = 0; n < maxPerTick && !queue.isEmpty(); n++) {
             Impact impact = queue.poll();
-            try {
-                if (!on(impact.type()) || !loaded(impact.world(), impact.x(), impact.z())) continue;
-                switch (impact.type().kind) {
-                    case FILL -> fill(impact);
-                    case DIG -> dig(impact);
-                    case GROWTH -> grow(impact);
-                    case SEED -> seed(impact);
-                    case LIGHT -> light(impact);
-                }
-            } catch (RuntimeException failure) {
-                plugin.getLogger().warning("Grenade " + impact.type().id() + " at " + impact.x() + " " + impact.y() + " " + impact.z() + " failed: " + failure);
+            if (impact == null) break;
+            if (!on(impact.type()) || !loaded(impact.world(), impact.x(), impact.z())) continue;
+            places.at(new Location(impact.world(), impact.x(), impact.y(), impact.z()), () -> land(impact));
+        }
+    }
+
+    /** One impact, on the thread of the chunk it landed in. */
+    private void land(Impact impact) {
+        try {
+            if (!loaded(impact.world(), impact.x(), impact.z())) return;
+            switch (impact.type().kind) {
+                case FILL -> fill(impact);
+                case DIG -> dig(impact);
+                case GROWTH -> grow(impact);
+                case SEED -> seed(impact);
+                case LIGHT -> light(impact);
             }
+        } catch (RuntimeException failure) {
+            plugin.getLogger().warning("Grenade " + impact.type().id() + " at " + impact.x() + " " + impact.y() + " " + impact.z() + " failed: " + failure);
         }
     }
 
     // ------------------------------------------------------------------ world access shared by the kinds
 
-    private static boolean loaded(World world, int x, int z) { return world.isChunkLoaded(x >> 4, z >> 4); }
+    private static boolean loaded(World world, int x, int z) { return Places.readable(world, x >> 4, z >> 4); }
 
     private static boolean inHeight(World world, int y) { return y >= world.getMinHeight() && y < world.getMaxHeight(); }
 
@@ -362,7 +373,8 @@ final class Grenades implements Listener {
     private static Set<Long> occupied(World world, int x, int y, int z, int radius) {
         Set<Long> cells = new HashSet<>();
         Location centre = new Location(world, x + .5, y + .5, z + .5);
-        for (Entity entity : world.getNearbyEntities(centre, radius + 2, 12, radius + 2)) {
+        double reach = radius + 2;
+        for (Entity entity : Places.nearby(Entity.class, centre, reach, 12, reach, null, () -> world.getNearbyEntities(centre, reach, 12, reach))) {
             if (!(entity instanceof LivingEntity)) continue;
             BoundingBox box = entity.getBoundingBox();
             for (int bx = (int) Math.floor(box.getMinX()); bx <= (int) Math.floor(box.getMaxX() - 1e-6); bx++)

@@ -66,6 +66,7 @@ class ComboStorageClickTest {
     private void withManager(Body body) throws Exception {
         TaskGroup tasks = mock(TaskGroup.class);
         when(tasks.now(any())).thenAnswer(call -> { ((Runnable) call.getArgument(0)).run(); return null; });
+        when(tasks.entity(any(), any())).thenAnswer(call -> { ((Runnable) call.getArgument(1)).run(); return null; });
         try (MockedStatic<TaskGroup> groups = mockStatic(TaskGroup.class); MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class);
              MockedStatic<ChatLinks> links = mockStatic(ChatLinks.class)) {
             groups.when(() -> TaskGroup.of(any(), anyString())).thenReturn(tasks);

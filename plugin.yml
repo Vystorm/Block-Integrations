@@ -94,3 +94,4 @@ permissions:
   blockintegrations.warppads:
     description: Warp-Felder benutzen, umbenennen und mit anderen Spielern teilen (/blockintegrations warppads)
     default: true
+folia-supported: true
