@@ -1,3 +1,8 @@
+## 2.56.1-26.2 — 2026-12-17
+
+- Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Commands, permissions, configs and saved data stay exactly the same.
+- Requires Vystorm Core 0.88.0 or newer.
+
 ## 2.56.0-26.2 — 2026-12-16
 
 - Runs on Folia: machines, towers, traps, furnaces, guard hives and grenades work on the thread of the area they stand in. On Folia the web page lists your machines with their saved state, and upgrades and taking tower loot happen in the game only. Paper, Purpur and Spigot keep everything as before.

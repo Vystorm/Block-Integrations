@@ -19,7 +19,7 @@ class NearbyTowersTest {
         Tower upper = tower(worldId, 4, 80, 0);
         Tower lower = tower(worldId, 4, 60, 0);
         Tower close = tower(worldId, 1, 64, 0);
-        assertEquals(List.of(close, lower, upper, far), TowerManager.nearbyTowers(
+        assertEquals(List.of(close, lower, upper, far), TowerCommands.nearbyTowers(
                 List.of(far, upper, tower(worldId, 49, 64, 0), close,
                         tower(UUID.randomUUID(), 0, 64, 0), lower), new Location(world, 0, 64, 0)));
     }

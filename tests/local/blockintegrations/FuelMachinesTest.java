@@ -97,11 +97,11 @@ class FuelMachinesTest {
         assertEquals(4, tank.deposit(50, 100), "only whole points that fit");
         assertEquals(99.5, tank.left, 1e-9);
         assertEquals(0, tank.deposit(10, 100));
-        assertEquals(7, FuelMachines.pointsOfLevel(0));
-        assertEquals(37, FuelMachines.pointsOfLevel(15));
-        assertEquals(112, FuelMachines.pointsOfLevel(30));
-        assertEquals(1395, FuelMachines.totalPoints(30));
-        assertEquals(352, FuelMachines.totalPoints(16));
+        assertEquals(7, XpPoints.pointsOfLevel(0));
+        assertEquals(37, XpPoints.pointsOfLevel(15));
+        assertEquals(112, XpPoints.pointsOfLevel(30));
+        assertEquals(1395, XpPoints.totalPoints(30));
+        assertEquals(352, XpPoints.totalPoints(16));
     }
 
     // ------------------------------------------------------------------ chunk tickets
@@ -258,10 +258,10 @@ class FuelMachinesTest {
         config.set("xp-burner.parallel", 3);
         config.set("xp-burner.parallel-per-level", 4);
         config.set("xp-burner.xp-per-cycle-per-level", 0.5);
-        assertTrue(FuelMachines.migrateParallel(config));
+        assertTrue(FuelSettings.migrateParallel(config));
         assertEquals(3.84, config.getDouble("xp-burner.xp-per-cycle"), 1e-9);
         assertEquals(0.5, config.getDouble("xp-burner.xp-per-cycle-per-level"));
-        assertFalse(FuelMachines.migrateParallel(config));
+        assertFalse(FuelSettings.migrateParallel(config));
     }
 
     @Test
@@ -350,10 +350,10 @@ class FuelMachinesTest {
 
     @Test
     void rangeButtonCyclesThroughTheUnlockedSquares() {
-        assertEquals(1, FuelMachines.nextSide(1, 1));
-        assertEquals(3, FuelMachines.nextSide(1, 5));
-        assertEquals(5, FuelMachines.nextSide(3, 5));
-        assertEquals(1, FuelMachines.nextSide(5, 5));
+        assertEquals(1, LoaderSides.nextSide(1, 1));
+        assertEquals(3, LoaderSides.nextSide(1, 5));
+        assertEquals(5, LoaderSides.nextSide(3, 5));
+        assertEquals(1, LoaderSides.nextSide(5, 5));
     }
 
     @Test

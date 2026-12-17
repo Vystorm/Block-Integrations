@@ -228,14 +228,14 @@ class VacuumAutomationTest {
         Block copper = mock(Block.class);
         when(copper.getWorld()).thenReturn(world);
         when(copper.getLocation()).thenAnswer(call -> new Location(world, 13, 63, 5));
-        assertEquals(List.of(outside), BlockIntegrations.droppedItems(TestCore.api(), copper, 10));
+        assertEquals(List.of(outside), BlockSorter.droppedItems(TestCore.api(), copper, 10));
         when(copper.getLocation()).thenAnswer(call -> new Location(world, 5, 63, 5));
-        assertEquals(2, BlockIntegrations.droppedItems(TestCore.api(), copper, 10).size(), "a vacuum placed inside by staff keeps working there");
+        assertEquals(2, BlockSorter.droppedItems(TestCore.api(), copper, 10).size(), "a vacuum placed inside by staff keeps working there");
         when(inside.getOwner()).thenReturn(UUID.randomUUID());
         when(outside.getThrower()).thenReturn(UUID.randomUUID());
         when(outside.getTicksLived()).thenReturn(39, 40);
-        assertTrue(BlockIntegrations.droppedItems(TestCore.api(), copper, 10).isEmpty());
-        assertEquals(List.of(outside), BlockIntegrations.droppedItems(TestCore.api(), copper, 10));
+        assertTrue(BlockSorter.droppedItems(TestCore.api(), copper, 10).isEmpty());
+        assertEquals(List.of(outside), BlockSorter.droppedItems(TestCore.api(), copper, 10));
     }
 
     @Test void itemsGoOnlyIntoAllowedChestsThatAlreadyHoldTheSameItem() {
@@ -248,7 +248,7 @@ class VacuumAutomationTest {
                 new BlockIntegrations.ChestTarget(empty.inventory, 2, "empty", null),
                 new BlockIntegrations.ChestTarget(sample.inventory, 3, "sample", null));
         Set<String> used = new HashSet<>();
-        int moved = BlockIntegrations.moveIntoChests(List.of(wheat, dirt), targets, inventory -> inventory != locked.inventory, used);
+        int moved = BlockSorter.moveIntoChests(List.of(wheat, dirt), targets, inventory -> inventory != locked.inventory, used);
         assertEquals(10, moved, "the wheat moved");
         assertEquals(11, sample.count(Material.WHEAT));
         assertTrue(empty.inventory.isEmpty(), "a chest without a sample stays empty");

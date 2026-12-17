@@ -20,9 +20,9 @@ class TowerDirectorMobTest {
 
     @Test
     void spawnDirectorMarkersMakeNamedMobsTargetable() {
-        assertTrue(TowerManager.directorMob(mob(Set.of(NamespacedKey.fromString("spawndirector:director_mob")))));
-        assertTrue(TowerManager.directorMob(mob(Set.of(NamespacedKey.fromString("spawndirector:structure_slot")))));
-        assertFalse(TowerManager.directorMob(mob(Set.of())));
-        assertFalse(TowerManager.directorMob(mob(Set.of(NamespacedKey.fromString("other:director_mob")))));
+        assertTrue(TowerCombat.directorMob(mob(Set.of(NamespacedKey.fromString("spawndirector:director_mob")))));
+        assertTrue(TowerCombat.directorMob(mob(Set.of(NamespacedKey.fromString("spawndirector:structure_slot")))));
+        assertFalse(TowerCombat.directorMob(mob(Set.of())));
+        assertFalse(TowerCombat.directorMob(mob(Set.of(NamespacedKey.fromString("other:director_mob")))));
     }
 }

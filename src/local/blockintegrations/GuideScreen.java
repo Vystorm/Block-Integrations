@@ -10,7 +10,6 @@ import Vystorm.vystorm_core.screen.ScreenSession;
 import Vystorm.vystorm_core.screen.ScreenSpec;
 import Vystorm.vystorm_core.screen.ScreenWidget;
 import Vystorm.vystorm_core.screen.Screens;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +18,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -33,6 +31,9 @@ import org.bukkit.scheduler.BukkitTask;
  * Server thread only, except the GIF decoding.
  */
 final class GuideScreen {
+    /** Internal part of this class, see {@link GuideScreenPictures}; made on first use (stateless, a second copy from a race does no harm). */
+    private GuideScreenPictures picturePartsPart;
+    GuideScreenPictures pictureParts() { GuideScreenPictures h = picturePartsPart; if (h == null) picturePartsPart = h = new GuideScreenPictures(this); return h; }
     static final String SCREEN_ID = "blockintegrations:guide";
     static final String MAP_ID = "picture";
     static final double MARGIN = 0.04, TEXT = 0.034, ROW = 0.062, ROW_GAP = 0.012;
@@ -40,12 +41,12 @@ final class GuideScreen {
     static final int ACCENT = 0xE3B04B, TEXT_COLOUR = 0xF2F2F2, MUTED = 0x9AA3B2;
 
     /** Decoded pictures by jar path, shared by all viewers; a failed read is dropped so a later open tries again. */
-    private static final Map<String, CompletableFuture<List<GuidePictures.Frame>>> PICTURES = new ConcurrentHashMap<>();
+    static final Map<String, CompletableFuture<List<GuidePictures.Frame>>> PICTURES = new ConcurrentHashMap<>();
 
-    private final BlockIntegrations plugin;
+    final BlockIntegrations plugin;
     private final API core;
     private final Lang lang;
-    private final TaskGroup tasks;
+    final TaskGroup tasks;
 
     GuideScreen(BlockIntegrations plugin, API core, Lang lang) {
         this.plugin = plugin;
@@ -65,7 +66,7 @@ final class GuideScreen {
     }
 
     /** Real block textures for the pictures (2.52.1), or null: the flat GIFs from the jar. */
-    private final GuideTextureSource textures;
+    final GuideTextureSource textures;
 
     /** /bi reload: looks for the block textures again (config, Snapshot's zip, the opt-in download). */
     void reloadTextures() {
@@ -125,30 +126,14 @@ final class GuideScreen {
     }
 
     /** Legend lines of a guide entry in a language; vanilla names stay translation keys the client resolves. */
-    static Legend legend(GuideLegend.Legend legend, Lang lang, String language) {
-        if (legend == null) return null;
-        List<LegendLine> lines = new ArrayList<>();
-        for (GuideLegend.Row row : legend.rows()) {
-            String note = row.note() == null ? null : lang.plain(language, row.note().textKey());
-            if (row.label() != null) {
-                String own = lang.plain(language, row.label().textKey());
-                lines.add(new LegendLine(row.swatch(), row.icon(), row.count() + "× ", Component.text(own), own, true, note));
-            } else {
-                lines.add(new LegendLine(row.swatch(), row.icon(), row.count() + "× ",
-                        Component.translatable(row.translationKey(), row.english()), row.english(), false, note));
-            }
-        }
-        String title = legend.number() > 0 ? lang.plain(language, "guide.legend.title-number", "number", legend.number())
-                : lang.plain(language, "guide.legend.title");
-        return new Legend(title, List.copyOf(lines), lang.plain(language, "guide.legend.more"));
-    }
+    static Legend legend(GuideLegend.Legend legend, Lang lang, String language) { return GuideScreenLayout.legend(legend, lang, language); }
 
     /** The built layout and the scroll state it found. */
     record Built(ScreenLayout layout, boolean moreBelow, boolean moreListBelow, boolean hasPicture) {
     }
 
     /** Per open screen. */
-    private final class State {
+    final class State {
         final Player player;
         final List<GuideBook.Spec> entries;
         final List<GuideBook.Group> groups;
@@ -203,7 +188,7 @@ final class GuideScreen {
         if (!screens.open(player, spec).opened()) return true; // Core ran the fallback
         screens.session(player).ifPresent(session -> {
             state.session = session;
-            startPicture(state);
+            pictureParts().startPicture(state);
         });
         return true;
     }
@@ -245,7 +230,7 @@ final class GuideScreen {
 
     private void handle(State state, ScreenInput input) {
         if (input instanceof ScreenInput.Closed) {
-            stopPicture(state);
+            pictureParts().stopPicture(state);
             return;
         }
         if (input instanceof ScreenInput.Scroll scroll) {
@@ -310,166 +295,19 @@ final class GuideScreen {
         state.session.setLayout(build(state.player, state));
         String picture = state.selected().picture();
         if (pictureMayChange && !java.util.Objects.equals(picture, state.shownPicture)) {
-            stopPicture(state);
-            startPicture(state);
-        }
-    }
-
-    private void stopPicture(State state) {
-        if (state.playback != null) state.playback.cancel();
-        state.playback = null;
-        state.shownPicture = null;
-        if (state.model != null) {
-            state.model.remove();
-            MODELS.remove(state.model);
-            state.model = null;
+            pictureParts().stopPicture(state);
+            pictureParts().startPicture(state);
         }
     }
 
     /** Every live block display model, removed on shutdown. */
-    private static final java.util.Set<GuideDisplays.Model> MODELS = ConcurrentHashMap.newKeySet();
+    static final java.util.Set<GuideDisplays.Model> MODELS = ConcurrentHashMap.newKeySet();
 
-    /** {@code guide.picture-style}: true for the experimental block display model. */
-    boolean displaysStyle() {
-        return "displays".equalsIgnoreCase(plugin.getConfig().getString("guide.picture-style", "map"));
-    }
+    boolean displaysStyle() { return pictureParts().displaysStyle(); }
 
-    private void startPicture(State state) {
-        String picture = state.selected().picture();
-        state.shownPicture = picture;
-        if (picture == null || state.session == null) return;
-        if (displaysStyle()) {
-            // Core draws the screen (and knows whether the map shows) two ticks after opening
-            ScreenSession session = state.session;
-            tasks.entityLater(state.player, 4L, () -> {
-                if (!session.isOpen() || state.session != session || !picture.equals(state.shownPicture) || state.playback != null) return;
-                if (session.showsMap(MAP_ID)) {
-                    try {
-                        startModel(state);
-                        return;
-                    } catch (RuntimeException | LinkageError failure) {
-                        Vystorm.vystorm_core._parsersDebuggerEtc.debugger.DebugMessages.high("[BlockIntegrations/Guide] Block display picture failed, using the map: " + failure);
-                        stopPicture(state);
-                        state.shownPicture = picture;
-                    }
-                }
-                startMapPicture(state, picture);
-            });
-            return;
-        }
-        startMapPicture(state, picture);
-    }
+    CompletableFuture<List<GuidePictures.Frame>> pictures(String path) { return pictureParts().pictures(path); }
 
-    /** The animated flat-colour picture on the map widget. */
-    private void startMapPicture(State state, String picture) {
-        pictures(picture).whenComplete((frames, failure) -> tasks.entity(state.player, () -> {
-            if (failure != null) {
-                Vystorm.vystorm_core._parsersDebuggerEtc.debugger.DebugMessages.high("[BlockIntegrations/Guide] Picture " + picture + " unreadable: " + failure);
-                return;
-            }
-            if (state.session == null || !state.session.isOpen() || !picture.equals(state.shownPicture)) return;
-            if (state.playback != null) state.playback.cancel();
-            state.playback = play(state.player, state.session, frames);
-        }));
-    }
-
-    /**
-     * The experimental block display model: the map shows only its background (Core keeps the hole in the panel), the
-     * blocks stand in front of it. Starts a few ticks after the screen opened, when Core has seated the player and the
-     * eye no longer moves.
-     */
-    private void startModel(State state) {
-        List<List<GuidePictures.Cell>> steps = GuideLegend.steps(state.selected());
-        ScreenLayout layout = state.built.layout();
-        ScreenWidget map = layout.widgets().stream().filter(w -> w.id().equals(MAP_ID)).findFirst().orElseThrow();
-        double cx = map.u() + map.width() / 2 - layout.width() / 2, cy = layout.height() / 2 - (map.v() + map.height() / 2);
-        byte[] blank = new byte[GuidePictures.WIDTH * GuidePictures.HEIGHT];
-        java.util.Arrays.fill(blank, (byte) GuideColors.BACKGROUND);
-        state.session.setMap(MAP_ID, blank);
-        GuideDisplays.Model model = new GuideDisplays.Model(plugin.host(), state.player, GuideDisplays.plan(steps, cx, cy, map.width(), map.height()));
-        state.model = model;
-        MODELS.add(model);
-        ScreenSession session = state.session;
-        long[] due = {System.currentTimeMillis() + 150};
-        BukkitTask[] task = {null};
-        Player viewer = state.player;
-        task[0] = tasks.timer(3L, 1L, () -> {
-            if (!session.isOpen() || state.model != model) {
-                removeModel(model);
-                MODELS.remove(model);
-                if (task[0] != null) task[0].cancel();
-                return;
-            }
-            long now = System.currentTimeMillis();
-            if (now < due[0]) return;
-            due[0] = Long.MAX_VALUE; // set again by the step below (Folia: on the viewer's next tick)
-            tasks.runFor(viewer, () -> {
-                if (!session.isOpen() || state.model != model) return;
-                model.next();
-                due[0] = System.currentTimeMillis() + (model.finished() ? GuidePictures.HOLD_APART_MILLIS + GuidePictures.HOLD_TOGETHER_MILLIS : GuidePictures.STEP_MILLIS) - 25;
-            });
-        });
-        state.playback = task[0];
-    }
-
-    /** Plays the frames on the map widget at their own pace, looping, until the session closes or the task is cancelled. */
-    private BukkitTask play(Player viewer, ScreenSession session, List<GuidePictures.Frame> frames) {
-        int[] index = {0};
-        long[] due = {0};
-        BukkitTask[] task = {null};
-        task[0] = tasks.timer(1L, 1L, () -> {
-            if (!session.isOpen()) {
-                if (task[0] != null) task[0].cancel();
-                return;
-            }
-            long now = System.currentTimeMillis();
-            if (now < due[0]) return;
-            GuidePictures.Frame frame = frames.get(index[0]);
-            due[0] = now + frame.delayMillis() - 25; // the timer runs every tick; keep the GIF's pace
-            index[0] = (index[0] + 1) % frames.size();
-            // the map goes to the viewer from his own thread (Folia); on Paper at once
-            tasks.runFor(viewer, () -> { if (session.isOpen()) session.setMap(MAP_ID, frame.pixels()); });
-        });
-        return task[0];
-    }
-
-    /** Removes a model's displays, each on its own thread (Folia); on Paper at once, as before. */
-    private void removeModel(GuideDisplays.Model model) {
-        if (!Places.folia()) { model.remove(); return; }
-        for (org.bukkit.entity.BlockDisplay display : model.spawned())
-            if (display.isValid()) tasks.runFor(display, () -> { if (display.isValid()) display.remove(); });
-    }
-
-    /**
-     * The frames of a picture: drawn with real block textures when the server has them (2.52.1, {@link GuideTextureSource}),
-     * otherwise (or when that fails) the flat-colour GIF from the jar.
-     */
-    CompletableFuture<List<GuidePictures.Frame>> pictures(String path) {
-        if (textures == null) return flatPictures(path);
-        return textures.frames(path)
-                .thenCompose(textured -> textured != null ? CompletableFuture.completedFuture(textured) : flatPictures(path))
-                .exceptionallyCompose(failure -> {
-                    Vystorm.vystorm_core._parsersDebuggerEtc.debugger.DebugMessages.high("[BlockIntegrations/Guide] Textured picture " + path + " failed, flat colours: " + failure);
-                    return flatPictures(path);
-                });
-    }
-
-    /** The decoded frames of a picture in the jar (loaded once, off the server thread). */
-    CompletableFuture<List<GuidePictures.Frame>> flatPictures(String path) {
-        return PICTURES.computeIfAbsent(path, key -> {
-            CompletableFuture<List<GuidePictures.Frame>> future = new CompletableFuture<>();
-            tasks.async(() -> {
-                try (InputStream in = plugin.host().getResource(key)) {
-                    if (in == null) throw new java.io.FileNotFoundException(key);
-                    future.complete(GuideGif.read(in));
-                } catch (Exception failure) {
-                    PICTURES.remove(key);
-                    future.completeExceptionally(failure);
-                }
-            });
-            return future;
-        });
-    }
+    CompletableFuture<List<GuidePictures.Frame>> flatPictures(String path) { return pictureParts().flatPictures(path); }
 
     // ------------------------------------------------------------------ layout (pure)
 
@@ -478,234 +316,23 @@ final class GuideScreen {
      * title and Close, a row of tabs, the list, the picture with the text beside and below it, and a footer with Back,
      * More options and the text scroll buttons. Text scrolls by whole lines of the page ({@code model.offset}).
      */
-    static Built layout(double viewWidth, double viewHeight, double s, Model model) {
-        double w = Math.max(1.4, Math.min(viewWidth * 0.92, 2.5 * s)), h = Math.max(0.9, viewHeight * 0.84);
-        List<ScreenWidget> widgets = new ArrayList<>();
-        Texts texts = model.texts();
-        double closeW = 0.2 * s, head = 0.1 * s, foot = 0.1 * s;
-        widgets.add(ScreenWidget.label("title", MARGIN, 0.02 * s, w - 2 * MARGIN - closeW - 0.02, 0.06 * s,
-                Component.text(texts.title()).color(TextColor.color(TEXT_COLOUR)).decorate(TextDecoration.BOLD)).withAlign(ScreenWidget.Align.START));
-        widgets.add(ScreenWidget.button("close", w - MARGIN - closeW, 0.02 * s, closeW, 0.06 * s, texts.close()).withTextHeight(0.034 * s));
-        widgets.add(ScreenWidget.fill("line", 0, head, w, 0.004 * s, 0xFF343B47));
-
-        // tabs
-        double tabY = head + 0.02 * s, tabH = 0.065 * s;
-        int tabCount = Math.max(1, model.tabs().size());
-        double tabGap = 0.015 * s, tabW = Math.min(0.5 * s, (w - 2 * MARGIN - (tabCount - 1) * tabGap) / tabCount);
-        for (int i = 0; i < model.tabs().size(); i++) {
-            widgets.add(ScreenWidget.button("tab:" + i, MARGIN + i * (tabW + tabGap), tabY, tabW, tabH, model.tabs().get(i))
-                    .withTextHeight(0.036 * s).withSelected(i == model.tab()));
-        }
-
-        double bodyTop = tabY + tabH + 0.025 * s, bodyBottom = h - foot - 0.02 * s, bodyH = bodyBottom - bodyTop;
-        // list
-        double listW = Math.min(0.56 * s, w * 0.3), rowH = ROW * s, step = rowH + ROW_GAP * s;
-        int fit = Math.max(1, (int) Math.floor((bodyH + ROW_GAP * s) / step));
-        List<String> entries = model.entries();
-        boolean paged = entries.size() > fit;
-        int rows = paged ? Math.max(1, fit - 1) : entries.size();
-        int listOffset = Math.max(0, Math.min(model.listOffset(), Math.max(0, entries.size() - rows)));
-        if (paged && model.entry() >= 0 && (model.entry() < listOffset || model.entry() >= listOffset + rows) && model.listOffset() == 0)
-            listOffset = Math.max(0, Math.min(model.entry(), entries.size() - rows));
-        for (int k = 0; k < rows && listOffset + k < entries.size(); k++) {
-            int i = listOffset + k;
-            widgets.add(ScreenWidget.button("entry:" + i, MARGIN, bodyTop + k * step, listW, rowH, entries.get(i))
-                    .withTextHeight(0.032 * s).withAlign(ScreenWidget.Align.START).withSelected(i == model.entry()));
-        }
-        boolean moreListBelow = listOffset + rows < entries.size();
-        if (paged) {
-            double y = bodyTop + rows * step, half = (listW - 0.01) / 2;
-            widgets.add(ScreenWidget.button("list-up", MARGIN, y, half, rowH, texts.up()).withEnabled(listOffset > 0).withTextHeight(0.032 * s));
-            widgets.add(ScreenWidget.button("list-down", MARGIN + half + 0.01, y, half, rowH, texts.down()).withEnabled(moreListBelow).withTextHeight(0.032 * s));
-        }
-
-        // detail pane
-        GuideBook.Page page = model.page();
-        double x = MARGIN * 2 + listW, paneW = w - x - MARGIN;
-        widgets.add(ScreenWidget.fill("pane", x - MARGIN / 2, bodyTop - 0.01 * s, paneW + MARGIN, bodyH + 0.02 * s, 0x60252A33));
-        widgets.add(ScreenWidget.label("name", x, bodyTop, paneW, 0.055 * s,
-                Component.text(page.title()).color(TextColor.color(page.color())).decorate(TextDecoration.BOLD)).withAlign(ScreenWidget.Align.START));
-        double top = bodyTop + 0.07 * s, line = TEXT * s, lineStep = line * 1.2;
-        double besideX = x, besideW = paneW, besideBottom = top;
-        boolean picture = page.picture() != null;
-        if (picture) {
-            Legend legend = model.legend();
-            double legendW = legend == null ? 0 : Math.min(LEGEND_WIDTH * s, paneW * 0.3), legendGap = legend == null ? 0 : MARGIN * 0.75;
-            double pictureX = x + legendW + legendGap, room = paneW - legendW - legendGap;
-            double pictureW = Math.min(room * (legend == null ? 0.58 : 0.62), (bodyBottom - top) * 384 / 254.0), pictureH = pictureW * 254 / 384.0;
-            widgets.add(ScreenWidget.map(MAP_ID, pictureX, top, pictureW, pictureH, new ScreenWidget.MapGrid(PICTURE_COLUMNS, PICTURE_ROWS),
-                    Component.text(texts.placeholder()).color(TextColor.color(MUTED))));
-            if (legend != null) legend(widgets, legend, x, top, legendW, pictureH, s);
-            besideX = pictureX + pictureW + MARGIN * 0.75;
-            besideW = x + paneW - besideX;
-            besideBottom = top + pictureH;
-            if (besideW < MIN_BESIDE * s) {
-                // no useful column beside the picture: the text starts below picture and legend
-                besideW = 0;
-                besideBottom = top;
-                top = top + pictureH + 0.02 * s;
-            }
-        }
-        // text: first the column beside the picture, then the full width below it
-        List<GuideBook.Line> lines = page.lines();
-        int offset = Math.max(0, Math.min(model.offset(), Math.max(0, lines.size() - 1)));
-        double y = top;
-        int k = 0, paragraph = offset;
-        boolean cut = false;
-        while (paragraph < lines.size() && !cut) {
-            GuideBook.Line text = lines.get(paragraph);
-            boolean beside = picture && y + line <= besideBottom;
-            double lx = beside ? besideX : x, lw = beside ? besideW : paneW;
-            List<String> wrapped = wrap(text.text(), lw, line);
-            // a paragraph that does not fit beside the picture any more starts below it
-            if (beside && y + wrapped.size() * lineStep > besideBottom + 0.001 && wrapped.size() > 1
-                    && y + 2 * lineStep > besideBottom) {
-                y = Math.max(y, besideBottom + 0.01 * s);
-                continue;
-            }
-            for (int n = 0; n < wrapped.size(); n++) {
-                String part = wrapped.get(n);
-                boolean stillBeside = picture && y + line <= besideBottom;
-                if (beside && !stillBeside) {
-                    // rest of this paragraph below the picture, wrapped to the full width
-                    List<String> rest = wrap(String.join(" ", wrapped.subList(n, wrapped.size())), paneW, line);
-                    y = Math.max(y, besideBottom + 0.01 * s);
-                    for (String below : rest) {
-                        if (y + line > bodyBottom) { cut = true; break; }
-                        widgets.add(textLabel("t" + k++, x, y, paneW, line, below, text.heading()));
-                        y += lineStep;
-                    }
-                    break;
-                }
-                if (y + line > bodyBottom) { cut = true; break; }
-                widgets.add(textLabel("t" + k++, lx, y, lw, line, part, text.heading()));
-                y += lineStep;
-            }
-            if (!cut) {
-                paragraph++;
-                y += line * 0.35;
-                if (picture && y > besideBottom - line && y < besideBottom + 0.01 * s) y = besideBottom + 0.01 * s;
-            }
-        }
-        boolean moreBelow = paragraph < lines.size();
-
-        // footer
-        double bw = 0.34 * s, bh = 0.07 * s, by = h - foot + 0.01 * s;
-        widgets.add(ScreenWidget.fill("line2", 0, h - foot - 0.01 * s, w, 0.004 * s, 0xFF343B47));
-        widgets.add(ScreenWidget.button("back", MARGIN, by, bw, bh, texts.back()).withTextHeight(0.036 * s));
-        widgets.add(ScreenWidget.button("more", MARGIN + bw + 0.02 * s, by, bw * 1.25, bh, texts.more()).withTextHeight(0.036 * s)
-                .withFill(ScreenWidget.FILL_NONE).withHighlight(0xF03A4352));
-        if (offset > 0 || moreBelow) {
-            double sw = 0.26 * s;
-            widgets.add(ScreenWidget.button("down", w - MARGIN - sw, by, sw, bh, texts.down()).withEnabled(moreBelow).withTextHeight(0.036 * s));
-            widgets.add(ScreenWidget.button("up", w - MARGIN - 2 * sw - 0.02 * s, by, sw, bh, texts.up()).withEnabled(offset > 0).withTextHeight(0.036 * s));
-        }
-        return new Built(new ScreenLayout(w, h, widgets), moreBelow, moreListBelow, picture);
-    }
-
-    /** Legend column width (times the UI scale), its row height, and the narrowest text column kept beside the picture. */
-    static final double LEGEND_WIDTH = 0.46, LEGEND_ROW = 0.056, LEGEND_TEXT = 0.028, LEGEND_TEXT_SMALL = 0.023, MIN_BESIDE = 0.3;
+    static Built layout(double viewWidth, double viewHeight, double s, Model model) { return GuideScreenLayout.layout(viewWidth, viewHeight, s, model); }
 
     /**
      * True when {@code text} fits a START-aligned label {@code width} wide at line height {@code line} without Core
      * shrinking it: Core keeps a side padding of min(0.02, 5 %) and fills at most 96 % of the rest.
      */
-    static boolean fits(String text, double width, double line) {
-        double room = (width - 2 * Math.min(0.02, width * 0.05)) * 0.96;
-        return textWidth(text) * (1.0 / 40) * (line / 0.25 * 0.8) <= room;
-    }
+    static boolean fits(String text, double width, double line) { return GuideScreenLayout.fits(text, width, line); }
 
     /**
      * The legend left of the picture: heading, then per block a colour swatch (the picture's colour), the block as an
      * icon and "2× Name". Rows that do not fit into the picture's height give way to one "+N more" line.
      */
-    static void legend(List<ScreenWidget> widgets, Legend legend, double x, double top, double width, double height, double s) {
-        double rowH = LEGEND_ROW * s, line = LEGEND_TEXT * s, headH = 0.045 * s;
-        widgets.add(ScreenWidget.label("legend-title", x, top, width, headH,
-                Component.text(legend.title()).color(TextColor.color(ACCENT)).decorate(TextDecoration.BOLD))
-                .withAlign(ScreenWidget.Align.START).withTextHeight(0.032 * s));
-        double y = top + headH + 0.008 * s;
-        int fit = Math.max(1, (int) Math.floor((top + height - y) / rowH));
-        List<LegendLine> lines = legend.lines();
-        int shown = lines.size() <= fit ? lines.size() : Math.max(0, fit - 1);
-        double swatch = 0.026 * s, icon = 0.044 * s, gap = 0.008 * s;
-        for (int i = 0; i < shown; i++) {
-            LegendLine row = lines.get(i);
-            double ry = y + i * rowH;
-            widgets.add(ScreenWidget.fill("legend-swatch:" + i, x, ry + (rowH - swatch) / 2, swatch, swatch, 0xFF000000 | row.swatch()));
-            widgets.add(ScreenWidget.icon("legend-icon:" + i, x + swatch + gap, ry + (rowH - icon) / 2, icon, icon, row.icon()));
-            double tx = x + swatch + icon + 2 * gap, tw = x + width - tx;
-            double small = LEGEND_TEXT_SMALL * s, half = rowH / 2;
-            if (fits(row.estimate(), tw, line) || fits(row.estimate(), tw, small)) {
-                double size = fits(row.estimate(), tw, line) ? line : small;
-                widgets.add(ScreenWidget.label("legend:" + i, tx, ry, tw, rowH, row.text()).withAlign(ScreenWidget.Align.START).withTextHeight(size));
-                continue;
-            }
-            // two smaller lines: the name (an own name wrapped at a word), then the rest of it and the note
-            Component first, second;
-            String rest = row.note() == null ? "" : "(" + row.note() + ")";
-            if (row.plainName()) {
-                List<String> parts = wrap(row.count() + row.nameEstimate(), (tw - 2 * Math.min(0.02, tw * 0.05)) * 0.96, small);
-                String head = parts.getFirst();
-                String tail = String.join(" ", parts.subList(1, parts.size()));
-                first = Component.text(head.substring(0, Math.min(head.length(), row.count().length()))).color(TextColor.color(MUTED))
-                        .append(Component.text(head.substring(Math.min(head.length(), row.count().length()))).color(TextColor.color(TEXT_COLOUR)));
-                second = Component.text(tail).color(TextColor.color(TEXT_COLOUR));
-                if (!rest.isEmpty()) second = tail.isEmpty() ? Component.text(rest).color(TextColor.color(MUTED))
-                        : second.append(Component.text(" " + rest).color(TextColor.color(MUTED)));
-            } else {
-                first = Component.text(row.count()).color(TextColor.color(MUTED)).append(row.name().color(TextColor.color(TEXT_COLOUR)));
-                second = Component.text(rest).color(TextColor.color(MUTED));
-            }
-            widgets.add(ScreenWidget.label("legend:" + i, tx, ry, tw, half, first).withAlign(ScreenWidget.Align.START).withTextHeight(small));
-            if (!net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(second).isBlank())
-                widgets.add(ScreenWidget.label("legend:" + i + ":2", tx, ry + half, tw, half, second).withAlign(ScreenWidget.Align.START).withTextHeight(small));
-        }
-        if (shown < lines.size()) {
-            String more = legend.more().replace("{count}", Integer.toString(lines.size() - shown));
-            widgets.add(ScreenWidget.label("legend-more", x, y + shown * rowH, width, rowH,
-                    Component.text(more).color(TextColor.color(MUTED))).withAlign(ScreenWidget.Align.START).withTextHeight(line));
-        }
-    }
-
-    private static ScreenWidget textLabel(String id, double x, double y, double width, double height, String text, boolean heading) {
-        Component component = Component.text(text).color(TextColor.color(heading ? ACCENT : TEXT_COLOUR));
-        if (heading) component = component.decorate(TextDecoration.BOLD);
-        return ScreenWidget.label(id, x, y, width, height, component).withAlign(ScreenWidget.Align.START);
-    }
+    static void legend(List<ScreenWidget> widgets, Legend legend, double x, double top, double width, double height, double s) { GuideScreenLayout.legend(widgets, legend, x, top, width, height, s); }
 
     /** Word wrap by Core's text width estimate (the same numbers Core uses to shrink text that is too wide). */
-    static List<String> wrap(String text, double width, double lineHeight) {
-        double perPx = (1.0 / 40) * (lineHeight / 0.25 * 0.8);
-        List<String> out = new ArrayList<>();
-        for (String paragraph : text.split("\n", -1)) {
-            if (paragraph.isBlank()) continue;
-            StringBuilder current = new StringBuilder();
-            for (String word : paragraph.strip().split(" +")) {
-                String candidate = current.isEmpty() ? word : current + " " + word;
-                if (textWidth(candidate) * perPx > width && !current.isEmpty()) {
-                    out.add(current.toString());
-                    current = new StringBuilder(word);
-                } else {
-                    current = new StringBuilder(candidate);
-                }
-            }
-            if (!current.isEmpty()) out.add(current.toString());
-        }
-        if (out.isEmpty()) out.add("");
-        return out;
-    }
+    static List<String> wrap(String text, double width, double lineHeight) { return GuideScreenLayout.wrap(text, width, lineHeight); }
 
     /** Core's estimate of a text's width in font pixels ({@code ScreenRuntime.textWidth}, internal there). */
-    static int textWidth(String text) {
-        int px = 2;
-        for (int i = 0; i < text.length(); i++) {
-            char ch = text.charAt(i);
-            if ("il!.,:;'|`".indexOf(ch) >= 0) px += 2;
-            else if (ch == 'I' || ch == 't' || ch == ' ') px += 4;
-            else if (ch == 'f' || ch == 'k' || ch == '(' || ch == ')') px += 5;
-            else px += 6;
-        }
-        return px;
-    }
+    static int textWidth(String text) { return GuideScreenLayout.textWidth(text); }
 }

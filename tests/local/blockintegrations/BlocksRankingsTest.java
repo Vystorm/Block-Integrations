@@ -22,7 +22,7 @@ class BlocksRankingsTest {
 
     /** Stored machines (nobody online): Sam 2 combos + 1 tower + 1 furnace, Alex 1 combo + 1 tower, Kim 2 combos, one combo without owner. */
     private static Map<UUID, Long> fixture() {
-        return BlockIntegrations.machineCounts(Arrays.asList(SAM, SAM, ALEX, KIM, KIM, null), List.of(SAM, ALEX), List.of(SAM));
+        return BlockRankings.machineCounts(Arrays.asList(SAM, SAM, ALEX, KIM, KIM, null), List.of(SAM, ALEX), List.of(SAM));
     }
 
     private static OwnerNames names() {
@@ -34,7 +34,7 @@ class BlocksRankingsTest {
     }
 
     private static Throwable declare(PlaceholderTesting placeholders, boolean coreHasRankings, boolean on, Map<UUID, Long> counts, OwnerNames names) {
-        return BlockIntegrations.rankings(coreHasRankings, BLOCKS, placeholders::placeholders, on, () -> counts, names::nameOrShortId, key -> "ref:" + key);
+        return BlockRankings.rankings(coreHasRankings, BLOCKS, placeholders::placeholders, on, () -> counts, names::nameOrShortId, key -> "ref:" + key);
     }
 
     @Test void givenStoredMachines_whenDeclared_thenTheOwnersAreListedInOrder() {
@@ -98,10 +98,10 @@ class BlocksRankingsTest {
 
     @Test void givenACoreWithoutRankings_whenApplied_thenNothingIsDeclaredAndNothingThrows() {
         PlaceholderTesting placeholders = PlaceholderTesting.detached();
-        assertNull(BlockIntegrations.rankings(false, BLOCKS, () -> { throw new AssertionError("an older Core must not be asked"); }, true, BlocksRankingsTest::fixture, id -> "x", key -> key));
+        assertNull(BlockRankings.rankings(false, BLOCKS, () -> { throw new AssertionError("an older Core must not be asked"); }, true, BlocksRankingsTest::fixture, id -> "x", key -> key));
         assertTrue(placeholders.rankings().isEmpty());
         assertInstanceOf(NoClassDefFoundError.class,
-                BlockIntegrations.rankings(true, BLOCKS, () -> { throw new NoClassDefFoundError("RankingInfo"); }, true, BlocksRankingsTest::fixture, id -> "x", key -> key));
+                BlockRankings.rankings(true, BLOCKS, () -> { throw new NoClassDefFoundError("RankingInfo"); }, true, BlocksRankingsTest::fixture, id -> "x", key -> key));
         PlaceholderTesting taken = PlaceholderTesting.detached();
         taken.register(PlaceholderTesting.plugin("SomeoneElse"), "blocks");
         assertInstanceOf(IllegalStateException.class, declare(taken, true, true, fixture(), names()));

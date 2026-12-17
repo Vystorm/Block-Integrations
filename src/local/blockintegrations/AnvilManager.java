@@ -56,6 +56,7 @@ final class AnvilManager implements Listener {
         stages.handle(plugin.host(), org.bukkit.event.entity.EntityChangeBlockEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::falling);
         stages.handle(plugin.host(), BlockExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::explode);
         stages.handle(plugin.host(), org.bukkit.event.entity.EntityExplodeEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.OBSERVE, this::entityExplode);
+        stages.handle(plugin.host(), InventoryOpenEvent.class, Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.FINISH, this::open);
     }
     void start() {
         reloadSettings();
@@ -169,7 +170,7 @@ final class AnvilManager implements Listener {
     }
 
     private BlockKey key(InventoryView view) { Location location = plugin.core().compat().inventory().top(view).getLocation(); return location == null ? null : new BlockKey(location.getWorld().getUID(), location.getBlockX(), location.getBlockY(), location.getBlockZ()); }
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    /** Stage FINISH (HIGHEST, skips cancelled events), registered in {@link #handleSharedEvents}. */
     public void open(InventoryOpenEvent event) {
         InventoryView view = event.getView(); if (!(plugin.core().compat().inventory().top(view) instanceof AnvilInventory)) return;
         Anvil anvil = anvils.get(key(view));
