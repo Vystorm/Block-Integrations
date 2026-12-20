@@ -46,6 +46,11 @@ guide:
     tower-parts: "Comment une tour est construite"
     upgrade: "{name} : {from} → {to} ({max} niveaux), XP par niveau : {costs}"
     group-other: "Fours et postes de travail"
+    tab-combos: "Combos"
+    tab-towers: "Tours"
+    tab-traps: "Pièges"
+    tab-other: "Atelier"
+    tower-build: "{core} sur {pedestal} sur {foundation}, avec 4× {ring} en croix autour"
     picture-number: "Sur l'image : numéro {number}"
   legend:
     title: "Blocs"

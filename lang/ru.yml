@@ -46,6 +46,11 @@ guide:
     tower-parts: "Как устроена башня"
     upgrade: "{name}: {from} → {to} ({max} уровней), XP за уровень: {costs}"
     group-other: "Печи и рабочие блоки"
+    tab-combos: "Комбо"
+    tab-towers: "Башни"
+    tab-traps: "Ловушки"
+    tab-other: "Мастерская"
+    tower-build: "{core} на {pedestal} на {foundation}, вокруг крестом 4× {ring}"
     picture-number: "На картинке: номер {number}"
   legend:
     title: "Блоки"

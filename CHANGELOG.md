@@ -1,3 +1,9 @@
+## 2.57.0-26.2 — 2026-12-20
+
+- Building guide (`/bi menu`): the tabs have short names (Combos, Towers, Traps, Workshop) so they stay readable on small screens and in every language.
+- Tower pages in the guide start with "Build: ..." like the combo pages, without repeating the tower name or the upgrade note that the page already shows below.
+- Portuguese: the tower structure line in `/bi towers` has its missing colon after the tower name again.
+
 ## 2.56.1-26.2 — 2026-12-17
 
 - Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Commands, permissions, configs and saved data stay exactly the same.

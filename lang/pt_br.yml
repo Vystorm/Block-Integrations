@@ -46,6 +46,11 @@ guide:
     tower-parts: "Como uma torre é montada"
     upgrade: "{name}: {from} → {to} ({max} níveis), XP por nível: {costs}"
     group-other: "Fornos e estações de trabalho"
+    tab-combos: "Combos"
+    tab-towers: "Torres"
+    tab-traps: "Armadilhas"
+    tab-other: "Oficina"
+    tower-build: "{core} em {pedestal} em {foundation}, com 4× {ring} em cruz ao redor"
     picture-number: "Na imagem: número {number}"
   legend:
     title: "Blocos"
@@ -406,7 +411,7 @@ tower:
     header: <gold><bold>BlockIntegrations torres
     intro: <gray>Construa uma dessas estruturas e coloque a cabeça por último. Sneak + clique com o botão direito da cabeça
       para abrir as atualizações.
-    structure: '{name}<gray>{core} em {pedestal} em {foundation}, com 4× {ring} em uma cruz ao redor dele{upgrades}'
+    structure: '{name}<gray>: {core} em {pedestal} em {foundation}, com 4× {ring} em uma cruz ao redor dele{upgrades}'
     upgradeable: <dark_gray> [combat up to 10, looting up to 3]
     starter: <green> [cheap starter tower, no upgrades]
     levels: <gray>As cinco torres normais podem aumentar o dano, alcance e velocidade de ataque até o nível <white>{max} <gray>E

@@ -31,6 +31,16 @@ final class GuideBook {
                 case OTHER -> "guide.screen.group-other";
             };
         }
+
+        /** The short label of the guide screen's tab (2.57.0): long names were cut on narrow tabs. */
+        String tabKey() {
+            return switch (this) {
+                case COMBOS -> "guide.screen.tab-combos";
+                case TOWERS -> "guide.screen.tab-towers";
+                case TRAPS -> "guide.screen.tab-traps";
+                case OTHER -> "guide.screen.tab-other";
+            };
+        }
     }
 
     enum Kind { COMBO, TOWER_PARTS, TOWER, TRAP, FURNACES, WORKSTATIONS, ANVILS }
@@ -192,10 +202,10 @@ final class GuideBook {
                 JsonObject type = type(data.towers(), tower.configKey);
                 add(lines, lang.plain(language, "guide.screen.picture-number", "number", pictureNumber(tower)));
                 Object foundation = tower == TowerType.ARCHER ? lang.plain(language, "tower.any-copper") : TowerType.friendly(tower.foundation);
-                add(lines, lang.plain(language, "tower.guide.structure", "name", lang.plain(language, tower.nameKey()),
+                // 2.57.0: "Build: ..." like the combos; the name is the page title and the upgrade note follows below.
+                add(lines, lang.plain(language, "web.ui.guide-build", "structure", lang.plain(language, "guide.screen.tower-build",
                         "core", TowerType.friendly(tower.core), "pedestal", TowerType.friendly(tower.pedestal),
-                        "foundation", foundation, "ring", TowerType.friendly(tower.ring),
-                        "upgrades", lang.plain(language, tower.upgradeable ? "tower.guide.upgradeable" : "tower.guide.starter")));
+                        "foundation", foundation, "ring", TowerType.friendly(tower.ring))));
                 add(lines, string(type, "style"));
                 if (type != null)
                     add(lines, lang.plain(language, "web.ui.guide-base", "damage", string(type, "damage"), "range", string(type, "range"),

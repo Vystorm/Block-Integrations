@@ -50,6 +50,11 @@ guide:
     tower-parts: "So ist ein Turm aufgebaut"
     upgrade: "{name}: {from} → {to} ({max} Stufen), XP pro Stufe: {costs}"
     group-other: "Öfen & Arbeitsblöcke"
+    tab-combos: "Kombos"
+    tab-towers: "Türme"
+    tab-traps: "Fallen"
+    tab-other: "Werkstatt"
+    tower-build: "{core} auf {pedestal} auf {foundation}, darum kreuzförmig 4× {ring}"
     picture-number: "Im Bild: Nummer {number}"
   legend:
     title: "Blöcke"

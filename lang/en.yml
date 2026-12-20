@@ -51,6 +51,11 @@ guide:
     tower-parts: "How a tower is built"
     upgrade: "{name}: {from} → {to} ({max} levels), XP per level: {costs}"
     group-other: "Furnaces & workstations"
+    tab-combos: "Combos"
+    tab-towers: "Towers"
+    tab-traps: "Traps"
+    tab-other: "Workshop"
+    tower-build: "{core} on {pedestal} on {foundation}, with 4× {ring} in a cross around it"
     picture-number: "In the picture: number {number}"
   legend:
     title: "Blocks"

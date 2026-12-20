@@ -51,6 +51,11 @@ guide:
     tower-parts: "攻击塔的结构"
     upgrade: "{name}：{from} → {to}（{max} 级），每级经验：{costs}"
     group-other: "熔炉与工作方块"
+    tab-combos: "方块组合"
+    tab-towers: "防御塔"
+    tab-traps: "陷阱"
+    tab-other: "工坊"
+    tower-build: "{foundation} 上放 {pedestal}，再放 {core}，周围呈十字摆放 4× {ring}"
     picture-number: "图片中：第 {number} 个"
   legend:
     title: "方块"

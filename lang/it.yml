@@ -46,6 +46,11 @@ guide:
     tower-parts: "Come è fatta una torre"
     upgrade: "{name}: {from} → {to} ({max} livelli), XP per livello: {costs}"
     group-other: "Forni e postazioni di lavoro"
+    tab-combos: "Combo"
+    tab-towers: "Torri"
+    tab-traps: "Trappole"
+    tab-other: "Officina"
+    tower-build: "{core} su {pedestal} su {foundation}, con 4× {ring} a croce intorno"
     picture-number: "Nell'immagine: numero {number}"
   legend:
     title: "Blocchi"

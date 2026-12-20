@@ -269,16 +269,65 @@ class GuideScreenTest {
                 "guide.tutorial.label", "guide.tutorial.tooltip", "guide.tutorial.unavailable", "guide.screen.title",
                 "guide.screen.close", "guide.screen.back", "guide.screen.more", "guide.screen.up", "guide.screen.down",
                 "guide.screen.picture-pinned-only", "guide.screen.tower-parts", "guide.screen.upgrade", "guide.screen.group-other",
-                "guide.screen.picture-number",
+                "guide.screen.picture-number", "guide.screen.tab-combos", "guide.screen.tab-towers", "guide.screen.tab-traps",
+                "guide.screen.tab-other", "guide.screen.tower-build",
                 "web.ui.guide-intro");
         for (String code : LANGUAGES) {
             YamlConfiguration yaml = yaml(code);
             for (String key : keys) assertTrue(yaml.isString(key) && !yaml.getString(key).isBlank(), code + ": " + key);
             for (GuideBook.Group group : GuideBook.Group.values()) assertTrue(yaml.isString(group.labelKey()), code + ": " + group.labelKey());
+            for (String placeholder : List.of("{core}", "{pedestal}", "{foundation}", "{ring}"))
+                assertTrue(yaml.getString("guide.screen.tower-build").contains(placeholder), code + " tower build line " + placeholder);
+            assertTrue(yaml.getString("tower.guide.structure").contains("{name}<gray>") && yaml.getString("tower.guide.structure").matches("(?s)\\{name}<gray>\\s?[:：].*"),
+                    code + ": tower structure line keeps the colon after the name");
             for (String placeholder : List.of("{name}", "{from}", "{to}", "{max}", "{costs}"))
                 assertTrue(yaml.getString("guide.screen.upgrade").contains(placeholder), code + " upgrade line " + placeholder);
             assertEquals(8, yaml.getStringList("trap.guide").size(), code + ": the trap entries pick lines of trap.guide by position");
         }
+    }
+
+    /** 2.57.0: a tower page says "Build: ..." without repeating the tower name (the page title) or the upgrade note. */
+    @Test
+    void towerPagesDoNotRepeatTheirTitle() throws Exception {
+        Map<String, String> files = new java.util.HashMap<>();
+        for (String code : LANGUAGES) files.put(code, Files.readString(Path.of("lang", code + ".yml")));
+        Lang lang = Lang.create("BlockIntegrations", files);
+        BlockIntegrations plugin = org.mockito.Mockito.mock(BlockIntegrations.class);
+        org.mockito.Mockito.when(plugin.lang()).thenReturn(lang);
+        for (String code : LANGUAGES) {
+            for (TowerType type : TowerType.values()) {
+                GuideBook.Spec spec = GuideBook.SPECS.stream().filter(s -> s.tower() == type).findFirst().orElseThrow();
+                GuideBook.Page page = GuideBook.page(plugin, new GuideBook.Data(code, null, null, null), spec);
+                String build = page.lines().get(1).text();
+                assertTrue(build.startsWith(lang.plain(code, "web.ui.guide-build", "structure", "").strip()), code + " " + build);
+                assertFalse(build.contains(page.title()) || build.contains("[") || build.contains("{"), code + " " + build);
+            }
+        }
+    }
+
+    /** 2.57.0: short tab labels and list names that Core does not shrink or cut, in every language, at the usual view. */
+    @Test
+    void tabLabelsAndListNamesFitInEveryLanguage() throws Exception {
+        Map<String, String> files = new java.util.HashMap<>();
+        for (String code : LANGUAGES) files.put(code, Files.readString(Path.of("lang", code + ".yml")));
+        Lang lang = Lang.create("BlockIntegrations", files);
+        GuideScreen.Built built = layout(new GuideBook.Page("Item Vacuum", 0xAAAAAA, null, lines(1)), 0);
+        double tabWidth = widget(built, "tab:0").width(), listWidth = widget(built, "entry:0").width();
+        List<String> cut = new ArrayList<>();
+        for (String code : LANGUAGES) {
+            for (GuideBook.Group group : GuideBook.Group.values()) {
+                String label = lang.plain(code, group.tabKey());
+                if (label.isBlank() || label.contains("tab-") || !GuideScreen.fits(label, tabWidth, 0.036)) cut.add(code + " tab " + label);
+            }
+            List<String> names = new ArrayList<>();
+            for (ComboType type : ComboType.values()) names.add(lang.plain(code, type.nameKey()));
+            for (TowerType type : TowerType.values()) names.add(lang.plain(code, type.nameKey()));
+            for (TrapStructure.Type type : TrapStructure.Type.values()) names.add(lang.plain(code, "trap.type." + type.name().toLowerCase(java.util.Locale.ROOT)));
+            for (String key : List.of("guide.screen.tower-parts", "switches.anvils", "guide.furnaces.label", "workstation.guide-title"))
+                names.add(lang.plain(code, key));
+            for (String name : names) if (!GuideScreen.fits(name, listWidth, 0.032)) cut.add(code + " entry " + name);
+        }
+        assertTrue(cut.isEmpty(), String.join("\n", cut));
     }
 
     @Test

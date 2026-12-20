@@ -215,7 +215,7 @@ final class GuideScreen {
 
     private ScreenLayout build(Player player, State state) {
         ScreenProfile profile = core.gui().screens().of(plugin.host()).profile(player);
-        List<String> tabs = state.groups.stream().map(group -> lang.plain(player, group.labelKey())).toList();
+        List<String> tabs = state.groups.stream().map(group -> lang.plain(player, group.tabKey())).toList();
         List<GuideBook.Spec> inTab = state.inTab();
         List<String> names = new ArrayList<>();
         for (GuideBook.Spec spec : inTab) names.add(GuideBook.page(plugin, state.data, spec).title());
