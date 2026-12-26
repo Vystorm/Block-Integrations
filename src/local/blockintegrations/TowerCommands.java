@@ -80,7 +80,14 @@ final class TowerCommands {
                         tm.plugin.lang().send(sender, "qol.owner-permission");
                         return true;
                     }
-                    filter = Bukkit.getOfflinePlayer(args[2]).getUniqueId();
+                    // only players this server knows: no blocking name lookup at Mojang on the server thread
+                    org.bukkit.OfflinePlayer owner = Bukkit.getPlayerExact(args[2]);
+                    if (owner == null) owner = tm.plugin.core().compat().platform().getOfflinePlayerIfCached(args[2]);
+                    if (owner == null) {
+                        tm.plugin.lang().send(sender, "tower.list.unknown-player", "player", args[2]);
+                        return true;
+                    }
+                    filter = owner.getUniqueId();
                 } else if (!sender.hasPermission(BlockCommands.ADMIN) && sender instanceof Player p) filter = p.getUniqueId();
                 UUID only = filter;
                 var list = tm.towers.values().stream().filter(t -> only == null || only.equals(t.owner())).sorted(TowerManager.TOWER_ORDER).toList();

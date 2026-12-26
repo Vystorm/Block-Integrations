@@ -448,6 +448,7 @@ tower:
   withdrawn: "<green>You withdrew <yellow>{xp} XP points <green>from the tower."
   list:
     header: "<gold>Towers: <white>{count}"
+    unknown-player: "<red>No player named {player} has played here."
     near-header: "Towers within 48 blocks: {count} ({shown} on this page)"
     entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
     details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"

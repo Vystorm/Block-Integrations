@@ -201,7 +201,7 @@ class GrenadePlansTest {
     }
 
     @Test void everyLanguageNamesEveryGrenade() {
-        for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn")) {
+        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn")) {
             YamlConfiguration lang = YamlConfiguration.loadConfiguration(Path.of("lang", code + ".yml").toFile());
             for (GrenadeType type : GrenadeType.values()) {
                 assertNotNull(lang.getString(type.nameKey()), code + " " + type.nameKey());

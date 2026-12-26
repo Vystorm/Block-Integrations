@@ -1,3 +1,14 @@
+## 2.58.0-26.2 — 2026-12-26
+
+- Needs Vystorm Core 0.91.0 or newer.
+- YAML error handling now comes from Vystorm Core: a config.yml with a typo is still left as it is, reported with line and column, and the settings menu still does not save over it.
+- The build checks of machines, warp pads, upgrades and grenades (may this player build here?) now ask protection plugins through Vystorm Core. The answer is the same as before, but block loggers such as CoreProtect no longer see these checks as placed blocks.
+
+## 2.57.1-26.2 — 2026-12-26
+
+- `/bi towers list <name>` with a name this server has never seen now says so ("No player named ... has played here.") instead of showing an empty list, and no longer asks Mojang for the name, which could make the server wait.
+- config.yml: the settings that had no explanation of their own (upgrade prices and scaling of the block combos, tower values, traps, anvils, fuel machines, grenades and more) now have a short comment. No setting, default or behaviour changed, and an existing config.yml is kept as it is.
+
 ## 2.57.0-26.2 — 2026-12-20
 
 - Building guide (`/bi menu`): the tabs have short names (Combos, Towers, Traps, Workshop) so they stay readable on small screens and in every language.

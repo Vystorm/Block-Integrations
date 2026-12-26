@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbe;
 import local.blockintegrations.PluginFlags.Key;
 import static local.blockintegrations.BlockIntegrations.flags;
 
@@ -35,7 +36,7 @@ final class FurnaceListener {
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void onFurnacePlace(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (event instanceof ProtectionProbe) return; // test placement, nothing was placed
         if (event.isCancelled() || !event.canBuild()
                 || !FurnaceManager.isFurnace(event.getBlockPlaced().getType())) {
             return;

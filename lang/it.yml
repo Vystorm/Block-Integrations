@@ -446,6 +446,7 @@ tower:
   withdrawn: <green>Ti sei ritirato <yellow>{xp} XP punti <green>dalla torre.
   list:
     header: '<gold>Torri: <white>{count}'
+    unknown-player: "<red>Nessun giocatore di nome {player} ha giocato qui."
     near-header: "Torri entro 48 blocchi: {count} ({shown} in questa pagina)"
     entry: <gray> · {name} <dark_gray>@ <white>{location}{details}
     details: ' <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>|

@@ -1,0 +1,276 @@
+title: 'BlockIntegrations'
+permission: blockintegrations.use
+pages:
+  - title: 'Primeros pasos'
+    text: |
+      BlockIntegrations crea funciones directamente con bloques del mundo. Los doce combos de bloques, las torres y los hornos mejorables funcionan de forma independiente entre sí.
+
+      1. Construye por completo la estructura que se describe abajo.
+      2. Usa el bloque de función superior o el movimiento descrito.
+      3. En las estructuras mejorables, agáchate + clic derecho para abrir el menú y paga las mejoras con puntos de XP reales.
+
+      Resumen en el juego: /vmenu → Construcción y tecnología → Bloques y mejoras (o /bi). Ahí están las guías de combos, torres y hornos; en el chat también puedes usar /bi combos, /bi towers y /bi furnaces. Cada guía necesita el permiso correspondiente.
+
+      Todos los menús de mejora tienen los botones "← Volver" (al resumen) y "⌂ Menú principal".
+
+      Si un combo o una torre está incompleto, agáchate + clic derecho en su probable bloque de control (con el permiso correspondiente) para ver los bloques que faltan o están mal y sus coordenadas. La comprobación solo lee chunks cargados y nunca repara nada.
+  - title: 'Clasificador'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/sorter.gif"
+    text: |
+      El clasificador mueve objetos de tu inventario principal a los cofres cercanos que ya contienen el mismo objeto.
+
+      1. Coloca una placa de presión para peso ligero (oro) sobre cualquier bloque de construcción de cobre completo.
+      2. Pon cofres cerca y mete en ellos un objeto de muestra de cada tipo.
+      3. Salta sobre la placa: se ordenan los espacios 9–35; la barra rápida, la armadura y la mano secundaria no se tocan.
+      4. Agáchate + clic derecho en la placa para mejorar el alcance o el tiempo de espera. El alcance por defecto es de 10 bloques.
+  - title: 'Aspiradora'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/vacuum.gif"
+    text: |
+      La aspiradora atrae los objetos del suelo y prefiere ordenarlos en cofres.
+
+      1. Coloca una placa de presión para peso pesado (hierro) sobre cualquier bloque de construcción de cobre completo.
+      2. Pon cofres preordenados cerca si los objetos deben acabar allí.
+      3. Salta sobre la placa. Solo si no hay ningún cofre en el área de búsqueda, los objetos van a tu inventario principal.
+      4. Agáchate + clic derecho en la placa para mejorar el alcance o el tiempo de espera. Por defecto: radio de 20 bloques y espera de 20 ticks.
+      5. Propietario: agáchate + clic derecho en la placa y elige "Automático: activar". Entonces la aspiradora recoge sola los objetos del suelo que coincidan en cofres (cada 5 segundos por defecto), nunca en un inventario.
+  - title: 'Lanzador y campo de slime'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/launcher.gif"
+    text: |
+      El lanzador direccional te lanza en la dirección en que miras.
+
+      1. Coloca un bloque de slime sobre un bloque de redstone y salta encima.
+      2. Para un campo, pon nueve bloques de slime en un 3×3 plano a la misma altura; la redstone solo va bajo el bloque central.
+      3. Los nueve bloques usan la potencia y la espera del centro. Agáchate + clic derecho en cualquier bloque del campo para abrir el menú de mejoras compartido.
+      4. Se pueden mejorar la potencia y la espera. La potencia por defecto de 1.70 da unos 15 bloques mirando en horizontal; la espera es de 20 ticks.
+  - title: 'Acelerador'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/booster.gif"
+    text: |
+      El acelerador acelera a los jugadores que corren en la dirección en la que realmente van.
+
+      1. Coloca hielo, hielo compacto o hielo azul directamente sobre un bloque de redstone.
+      2. Corre sobre el bloque de hielo.
+      3. Agáchate + clic derecho en el bloque de hielo para mejorar la potencia o la espera.
+
+      Por defecto: potencia 1.15 y espera de 10 ticks. Por defecto, el hielo del acelerador no se derrite.
+  - title: 'Elevador flotante y bloque de curación'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/float-lift-heal.gif"
+    text: |
+      El elevador flotante y el bloque de curación son estructuras de apoyo fijas.
+
+      1. Elevador flotante: coloca terracota blanca sobre un bloque de construcción de cobre completo (o una cadena) sobre redstone, salta y toca la terracota. Te lanza hacia arriba y te da Levitación.
+      2. Mejora la potencia, el tiempo de levitación o la espera con agacharse + clic derecho. Base: 5 segundos de Levitación, 60 ticks de espera.
+      3. Bloque de curación: coloca un bloque de miel directamente sobre redstone.
+      4. Cura a los jugadores de su aura cada 3 segundos. Tras recibir daño, la curación se pausa al menos 5 segundos. Se pueden mejorar el alcance, la curación y la espera.
+  - title: "Cosechadora"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/harvester.gif"
+    text: |
+      La cosechadora recoge los cultivos maduros a su alrededor, los vuelve a plantar y llena un cofre que la toque.
+
+      1. Coloca un compostador sobre un fardo de heno.
+      2. Opcional: pon un cofre pegado al compostador o al fardo de heno. Se llena primero; sin cofre, o mientras esté lleno, el almacén propio de la cosechadora recibe la cosecha (27 espacios por defecto).
+      3. Cada 10 segundos cosecha el trigo, las zanahorias, las patatas, las remolachas, las verrugas del Nether, el cacao, las sandías, las calabazas, la caña de azúcar y el bambú maduros a menos de 4 bloques y vuelve a plantar. Solo espera mientras el cofre y su almacén estén llenos.
+      4. Agáchate + clic derecho en el compostador para sus mejoras (alcance, espera) y para elegir un perfil de cosecha.
+      5. Clic derecho en el compostador con la mano vacía (o Almacén en su menú) para abrir el almacén. Una tolva que toque el compostador o el fardo de heno lo vacía; al romper el compostador suelta lo que contiene.
+  - title: "Placa de teletransporte"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/warp-pad.gif"
+    text: |
+      Las placas de teletransporte te llevan a tus otras placas del mismo mundo.
+
+      1. Coloca una magnetita sobre obsidiana llorosa. Construye una segunda placa en otro sitio.
+      2. Ponte sobre la magnetita y agáchate: un menú muestra tus otras placas, las que te han compartido tus amigos y las placas públicas a tu alcance. Haz clic en una para viajar.
+      3. Los dos bloques sobre la placa de destino deben estar libres. Alcance por defecto: 1500 bloques; espera: 5 segundos.
+      4. Agáchate + clic derecho en la magnetita para renombrarla, compartirla o hacerla pública, o para mejorar la distancia y la espera. Comparte todas tus placas con /bi warppads share NAME.
+  - title: "Colector de XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-collector.gif"
+    text: |
+      El colector de XP guarda orbes de experiencia, por ejemplo bajo una granja de criaturas.
+
+      1. Coloca una mesa de encantamientos sobre un bloque de lapislázuli.
+      2. Atrae al bloque los orbes a menos de 6 bloques, hasta 1500 puntos de XP. Los orbes a menos de 3 bloques de un jugador se quedan para ese jugador.
+      3. Agáchate + clic derecho en la mesa para sacar 1 nivel o todo (propietario y admins). Un clic derecho normal sigue abriendo la mesa de encantamientos.
+      4. Mejoras: alcance y capacidad (+1500 por nivel). Al romper la mesa, la XP guardada se derrama en orbes.
+  - title: "Cargador de chunks"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      El cargador de chunks quema XP para mantener chunks cargados, también mientras estás desconectado y tras un reinicio.
+
+      1. Coloca un nexo de reaparición sobre obsidiana llorosa (no se acepta un nexo con cargas, y un cargador nunca se puede cargar). Agáchate + clic derecho en el nexo con la mano vacía para su menú.
+      2. El combustible es XP: mete objetos que acepte el quemador de XP (carbón, carbón vegetal, madera, minerales, lingotes, gemas ...) o deja que una tolva apunte al nexo; valen exactamente tanta XP como en el quemador. También puedes meter XP de tu propia barra. Nada vuelve a salir.
+      3. Un carbón mantiene un chunk durante un minuto. Alcance: 1×1 al principio; la mejora de Alcance desbloquea 3×3 y 5×5, que gastan 9 y 25 veces más. Eficiencia reduce el consumo, Capacidad amplía la reserva de XP. Desactívalo para ahorrar XP.
+      4. En los chunks mantenidos siguen funcionando los bloques, tolvas, hornos y entidades. La aparición natural de criaturas y los generadores aún necesitan un jugador real cerca; en algunos servidores los cultivos también crecen solo cerca de jugadores.
+      5. Modo jugador (desbloqueo caro, 10 veces la XP): aparecen criaturas hostiles en puntos oscuros de los chunks mantenidos como si hubiera un jugador allí, hasta un tope. Nunca dentro de una megaantorcha ni de una zona protegida.
+      6. Sin XP, suelta los chunks y tu panel te avisa si lo vigilas. Al romper el nexo suelta los objetos y la XP guardada. Como máximo 2 por jugador.
+  - title: "Quemador de XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      El quemador de XP convierte objetos en experiencia guardada.
+
+      1. Coloca un afilador sobre un bloque de lapislázuli. Un clic derecho normal sigue abriendo el afilador.
+      2. Agáchate + clic derecho en él con la mano vacía, haz clic en Entrada y mete objetos, o deja que una tolva apunte a él.
+      3. Cada ciclo trabaja con un montón. Los bloques a granel y los cultivos dan muy poco (un montón de roca es aproximadamente 1 punto), los minerales, lingotes y gemas más; los objetos encantados un poco extra. Las cajas de shulker y los saquitos llenos se rechazan.
+      4. Saca 1 nivel o todo en el menú (propietario y admins). Cuando la reserva está llena, se pausa.
+      5. Rendimiento aumenta la XP por ciclo y Velocidad acorta el ciclo. Mejora por separado la reserva de XP y los espacios de entrada. Al romperlo suelta los objetos y derrama la XP.
+  - title: "Megaantorcha"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      La megaantorcha mantiene alejada de tu base la aparición natural de criaturas hostiles.
+
+      1. Apila dos bloques de diamante, pon un caldero encima y llénalo con un cubo de lava.
+      2. No aparece de forma natural ninguna criatura hostil a menos de 32 bloques a su alrededor (y 32 bloques hacia arriba y abajo). La mejora de Alcance añade 4 bloques por nivel, hasta 64.
+      3. Solo funciona mientras el caldero tenga lava. Vacíalo o rompe un bloque de diamante y se detiene al instante; con lava de nuevo vuelve a funcionar con sus mejoras. Solo tú, los admins y los jugadores que pueden construir allí pueden coger o cambiar la lava.
+      4. No afecta a los generadores, las invasiones, las patrullas, los generadores de desafío, los huevos de generación, los comandos ni los animales pasivos, y las criaturas que entren caminando se quedan.
+      5. Agáchate + clic derecho en el caldero con la mano vacía para ver el radio y las mejoras. Como máximo 3 por jugador.
+  - title: "Elevador de cadenas (objetos)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      El elevador de cadenas sube objetos en vertical, por ejemplo de una granja a un almacén de arriba.
+
+      1. Pon un barril y coloca encima una columna de cadenas de pie (hasta 64). Pon un cofre, barril o tolva justo encima de la cadena superior.
+      2. Los objetos del barril (metidos a mano o por una tolva) suben por las cadenas hasta el contenedor de arriba, 8 por viaje al principio. Las columnas más altas tardan un poco más.
+      3. Solo sale del barril lo que cabe arriba; el resto espera. Rompe una cadena y los objetos en camino vuelven al barril.
+      4. Mejoras: objetos por viaje y velocidad. Agáchate + clic derecho en la cadena más baja con la mano vacía para el menú.
+      5. No es el elevador flotante para jugadores: ese es terracota blanca sobre cobre (o una cadena) sobre redstone.
+  - title: "Atrapacriaturas"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      El atrapacriaturas atrae despacio hacia sí a las criaturas hostiles, por ejemplo hacia el punto de muerte de una granja.
+
+      1. Coloca un pararrayos sobre una magnetita. El pararrayos conserva su función vanilla.
+      2. Una vez por segundo empuja suavemente hacia sí a las criaturas hostiles a menos de 12 bloques (Alcance hasta 24, mejora de Fuerza). No teletransporta y apenas eleva a las criaturas, así que las paredes y los suelos siguen reteniéndolas.
+      3. Nunca jugadores, aldeanos, comerciantes, mascotas, criaturas con nombre, jefes, criaturas en un vehículo o atadas con rienda, y nunca criaturas dentro de una zona protegida.
+      4. Solo funciona mientras haya un jugador a menos de 64 bloques. Como máximo 2 por jugador.
+  - title: 'Mejoras de combos y traslado'
+    permission: blockintegrations.combos.upgrade
+    text: |
+      Cada combo solo tiene sus rutas de mejora correspondientes: alcance y espera del clasificador/aspiradora; potencia y espera del lanzador/acelerador; potencia, duración y espera del elevador flotante; alcance, curación y espera del bloque de curación.
+
+      1. Agáchate + clic derecho en el bloque de función.
+      2. Elige la ruta en el menú; el precio en XP aparece en el botón.
+      3. Hay hasta 10 niveles. El alcance crece 1 bloque por nivel, la duración de flotación 0,5 segundos, y las esperas se reducen un 5 % por nivel, pero nunca por debajo de 5 ticks.
+      4. Rompe el bloque de función: el objeto que suelta conserva sus mejoras y las aplica al volver a colocarlo.
+  - title: 'Torres: cómo se construyen'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/tower-parts.gif"
+    text: |
+      De arriba abajo, cada torre consta de una cabeza, un bloque de trabajo y un cimiento. A la altura del cimiento, cuatro bloques de anillo forman una cruz al norte, sur, este y oeste. La cabeza es el punto de ataque, el menú de mejoras y el acceso al botín.
+
+      1. Construye uno de los tipos exactos de abajo.
+      2. Agáchate + clic derecho en la cabeza para abrir el botín o las mejoras.
+      3. Las torres solo atacan a criaturas hostiles en chunks cargados.
+      4. Lo que sueltan las criaturas y la XP de bajas de la torre que dio el último golpe van a su cofre de botín virtual.
+  - title: 'Torres: tipos iniciales'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-starter.gif"
+    text: |
+      Estas torres baratas no tienen mejoras.
+
+      1. Atalaya zombi: cabeza de zombi → mesa de crafteo → roca; cuatro tablones de roble en cruz a la altura del cimiento. Ataque de precisión: 2 de daño, 8 bloques de alcance, 30 ticks.
+      2. Torre de recluta: cabeza de jugador → barril → piedra; cuatro bloques de roca en cruz a la altura del cimiento. Ataque de precisión: 3 de daño, 9 bloques de alcance, 26 ticks.
+      3. Agáchate + clic derecho en la cabeza para vaciar el cofre de botín.
+  - title: 'Torres: arqueros y cañón'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-archer-cannon.gif"
+    text: |
+      1. Torre de arqueros: calavera de esqueleto → mesa de flechas → cualquier bloque de construcción de cobre completo; cuatro ladrillos de piedra en cruz a la altura del cimiento. Ataques precisos, base 4 de daño, 14 de alcance, 20 ticks.
+      2. Torre de cañón: cabeza de Creeper → dispensador → alto horno; cuatro bloques de obsidiana en cruz a la altura del cimiento. Daño en área sin destruir bloques, base 8 de daño, 11 de alcance, 40 ticks.
+      3. Agáchate + clic derecho en la cabeza para el botín y para las mejoras de daño, alcance, velocidad y botín.
+  - title: 'Torres: llamas, piglin, dragón'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
+    text: |
+      1. Torre de llamas: calavera de esqueleto wither → bloque de magma → ladrillos del Nether; cuatro ladrillos de piedra negra pulida en cruz. Base 5 de daño, 10 de alcance, 24 ticks; prende fuego a los objetivos durante 3 segundos.
+      2. Torre de oro piglin: cabeza de piglin → mesa de herrería → bloque de oro; cuatro ladrillos de piedra negra pulida. Base 6 de daño, 12 de alcance, 16 ticks; torre de precisión rápida.
+      3. Torre del dragón: cabeza de dragón → nexo de reaparición → bloque de púrpura; cuatro ladrillos de piedra del End. Base 12 de daño, 16 de alcance, 50 ticks; gran daño en área.
+  - title: 'Mejoras y botín de torres'
+    permission: blockintegrations.towers.upgrade
+    text: |
+      1. Agáchate + clic derecho en la cabeza de la torre.
+      2. Compra daño, alcance o velocidad hasta el nivel 10. Botín tiene como máximo 3 niveles y puede añadir objetos extra a lo que se suelta en montones adecuados.
+      3. "Abrir cofre de botín" muestra los objetos; "Retirar XP de bajas" paga la XP acumulada.
+      4. Al romper la cabeza de la torre, la cabeza que suelta conserva las mejoras; el contenido del cofre de botín se suelta para que no se pierdan objetos ni XP.
+  - title: 'Hornos mejorables'
+    permission: blockintegrations.furnaces
+    text: |
+      Son compatibles los hornos, los altos hornos y los ahumadores. Al colocar uno, pasas a ser su propietario fijo. Agáchate + clic derecho para reclamar un horno antiguo sin propietario.
+
+      1. Coloca un horno compatible y úsalo normalmente para fundir.
+      2. Agáchate + clic derecho en él para el menú de mejoras.
+      3. Con Vystorm Skills instalado, incluso la fundición alimentada por tolvas da al propietario fijo XP de fundición/cocina; la XP ganada sin estar conectado se guarda y se entrega al entrar.
+      4. Solo el propietario puede gestionarlo; los hornos de otros jugadores necesitan blockintegrations.furnaces.manage-others.
+  - title: 'Mejoras de hornos y traslado'
+    permission: blockintegrations.furnaces.upgrade
+    text: |
+      1. Agáchate + clic derecho para abrir el menú del horno y paga con puntos de XP reales.
+      2. Hasta el nivel 10: velocidad de fundición, eficiencia de combustible, rendimiento extra y multifundición. Cada nivel de multifundición procesa un objeto de entrada más por ciclo de fundición, limitado por los espacios de entrada y de salida.
+      3. El aumento de XP llega hasta el nivel 5 y sube un 20 % por nivel la XP vanilla guardada del horno y la XP de la habilidad de fundición/cocina (Vystorm Skills).
+      4. Saca la XP vanilla acumulada en el menú con "Retirar XP guardada". Al romperlo, el objeto del horno conserva sus mejoras, su propietario fijo y la XP extra guardada.
+
+  - title: 'Soportes para pociones y hogueras'
+    permission: blockintegrations.workstations
+    text: |
+      Agáchate + clic derecho en un soporte para pociones, una hoguera o una hoguera de almas para abrir su menú de mejoras. El jugador que lo coloca es su propietario; un bloque antiguo sin propietario se reclama al usar por primera vez el menú de mejoras.
+      Soportes para pociones: +12% de velocidad de destilación y +10% de potencia de combustible por nivel. Hogueras: +12% de velocidad de cocinado y +2,5 puntos porcentuales de probabilidad de un objeto cocinado extra por nivel.
+      Por defecto: hasta el nivel 10; el siguiente nivel cuesta 100 veces su nivel al cuadrado en puntos de XP. Quédate a menos de ocho bloques. Solo los propietarios o administradores pueden comprar mejoras. El uso normal sigue disponible para todos.
+      Las bonificaciones se aplican a las operaciones que empiezan después. Los bloques soltados conservan la propiedad y las mejoras; las hogueras requieren Toque de seda. Guía en el chat: /bi workstations.
+  - title: 'Animaciones de torres'
+    permission: blockintegrations.towers
+    text: |
+      Cada torre tiene su propio efecto de disparo y una breve estela animada. Los cañones disparan en arco. Los impactos muestran partículas; los de cañón y llamas también se expanden en anillos.
+      El ritmo de ataque y el daño no cambian. Los administradores pueden desactivar los efectos estéticos con towers.visual-effects en config.yml.
+
+  - title: "Trampas para monstruos"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/traps.gif"
+    text: |
+      Construye un marco de obsidiana de 3×3 (ocho bloques). Núcleo: pistón para lanzar, bloque de hierro para pinchos, bloque de miel para frenar.
+      Pon un botón en la cara frontal de un bloque del marco. El pistón y el botón apuntan en la dirección del efecto. Funcionan en suelos, paredes y techos.
+      El primer clic derecho registra la trampa. Agacharse + clic derecho para el modo automático y la espera de 10/15 segundos. Los valores por defecto del servidor solo se aplican a trampas nuevas.
+      El botón y el disparo automático comparten una espera guardada. Área: 3×3 que se extiende tres bloques hacia delante, con línea de visión. Solo monstruos hostiles; ni jugadores ni mascotas.
+      Ajustes del servidor: /vsettings server → BlockIntegrations → Trampas. Guía completa: /bi traps.
+
+  - title: "Trampas honda"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/sling-trap.gif"
+    text: |
+      Trampa honda: bloque de slime en el marco de obsidiana con exactamente un botón delante. En suelos y techos lanza lejos del botón; en paredes lanza hacia delante y arriba.
+      Pulsa el botón para disparar; agacharse + clic derecho para el modo automático y la espera de 10/15 segundos. Los admins configuran la potencia y la elevación de la honda en los ajustes de Trampas.
+
+  - title: "Mejorar el yunque"
+    permission: blockintegrations.anvils
+    text: |
+      Haz clic derecho en el yunque para abrir su menú. Abajo a la izquierda: mejorar yunque. Centro: usar yunque.
+      Eficiencia: 5% menos niveles de XP por rango (máx. 50%). Encantamientos: +1 a los topes normales por rango (máx. +5), elimina Demasiado caro. Durabilidad: sin desgaste por uso. Las mejoras cuestan puntos de XP.
+      Precio por defecto: 100 veces el nuevo rango al cuadrado. La durabilidad cuesta 2500 puntos de XP una vez. La propiedad y las mejoras sobreviven a picarlo y a que caiga.
+
+  - title: "Menú del soporte para pociones"
+    permission: blockintegrations.workstations
+    text: |
+      El clic derecho abre el menú del soporte para pociones. Abajo a la izquierda: mejorar soporte; centro: usar soporte. Mayús + clic derecho sigue abriendo directamente las mejoras. Velocidad y eficiencia de combustible tienen hasta 10 rangos; el precio por defecto es 100 veces el nuevo rango al cuadrado en puntos de XP.
+
+  - title: "Bonificaciones de pociones"
+    permission: blockintegrations.workstations
+    text: |
+      Efecto extra: 5 rangos de 1% cada uno, máximo 5%. Fuerza: 10 rangos de 10% de probabilidad cada uno de +1 nivel de efecto, máximo 100%. Duración: 10 rangos de 25s cada uno, máximo +250s; los efectos instantáneos siguen siendo instantáneos.
+      Precios base por el nuevo rango al cuadrado: extra 5000, fuerza 10000, duración 1000 puntos de XP. Una tirada por frasco terminado, incluidas las tiradas fallidas. Extra: efecto positivo aleatorio de nivel I durante 30s más la bonificación de duración.
+
+  - title: 'Granadas'
+    permission: blockintegrations.grenade.use
+    text: |
+      Pon una dinamita en el centro de la cuadrícula de crafteo y ocho del mismo objeto alrededor: obtienes una granada. Lánzalas con clic derecho como una bola de nieve; los dispensadores también las disparan. Las granadas no hieren a nadie.
+      Granada de relleno (tierra, arena, piedra, pizarra profunda o bloque de hierba): vierte 32 bloques como tierra suelta. Un agujero se rellena hasta el borde, el suelo plano sube como un montículo bajo, al pie de una pendiente el material se apoya en ella. Las granadas de hierba ponen hierba encima.
+      Granada excavadora (pedernal): quita hasta 32 bloques de terreno natural, primero los más altos, de modo que allana un montículo. Los bloques caen donde aterriza.
+      Granada de crecimiento (polvo de hueso): crecen cultivos, brotes y hierba a menos de 5 bloques. Granada de semillas (semillas de trigo, zanahorias, patatas o semillas de remolacha): planta en hasta 16 bloques de tierra de cultivo vacíos. Granada de luz (antorchas): pone hasta 8 antorchas en puntos oscuros, repartidas.
+      Las granadas solo cambian lo que tú mismo podrías construir allí, y nunca zonas de aparición protegidas.

@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbe;
 import Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage;
 import Vystorm.vystorm_core.compat.dialog.*;
 import Vystorm.vystorm_core.schedule.TaskGroup;
@@ -92,7 +93,7 @@ final class UtilityUpgradeManager {
                 || event.useInteractedBlock() == Event.Result.DENY || VanillaClicks.leaveToVanilla(event)) return;
         UtilityUpgrade path = UtilityUpgrade.forBlock(block.getType());
         if (path == null || !plugin.on(path.feature) || !player.hasPermission(UPGRADE)) return;
-        if (!mayManage(player, block) || !region(block.getLocation(), block.getLocation()) || !BuildProbeEvent.mayBuild(player, block)) return;
+        if (!mayManage(player, block) || !region(block.getLocation(), block.getLocation()) || !plugin.core().priority().probe().mayPlace(player, block, block.getType())) return;
         event.setCancelled(true);
         int level = tier(block, path);
         String name = plugin.lang().plain(player, path.feature.label());
@@ -123,7 +124,7 @@ final class UtilityUpgradeManager {
         if (!player.hasPermission(UPGRADE)) return UpgradeResult.of(UpgradeResult.Outcome.NO_PERMISSION);
         if (!nearby(player, block) || !plugin.on(path.feature) || UtilityUpgrade.forBlock(block.getType()) != path
                 || !mayManage(player, block)) return UpgradeResult.of(UpgradeResult.Outcome.DENIED);
-        if (!region(block.getLocation(), block.getLocation()) || !BuildProbeEvent.mayBuild(player, block))
+        if (!region(block.getLocation(), block.getLocation()) || !plugin.core().priority().probe().mayPlace(player, block, block.getType()))
             return UpgradeResult.of(UpgradeResult.Outcome.AREA_DENIED);
         TileState state = (TileState) block.getState();
         if (level(state) != expected || expected >= UtilityUpgrade.MAX_TIER) return UpgradeResult.of(UpgradeResult.Outcome.CHANGED);
@@ -160,8 +161,8 @@ final class UtilityUpgradeManager {
             Dispenser dispenser = (Dispenser) block.getState();
             String id = owner(dispenser);
             Player actor = id == null ? null : Bukkit.getPlayer(UUID.fromString(id));
-            if (actor == null || !region(block.getLocation(), target.getLocation()) || !BuildProbeEvent.mayBuild(actor, block)
-                    || !BuildProbeEvent.mayBuild(actor, target, seed.getType())) return;
+            if (actor == null || !region(block.getLocation(), target.getLocation()) || !plugin.core().priority().probe().mayPlace(actor, block, block.getType())
+                    || !plugin.core().priority().probe().mayPlace(actor, target, seed.getType())) return;
             if (dispenser.getInventory().removeItem(seed).isEmpty()) target.setType(crop);
         });
     }
@@ -262,7 +263,7 @@ final class UtilityUpgradeManager {
     }
 
     void place(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent || !event.canBuild()) return;
+        if (event instanceof ProtectionProbe || !event.canBuild()) return;
         Block block = event.getBlockPlaced();
         if (UtilityUpgrade.forBlock(block.getType()) == UtilityUpgrade.HIVE) {
             // A hive carried with its tile data can move to a previously unmarked chunk.

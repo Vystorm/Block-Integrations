@@ -447,6 +447,7 @@ tower:
   withdrawn: "<green>Du hast <yellow>{xp} XP-Punkte <green>aus dem Turm entnommen."
   list:
     header: "<gold>Türme: <white>{count}"
+    unknown-player: "<red>Ein Spieler namens {player} war noch nie hier."
     near-header: "Türme im Umkreis von 48 Blöcken: {count} ({shown} auf dieser Seite)"
     entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
     details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>S{damage} R{range} T{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"

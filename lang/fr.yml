@@ -446,6 +446,7 @@ tower:
   withdrawn: <green>Vous vous êtes retiré <yellow>{xp} XP points <green>De la tour.
   list:
     header: '<gold>Tours : <white>{count}'
+    unknown-player: "<red>Aucun joueur nommé {player} n'a joué ici."
     near-header: "Tours à 48 blocs ou moins : {count} ({shown} sur cette page)"
     entry: <gray> · {name} <dark_gray>@ <white>{location}{details}
     details: ' <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>|

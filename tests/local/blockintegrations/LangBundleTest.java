@@ -133,10 +133,11 @@ class LangBundleTest {
     void warpPadTextsUseOnePlainTermPerLanguage() throws IOException {
         Map<String, Pattern> leftovers = Map.of(
                 "fr", Pattern.compile("(?i)distorsion|tapis de cha|coussinet|plaquette|tampons? de"),
+                "es", Pattern.compile("(?i)almohadill|urdimbre|deformaci"),
                 "it", Pattern.compile("(?i)curvatura|cuscinett|rivestiment|rilievi|le tue verruche"),
                 "pt_br", Pattern.compile("(?i)dobra|almofad"),
                 "ru", Pattern.compile("(?i)прокладк|подушк|колодк|деформатор|плейд|варп-пад|лодестоун"));
-        Map<String, String> term = Map.of("fr", "Plaque de téléportation", "it", "Piastra di teletrasporto",
+        Map<String, String> term = Map.of("fr", "Plaque de téléportation", "es", "Placa de teletransporte", "it", "Piastra di teletrasporto",
                 "pt_br", "Placa de teletransporte", "ru", "Варп-площадка");
         for (var entry : leftovers.entrySet()) {
             String code = entry.getKey(), text = Files.readString(Path.of("lang", code + ".yml"));

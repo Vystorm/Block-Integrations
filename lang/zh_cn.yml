@@ -448,6 +448,7 @@ tower:
   withdrawn: "<green>你从攻击塔提取了 <yellow>{xp} 点经验值<green>。"
   list:
     header: "<gold>攻击塔：<white>{count}"
+    unknown-player: "<red>没有名为 {player} 的玩家在这里玩过。"
     near-header: "48格内共有 {count} 座塔（本页显示 {shown} 座）"
     entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
     details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>伤{damage} 距{range} 速{speed} 抢{looting} <dark_gray>| {state} <dark_gray>| <gray>经验 {xp}"

@@ -251,7 +251,7 @@ final class FuelMenus {
                 Location middle = new Location(world, (cx << 4) + 8.5D, key.y(), (cz << 4) + 8.5D);
                 boolean denied = reach.shut(middle);
                 if (!denied && Places.readable(world, cx, cz) && !player.hasPermission(BlockIntegrations.ADMIN_PERMISSION))
-                    denied = !BuildProbeEvent.mayBuild(player, world.getBlockAt(middle));
+                    denied = !fm.plugin.core().priority().probe().mayPlace(player, world.getBlockAt(middle), world.getBlockAt(middle).getType());
                 if (denied) skip.add(dx + "," + dz);
             }
         }

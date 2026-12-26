@@ -27,7 +27,7 @@ import org.mockito.ArgumentCaptor;
 /** 2.47.0 "Chest priorities" menu: layout, actions on the stored order, chest slots and the Core 0.71.0 holder. */
 class ChestPriorityPanelTest {
     private static final UUID WORLD = UUID.fromString("00000000-0000-0000-0000-0000000000aa");
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
 
     static Lang lang() throws Exception {
         Map<String, String> files = new HashMap<>();

@@ -395,7 +395,7 @@ final class FuelMachines implements Listener {
 
     private boolean mayChangeLava(Player player, Combo torch, Block block) {
         return player.getUniqueId().equals(torch.owner()) || player.hasPermission(BlockIntegrations.ADMIN_PERMISSION)
-                || BuildProbeEvent.mayBuild(player, block);
+                || plugin.core().priority().probe().mayPlace(player, block, block.getType());
     }
 
     /** After the change: an existing torch follows its lava at once; a player who pours lava on two diamond blocks builds one. */

@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbe;
 import local.blockintegrations.PluginFlags.Key;
 import static local.blockintegrations.BlockIntegrations.flags;
 
@@ -272,7 +273,7 @@ final class AnvilManager implements Listener {
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void place(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (event instanceof ProtectionProbe) return; // test placement, nothing was placed
         if (!AnvilRules.supports(event.getBlockPlaced().getType())) return;
         BlockKey key = BlockKey.of(event.getBlockPlaced());
         protectedUses.remove(key);

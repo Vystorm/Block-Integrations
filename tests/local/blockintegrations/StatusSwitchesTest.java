@@ -56,7 +56,7 @@ class StatusSwitchesTest {
 
     @Test
     void statusLineNoLongerClaimsEveryComboIsActive() throws Exception {
-        for (String language : new String[] {"en", "de", "fr", "it", "pt_br", "ru", "zh_cn"}) {
+        for (String language : new String[] {"en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn"}) {
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(
                     Files.newBufferedReader(Path.of("lang", language + ".yml"), StandardCharsets.UTF_8));
             String line = yaml.getString("status.line");

@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbe;
 import local.blockintegrations.PluginFlags.Key;
 import static local.blockintegrations.BlockIntegrations.flags;
 
@@ -132,7 +133,7 @@ final class WorkstationManager implements Listener {
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void place(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (event instanceof ProtectionProbe) return; // test placement, nothing was placed
         if (event.isCancelled() || !event.canBuild()) return;
         TileState tile = state(event.getBlockPlaced());
         if (tile == null) return;

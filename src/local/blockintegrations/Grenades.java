@@ -356,7 +356,7 @@ final class Grenades implements Listener {
 
     /**
      * May this grenade change the block? Never inside a Core region of kind spawn or safe with build denied; a thrower
-     * must pass the same build check machines use ({@link BuildProbeEvent}); a dispenser or an offline thrower only
+     * must pass the same build check machines use (Core's protection probe); a dispenser or an offline thrower only
      * where no Core region denies building.
      */
     boolean mayChange(Impact impact, Block block, Material placed) {
@@ -366,7 +366,7 @@ final class Grenades implements Listener {
             if (MachineReach.guards(region)) return false;
             if (actor == null && Boolean.FALSE.equals(region.flags().get("build"))) return false;
         }
-        return actor == null || BuildProbeEvent.mayBuild(actor, block, placed);
+        return actor == null || plugin.core().priority().probe().mayPlace(actor, block, placed);
     }
 
     /** Cells where a living entity stands (feet to head), so no block is put into anyone. */

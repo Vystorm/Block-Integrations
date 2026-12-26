@@ -1,0 +1,1856 @@
+# BlockIntegrations – textos en español (MiniMessage; el plugin rellena los {placeholders}).
+# Este archivo nunca se sobrescribe. Las claves que falten usan la versión incluida en el jar.
+# Para añadir un idioma, copia este archivo a p. ej. fr.yml en la misma carpeta, tradúcelo y ejecuta /bi reload.
+
+general:
+  no-permission: "<red>No tienes permiso para hacer eso."
+  reloaded: "<green>BlockIntegrations se ha recargado."
+  players-only: "<red>Este comando solo lo pueden usar jugadores."
+  settings-unavailable: "<red>Estos ajustes no están disponibles."
+
+menu:
+  title: "Bloques y mejoras"
+  description: "Combos de bloques, torres de ataque y hornos mejorables"
+
+guide:
+  title: "Bloques y mejoras"
+  body:
+    - "Los hornos, las torres y los combos de bloques se gestionan directamente en la propia estructura."
+    - "Agáchate y haz clic derecho en el bloque correspondiente para abrir sus mejoras."
+    - "Combos de bloques: agáchate + clic derecho en el bloque de función superior."
+    - "Torres de ataque: agáchate + clic derecho en la cabeza de la torre."
+    - "Hornos mejorables: agáchate + clic derecho en el horno."
+  combos:
+    label: "Combos de bloques"
+    tooltip: "Estructuras, rutas de mejora y bloque de curación"
+  towers:
+    label: "Torres de ataque"
+    tooltip: "Construcción de torres, mejoras y cofre de botín"
+  furnaces:
+    label: "Hornos mejorables"
+    tooltip: "Propiedad, XP de habilidad y rutas de mejora"
+  settings:
+    label: "⚙ Ajustes del servidor"
+    tooltip: "Radios, lanzadores, combos, torres y hornos (admin)"
+  pictures-note: "Imágenes de construcción: /bi menu muestra cada construcción como imagen animada mientras esté cargado el paquete de recursos Vystorm (pantallas Vystorm). También están en el tutorial: /vmenu → Tutorials → BlockIntegrations. Sin el paquete recibes esta guía de texto."
+  pictures-screen:
+    label: "Guía de construcción con imágenes"
+    tooltip: "Vuelve a la pantalla de la guía con las imágenes de construcción animadas"
+  tutorial:
+    label: "Tutorial con imágenes"
+    tooltip: "Abre el tutorial de BlockIntegrations de Core (/vmenu → Tutorials): cada construcción como imagen animada"
+    unavailable: "<red>El tutorial no está disponible para ti."
+  screen:
+    title: "Bloques y mejoras · Guía de construcción"
+    close: "Cerrar"
+    back: "Volver"
+    more: "Más opciones"
+    up: "Arriba"
+    down: "Abajo"
+    picture-pinned-only: "Las imágenes de construcción necesitan el paquete de recursos Vystorm y pantallas fijadas (/screen settings)."
+    tower-parts: "Cómo se construye una torre"
+    upgrade: "{name}: {from} → {to} ({max} niveles), XP por nivel: {costs}"
+    group-other: "Hornos y estaciones"
+    tab-combos: "Combos"
+    tab-towers: "Torres"
+    tab-traps: "Trampas"
+    tab-other: "Taller"
+    tower-build: "{core} sobre {pedestal} sobre {foundation}, con 4× {ring} en cruz alrededor"
+    picture-number: "En la imagen: número {number}"
+  legend:
+    title: "Bloques"
+    title-number: "Bloques del número {number}"
+    more: "+{count} más"
+    line: "Bloques: {blocks}"
+    label:
+      any-copper: "Cualquier bloque de cobre"
+      copper-or-chain: "Bloque de cobre o cadena"
+      any-ice: "Cualquier hielo"
+      anchor-uncharged: "Nexo de reaparición (sin carga)"
+      lava-cauldron: "Caldero con lava"
+      any-chain: "Cualquier cadena"
+      any-container: "Cualquier contenedor (cofre, barril…)"
+      any-button: "Cualquier botón"
+    note:
+      optional: "campo opcional"
+      head: "cabeza"
+      pedestal: "pedestal"
+      foundation: "cimiento"
+      ring: "anillo"
+
+status:
+  line: "<green>BlockIntegrations <gray>- Torres: <white>{towers} <gray>| Ataques: <white>{attacks} <gray>| Ciclos: <white>{cycles} <gray>| Máx. torre: <white>{tower_max} <gray>| Máx. horno: <white>{furnace_max} <gray>| Combos: <white>{combos} <gray>| Máx. combo: <white>{combo_max}"
+  switches-on: "<gray>Todas las funciones están activadas."
+  switches-off: "<gray>Desactivado: <white>{features}"
+  next: "<gray>Siguiente: "
+  furnaces: "<gray>Hornos mejorados en el servidor: <white>{furnaces}"
+  towers-button: "Torres"
+  towers-hover: "Clic: lista todas las torres con su ubicación"
+  settings-button: "Ajustes del servidor"
+  settings-hover: "Clic: abre los ajustes"
+  vacuum-auto: "<gray>Aspiradoras automáticas: <white>{active}</white> activas, {runs} ejecuciones, {moved} objetos movidos, {deferred} esperaron al siguiente tick, {skipped} omitidas (sin cargar o nadie cerca), {average} µs por ejecución (máx. {max} µs)"
+  harvester-storage: "<gray>Almacenes de cosechadoras: <white>{moves}</white> objetos sacados por tolvas"
+
+chat:
+  upgrades: "Mejoras"
+  upgrades-hover: "Clic: abre las mejoras"
+  location: " <gray>Ubicación: "
+  too-far:
+    combo: "<yellow>Estás demasiado lejos de este combo de bloques."
+    tower: "<yellow>Estás demasiado lejos de esta torre."
+    furnace: "<yellow>Estás demasiado lejos de este horno."
+
+sorter:
+  success: "<green>{moved} objetos ordenados en {chests} cofre(s)."
+  nothing: "<gray>No se ha encontrado cerca ningún cofre preordenado que coincida."
+
+sort-locks:
+  hold-item: "<gray>Primero sujeta un objeto en la mano principal."
+  item-locked: "<gray>El clasificador ahora conserva todos los objetos de este tipo: "
+  item-unlocked: "<gray>El clasificador puede volver a mover este tipo de objeto: "
+  items-empty: "<gray>No tienes tipos de objeto bloqueados para la clasificación."
+  items-title: "<gray>Tipos de objeto que conserva el clasificador (todas las variantes, en cualquier espacio):"
+  items-cleared: "<gray>Se han borrado todos tus bloqueos de tipos de objeto del clasificador."
+  usage: "<yellow>Uso: /bi sortlock list|clear|slot|item|items|clearitems (los números de espacio son los espacios internos del inventario principal 9–35)."
+  invalid: "<red>Elige un espacio interno del inventario principal del 9 al 35, o usa list/clear."
+  list-empty: "<gray>No hay espacios del inventario principal bloqueados. Los números usan la numeración interna 9–35 de Minecraft."
+  list: "<gray>Espacios del inventario principal bloqueados (numeración interna de Minecraft 9–35): <white>{slots}"
+  locked: "<green>El espacio {slot} del inventario principal ahora está bloqueado para la clasificación."
+  unlocked: "<green>El espacio {slot} del inventario principal ya no está bloqueado para la clasificación."
+  cleared: "<green>Se han borrado todos tus bloqueos personales de espacios del clasificador."
+
+chest-priority:
+  menu:
+    title: "Prioridades de cofres"
+    button: "Orden cofres"
+    tooltip: "Qué cofres llenan primero tu clasificador y tu aspiradora"
+    intro: "Los cofres preferidos se llenan primero. Agáchate al fijar el cofre de desborde para que acepte todo lo sobrante."
+    row: "{number}. {chest}"
+    row-overflow: "Desborde: {chest}"
+    empty: "Aún no hay prioridades de cofres."
+    count: "{count} de {max} cofres preferidos"
+    add: "Añadir cofre"
+    remove: "Quitar"
+    remove-confirm: "¿Quitar este cofre de tus prioridades?"
+    clear: "Borrar todo"
+    clear-confirm: "¿Quitar todas tus prioridades de cofres?"
+    confirm-button: "Sí"
+    chest-remove: "Clic: quitar"
+    pick-hint: "Añadir un cofre: haz clic aquí, luego apunta a un cofre y haz clic izquierdo."
+    look-hint: "Añadir un cofre: mira un cofre a menos de 6 bloques y haz clic en el botón."
+    look-again: "<red>Mira un cofre cargado a menos de 6 bloques y vuelve a hacer clic en el botón."
+    select-first: "<red>Primero elige un cofre de la lista."
+    pick-title: "Añadir un cofre a tus prioridades"
+    pick-subtitle: "Apunta a un cofre y haz clic izquierdo"
+  usage: "<yellow>Uso: /bi chestpriority add|overflow|remove|list|clear. Para add/overflow/remove, mira un cofre cargado a menos de 6 bloques. Agáchate al fijar overflow para aceptar todo lo sobrante."
+  look-at-chest: "<red>Primero mira un cofre cargado a menos de 6 bloques."
+  limit: "<red>Puedes guardar como máximo 8 posiciones de cofres preferidos y 1 posición de desborde."
+  add: "<green>Cofre preferido añadido: {chest}"
+  overflow: "<green>Cofre de desborde fijado: {chest}"
+  remove: "<green>Preferencia de cofre quitada: {chest}"
+  cleared: "<green>Se han borrado tus prioridades de cofres personales."
+  list-empty: "<gray>No tienes prioridades de cofres personales."
+  list: "<gray>Cofres preferidos (en orden): <white>{chests}<gray> | Desborde (último, solo objetos que coincidan): <white>{overflow}"
+
+vacuum:
+  chests: "<green>{moved} objetos del suelo aspirados en {chests} cofre(s)."
+  inventory: "<green>{moved} objetos del suelo aspirados en tu inventario."
+  nothing: "<gray>No se ha aspirado ningún objeto del suelo que coincida."
+
+upgrade:
+  maxed: "<yellow>Esta ruta de mejora ya está al máximo."
+  offer-changed: "<yellow>La oferta de mejora ha cambiado."
+  need-xp: "<red>Necesitas {cost} puntos de XP para esta mejora."
+  done: "<green>{upgrade} mejorado al nivel {level}. <gray>Coste: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray>: informe de construcción:"
+  unloaded: "<yellow>{machine}: las piezas en un chunk sin cargar aún no se pueden inspeccionar."
+  finding: "<gray>• {part}: se esperaba <white>{expected}<gray>, se ha encontrado <white>{actual}<gray> en <white>{x}, {y}, {z}<gray>."
+  part:
+    control: "bloque de control"
+    base: "base"
+    lower-base: "base inferior"
+    pedestal: "pedestal"
+    foundation: "cimiento"
+    ring: "anillo"
+
+combo:
+  mine:
+    header: "<gold>Tus combos de bloques <gray>({count}):"
+    empty: "<gray>Aún no has construido ningún combo de bloques. /bi combos te enseña cómo."
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | a {blocks} m"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… y {count} más."
+    hint: "<dark_gray>Los combos construidos antes de la 2.20.0 aparecen aquí cuando los hayas usado."
+  sorter:
+    name: "Clasificador"
+    structure: "placa de presión para peso ligero (oro) sobre cualquier bloque de construcción de cobre completo"
+  vacuum:
+    name: "Aspiradora"
+    structure: "placa de presión para peso pesado (hierro) sobre cualquier bloque de construcción de cobre completo"
+  launcher:
+    name: "Lanzador direccional"
+    structure: "bloque de slime sobre un bloque de redstone; opcionalmente un campo de slime de 3×3 alrededor del centro"
+  booster:
+    name: "Acelerador"
+    structure: "hielo, hielo compacto o hielo azul sobre un bloque de redstone"
+  float-launcher:
+    name: "Elevador flotante"
+    structure: "terracota blanca sobre un bloque de cobre completo o una cadena, sobre un bloque de redstone"
+  heal:
+    name: "Bloque de curación"
+    structure: "bloque de miel sobre un bloque de redstone"
+  harvester:
+    name: "Cosechadora"
+    structure: "compostador sobre un fardo de heno"
+  warp-pad:
+    name: "Placa de teletransporte"
+    structure: "magnetita sobre obsidiana llorosa"
+    unnamed: "Placa {x} {y} {z}"
+    limit: "<red>Ya tienes el máximo de <white>{max}</white> placas de teletransporte. <gray>Rompe primero una de las tuyas."
+    disabled: "<red>Las placas de teletransporte están desactivadas en este servidor."
+    no-access: "<red>No puedes usar esta placa de teletransporte. <gray>Su propietario puede compartirla contigo."
+    no-destinations: "<yellow>No hay ninguna otra placa de teletransporte que puedas usar a menos de <white>{blocks}</white> bloques en este mundo. <gray>Construye una segunda placa o pide a un amigo que comparta la suya."
+    gone: "<red>Esa placa de teletransporte ya no existe o está incompleta."
+    stand-on-pad: "<yellow>Ponte sobre la placa de teletransporte para viajar."
+    too-far: "<red>Esa placa está fuera de alcance (<white>{blocks}</white> bloques). <gray>Mejora la distancia de esta placa."
+    cooldown: "<yellow>Tu teletransporte se está recargando: <white>{seconds}</white> s."
+    blocked: "<red>{name} está bloqueada: <gray>los dos bloques de encima deben estar libres."
+    arrived: "<light_purple>Teletransportado a <white>{name}</white>."
+    not-yours: "<red>Solo el propietario de esta placa de teletransporte puede hacer eso."
+    usage: "<yellow>Uso: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>Nombre: <white>{name}"
+      use: "<gray>Ponte sobre la placa y agáchate para viajar. Compartida con <white>{guests}</white> jugador(es) para todas las placas, <white>{pad_guests}</white> solo para esta placa."
+      rename: "Renombrar"
+      rename-tooltip: "Da a esta placa un nombre para el menú de viaje (solo el propietario)"
+      public-yes: "<gray>Pública: <green>sí</green>. Todos los que pueden usar placas de teletransporte pueden viajar aquí."
+      public-no: "<gray>Pública: <white>no</white>"
+      public-off: "<gray>Pública: <yellow>desactivado en este servidor</yellow>. La placa cuenta como privada hasta que se vuelva a activar."
+      owner-upgrades: "<gray>Solo el propietario o un admin puede mejorar esta placa."
+      make-public: "Hacer pública"
+      make-public-tooltip: "Todos pueden viajar a esta placa. Hasta {max} placas públicas por jugador."
+      make-private: "Hacer privada"
+      make-private-tooltip: "Solo tú y los jugadores con quienes compartes podréis volver a viajar aquí."
+      share: "Compartir"
+      share-tooltip: "Elige jugadores que puedan viajar solo a esta placa o a todas tus placas"
+      distance-tooltip: "Alcance {from} → {to} bloques (nivel máximo: {max}). La placa en la que estás fija lo lejos que puedes viajar."
+    rename:
+      title: "Renombrar placa de teletransporte"
+      question: "Nuevo nombre (letras, dígitos, espacios):"
+      invalid: "<red>Ese nombre está vacío o no es válido. <gray>Usa hasta {max} letras, dígitos y espacios."
+      done: "<green>Placa de teletransporte renombrada a <white>{name}</white>."
+    travel:
+      title: "Placa de teletransporte"
+      body: "<gray>Desde <white>{name}</white> <gray>| alcance <white>{blocks}</white> bloques. Elige tu destino:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "Tu placa"
+      shared: "Compartida por {owner}"
+      page: "<gray>Página {page}/{pages} ({count})"
+      button-public: "[Pública] {name} ({distance} m)"
+      shared-pad: "Compartida por {owner} (esta placa)"
+      public: "Placa pública de {owner}"
+      reach-note: "Alcance de la placa en la que estás: {blocks} bloques"
+    state:
+      active: "activa"
+      incomplete: "incompleta"
+      unloaded: "sin cargar"
+    list:
+      header: "<light_purple>Tus placas de teletransporte <gray>({count}/{max}):"
+      empty: "<gray>Aún ninguna. Construye una: magnetita sobre obsidiana llorosa."
+      entry: "<gray>• <white>{name}</white> <gray>| alcance {blocks} bloques | {state}"
+      guests: "<gray>Compartida con: <white>{players}"
+      no-guests: "<gray>No compartida con nadie."
+      hint: "<gray>Compartir con un jugador: agáchate + clic derecho en él → Placas de teletransporte, o /bi warppads share NAME."
+      public: "<gray>  pública: todos pueden viajar aquí"
+      pad-guests: "<gray>  solo esta placa: <white>{players}"
+    share:
+      added: "<green>{player} ahora puede usar todas tus placas de teletransporte."
+      removed: "<yellow>{player} ya no puede usar tus placas de teletransporte."
+      unchanged: "<gray>No ha cambiado nada para {player}."
+      full: "<red>Ya compartes tus placas con {max} jugadores."
+      self: "<red>Tus propias placas siempre son tuyas."
+      unknown: "<red>Ningún jugador llamado {player} ha jugado aquí."
+      pad-added: "<green>{player} ahora puede viajar a {name}."
+      pad-removed: "<yellow>{player} ya no puede viajar a {name}."
+      pad-full: "<red>Esta placa ya está compartida con {max} jugadores."
+    menu:
+      shared: "<light_purple>Placas de teletransporte: compartidas"
+      not-shared: "<gray>Placas de teletransporte: no compartidas"
+      lore-shared: "<gray>{player} puede viajar en tus {pads} placa(s) de teletransporte.\n<yellow>Clic: retirar el acceso"
+      lore-not-shared: "<gray>Deja que {player} viaje en tus {pads} placa(s) de teletransporte.\n<yellow>Clic: compartir"
+    public:
+      confirm-public-title: "¿Hacer pública la placa de teletransporte?"
+      confirm-public: "<white>{name}</white> <gray>pasa a ser pública: todos los que pueden usar placas de teletransporte pueden viajar aquí desde una placa a su alcance. Solo tú o un admin podéis renombrarla, mejorarla, romperla y volver a hacerla privada."
+      confirm-public-button: "Hacer pública"
+      confirm-private-title: "¿Hacer privada la placa de teletransporte?"
+      confirm-private: "<white>{name}</white> <gray>pasa a ser privada: solo tú y los jugadores con quienes compartes podéis viajar aquí."
+      confirm-private-button: "Hacer privada"
+      now-public: "<green>{name} ahora es pública."
+      now-private: "<yellow>{name} vuelve a ser privada."
+      switched-off: "<red>Las placas de teletransporte públicas están desactivadas en este servidor."
+      cap: "<red>Ya tienes {max} placas de teletransporte públicas. <gray>Haz primero una privada."
+      no-owner: "<red>Esta placa de teletransporte aún no tiene propietario. <gray>Agáchate + clic derecho en ella una vez para quedártela."
+      protected: "<red>Esta placa de teletransporte pública pertenece a {owner}. <gray>Solo el propietario o un admin puede romperla."
+    share-page:
+      title: "Compartir {name}"
+      body: "<gray>Izquierda: puede viajar solo a <white>{name}</white>. Derecha: todas las placas de teletransporte de {owner} (lo mismo que /bi warppads share). Haz clic para cambiar."
+      empty: "<gray>No hay nadie más conectado y nadie tiene acceso todavía."
+      offline: "{player} (desconectado)"
+      pad-on: "<green>{player} | esta placa: sí"
+      pad-off: "<gray>{player} | esta placa: no"
+      pad-on-tooltip: "{player} puede viajar a {name}. Clic: retirarlo"
+      pad-off-tooltip: "Clic: {player} puede viajar solo a {name}"
+      all-on: "<green>{player} | todas las placas: sí"
+      all-off: "<gray>{player} | todas las placas: no"
+      all-on-tooltip: "{player} puede viajar a todas las placas de {owner}. Clic: retirarlo"
+      all-off-tooltip: "Clic: {player} puede viajar a todas las placas de {owner}"
+  xp-collector:
+    name: "Colector de XP"
+    structure: "mesa de encantamientos sobre un bloque de lapislázuli"
+    owner-only: "<red>Solo el propietario de este colector de XP puede sacar su XP."
+    empty: "<gray>El colector de XP está vacío."
+    taken: "<green>Has sacado <white>{points}</white> puntos de XP. <gray>Quedan en el colector: {left}."
+    dialog:
+      stored: "<gray>Guardado: <white>{stored}</white> / {capacity} puntos de XP"
+      take-level: "Sacar 1 nivel"
+      take-all: "Sacarlo todo ({stored} XP)"
+      owner-only: "<gray>Solo el propietario puede sacar la XP guardada."
+  slime-field:
+    name: "Campo de slime 3×3"
+    info: "Mejoras compartidas para los nueve bloques de slime. El bloque central conserva las mejoras cuando se rompe."
+  guide:
+    header: "<gold><bold>Combos de bloques</bold></gold> <gray>- Mejoras"
+    open: "<gray>Agáchate + clic derecho en el bloque de función superior para abrir el menú de mejoras."
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>Según la estructura, el alcance, la potencia, la duración del efecto y el tiempo de espera se pueden mejorar hasta el nivel <white>{max}<gray>."
+    float: "<gray>El elevador flotante ya da cinco segundos de Levitación I en el nivel 0."
+    heal: "<gray>El bloque de curación cura poco a poco a los jugadores dentro de su aura. Tras recibir daño espera {seconds} segundos; distancia mínima: <white>{distance} bloques<gray>."
+    warp: "<gray>Placa de teletransporte: ponte sobre la magnetita y agáchate para elegir un destino. Comparte tus placas con amigos mediante el menú de jugador o /bi warppads."
+    xp: "<gray>Colector de XP: recoge los orbes junto a los que no hay ningún jugador; saca la XP en su menú. Al romperlo se derrama la XP guardada."
+    harvester-storage: "<gray>Cosechadora: primero se llena un cofre que la toque y luego su propio almacén de <white>{slots}</white> espacios (clic derecho en el compostador con la mano vacía, o el botón Almacén de su menú). Una tolva que toque el compostador o el fardo de heno lo vacía. Solo espera cuando ambos están llenos; al romperla suelta el almacén."
+    vacuum-automatic: "<gray>Aspiradora: su propietario puede ponerla en Automático en su menú; entonces recoge cada <white>{seconds}</white> s los objetos del suelo que coincidan en cofres, nunca en un inventario (hasta {max} por jugador)."
+    chunk-loader: "<gray>Cargador de chunks: quema XP (objetos en sus espacios de combustible, con el valor que da el quemador de XP, o XP de tu barra) y mantiene cargados de 1×1 hasta {side}×{side} chunks mientras quede XP, también sin nadie conectado. Un carbón mantiene un chunk durante un minuto. Como máximo {max} por jugador."
+    xp-burner: "<gray>Quemador de XP: los objetos que metes se queman en XP guardada, rápido para bloques a granel y cultivos; saca la XP en su menú."
+    mega-torch: "<gray>Megaantorcha: no aparece ninguna criatura hostil natural a menos de {radius} bloques (hasta {max} con mejoras). Los generadores, las invasiones y los huevos de generación siguen funcionando."
+    mega-torch-fuel: "<gray>Megaantorcha: mientras tenga combustible, no aparece ninguna criatura hostil natural a menos de {radius} bloques (hasta {max} con mejoras). Los generadores, las invasiones y los huevos de generación siguen funcionando."
+    item-lift: "<gray>Elevador de cadenas (objetos): pon cadenas de pie sobre un barril y un cofre, barril o tolva encima; los objetos del barril suben por las cadenas hasta él (hasta {max} cadenas). No es el elevador flotante para jugadores."
+    mob-gripper: "<gray>Atrapacriaturas: atrae despacio hacia sí a las criaturas hostiles a menos de {radius} bloques (hasta {max} con mejoras). Nunca jugadores, aldeanos, mascotas, criaturas con nombre ni jefes."
+  heal-too-close: "<red>El siguiente bloque de curación está demasiado cerca. <gray>Distancia mínima: <white>{distance} bloques<gray>."
+  claimed: "<gray>Este combo de bloques aún no tenía propietario y ahora es tuyo (aparece en tu página web)."
+  claim-denied: "<gray>Este combo de bloques aún no tiene propietario. Solo alguien que pueda construir aquí puede quedárselo; hasta entonces solo los admins pueden sacar XP o renombrarlo."
+  recognized: "<green>{name} reconocido. <gray>Agáchate + clic derecho en el bloque superior para abrir las mejoras. "
+  no-use: "<red>No puedes usar combos de bloques."
+  no-upgrade: "<red>No puedes mejorar combos de bloques."
+  incomplete: "<red>El combo de bloques ya no está completo."
+  dialog:
+    title: "Mejoras de {name}"
+    header: "{name} | nivel máximo {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "aura de {blocks} bloques"
+    hearts: "{hearts} corazones por pulso"
+    heal-cooldown: "pulso de {pulse} s / {damage} s tras daño"
+    blocks: "{blocks} bloques"
+    velocity: "velocidad {value}"
+    seconds: "{value} segundos"
+    xp: "{points} puntos de XP"
+    chunks: "{side}×{side} chunks"
+    fuel-percent: "{percent} % de consumo de combustible"
+    unlocked: "desbloqueado"
+    locked: "bloqueado"
+    items: "{items} objetos por ciclo"
+    items-trip: "{items} objetos por viaje"
+    lift-speed: "un viaje cada {seconds} s, {block} s por cadena"
+    pull: "atracción de {value} por segundo"
+  chunk-loader:
+    name: "Cargador de chunks"
+    structure: "nexo de reaparición sobre obsidiana llorosa"
+  xp-burner:
+    name: "Quemador de XP"
+    structure: "afilador sobre un bloque de lapislázuli"
+  mega-torch:
+    name: "Megaantorcha"
+    structure: "un caldero lleno de lava sobre dos bloques de diamante"
+  item-lift:
+    name: "Elevador de cadenas"
+    structure: "cadenas de pie sobre un barril, un contenedor encima"
+  mob-gripper:
+    name: "Atrapacriaturas"
+    structure: "pararrayos sobre una magnetita"
+
+combo-upgrade:
+  range: "Alcance"
+  power: "Potencia"
+  duration: "Duración del efecto"
+  cooldown: "Tiempo de espera"
+  distance: "Distancia"
+  capacity: "Capacidad"
+  efficiency: "Eficiencia"
+  player-mode: "Modo jugador"
+  throughput: "Rendimiento"
+  inventory: "Capacidad de inventario"
+  speed: "Velocidad"
+  items-per-trip: "Objetos por viaje"
+  strength: "Fuerza"
+
+tower:
+  zombie-starter:
+    name: "Atalaya zombi"
+  player-starter:
+    name: "Torre de recluta"
+  archer:
+    name: "Torre de arqueros"
+  cannon:
+    name: "Torre de cañón"
+  flame:
+    name: "Torre de llamas"
+  piglin:
+    name: "Torre de oro piglin"
+  dragon:
+    name: "Torre del dragón"
+  any-copper: "cualquier bloque de cobre completo"
+  guide:
+    header: "<gold><bold>Torres de BlockIntegrations"
+    intro: "<gray>Construye una de estas estructuras y coloca la cabeza al final. Agáchate + clic derecho en la cabeza para abrir las mejoras."
+    structure: "{name}<gray>: {core} sobre {pedestal} sobre {foundation}, con 4× {ring} en cruz alrededor{upgrades}"
+    upgradeable: "<dark_gray> [combate hasta 10, botín hasta 3]"
+    starter: "<green> [torre inicial barata, sin mejoras]"
+    levels: "<gray>Las cinco torres normales pueden mejorar el daño, el alcance y la velocidad de ataque hasta el nivel <white>{max} <gray>y el botín hasta el nivel <white>{looting}<gray>. Las dos torres iniciales baratas no se pueden mejorar."
+    loot: "<gray>El menú de la torre tiene un cofre de botín para lo que sueltan las criaturas y un botón para retirar la XP de bajas acumulada. Lo que sobra se pierde."
+    ring: "<gray>El anillo son cuatro bloques a la altura del cimiento: norte, sur, este y oeste."
+  built: "<green>Torre de ataque construida y asignada a ti. <gray>Agáchate + clic derecho en la cabeza para abrirla. "
+  open-hover: "Clic: abre la torre"
+  incomplete-structure: "<red>No se ha reconocido ninguna estructura de torre completa."
+  no-use: "<red>No puedes usar torres de ataque."
+  no-build: "<red>No puedes construir torres de ataque."
+  no-upgrade-permission: "<red>No puedes mejorar torres."
+  not-complete: "<red>La torre ya no está completa."
+  starter-no-upgrades: "<yellow>Esta torre inicial barata no tiene mejoras."
+  owned-by: "<red>Esta torre pertenece a {owner}."
+  nobody: "nadie"
+  claimed: "<gray>Esta torre aún no tenía propietario y ahora es tuya."
+  limit: "<red>Ya tienes {owned} torres (máximo {max}). "
+  my-towers: "Mis torres"
+  my-towers-hover: "Clic: lista tus torres con su ubicación"
+  loot-full: "<yellow>El cofre de botín de tu {name} no tiene sitio para más botín. Los nuevos ataques se pausan si está activado; los proyectiles ya en vuelo aún pueden desbordarlo. "
+  loot-button: "Cofre de botín"
+  loot-hover: "Clic: abre el cofre de botín"
+  loot-title: "{name}<dark_gray> | Botín"
+  no-xp: "<yellow>Esta torre aún no ha acumulado XP de bajas."
+  withdrawn: "<green>Has retirado <yellow>{xp} puntos de XP <green>de la torre."
+  list:
+    header: "<gold>Torres: <white>{count}"
+    unknown-player: "<red>Ningún jugador llamado {player} ha jugado aquí."
+    near-header: "Torres a menos de 48 bloques: {count} ({shown} en esta página)"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} A{range} V{speed} B{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>sin cargar"
+    active: "<green>activa"
+    incomplete: "<red>incompleta"
+  remove:
+    look: "<yellow>Mira la cabeza de una torre."
+    done: "<green>Torre quitada; su botín y su XP se han soltado en la cabeza."
+  dialog:
+    title: "Mejoras de {name}"
+    header: "{name} | Propietario: {owner} | XP de bajas: {xp}"
+    stats: "Daño {damage} | Alcance {range} bloques | Ataca cada {ticks} ticks{xp_rule}"
+    xp-rule: " | XP solo con un jugador a menos de {radius} bloques"
+    starter: "Torre inicial barata sin mejoras."
+    loot: "Abrir cofre de botín"
+    withdraw: "Retirar XP de bajas"
+  value:
+    damage: "{value} de daño"
+    range: "{value} bloques"
+    speed: "{ticks} ticks"
+    looting-none: "Sin botín extra"
+    looting: "0-{level} objetos extra por montón soltado"
+
+tower-upgrade:
+  damage: "Daño"
+  range: "Alcance"
+  speed: "Velocidad de ataque"
+  looting: "Botín"
+
+furnace:
+  name:
+    furnace: "Horno"
+    blast-furnace: "Alto horno"
+    smoker: "Ahumador"
+  guide:
+    intro:
+      - "<gold><bold>Hornos mejorables"
+      - "<gray>Compatibles: <white>horno, alto horno y ahumador<gray>."
+      - "<gray>El jugador que coloca uno pasa a ser su propietario fijo. Los hornos existentes se reclaman con agacharse + clic derecho."
+      - "<gray>Con Vystorm Skills instalado, la fundición automática alimentada por tolvas da al propietario XP de la habilidad de fundición/cocina y usa sus habilidades de fundición."
+      - "<gray>La XP vanilla acumulada mientras funciona el horno se puede retirar en el menú del horno con \"Retirar XP guardada\"."
+    paths: "<gray>Rutas de mejora hasta el nivel {max}: <white>velocidad de fundición, eficiencia de combustible, rendimiento extra y multifundición<gray>."
+    outro:
+      - "<gray>El aumento de XP tiene como máximo <white>5 niveles <gray>y aumenta tanto la XP vanilla guardada como la XP de la habilidad de fundición/cocina (Vystorm Skills)."
+      - "<gray>Cada nivel de multifundición procesa un objeto más en el mismo ciclo de fundición y da XP de horno y de habilidad por él."
+  placed: "<green>Este {name} ahora es tuyo para siempre. <gray>Agáchate + clic derecho para abrir las mejoras. "
+  no-use: "<red>No puedes usar hornos mejorables."
+  claimed: "<green>Horno reclamado y vinculado para siempre a tu perfil de habilidades."
+  owned-by: "<red>Este horno pertenece para siempre a <white>{owner}<red>."
+  unknown-owner: "Desconocido"
+  gone: "<red>El horno ya no existe."
+  no-upgrade-permission: "<red>No puedes mejorar hornos."
+  maxed: "<yellow>Esta ruta de mejora del horno ya está al máximo."
+  no-owner: "<red>Este horno no tiene propietario fijo."
+  only-owner: "<red>Solo el propietario fijo puede retirar la XP guardada."
+  no-xp: "<yellow>Este horno aún no ha guardado un punto de XP completo."
+  withdraw-failed: "<red>No se pudo retirar la XP del horno."
+  withdrawn: "<green>Has retirado <yellow>{xp} puntos de XP <green>de {name}."
+  dialog:
+    title: "Mejoras de {name}"
+    header: "{name} | Propietario: {owner}"
+    withdraw: "Retirar XP guardada ({xp})"
+  metrics:
+    pending-skill: "<gray>XP de habilidad de horno en cola para este propietario (todos los hornos): <white>{xp}<gray>. Aparte de la XP retirable del horno."
+    observed: "<gray>Observado en aproximadamente los últimos {seconds}s: <white>{smelts} fundiciones completadas, {fuel} objetos de combustible consumidos, {outputs} objetos de salida procesados; {yield} objetos de rendimiento extra activados."
+    speed-preview: "<gray>Multiplicador de velocidad previsto con esta mejora: <white>{current}× → {next}×<gray>."
+    yield-preview: "<gray>Probabilidad de rendimiento extra prevista con esta mejora: <white>{current} → {next}<gray>."
+  value:
+    speed: "{value}× velocidad"
+    fuel: "{value}× tiempo de quemado"
+    yield: "{value} de probabilidad de objeto extra"
+    multismelt: "{items} objetos por ciclo de fundición"
+    xp-boost: "{value}× XP de horno y habilidad"
+
+furnace-upgrade:
+  speed: "Velocidad de fundición"
+  fuel: "Eficiencia de combustible"
+  yield: "Rendimiento extra"
+  multismelt: "Multifundición"
+  xp-boost: "Aumento de XP"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>Propietario fijo: <white>{owner}"
+  experience: "<gray>XP extra guardada: <white>{xp}"
+  footer: "<dark_gray>Las mejoras se aplican al colocarlo."
+
+settings:
+  dialog:
+    title: "BlockIntegrations – Servidor"
+    body: "Los cambios se guardan en config.yml y se recargan de inmediato."
+  section:
+    blocks:
+      title: "Bloques básicos"
+      header: "BlockIntegrations: Bloques básicos"
+      description: "Clasificador, aspiradora, lanzador, acelerador y elevador flotante"
+    combos:
+      title: "Combos de bloques"
+      header: "BlockIntegrations: Combos de bloques"
+      description: "Mejoras de combos, bloque de curación, placas de teletransporte y colector de XP"
+    towers:
+      title: "Torres de ataque"
+      header: "BlockIntegrations: Torres de ataque"
+      description: "Torres, XP de bajas y selección de objetivos"
+    furnaces:
+      title: "Hornos mejorables"
+      header: "BlockIntegrations: Hornos mejorables"
+      description: "Mejoras de hornos y bonificaciones por nivel"
+    anvils:
+      header: "BlockIntegrations: Yunques"
+      title: "Yunques"
+      description: "Mejoras de yunques y precios"
+    traps:
+      title: "Trampas"
+      header: "BlockIntegrations: Trampas"
+      description: "Activar trampas, valores por defecto, fuerza de lanzamiento y daño"
+    fuel-machines:
+      title: "Máquinas de combustible"
+      header: "BlockIntegrations: Máquinas de combustible"
+      description: "Cargador de chunks, quemador de XP y megaantorcha"
+  option:
+    grenades-max-per-tick:
+      label: "Granadas por tick"
+      description: "Como máximo, granadas aterrizadas procesadas por tick del servidor; el resto espera al siguiente tick."
+    grenades-fill-blocks:
+      label: "Bloques de granada de relleno"
+      description: "Bloques que coloca una granada de relleno."
+    grenades-fill-radius:
+      label: "Radio de granada de relleno"
+      description: "Hasta dónde vierte sus bloques una granada de relleno."
+    grenades-fill-max-rise:
+      label: "Altura de granada de relleno"
+      description: "Lo máximo que puede elevarse el montón sobre el suelo de alrededor."
+    grenades-dig-blocks:
+      label: "Bloques de granada excavadora"
+      description: "Bloques que quita una granada excavadora."
+    grenades-dig-radius:
+      label: "Radio de granada excavadora"
+      description: "Hasta dónde quita bloques una granada excavadora."
+    grenades-growth-applications:
+      label: "Pasos de granada de crecimiento"
+      description: "Pasos de polvo de hueso y cambios de tierra que da una granada de crecimiento."
+    grenades-seeds-plants:
+      label: "Cultivos de granada de semillas"
+      description: "Cultivos que planta una granada de semillas."
+    grenades-light-torches:
+      label: "Antorchas de granada de luz"
+      description: "Antorchas que coloca una granada de luz."
+    grenades-light-light-below:
+      label: "Oscuridad de granada de luz"
+      description: "Solo los puntos con una luz de bloque por debajo de este valor reciben una antorcha."
+    workstations-extra-base-xp-cost:
+      label: "Precio base de mejora de poción: extra"
+      description: "Puntos de XP multiplicados por el nuevo rango al cuadrado."
+    workstations-strength-base-xp-cost:
+      label: "Precio base de mejora de poción: fuerza"
+      description: "Puntos de XP multiplicados por el nuevo rango al cuadrado."
+    workstations-duration-base-xp-cost:
+      label: "Precio base de mejora de poción: duración"
+      description: "Puntos de XP multiplicados por el nuevo rango al cuadrado."
+    traps-sling-power:
+      label: "Potencia de la honda"
+      description: "Velocidad horizontal de la trampa honda de 0.5 a 3.0."
+    traps-sling-lift:
+      label: "Elevación de la honda"
+      description: "Impulso vertical de 0.2 a 2.0; hacia abajo para trampas de techo."
+    anvils-enabled:
+      label: "Activar mejoras de yunque"
+      description: "Activa el menú y las bonificaciones."
+    anvils-base-xp-cost:
+      label: "Coste base en puntos de XP"
+      description: "Precio multiplicado por el nuevo rango al cuadrado."
+    anvils-unbreakable-xp-cost:
+      label: "Precio de irrompible"
+      description: "Precio único en puntos de XP."
+    traps-enabled:
+      label: "Activar trampas"
+      description: "Activa las trampas para monstruos automáticas y manuales."
+    traps-default-automatic:
+      label: "Trampas nuevas automáticas"
+      description: "Modo inicial de las trampas nuevas; los ajustes existentes se conservan."
+    traps-default-cooldown-seconds:
+      label: "Tiempo de espera por defecto"
+      description: "10 o 15 segundos para trampas nuevas. Las trampas existentes conservan sus ajustes."
+    traps-throw-power:
+      label: "Fuerza de lanzamiento"
+      description: "Velocidad de la trampa lanzadora, de 0.5 a 3.0."
+    traps-spike-damage:
+      label: "Daño de pinchos"
+      description: "Puntos de daño por monstruo; 2 puntos equivalen a un corazón."
+    radius:
+      label: "Radio del clasificador"
+      description: "Radio de búsqueda alrededor del bloque de cobre, en bloques"
+    cooldown-ticks:
+      label: "Espera del clasificador"
+      description: "Ticks entre dos activaciones (20 = 1 s)"
+    include-trapped-chests:
+      label: "Cofres trampa"
+      description: "Ordenar también en cofres trampa"
+    messages-show-when-nothing-moved:
+      label: "Clasificador: línea de chat si no se ordenó nada"
+      description: "Mensaje cuando no se ha ordenado nada"
+    vacuum-radius:
+      label: "Radio de la aspiradora"
+      description: "Radio de recogida en bloques"
+    vacuum-cooldown-ticks:
+      label: "Espera de la aspiradora"
+      description: "Ticks entre dos activaciones"
+    vacuum-messages-show-when-nothing-moved:
+      label: "Aspiradora: línea de chat si no se recogió nada"
+      description: "Mensaje cuando no se ha recogido nada"
+    launcher-velocity:
+      label: "Potencia del lanzador"
+      description: "Velocidad de lanzamiento del bloque de slime"
+    launcher-minimum-upward-velocity:
+      label: "Lanzador: elevación mínima"
+      description: "Velocidad mínima hacia arriba"
+    launcher-cooldown-ticks:
+      label: "Espera del lanzador"
+      description: "Ticks entre dos lanzamientos"
+    towers-play-sound:
+      label: "Sonidos de disparo de torre"
+      description: "Reproduce sonidos cercanos como máximo una vez por segundo por oyente."
+    combos-harvester-play-sound:
+      label: "Sonidos de cosecha"
+      description: "Reproduce sonidos cercanos como máximo una vez por segundo por oyente."
+    combos-xp-collector-play-sound:
+      label: "Sonidos del colector de XP"
+      description: "Reproduce sonidos cercanos como máximo una vez por segundo por oyente."
+    launcher-play-sound:
+      label: "Sonido del lanzador"
+      description: "Sonido de cohete al lanzar"
+    booster-velocity:
+      label: "Potencia del acelerador"
+      description: "Impulso horizontal sobre el hielo"
+    booster-cooldown-ticks:
+      label: "Espera del acelerador"
+      description: "Ticks entre dos impulsos"
+    booster-play-sound:
+      label: "Sonido del acelerador"
+      description: "Sonido al impulsar"
+    booster-prevent-ice-melting:
+      label: "Proteger el hielo del acelerador"
+      description: "El hielo sobre redstone no se derrite"
+    float-launcher-velocity:
+      label: "Potencia del elevador flotante"
+      description: "Velocidad de lanzamiento vertical"
+    float-launcher-levitation-duration-ticks:
+      label: "Elevador flotante: tiempo de levitación"
+      description: "Ticks de Levitación (20 = 1 s)"
+    float-launcher-levitation-amplifier:
+      label: "Elevador flotante: amplificador"
+      description: "0 = Levitación I"
+    float-launcher-cooldown-ticks:
+      label: "Espera del elevador flotante"
+      description: "Ticks entre dos lanzamientos"
+    float-launcher-play-sound:
+      label: "Sonido del elevador flotante"
+      description: "Sonido al lanzar"
+    combos-enabled:
+      label: "Mejoras de combos"
+      description: "Menús de mejora con XP de los combos de bloques; el bloque de curación, la cosechadora, las placas de teletransporte y el colector de XP tienen sus propios interruptores"
+    combos-upgrades-maximum-level:
+      label: "Nivel máximo"
+      description: "Nivel de mejora más alto por ruta"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "Espera por nivel"
+      description: "Reducción relativa por nivel (0.05 = 5 %)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "Espera mínima"
+      description: "Límite inferior en ticks"
+    combos-heal-amount:
+      label: "Curación por pulso"
+      description: "Puntos de vida (2 = un corazón)"
+    combos-heal-aura-radius:
+      label: "Aura de curación"
+      description: "Radio en bloques"
+    combos-heal-pulse-cooldown-ticks:
+      label: "Intervalo de curación"
+      description: "Ticks entre dos pulsos de curación"
+    combos-heal-damage-cooldown-ticks:
+      label: "Pausa tras daño"
+      description: "Ticks sin curación tras recibir daño"
+    combos-heal-minimum-distance:
+      label: "Distancia entre bloques de curación"
+      description: "Distancia mínima entre bloques de curación"
+    combos-heal-play-particles:
+      label: "Partículas de curación"
+      description: "Partículas al curar"
+    combos-heal-play-sound:
+      label: "Sonido de curación"
+      description: "Sonido al curar"
+    combos-warp-pad-enabled:
+      label: "Placas de teletransporte"
+      description: "Magnetita sobre obsidiana llorosa teletransporta entre placas"
+    combos-warp-pad-base-distance:
+      label: "Alcance de teletransporte"
+      description: "Bloques que alcanza una placa en el nivel 0"
+    combos-warp-pad-distance-per-level:
+      label: "Alcance por nivel"
+      description: "Bloques extra por mejora de distancia"
+    combos-warp-pad-cooldown-ticks:
+      label: "Espera de teletransporte"
+      description: "Ticks entre dos teletransportes de un jugador"
+    combos-warp-pad-max-per-player:
+      label: "Placas por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    combos-warp-pad-public-enabled:
+      label: "Placas públicas"
+      description: "Los propietarios pueden hacer pública una placa; desactivado: las placas públicas cuentan como privadas"
+    combos-warp-pad-public-max-per-player:
+      label: "Placas públicas por jugador"
+      description: "-1 = sin límite, 0 = ninguna; los admins están exentos"
+    combos-warp-pad-play-particles:
+      label: "Partículas de teletransporte"
+      description: "Partículas de portal al teletransportarse"
+    combos-xp-collector-enabled:
+      label: "Colectores de XP"
+      description: "La mesa de encantamientos sobre lapislázuli recoge orbes de XP"
+    combos-xp-collector-radius:
+      label: "Radio del colector de XP"
+      description: "Bloques en el nivel 0"
+    combos-xp-collector-capacity:
+      label: "Capacidad del colector de XP"
+      description: "Puntos de XP guardados en el nivel 0"
+    combos-xp-collector-capacity-per-level:
+      label: "Capacidad por nivel"
+      description: "Puntos de XP extra por mejora de capacidad"
+    combos-xp-collector-player-safe-radius:
+      label: "Dejar orbes a los jugadores"
+      description: "Los orbes así de cerca de un jugador se quedan para él"
+    combos-xp-collector-play-particles:
+      label: "Partículas del colector de XP"
+      description: "Partículas al atraer orbes"
+    towers-enabled:
+      label: "Torres activadas"
+      description: "Reconoce las torres de ataque y las deja atacar"
+    towers-upgrades-maximum-level:
+      label: "Nivel máximo"
+      description: "Nivel más alto de daño, alcance y velocidad"
+    towers-max-per-player:
+      label: "Torres por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    towers-attack-task-period-ticks:
+      label: "Intervalo de ataque"
+      description: "Ticks entre dos comprobaciones de objetivo"
+    towers-pause-when-loot-full:
+      label: "Pausar ataques con el cofre de botín lleno"
+      description: "No empezar ataques nuevos cuando todos los espacios de botín están al límite de su montón; los proyectiles ya en vuelo aún pueden generar botín"
+    towers-experience-require-nearby-player:
+      label: "XP de bajas solo con un jugador"
+      description: "XP solo cuando el propietario o un miembro del pueblo está cerca"
+    towers-experience-player-radius:
+      label: "Radio de jugador para XP"
+      description: "Bloques"
+    towers-experience-spawner-mobs:
+      label: "XP de criaturas de generador"
+      description: "Las criaturas de generadores dan XP a las torres"
+    towers-targeting-line-of-sight:
+      label: "Requiere línea de visión"
+      description: "No disparar a través de paredes"
+    towers-targeting-ignore-named-mobs:
+      label: "Ignorar criaturas con nombre"
+      description: "Respeta a mascotas y criaturas de eventos"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "Capturar botín de plugins"
+      description: "Recoger también el botín creado por plugins de criaturas"
+    towers-loot-drop-contents-when-broken:
+      label: "Soltar botín al romperla"
+      description: "Los objetos y la XP guardados no se pierden"
+    furnaces-enabled:
+      label: "Mejoras de hornos activadas"
+      description: "Propiedad, mejoras y XP de habilidad de los hornos"
+    furnaces-upgrades-maximum-level:
+      label: "Nivel máximo"
+      description: "Nivel más alto de las rutas principales"
+    furnaces-speed-multiplier-per-level:
+      label: "Velocidad por nivel"
+      description: "Velocidad de fundición adicional (0.12 = +12 %)"
+    furnaces-fuel-efficiency-per-level:
+      label: "Tiempo de quemado por nivel"
+      description: "Tiempo de quemado adicional (0.10 = +10 %)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "Rendimiento extra por nivel"
+      description: "Probabilidad de un resultado extra (0.025 = 2.5 %)"
+    furnaces-xp-boost-per-level:
+      label: "Aumento de XP por nivel"
+      description: "Más XP de horno y de habilidad (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "Aspiradora automática: intervalo"
+      description: "Ticks entre dos ejecuciones de una aspiradora automática (20 = 1 segundo, el mínimo)"
+    vacuum-automatic-max-per-player:
+      label: "Aspiradoras automáticas por jugador"
+      description: "Cuántas aspiradoras puede poner un jugador en automático; los admins están exentos; 0 = sin límite"
+    vacuum-automatic-player-distance:
+      label: "Aspiradora automática: distancia de jugador"
+      description: "0 = funciona siempre que el chunk esté cargado; si no, solo mientras haya un jugador a menos de estos bloques"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Aspiradora automática: tiempo por tick"
+      description: "Milisegundos que pueden usar todas las aspiradoras automáticas juntas por tick; el resto espera al siguiente tick"
+    combos-harvester-storage-slots:
+      label: "Espacios de almacén de la cosechadora"
+      description: "Tamaño del almacén propio de cada cosechadora (0 = ninguno, de 9 a 54); reducirlo nunca borra objetos"
+    fuel-slots:
+      label: "Espacios de combustible"
+      description: "Espacios del inventario de combustible de una máquina (0 = ninguno)"
+    chunk-loader-enabled:
+      label: "Cargadores de chunks"
+      description: "El nexo de reaparición sobre obsidiana llorosa mantiene chunks cargados mientras arde el combustible"
+    chunk-loader-max-per-player:
+      label: "Cargadores de chunks por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    chunk-loader-max-range:
+      label: "Alcance máximo"
+      description: "Lado del cuadrado en chunks (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunks en el servidor"
+      description: "Chunks que pueden mantener todos los cargadores juntos"
+    chunk-loader-tickets-per-tick:
+      label: "Chunks nuevos por tick"
+      description: "Tickets de chunk añadidos por tick de juego (cada uno carga su chunk)"
+    chunk-loader-efficiency-per-level:
+      label: "Eficiencia por nivel"
+      description: "Menos consumo de combustible por nivel de Eficiencia"
+    chunk-loader-efficiency-floor:
+      label: "Consumo mínimo de combustible"
+      description: "La eficiencia nunca baja el consumo por debajo de esta proporción"
+    chunk-loader-play-particles:
+      label: "Partículas del cargador de chunks"
+      description: "Partículas de portal sobre los cargadores en marcha"
+    chunk-loader-player-mode-enabled:
+      label: "Modo jugador"
+      description: "Los cargadores pueden generar criaturas hostiles en sus chunks como si hubiera un jugador allí"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Factor de combustible del modo jugador"
+      description: "Multiplicador del consumo de combustible con el modo jugador activado"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Precio del modo jugador"
+      description: "Puntos de XP para el desbloqueo único"
+    chunk-loader-player-mode-max-per-player:
+      label: "Cargadores en modo jugador por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    chunk-loader-player-mode-server-cap:
+      label: "Cargadores en modo jugador en el servidor"
+      description: "0 = sin límite"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Criaturas por chunk mantenido"
+      description: "Criaturas hostiles que puede haber por chunk en el área mantenida"
+    chunk-loader-player-mode-max-mobs:
+      label: "Criaturas por cargador"
+      description: "Tope de criaturas hostiles en el área de un cargador"
+    xp-burner-enabled:
+      label: "Quemadores de XP"
+      description: "El afilador sobre un bloque de lapislázuli quema objetos en XP"
+    xp-burner-input-slots:
+      label: "Espacios de entrada del quemador"
+      description: "Espacios del inventario de entrada (0 = ninguno)"
+    xp-burner-input-slots-per-level:
+      label: "Espacios de entrada por nivel"
+      description: "Espacios de entrada extra por cada nivel de Capacidad de inventario"
+    xp-burner-xp-per-cycle:
+      label: "XP por ciclo"
+      description: "Valor en XP de los objetos procesados por ciclo en el nivel cero"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP por nivel de Rendimiento"
+      description: "XP extra procesada por ciclo por cada nivel de Rendimiento"
+    xp-burner-cycle-ticks:
+      label: "Ciclo de quemado"
+      description: "Ticks entre dos ciclos en el nivel 0"
+    xp-burner-capacity:
+      label: "Capacidad del quemador"
+      description: "Puntos de XP guardados en el nivel 0"
+    xp-burner-capacity-per-level:
+      label: "Capacidad por nivel"
+      description: "Puntos de XP extra por nivel de Capacidad"
+    xp-burner-default-value:
+      label: "XP para objetos no listados"
+      description: "0 = se rechazan los objetos que no están en la tabla"
+    xp-burner-play-particles:
+      label: "Partículas del quemador"
+      description: "Partículas y un sonido mientras quema"
+    mega-torch-enabled:
+      label: "Megaantorchas"
+      description: "Un caldero de lava sobre bloques de diamante mantiene alejada la aparición natural de hostiles"
+    mega-torch-radius:
+      label: "Radio de la antorcha"
+      description: "Bloques en el nivel 0"
+    mega-torch-radius-per-level:
+      label: "Radio por nivel"
+      description: "Bloques extra por nivel de Alcance"
+    mega-torch-max-radius:
+      label: "Radio máximo de la antorcha"
+      description: "Las mejoras de alcance se detienen aquí"
+    mega-torch-max-per-player:
+      label: "Megaantorchas por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    mega-torch-needs-fuel:
+      label: "La antorcha necesita combustible"
+      description: "Activado: la antorcha quema combustible y solo funciona mientras tenga"
+    mega-torch-block-animals:
+      label: "La antorcha bloquea animales"
+      description: "Mantener alejada también la aparición natural de animales"
+    chunk-loader-fuel-slots:
+      label: "Espacios de combustible del cargador"
+      description: "Espacios para objetos que quemar (0 = ninguno)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP por chunk y minuto"
+      description: "XP que gasta un chunk mantenido por minuto (0.1 = un carbón)"
+    chunk-loader-capacity:
+      label: "Reserva de XP del cargador"
+      description: "Puntos de XP que guarda un cargador en el nivel 0"
+    chunk-loader-capacity-per-level:
+      label: "Reserva por nivel"
+      description: "Puntos de XP extra por nivel de Capacidad"
+    mega-torch-xp-per-minute:
+      label: "XP de la antorcha por minuto"
+      description: "XP que gasta por minuto una antorcha con needs-fuel"
+    float-launcher-chain-variant:
+      label: "Elevador flotante con cadena"
+      description: "Una cadena puede sustituir al bloque de cobre del elevador flotante"
+    item-lift-enabled:
+      label: "Elevadores de cadenas (objetos)"
+      description: "Un barril, una columna de cadenas y un contenedor encima suben objetos"
+    item-lift-max-height:
+      label: "Altura del elevador de cadenas"
+      description: "Máximo de cadenas que usa un elevador"
+    item-lift-items-per-trip:
+      label: "Objetos por viaje"
+      description: "Objetos que lleva un viaje en el nivel 0"
+    item-lift-items-per-level:
+      label: "Objetos por nivel"
+      description: "Objetos extra por viaje y nivel (como máximo 64)"
+    item-lift-trip-ticks:
+      label: "Intervalo de viaje"
+      description: "Ticks entre dos viajes en el nivel 0"
+    item-lift-ticks-per-block:
+      label: "Tiempo de subida"
+      description: "Ticks por cadena en el nivel 0"
+    item-lift-max-per-player:
+      label: "Elevadores de cadenas por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    item-lift-play-particles:
+      label: "Partículas del elevador de cadenas"
+      description: "Pequeñas partículas suben por la cadena"
+    mob-gripper-enabled:
+      label: "Atrapacriaturas"
+      description: "Un pararrayos sobre una magnetita atrae criaturas hostiles"
+    mob-gripper-radius:
+      label: "Radio del atrapacriaturas"
+      description: "Bloques en el nivel 0"
+    mob-gripper-radius-per-level:
+      label: "Radio por nivel"
+      description: "Bloques extra por nivel de Alcance"
+    mob-gripper-max-radius:
+      label: "Radio máximo del atrapacriaturas"
+      description: "Las mejoras de alcance se detienen aquí"
+    mob-gripper-strength:
+      label: "Fuerza de atracción"
+      description: "Empuje por segundo en el nivel 0"
+    mob-gripper-strength-per-level:
+      label: "Fuerza por nivel"
+      description: "Empuje extra por nivel de Fuerza"
+    mob-gripper-max-upward:
+      label: "Atracción hacia arriba"
+      description: "Empuje máximo hacia arriba, para que las criaturas no se eleven"
+    mob-gripper-pull-animals:
+      label: "El atrapacriaturas atrae animales"
+      description: "Atraer también a los animales pasivos"
+    mob-gripper-max-per-player:
+      label: "Atrapacriaturas por jugador"
+      description: "0 = sin límite; los admins están exentos"
+    mob-gripper-player-distance:
+      label: "Distancia de jugador del atrapacriaturas"
+      description: "Solo funciona con un jugador así de cerca (0 = siempre)"
+
+web:
+  module:
+    title: "Bloques y torres"
+    description: "Tus torres, hornos y combos de bloques: mejoras, botín y guías de construcción"
+  button:
+    label: "🌐 Abrir en la web"
+    tooltip: "Abre la página de Bloques y torres en el navegador o en la superposición del juego"
+  unavailable: "<yellow>La página web no está disponible en este servidor ahora mismo."
+  error:
+    unknown: "Esta estructura ya no existe."
+    not-yours: "Esta estructura no te pertenece."
+    offline: "Entra al juego para hacer esto."
+    not-loaded: "El área de esta estructura no está cargada ahora mismo. Acércate a ella e inténtalo de nuevo."
+    in-game-only: "En este servidor, las mejoras y el botín de las torres solo se gestionan en el juego."
+    bad-request: "Solicitud no válida."
+    loot-changed: "El cofre de botín ha cambiado mientras tanto. La lista se ha recargado."
+    inventory-full: "Tu inventario está lleno."
+    loot-empty: "No hay nada que coger."
+  loot:
+    offline: "Entra al juego para coger objetos. Aún puedes ver el botín."
+    not-loaded: "La torre no está cargada o está incompleta, así que solo puedes ver el botín."
+    too-far: "Coger objetos funciona a menos de {range} bloques de la torre (como el botón de botín del chat). Aún puedes ver el botín."
+    taken: "{moved} objetos movidos a tu inventario."
+    taken-partly: "{moved} objetos movidos a tu inventario, que ahora está lleno."
+  guide:
+    view:
+      side: "Vista lateral (de arriba abajo)"
+      foundation: "Capa del cimiento vista desde arriba"
+      slime-field: "Campo de slime 3×3 opcional visto desde arriba"
+    any-ice: "hielo, hielo compacto o hielo azul"
+    tower:
+      style:
+        precision: "Objetivo único: dispara a la criatura hostil más cercana."
+        area: "Disparos explosivos: también alcanzan a las criaturas hostiles alrededor del objetivo (65 % de daño)."
+        fire: "Disparos de fuego: también prenden fuego al objetivo."
+      xp-rule: "La XP de bajas solo se acumula mientras el propietario o un miembro del pueblo está a menos de {radius} bloques."
+      limit: "Cada jugador puede tener como máximo {max} torres."
+    combo:
+      sorter: "Salta sobre la placa: los objetos de tu inventario principal van a los cofres cercanos que ya contienen el mismo objeto."
+      vacuum: "Salta sobre la placa: los objetos del suelo cercanos van a los cofres que coincidan, o a tu inventario si no hay ningún cofre cerca. Si su propietario la pone en Automático, recoge por sí sola en los cofres que coincidan."
+      launcher: "Salta sobre el bloque de slime para salir lanzado en la dirección en que miras."
+      booster: "Corre sobre el hielo para conseguir un acelerón."
+      float-launcher: "Aterriza sobre la terracota para flotar hacia arriba con Levitación."
+      heal: "Cura poco a poco a los jugadores dentro de su aura cuando llevan un rato sin recibir daño."
+      harvester: "Cosecha el trigo, las zanahorias, las patatas, las remolachas, las verrugas del Nether, el cacao, las sandías, las calabazas, la caña de azúcar y el bambú maduros a su alrededor y vuelve a plantar. La cosecha llena primero un cofre que la toque y luego el almacén propio de la cosechadora; solo espera cuando ambos están llenos."
+      warp-pad: "Ponte encima y agáchate: elige otra de tus placas (o una placa que un amigo haya compartido contigo) en el mismo mundo y teletranspórtate allí."
+      xp-collector: "Atrae al bloque los orbes de experiencia a su alrededor hasta llenarse. El propietario saca la XP en su menú."
+      chunk-loader: "Quema XP para mantener cargado un cuadrado de chunks (1×1, 3×3 o 5×5), también mientras el propietario está desconectado: los objetos de sus espacios valen tanta XP como en el quemador de XP, y el propietario puede meter XP de su barra. Un carbón mantiene un chunk durante un minuto. Los bloques, tolvas, hornos y entidades siguen funcionando allí; la aparición natural de criaturas y los generadores aún necesitan un jugador real cerca, salvo que esté activado el caro modo jugador."
+      xp-burner: "Quema los objetos que se le meten en puntos de XP guardados, un poco por objeto: los bloques a granel y los cultivos dan muy poco, los objetos valiosos más. El propietario saca la XP en su menú."
+      mega-torch: "Un caldero de lava sobre dos bloques de diamante mantiene alejada la aparición natural de criaturas hostiles en un gran radio a su alrededor, mientras haya lava. Los generadores, las invasiones, las patrullas, los huevos de generación y los animales no se ven afectados."
+      item-lift: "Sube objetos de un barril por una columna de cadenas hasta el contenedor de arriba, unos pocos cada vez, sin entidades de objeto. Solo sale del barril lo que cabe arriba."
+      mob-gripper: "Atrae suavemente hacia sí a las criaturas hostiles de su radio, por ejemplo hacia el punto de muerte de una granja. Nunca atrae a jugadores, aldeanos, mascotas, criaturas con nombre ni jefes."
+    furnace:
+      speed: "Menor tiempo de fundición."
+      fuel: "Cada objeto de combustible arde más tiempo."
+      yield: "Probabilidad de un objeto de resultado extra."
+      multismelt: "Procesa objetos adicionales en el mismo ciclo de fundición."
+      xp-boost: "Más XP vanilla guardada y más XP de la habilidad de fundición/cocina."
+  ui:
+    tab-mine: "Mis estructuras"
+    tab-guide: "Guía de construcción"
+    tab-admin: "Todas las estructuras"
+    loading: "Cargando…"
+    refresh: "Actualizar"
+    error: "No se pudo cargar: {message}"
+    offline-note: "No estás en el juego. Las mejoras y coger botín requieren que estés conectado."
+    unloaded-note: "Las estructuras en áreas sin cargar muestran sus últimos valores conocidos y no se pueden mejorar hasta que el área vuelva a cargarse."
+    empty: "Aún no tienes torres, hornos ni combos de bloques. La guía de construcción te enseña a construirlos."
+    towers: "Torres de ataque"
+    furnaces: "Hornos"
+    combos: "Combos de bloques"
+    state-active: "Activa"
+    state-incomplete: "Incompleta"
+    state-unloaded: "Sin cargar"
+    location: "{world} · {x} {y} {z}"
+    owner: "Propietario: {owner}"
+    no-owner: "sin propietario"
+    tower-xp: "XP de bajas guardada: {xp}"
+    furnace-xp: "XP guardada: {xp}"
+    tower-stats: "Daño {damage} · Alcance {range} bloques · ataca cada {ticks} ticks"
+    level: "Nivel {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "Mejorar ({cost} XP)"
+    upgrading: "Mejorando…"
+    maxed: "Máximo"
+    blocked-offline: "Entra al juego para mejorar."
+    blocked-state: "Solo es posible mientras la estructura esté completa y su área cargada."
+    starter: "Torre inicial: sin mejoras."
+    tower-limit: "Torres: {owned} de {max}"
+    loot-show: "Cofre de botín ({stacks} montones)"
+    loot-hide: "Ocultar cofre de botín"
+    loot-empty: "El cofre de botín está vacío."
+    loot-take: "Coger"
+    loot-take-all: "Cogerlo todo"
+    loot-view-only: "Solo ver: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "Solo se muestran los primeros {limit}."
+    in-game-hint: "Agáchate + clic derecho en una estructura en el juego para todas las opciones (retirar XP, cofre de botín)."
+    focus: "Abierto desde el juego"
+    guide-intro: "Cómo construir cada estructura, qué hace y cuánto cuestan las mejoras. Todos los valores siguen los ajustes de este servidor. Imágenes de construcción animadas: en el juego con /bi menu (paquete de recursos Vystorm) y en /vmenu → Tutorials → BlockIntegrations."
+    guide-base: "Valores base: {damage} de daño · {range} bloques · cada {ticks} ticks"
+    guide-no-upgrades: "Sin mejoras (torre inicial barata)."
+    guide-blocks: "Bloques"
+    guide-upgrades: "Tabla de mejoras"
+    guide-level: "Nivel"
+    guide-value: "Efecto"
+    guide-cost: "Coste del siguiente nivel"
+    guide-build: "Construcción: {structure}"
+    guide-furnace-build: "Coloca un horno, alto horno o ahumador. Pasas a ser su propietario fijo; agáchate + clic derecho en él para abrir las mejoras."
+    guide-empty-cell: "cualquier bloque o aire"
+    admin-filter: "Filtrar por propietario, nombre, tipo o mundo"
+    admin-kind-all: "Todos los tipos"
+    admin-search: "Buscar"
+    admin-totals: "{shown} de {total}"
+    admin-hint: "Los admins pueden mejorar cualquier estructura aquí; los costes se pagan con tu propia XP, igual que en el juego."
+    settings-link: "Ajustes del servidor de BlockIntegrations"
+admin:
+  title: "BlockIntegrations"
+  status: "Estado"
+  towers-all: "Todas las torres"
+  towers-of: "Torres de un jugador"
+  towers-near: "Torres cerca de mí"
+  tower-remove: "Quitar la torre que miro"
+  reload: "Recargar"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "Cofre de botín de torre lleno"
+  loot-full-text: "{name}: los ataques se pausan; los proyectiles en vuelo aún pueden desbordarlo"
+  loot-open: "Abrir botín"
+  tooltip-title: "Portátil: {name}"
+  tooltip-tower: "Colócalo en la estructura correspondiente: las mejoras se conservan"
+  tooltip-combo: "Colócalo en el montaje correspondiente: las mejoras se conservan"
+  tooltip-furnace: "Colócalo: las mejoras del horno se conservan"
+diagnostics:
+  storage-readonly: "El almacenamiento no se puede leer; el guardado está desactivado para conservar el archivo original."
+  storage-failed: "El último guardado falló; los cambios actuales quizá solo existan en memoria."
+  storage-active: "El almacenamiento se puede leer; no hay ningún fallo de guardado registrado."
+
+tower-controls:
+  status: "Objetivos: {profile}; control: {mode}. Entrada de redstone aparte: {x}, {y}, {z} (3 bloques al este de la cabeza)."
+  change-profile: "Siguiente perfil de objetivos"
+  change-redstone: "Siguiente modo de redstone"
+  share: "Gestionar acceso personal"
+  share-help: "Elige un jugador y luego activa o desactiva sus derechos. Da Usar para que abra el menú de la torre. Puedes compartir con hasta 32 jugadores. El acceso de ciudad y de admin sigue aplicándose. Los derechos personales no permiten demoler ni transferir la propiedad."
+  member: "Nombre o UUID de un jugador conectado"
+  toggle-right: "Cambiar: {right}"
+  revoke: "Quitar todos los derechos personales"
+  invalid-member: "Puedes compartir con hasta 32 jugadores."
+  right:
+    use: "Usar / abrir menú"
+    loot: "Recoger botín y XP guardada"
+    upgrade: "Comprar mejoras"
+  profile:
+    all: "Todas las criaturas hostiles permitidas"
+    undead: "Solo no muertos"
+    arthropods: "Solo artrópodos"
+    raiders: "Solo criaturas de invasión"
+    none: "Sin objetivos"
+  redstone:
+    always: "Siempre activa"
+    powered: "Activa con señal"
+    unpowered: "Activa sin señal"
+    disabled: "Desactivada"
+
+workstation:
+  potion-description: "Efecto extra: 5 rangos, +1% de probabilidad cada uno de un efecto positivo aleatorio (I, 30s). Fuerza: 10 rangos, +10% de probabilidad cada uno de +1 nivel de efecto. Duración: 10 rangos, +25s cada uno, excluye efectos instantáneos. Una tirada por frasco; seguir destilando no vuelve a tirar."
+  brew-use: "Usar soporte para pociones"
+  brew-upgrade: "Mejorar soporte para pociones"
+  name:
+    brewing_stand: "Soporte para pociones"
+    campfire: "Hoguera"
+    soul_campfire: "Hoguera de almas"
+  upgrade:
+    extra: "Efecto extra aleatorio"
+    strength: "Fuerza de la poción"
+    duration: "Duración del efecto"
+    speed: "Velocidad de proceso"
+    fuel: "Eficiencia de combustible de destilación"
+    yield: "Resultado cocinado extra"
+  description: "Cada nivel: +12% de velocidad; combustible de destilación +10%; probabilidad extra de la hoguera +2.5%. Los ingredientes y recetas normales siguen aplicándose."
+  level: "{upgrade}: nivel {level}/{max}"
+  guide-title: "Soportes y hogueras"
+  guide:
+    - "Agáchate y haz clic derecho en un soporte para pociones o en cualquier hoguera para abrir sus mejoras. Los bloques existentes sin propietario se reclaman con el primer uso."
+    - "Soportes para pociones: destilación más rápida y más destilaciones por polvo de blaze. Hogueras: cocinado más rápido y probabilidad de un resultado extra."
+    - "Hasta 10 niveles: 2.2x de velocidad, 2x de combustible de destilación y 25% de rendimiento extra de hoguera. Por defecto, cada nivel cuesta 100 × nuevo nivel al cuadrado puntos de XP."
+    - "Solo el propietario o un admin autorizado puede mejorar, a menos de 8 bloques. El uso normal sigue disponible para otros jugadores."
+    - "La propiedad y las mejoras se conservan en el objeto de la estación al soltarla. Las hogueras requieren Toque de seda; el carbón o carbón vegetal normal que sueltan no puede llevar mejoras."
+    - "Las mejoras se aplican a las operaciones que empiezan después. No devuelven ingredientes ni cambian las recetas de pociones."
+  unavailable: "La estación no está disponible, está desactivada, demasiado lejos o no se pudo guardar."
+  not-owner: "Esta estación pertenece a otro jugador."
+  denied: "No puedes mejorar esta estación."
+  changed: "Esta oferta de mejora ha cambiado. Vuelve a abrir el menú de la estación."
+  need-xp: "No tienes suficientes puntos de XP para esta mejora."
+  upgraded: "Estación mejorada."
+trap:
+  wait-remove: "Espera a que termine el tiempo de espera actual antes de darla de baja."
+  title: "Trampas"
+  status: "{type} · {mode} · Espera {seconds} segundos"
+  auto: "Automática"
+  manual: "Solo botón"
+  toggle: "Activar o desactivar el disparo automático"
+  change-cooldown: "Cambiar 10 / 15 segundos"
+  remove: "Dar de baja la trampa"
+  limit: "Máximo 32 trampas por jugador, 2048 por servidor; los nuevos registros se desactivan tras un fallo de lectura del almacenamiento."
+  denied: "Esta trampa pertenece a otra persona o está en una región protegida."
+  registered: "Trampa registrada: {mode}, espera de {seconds} segundos. Agáchate y haz clic derecho en el botón para los ajustes."
+  cooldown: "Trampa lista en {seconds} segundos."
+  no-target: "No hay ningún monstruo válido al alcance."
+  guide:
+    - "Construye un marco de obsidiana de 3×3 (ocho bloques) alrededor de un pistón (lanzar), un bloque de hierro (pinchos) o un bloque de miel (frenar)."
+    - "Trampa honda: bloque de slime en el marco de obsidiana con exactamente un botón delante. En suelos y techos lanza lejos del botón; en paredes lanza hacia delante y arriba."
+    - "Orienta el pistón hacia la dirección de lanzamiento. Se monta en suelos, paredes o techos."
+    - "Pon un botón en la cara frontal de un bloque del marco de obsidiana. El primer clic derecho registra la trampa con el disparo automático activado."
+    - "Botón: disparo manual. Agacharse + clic derecho en el botón: elige el modo automático y una espera de 10/15 segundos. Ambos modos comparten la misma espera."
+    - "Área: 3×3 de ancho, 3 bloques hacia delante, con línea de visión. Solo monstruos hostiles; ni jugadores ni mascotas."
+    - "Los pinchos hacen 6 de daño por defecto; el alquitrán frena durante 5 segundos. Ambos modos requieren un objetivo válido."
+    - "Si falta el marco o el botón, la trampa se pausa. Quitar el núcleo la da de baja tras la espera. Los chunks sin cargar siguen sin cargar."
+  type:
+    sling: "Trampa honda"
+    throw: "Trampa lanzadora"
+    spikes: "Trampa de pinchos"
+    tar: "Trampa de alquitrán"
+
+anvil:
+  title: "Yunque"
+  use: "Usar yunque"
+  upgrade: "Mejorar yunque"
+  description: "Eficiencia: 5% menos niveles de XP por rango (máx. 50%). Encantamientos: +1 a los topes normales por rango (máx. +5), elimina Demasiado caro. Durabilidad: sin desgaste por uso. Las mejoras cuestan puntos de XP."
+  denied: "No puedes mejorar este yunque."
+  unavailable: "Yunque no disponible o la mejora no se pudo guardar."
+  changed: "La oferta ha cambiado. Vuelve a abrirlo."
+  need-xp: "Necesitas más puntos de XP."
+  upgraded: "Yunque mejorado."
+  path:
+    efficiency: "Reducción del coste de XP"
+    enchantments: "Tope de encantamientos"
+    durability: "Durabilidad ilimitada"
+
+# /blockintegrations (/bi) mediante Vystorm Core: descripción, ayuda y autocompletado por jugador. Los "aliases" bajo
+# commands.blockintegrations son comandos raíz adicionales (para todo el servidor, el admin elige los idiomas: config de Core
+# commands.localized-aliases); "name" y "aliases" de un subcomando se aceptan en todos los idiomas, el inglés siempre funciona.
+commands:
+  blockintegrations:
+    description: "Combos de bloques, torres, hornos y estaciones de trabajo: guías, menú, placas de teletransporte, clasificación de cofres y estado"
+    aliases: []
+    values:
+      guide: guide
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Abre el menú de la guía de bloques"
+      web:
+        name: web
+        aliases: []
+        description: "Abre la página web de BlockIntegrations (guide: la guía de construcción)"
+        args:
+          page: "guide"
+      status:
+        name: status
+        aliases: []
+        description: "Torres, ataques, combos y límites de mejora de este servidor"
+      combos:
+        name: combos
+        aliases: []
+        description: "Cómo construir los combos de bloques"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "Tus propios combos de bloques con posición y distancia, los más cercanos primero"
+            args:
+              page: PÁGINA
+      traps:
+        name: traps
+        aliases: []
+        description: "Cómo construir y usar trampas para monstruos"
+      towers:
+        name: towers
+        aliases: []
+        description: "Cómo construir torres de ataque"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Lista tus torres (admins: todas, o las de un jugador)"
+            args:
+              player: JUGADOR
+              page: PÁGINA
+          near:
+            name: near
+            aliases: []
+            description: "Torres a menos de 48 bloques, las más cercanas primero"
+            args:
+              page: PÁGINA
+          remove:
+            name: remove
+            aliases: []
+            description: "Quita la torre que estás mirando"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "Cómo funcionan los hornos mejorables"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "Mejoras de soportes para pociones y hogueras"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "Tus placas de teletransporte y los jugadores con quienes las compartes"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Lista tus placas de teletransporte e invitados"
+          share:
+            name: share
+            aliases: []
+            description: "Deja que un jugador use todas tus placas de teletransporte"
+            args:
+              player: JUGADOR
+          unshare:
+            name: unshare
+            aliases: []
+            description: "Retira a un jugador el acceso a tus placas de teletransporte"
+            args:
+              player: JUGADOR
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "Protege espacios del inventario (9–35) o tipos de objeto del clasificador"
+        args:
+          slot: ESPACIO
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Muestra tus espacios bloqueados"
+          clear:
+            name: clear
+            aliases: []
+            description: "Desbloquea todos los espacios"
+          item:
+            name: item
+            aliases: []
+            description: "Conserva o libera el tipo de objeto que sujetas en todos los espacios"
+          items:
+            name: items
+            aliases: []
+            description: "Lista tus tipos de objeto bloqueados"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "Desbloquea todos los tipos de objeto"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "Cofres que el clasificador llena primero, y un cofre de desborde"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "Llena primero el cofre que miras"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "Usa el cofre que miras para lo sobrante"
+          remove:
+            name: remove
+            aliases: []
+            description: "Quita de tu lista el cofre que miras"
+          list:
+            name: list
+            aliases: []
+            description: "Muestra tus cofres preferidos y de desborde"
+          clear:
+            name: clear
+            aliases: []
+            description: "Olvida todas las preferencias de cofres"
+      reload:
+        name: reload
+        aliases: []
+        description: "Recarga la configuración y los archivos de idioma"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "Panel de máquinas"
+harvest-profile:
+  title: "Perfiles de cosechadora"
+  open: "Elegir perfil de cosecha"
+  current: "Perfil actual: {profile}"
+  help: "El propietario o un admin elige los cultivos para la siguiente pasada. El compostador conserva ese perfil al moverlo."
+  unavailable: "Ahora no puedes cambiar esta cosechadora. Debe estar completa, activada y ser tuya (o debes ser admin)."
+  changed: "Perfil de cosecha: {profile}"
+  names:
+    all: "Todas las plantas"
+    replanted: "Cultivos replantados"
+    fruit: "Sandías y calabazas"
+    stalks: "Caña de azúcar y bambú"
+    paused: "En pausa"
+  details:
+    all: "Cosecha todas las plantas compatibles."
+    replanted: "Trigo, zanahorias, patatas, remolachas, verrugas del Nether y cacao; se replantan como siempre."
+    fruit: "Solo sandías y calabazas que crecen de tallos."
+    stalks: "Solo los segmentos superiores de caña de azúcar y bambú; se conserva la base."
+    paused: "Deja todas las plantas sin tocar hasta que elijas otro perfil."
+
+groups:
+  button: "⚙ Grupos ({count})"
+  title: "Grupos de máquinas"
+  intro: "Tus grupos de máquinas (hasta {max}). Elige uno para ver todas sus máquinas a la vez, pausar cosechadoras o cambiar los avisos."
+  intro-empty: "Agrupa las máquinas que van juntas (una granja, una fundición, la defensa de la base) y ve su estado de un vistazo. Crea un grupo y luego añade máquinas desde su página de detalle."
+  row: "{group} ({count})"
+  empty-group: "aún sin máquinas"
+  count: "{count}× {state}"
+  new: "＋ Nuevo grupo"
+  new-title: "Nuevo grupo de máquinas"
+  rename-title: "Renombrar grupo"
+  name-hint: "Un nombre corto, como máximo {max} caracteres."
+  name: "Nombre"
+  save: "Guardar"
+  detail: "{group}: {count} máquina(s)"
+  how-to-add: "Abre una máquina en el panel y usa \"Añadir a …\"."
+  pause: "⏸ Pausar cosechadoras"
+  resume: "▶ Reanudar cosechadoras"
+  paused: "{count} cosechadora(s) en pausa."
+  resumed: "{count} cosechadora(s) reanudadas con su perfil anterior."
+  watch-all: "🔔 Avisos para todas"
+  unwatch-all: "🔕 Sin avisos"
+  watched: "Avisos activados para {count} máquina(s)."
+  unwatched: "Avisos desactivados para {count} máquina(s)."
+  rename: "✎ Renombrar"
+  delete: "🗑 Borrar grupo"
+  deleted: "Grupo {group} borrado (las máquinas se quedan como están)."
+  add-to: "Añadir a {group}"
+  remove-from: "Quitar de {group}"
+  error-name: "Escribe un nombre."
+  error-exists: "Ya tienes un grupo con ese nombre."
+  error-limit: "Puedes tener como máximo {max} grupos."
+  error-unknown: "Ese grupo ya no existe."
+  error-full: "Un grupo admite como máximo {max} máquinas."
+dashboard:
+  title: "Panel de máquinas"
+  intro: "{count} máquinas propias. Página {page}. Elige una máquina para ver su cuello de botella y los avisos opcionales."
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{name} en {world} ({x}, {y}, {z}): {state}"
+  alert: "Novedad de máquina: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "Horno"
+  previous: "Anterior"
+  next: "Siguiente"
+  refresh: "Actualizar"
+  back: "Volver"
+  watch: "Activar avisos para esta máquina"
+  unwatch: "Desactivar avisos para esta máquina"
+  limit: "Puedes vigilar como máximo {count} máquinas."
+  state-unloaded: "Chunk sin cargar"
+  state-incomplete: "Estructura incompleta"
+  state-paused: "En pausa"
+  state-output: "Salida llena"
+  state-ready: "Lista"
+  state-idle: "Sin entrada"
+  state-running: "Funcionando"
+  state-fuel: "Sin combustible"
+  state-waiting: "Esperando progreso"
+  hint-unloaded: "Visita la zona; el panel nunca carga chunks."
+  hint-incomplete: "Repara la estructura original de la máquina."
+  hint-paused: "Revisa el perfil de cosecha o los controles de redstone/objetivos de la torre."
+  hint-output: "Vacía el cofre de botín de la torre, la salida de la cosechadora o el espacio de resultado del horno."
+  hint-ready: "La estructura está lista; aún puede hacer falta activarla o un objetivo que coincida."
+  hint-idle: "Añade un objeto de entrada compatible."
+  hint-running: "El proceso está avanzando."
+  hint-fuel: "Añade combustible adecuado."
+  hint-waiting: "Revisa la receta, la compatibilidad del combustible y el espacio de salida disponible."
+
+blueprint:
+  save: "📋 Guardar como plano"
+  save-hover: "Recuerda estos niveles de mejora para copiarlos en otras máquinas del mismo tipo"
+  saved: "<green>📋 Plano guardado. Abre otra máquina del mismo tipo y elige \"Aplicar plano\"."
+  apply: "📋 Aplicar plano ({steps} mejoras, {cost} XP)"
+  apply-hover: "Compra las mejoras que faltan de tu plano al precio normal; nada se reduce"
+  applied: "<green>📋 Plano aplicado: {steps} mejoras por {cost} XP."
+  partial: "<yellow>📋 El plano se detuvo tras {steps} mejoras ({cost} XP): la siguiente necesita {need} XP."
+  stopped: "<yellow>📋 El plano se detuvo tras {steps} mejoras ({cost} XP)."
+feature-off: "<red>Esta función está desactivada en este servidor."
+feature-needs: "<red>Esto necesita “{name}” ({switch}), que está desactivado en este servidor."
+spawner-delay: "Retraso de aparición en ticks: {ticks}"
+switch-names:
+  machine-guard: "Protección de máquinas"
+  hive: "Abejas guardianas"
+  guard-survival: "Sobrevivir a picaduras"
+  guard-players: "Atacar jugadores"
+  guard-pets: "Atacar mascotas"
+  planter: "Plantador con dispensador"
+  enchanting: "Mesa de encantamientos"
+  overenchant: "Encantamientos superiores"
+  spawner: "Generador portátil"
+  grenades: "Granadas"
+  grenades-fill: "Granadas de relleno"
+  grenades-dig: "Granada excavadora"
+  grenades-growth: "Granada de crecimiento"
+  grenades-seeds: "Granadas de semillas"
+  grenades-light: "Granada de luz"
+  blocks: "BlockIntegrations"
+  sorter: "Clasificador"
+  sort-locks: "Bloqueos y orden de cofres"
+  vacuum: "Aspiradora"
+  launcher: "Lanzador direccional"
+  booster: "Acelerador"
+  float-lift: "Elevador flotante"
+  combo-upgrades: "Mejoras de combos"
+  heal: "Bloque de curación"
+  harvester: "Cosechadora"
+  warp-pads: "Placas de teletransporte"
+  warp-pads-public: "Placas públicas"
+  xp-collector: "Colector de XP"
+  towers: "Torres de ataque"
+  tower-effects: "Efectos de torres"
+  traps: "Trampas para monstruos"
+  furnaces: "Hornos mejorables"
+  brewing: "Mejoras de soportes"
+  campfires: "Mejoras de hogueras"
+  anvils: "Yunques mejorables"
+  blueprints: "Planos de máquinas"
+  dashboard: "Panel"
+  menu: "Menú de resumen"
+  web: "Página web"
+  tower-markers: "Marcadores de torres"
+  portable-tooltips: "Descripciones de máquinas portátiles"
+  rankings: "Clasificaciones"
+  tutorial: "Tutorial"
+  vacuum-auto: "Aspiradora automática"
+  chunk-loader: "Cargador de chunks"
+  chunk-loader-player-mode: "Modo jugador del cargador"
+  xp-burner: "Quemador de XP"
+  mega-torch: "Megaantorcha"
+  item-lift: "Elevador de cadenas"
+  mob-gripper: "Atrapacriaturas"
+switches:
+  machine-guard: "Las máquinas sobreviven a explosiones, pistones y agua"
+  hive: "Una abeja vigila a menos de seis bloques. En el nivel dos, dos abejas vigilan a menos de doce."
+  guard-survival: "Las abejas guardianas conservan el aguijón tras defender la colmena."
+  guard-players: "Las abejas guardianas pueden atacar a jugadores en supervivencia y aventura."
+  guard-pets: "Las abejas guardianas pueden atacar a animales domesticados."
+  planter: "Planta trigo delante del dispensador. El nivel dos añade zanahorias, patatas y remolachas. El propietario debe estar conectado."
+  enchanting: "Las librerías extra a radio tres desbloquean ofertas de hasta 50. El nivel dos llega a radio cuatro y nivel 100."
+  overenchant: "Permite que las mesas mejoradas superen los niveles de encantamiento vanilla dentro de los topes configurados."
+  spawner: "Consulta el temporizador de aparición en el nivel uno. En el nivel dos, los jugadores con permiso pueden picar y llevarse el generador."
+  grenades: "Granadas arrojadizas que rellenan, excavan, hacen crecer, plantan o iluminan donde caen"
+  grenades-fill: "Las granadas de relleno vierten tierra, arena, piedra, pizarra profunda o hierba donde caen"
+  grenades-dig: "La granada excavadora allana un montículo de terreno natural"
+  grenades-growth: "La granada de crecimiento da polvo de hueso a cultivos, brotes y hierba cercanos"
+  grenades-seeds: "Las granadas de semillas plantan cultivos en tierra de cultivo vacía"
+  grenades-light: "La granada de luz pone antorchas en puntos oscuros"
+  blocks: "Todo el plugin: combos, torres, trampas, hornos, estaciones de trabajo y yunques"
+  sorter: "Clasificador en la placa de presión de oro"
+  sort-locks: "Bloqueos de clasificación y orden personal de cofres"
+  vacuum: "Aspiradora en la placa de presión de hierro"
+  launcher: "Lanzador direccional en el bloque de slime"
+  booster: "Acelerador sobre hielo"
+  float-lift: "Elevador flotante sobre terracota blanca"
+  combo-upgrades: "Mejoras con XP para los combos de bloques"
+  heal: "Bloque de curación"
+  harvester: "Cosechadora que replanta cultivos"
+  warp-pads: "Placas de teletransporte"
+  warp-pads-public: "Los propietarios pueden hacer públicas las placas para todos los jugadores"
+  xp-collector: "Colector de XP"
+  towers: "Torres de ataque"
+  tower-effects: "Estelas de disparo y efectos de impacto de las torres"
+  traps: "Trampas para monstruos"
+  furnaces: "Hornos mejorables"
+  brewing: "Mejoras de soportes para pociones"
+  campfires: "Mejoras de hogueras"
+  anvils: "Yunques mejorables"
+  blueprints: "Planos de máquinas"
+  dashboard: "Panel con avisos y grupos"
+  menu: "Menú de resumen con guías de construcción"
+  web: "Página web de Bloques y torres"
+  tower-markers: "Marcadores de torres para el mod de cliente"
+  portable-tooltips: "Descripciones de máquinas portátiles para el mod de cliente"
+  rankings: "Clasificación blocks:machines para paneles y placeholders (necesita Vystorm Core 0.67.0)"
+  tutorial: "Tutorial en el menú principal"
+  vacuum-auto: "Las aspiradoras cuyo propietario eligió Automático recogen solas los objetos del suelo"
+  chunk-loader: "Cargador de chunks en el nexo de reaparición"
+  chunk-loader-player-mode: "Modo jugador del cargador de chunks (pasada de aparición propia, más combustible)"
+  xp-burner: "Quemador de XP en el afilador"
+  mega-torch: "Megaantorcha en el caldero de lava"
+  item-lift: "Elevador de cadenas que sube objetos por una columna de cadenas"
+  mob-gripper: "Atrapacriaturas en el pararrayos"
+placeholder:
+  combos_owned: "Combos de bloques que ha construido el jugador"
+  warp_pads_owned: "Placas de teletransporte del jugador"
+  warp_pads_max: "Límite de placas de teletransporte del jugador, -1 si no hay"
+  warp_pads_shared: "Jugadores con los que se comparten las placas"
+  warp_pads_public: "Placas de teletransporte públicas en el servidor"
+  towers_owned: "Torres de ataque del jugador"
+  furnaces_owned: "Hornos mejorados del jugador"
+  combos_total: "Todos los combos de bloques del servidor"
+  towers_total: "Todas las torres de ataque del servidor"
+  furnaces_total: "Todos los hornos mejorados del servidor"
+config-error: "<red>config.yml no se cargó: error de YAML en {problem}. El archivo no se ha tocado y siguen activos los últimos ajustes correctos."
+rankings:
+  machines:
+    label: "Constructores de máquinas"
+    description: "Combos de bloques, torres de ataque y hornos mejorados de un jugador"
+harvester-storage:
+  title: "Almacén de {name}"
+  line: "<gray>Almacén: <white>{used}/{slots}</white> espacios usados"
+  button: "📦 Almacén ({used}/{slots})"
+  button-tooltip: "Abre lo que ha guardado esta cosechadora. También: clic derecho en el compostador con la mano vacía."
+  no-access: "<red>Solo {owner}, los admins y los jugadores con quienes {owner} comparte todas sus placas pueden abrir el almacén de esta cosechadora."
+  unavailable: "<red>Esta cosechadora está incompleta o desactivada, así que su almacén no se puede abrir."
+vacuum-auto:
+  line-on: "<gray>Automático: <green>activado</green> · recoge cada <white>{seconds}</white> s"
+  line-off: "<gray>Automático: <white>desactivado</white> (recogería cada {seconds} s)"
+  line-disabled: "<gray>El modo automático está desactivado en este servidor; el ajuste sigue guardado."
+  last: "<gray>Última ejecución automática: hace <white>{ago}</white> s, <white>{moved}</white> objeto(s) movidos"
+  never: "<gray>Aún no hay ninguna ejecución automática."
+  turn-on: "⚙ Automático: activar"
+  turn-off: "⚙ Automático: desactivar"
+  tooltip: "Automático: recoge cada {seconds} s los objetos del suelo que coincidan en cofres que ya contienen el mismo objeto, también mientras no estás. Nunca en tu inventario. Hasta {max} por jugador."
+  limit: "<red>Ya tienes <white>{max}</white> aspiradoras automáticas. <gray>Desactiva primero una."
+  owner-only: "<gray>Solo el propietario o un admin puede cambiar el modo automático."
+  no-owner: "<red>Esta aspiradora aún no tiene propietario. <gray>Alguien que pueda construir aquí la reclama primero con agacharse + clic derecho."
+fuel-machines:
+  fuel-title: "Combustible"
+  input-title: "Entrada del quemador de XP"
+  owner-only: "<gray>Solo el propietario (y los jugadores con quienes comparte todas sus placas) puede usar esto."
+  limit: "<red>Ya tienes el máximo de estos ({name}: {max}). <gray>Rompe primero uno."
+  fuel-button: "Combustible ({used}/{slots} espacios)"
+  fuel-tooltip: "Mete objetos que acepte el quemador de XP (carbón, madera, minerales, lingotes ...): se queman en XP para el cargador. Una tolva que apunte al bloque también lo llena."
+  fuel-line: "<gray>Combustible: quedan <white>{time}</white> con {chunks} chunk(s) · quemando: {burning} · {used}/{slots} espacios"
+  nothing: "nada"
+  time-none: "ninguno"
+  time-hours: "{hours} h {minutes} min"
+  time-minutes: "{minutes} min {seconds} s"
+  status: "<gray>Máquinas de combustible: {chunks}/{cap} chunks mantenidos por cargadores, {pending} en espera · {torches} megaantorchas, {blocked} apariciones evitadas · el modo jugador generó {spawned}"
+chunk-loader:
+  status:
+    idle: "<gray>Aún no se ha iniciado."
+    switched-off: "<red>Los cargadores de chunks están desactivados en este servidor."
+    incomplete: "<red>Incompleto: el nexo de reaparición necesita obsidiana llorosa debajo."
+    no-owner: "<red>Aún sin propietario: agáchate + clic derecho en él una vez para quedártelo."
+    paused: "<yellow>Desactivado: no mantiene chunks."
+    fuel: "<red>Sin XP: no mantiene chunks."
+    capped: "<yellow>Mantiene {held} de {wanted} chunks: se ha alcanzado el límite de chunks cargados del servidor."
+    starting: "<yellow>Iniciando: cargando {held} chunk(s)…"
+    running: "<green>Mantiene {held} chunk(s) cargados."
+    charged: "<red>Nexo cargado: vacíalo primero; no mantiene chunks."
+  ticking-note: "<gray>Los bloques, tolvas, hornos y entidades siguen funcionando en los chunks mantenidos. La aparición natural de criaturas y los generadores necesitan un jugador real cerca (o el modo jugador)."
+  range-button: "Alcance: {side}×{side} (siguiente: {next}×{next})"
+  range-tooltip: "Hasta {max}×{max} chunks con tu nivel de Alcance. Más chunks gastan más combustible (3×3 = 9 veces)."
+  turn-on: "Activar"
+  turn-off: "Desactivar"
+  skipped: "<yellow>Se omiten {count} chunk(s): no puedes construir allí (zona protegida o terreno reclamado por otro)."
+  player-mode:
+    line-on: "<light_purple>El modo jugador está activado: aparecen criaturas en los chunks mantenidos como si hubiera un jugador aquí ({factor}× combustible)."
+    line-off: "<gray>El modo jugador está desactivado."
+    turn-on: "Modo jugador: activar"
+    turn-off: "Modo jugador: desactivar"
+    tooltip: "Aparecen criaturas hostiles en puntos oscuros de los chunks mantenidos como si hubiera un jugador aquí, hasta un tope. Gasta {factor} veces el combustible. No afecta a cultivos ni generadores. Como máximo {max} por jugador."
+    limit: "<red>Ya tienes {max} cargador(es) en modo jugador."
+    server-cap: "<red>El servidor ya tiene {max} cargadores en modo jugador."
+  charged: "<red>El nexo de reaparición aún tiene carga: podría explotar. Gástala o rómpelo y sustitúyelo antes de que se convierta en cargador de chunks."
+  no-charge: "<red>Un cargador de chunks no se puede cargar con piedra luminosa."
+  xp-line: "<gray>Reserva de XP: <white>{xp}</white> / {capacity} puntos"
+  deposit-level: "Meter 1 nivel"
+  deposit-all: "Meter toda mi XP"
+  deposit-tooltip: "Pasa XP de tu propia barra al cargador. Allí solo se quema; no hay forma de sacarla (al romperlo, el cargador la suelta como orbes)."
+  deposit-none: "<red>No tienes XP que meter."
+  deposit-full: "<yellow>La reserva de XP del cargador está llena."
+  deposited: "<green>Has metido <white>{points}</white> puntos de XP. <gray>Guardado: {stored}."
+xp-burner:
+  nothing-to-take: "<gray>Aún no hay nada que sacar: {fraction} XP guardada."
+  take-owner-only: "<gray>Solo el propietario del quemador o un admin puede sacar su XP."
+  stored: "<gray>Guardado: <white>{stored}</white> / {capacity} puntos de XP <dark_gray>({fraction})"
+  slots: "<gray>Espacios: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/min"
+  refused: "<yellow>No se puede quemar: {item}"
+  full: "<yellow>Lleno: se pausa hasta que saques XP."
+  input-button: "Entrada ({used}/{slots} espacios)"
+  input-tooltip: "Mete los objetos que quieras quemar. Una tolva que apunte al afilador también lo llena. Los objetos que no dan XP no se queman."
+mega-torch:
+  active: "<green>Activa: ninguna aparición hostil natural a menos de {radius} bloques."
+  inactive: "<red>Inactiva (radio de {radius} bloques)."
+  note: "<gray>No se bloquean los generadores, las invasiones, las patrullas, los generadores de desafío, los huevos de generación, los comandos ni las apariciones de otros plugins."
+  lava-protected: "<red>Esta lava pertenece a una megaantorcha. <gray>Solo su propietario o alguien que pueda construir aquí puede cambiarla."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Granada de relleno de tierra"
+    fill-sand: "<!italic><#e3d28f>Granada de relleno de arena"
+    fill-stone: "<!italic><#a0a0a0>Granada de relleno de piedra"
+    fill-deepslate: "<!italic><#6b6b78>Granada de relleno de pizarra profunda"
+    fill-grass: "<!italic><#6fb33e>Granada de relleno de hierba"
+    dig: "<!italic><#c98a4b>Granada excavadora"
+    growth: "<!italic><#9be36f>Granada de crecimiento"
+    seed-wheat: "<!italic><#e8c84a>Granada de semillas de trigo"
+    seed-carrot: "<!italic><#f08a24>Granada de semillas de zanahoria"
+    seed-potato: "<!italic><#c9a35a>Granada de semillas de patata"
+    seed-beetroot: "<!italic><#c0304a>Granada de semillas de remolacha"
+    light: "<!italic><#ffd75a>Granada de luz"
+  lore:
+    fill:
+      - "<!italic><gray>Lánzala: vierte {blocks} bloques a menos de {radius} bloques."
+      - "<!italic><gray>Rellena primero los agujeros y luego eleva el suelo."
+    dig:
+      - "<!italic><gray>Lánzala: quita hasta {blocks} bloques de terreno natural a menos de {radius} bloques."
+      - "<!italic><gray>Allana montículos; los bloques caen donde aterriza."
+    growth:
+      - "<!italic><gray>Lánzala: {blocks} pasos de polvo de hueso a menos de {radius} bloques."
+      - "<!italic><gray>Crecen cultivos, brotes y hierba."
+    seeds:
+      - "<!italic><gray>Lánzala: planta hasta {blocks} cultivos en tierra de cultivo vacía"
+      - "<!italic><gray>a menos de {radius} bloques."
+    light:
+      - "<!italic><gray>Lánzala: hasta {blocks} antorchas en puntos oscuros"
+      - "<!italic><gray>a menos de {radius} bloques."
+  no-permission: "<red>No puedes lanzar granadas."
+
+item-lift:
+  status:
+    idle: "<gray>Aún no se ha iniciado."
+    switched-off: "<red>Los elevadores de cadenas están desactivados en este servidor."
+    incomplete: "<red>Incompleto: la cadena más baja debe estar sobre un barril."
+    no-target: "<red>No hay ningún contenedor sobre la cadena superior (cofre, barril, tolva ...)."
+    denied: "<red>El barril o el contenedor de arriba está en una zona protegida o en un lugar que el propietario no puede usar."
+    waiting: "<gray>Esperando objetos en el barril. Cadenas: {height}."
+    full: "<yellow>El contenedor de arriba está lleno: los objetos esperan en el barril."
+    running: "<green>Funcionando: {height} cadenas, {moving} viaje(s) en camino, {delivered} objetos entregados."
+  note: "<gray>Los objetos del barril (a mano o por tolva) suben hasta el contenedor sobre la cadena superior, como máximo {max} cadenas. Romper una cadena devuelve al barril los objetos en viaje."
+mob-gripper:
+  line: "<gray>Atrae hacia sí una vez por segundo a las criaturas hostiles a menos de <white>{radius}</white> bloques (solo mientras haya un jugador a menos de {distance} bloques; 0 = siempre)."
+  note: "<gray>Nunca jugadores, aldeanos, comerciantes, mascotas, criaturas con nombre, jefes, criaturas en un vehículo o atadas con rienda, y nunca fuera de zonas protegidas."
+
+area-flag:
+  combos: "Combos de bloques"
+  combos-desc: "Los jugadores no pueden completar combos de bloques ni comprar mejoras de combos."
+  sorter: "Placas clasificadoras"
+  sorter-desc: "Las placas clasificadoras no tocan los inventarios."
+  vacuum: "Aspiradoras"
+  vacuum-desc: "Las placas aspiradoras y las aspiradoras automáticas dejan los objetos en el suelo."
+  launcher: "Lanzadores de salto"
+  launcher-desc: "Los bloques lanzadores ya no impulsan a los jugadores hacia delante."
+  booster: "Aceleradores de suelo"
+  booster-desc: "Los bloques aceleradores ya no aceleran a los jugadores que corren."
+  float-lift: "Elevadores flotantes"
+  float-lift-desc: "Los elevadores flotantes ya no elevan a los jugadores por el aire."
+  heal-block: "Bloques de curación"
+  heal-block-desc: "Los bloques de curación dejan de curar a los jugadores cercanos."
+  harvester: "Cosechadoras"
+  harvester-desc: "Las cosechadoras dejan de cosechar y replantar cultivos."
+  warp-pads: "Placas de teletransporte"
+  warp-pads-desc: "Aquí los jugadores no pueden empezar un viaje desde una placa de teletransporte."
+  xp-collector: "Colectores de XP"
+  xp-collector-desc: "Los colectores dejan de recoger orbes de experiencia."
+  chunk-loader: "Cargadores de chunks"
+  chunk-loader-desc: "Los cargadores de chunks liberan sus chunks y dejan de gastar combustible."
+  xp-burner: "Quemadores de XP"
+  xp-burner-desc: "Los quemadores de XP dejan de convertir objetos en experiencia."
+  mega-torch: "Megaantorchas"
+  mega-torch-desc: "Las megaantorchas dejan de impedir las apariciones cercanas."
+  item-lift: "Elevadores de objetos"
+  item-lift-desc: "Los elevadores de objetos dejan de subir objetos por las cadenas."
+  mob-gripper: "Atrapacriaturas"
+  mob-gripper-desc: "Los atrapacriaturas dejan de atraer a las criaturas cercanas."
+  towers: "Torres"
+  towers-desc: "No se pueden formar torres nuevas y las existentes dejan de disparar."
+  traps: "Trampas"
+  traps-desc: "Las trampas dejan de reaccionar a botones y objetivos cercanos."
+  furnace-upgrades: "Mejoras de hornos"
+  furnace-upgrades-desc: "Los hornos pierden sus bonificaciones de fundición."
+  workstations: "Bonificaciones de estaciones"
+  workstations-desc: "Los soportes para pociones y las hogueras pierden sus bonificaciones de mejora."
+  anvils: "Reglas de yunques"
+  anvils-desc: "Los jugadores usan las reglas de yunque estándar."
+  grenades: "Granadas"
+  grenades-desc: "Aquí los jugadores no pueden lanzar granadas y los impactos de granada no pueden cambiar bloques."
+
+qol:
+  workstation-click: "Agáchate y haz clic derecho con la mano vacía para abrir las mejoras."
+  cancel: "Cancelar"
+  locks: "Bloqueos del clasificador"
+  slot: "Espacio {slot} · {state}"
+  held: "Tipo de objeto en la mano · {state}"
+  locked: "Bloqueado"
+  unlocked: "Desbloqueado"
+  clear-locks: "Borrar bloqueos"
+  clear-question: "¿Borrar todos los bloqueos de espacios y de tipos de objeto?"
+  clear-types: "¿Borrar todos los bloqueos de tipos de objeto?"
+  clear-slots: "¿Borrar todos los bloqueos de espacios?"
+  delete-group: "¿Borrar {group} y su lista de {count} máquinas?"
+  remove-title: "Quitar torre"
+  remove-drop: "¿Quitar la torre de {owner} en {world} ({x}, {y}, {z})? Las mejoras se pierden. El botín y la XP guardados caerán allí."
+  remove-loss: "¿Quitar la torre de {owner} en {world} ({x}, {y}, {z})? Las mejoras, el botín y la XP guardados se perderán."
+  owner-permission: "Filtrar por propietario requiere blockintegrations.admin."
+  overflow: "Usar el cofre apuntado como desborde"
+  my-machines: "Mis máquinas"
+  overflow-short: "Cofre de desborde"
+
+warp-failed: "El viaje ha fallado. Puedes intentarlo de nuevo ahora."
+upgrade-storage: "Las mejoras están suspendidas hasta que un administrador repare el almacenamiento de máquinas. Tu XP se ha conservado."
+warp-one-way: "Solo ida · al alcance de vuelta le faltan {blocks} bloques"
+anvil-claim: "¿Reclamar este yunque?"
+trap-storage: "Pide a un administrador que repare el almacenamiento de trampas."
+trap-server-limit: "Trampas del servidor: {count}/2048. Pide a un administrador que libere un hueco."
+trap-owner-limit: "Tus trampas: {count}/32. Quita una para registrar otra."
+break-upgraded: "Usa Toque de seda para conservar las mejoras, o agáchate al romper para descartarlas."
+sort-no-items: "No hay objetos desbloqueados que ordenar en tu inventario principal."
+sort-no-space: "Los cofres que coinciden no tienen sitio."
+markers-hide: "Ocultar mis marcadores de torres"
+markers-show: "Mostrar mis marcadores de torres"
+vacuum-result: "Movidos {moved}; quedan {left} en el suelo."
+blueprint-partial: "¿Comprar {count} de {total} mejoras por {cost} XP?"
+restore-sharing: "¿Restaurar el acceso guardado? {details}"
+overflow-all: "Cofre de desborde general: {chest}"
+transfer-furnace: "Transferir la propiedad del horno"
+transfer-nearby: "Elige un destinatario a menos de ocho bloques."
+transfer-confirm: "¿Dar este horno a {name}? Recibes todos sus puntos de XP."
+transfer-done: "Transferido a {name}. Has recibido {xp} XP."
+clear-watches: "Dejar de vigilar máquinas no disponibles ({count})"
+trap-incomplete: "¿Quitar este registro de trampa incompleta?"
+blueprint-purchase: "Compra parcial de plano"

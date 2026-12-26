@@ -156,7 +156,7 @@ With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins → BlockI
 
 ## Installation
 
-Use **Vystorm Core 0.88.0 or newer**. The optional client mod has separate version requirements.
+Use **Vystorm Core 0.91.0 or newer**. The optional client mod has separate version requirements.
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server release). See [compatibility checks](COMPATIBILITY.md).

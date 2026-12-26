@@ -27,6 +27,8 @@ class BrokenFilesTest {
     static final String BROKEN = "combos:\n  enabled: false\n  upgrades: false\n broken here\nradius: 10\n";
 
     @TempDir Path folder;
+    /** Core's YAML part (0.91.0): strict reads and refused saves over a broken config.yml. */
+    final Vystorm.vystorm_core.config.YamlFilesInterface yaml = spy(new Vystorm.vystorm_core.config.YamlFilesInterface() {});
     final List<LogRecord> logged = new ArrayList<>();
 
     static YamlConfiguration bukkitLoad(File file) {
@@ -56,6 +58,11 @@ class BrokenFilesTest {
         Field field = BlockIntegrations.class.getDeclaredField("lang");
         field.setAccessible(true);
         field.set(plugin, lang);
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        when(core.data().yaml()).thenReturn(yaml);
+        Field hub = BlockIntegrations.class.getDeclaredField("core");
+        hub.setAccessible(true);
+        hub.set(plugin, core);
         return plugin;
     }
 
@@ -65,7 +72,7 @@ class BrokenFilesTest {
         byte[] before = Files.readAllBytes(file);
         Lang lang = mock(Lang.class);
         BlockIntegrations plugin = plugin(lang);
-        assertNotNull(BlockIntegrations.readConfig(plugin.host(), false));
+        assertNotNull(BlockIntegrations.readConfig(yaml, plugin.host()));
         assertArrayEquals(before, Files.readAllBytes(file), "start changed config.yml");
         logged.clear();
         CommandSender admin = mock(CommandSender.class);
@@ -76,33 +83,29 @@ class BrokenFilesTest {
         verify(plugin.host(), never()).saveConfig();
         assertArrayEquals(before, Files.readAllBytes(file), "reload changed config.yml");
         assertEquals(1, logged.stream().filter(r -> r.getLevel() == Level.SEVERE).count());
-        assertFalse(YamlCheck.saveConfig(plugin.host()), "the settings menu does not save over it");
+        assertFalse(plugin.saveConfig(), "the settings menu does not save over it");
+        verify(yaml).safeSave(plugin.host());
+        verify(yaml, times(2)).safeReload(plugin.host());
         assertArrayEquals(before, Files.readAllBytes(file));
-        for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn"))
+        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn"))
             assertTrue(YamlConfiguration.loadConfiguration(new File("lang/" + code + ".yml")).getString("config-error", "").contains("{problem}"), code);
     }
 
     @Test void givenValidOldConfig_whenRead_thenTheComboMigrationIsStillSaved() throws Exception {
         Path file = folder.resolve("config.yml");
         Files.writeString(file, "combos:\n  enabled: false\n  upgrades: false\n", StandardCharsets.UTF_8);
-        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)).host(), false));
+        assertNull(BlockIntegrations.readConfig(yaml, plugin(mock(Lang.class)).host()));
         assertTrue(YamlConfiguration.loadConfiguration(file.toFile()).contains(Feature.HEAL.path));
     }
 
     @Test void givenOldDefaultWarpDistances_whenRead_thenTheyAreRaisedOnceWithABackup() throws Exception {
         Path file = folder.resolve("config.yml");
         Files.writeString(file, "combos:\n  warp-pad:\n    base-distance: 256\n    distance-per-level: 128\n", StandardCharsets.UTF_8);
-        assertNull(BlockIntegrations.readConfig(plugin(mock(Lang.class)).host(), false));
+        assertNull(BlockIntegrations.readConfig(yaml, plugin(mock(Lang.class)).host()));
         YamlConfiguration saved = YamlConfiguration.loadConfiguration(file.toFile());
         assertEquals(1500, saved.getInt("combos.warp-pad.base-distance"));
         assertEquals(850, saved.getInt("combos.warp-pad.distance-per-level"));
         assertTrue(Files.readString(folder.resolve(WarpPadConfigUpgrade.BACKUP_NAME)).contains("base-distance: 256"));
         assertTrue(logged.stream().anyMatch(r -> r.getLevel() == Level.INFO && r.getMessage().contains("1500")));
-    }
-
-    @Test void givenBrokenYaml_whenDescribed_thenLineColumnAndProblemAreNamed() throws Exception {
-        Path file = folder.resolve("x.yml");
-        Files.writeString(file, BROKEN, StandardCharsets.UTF_8);
-        assertTrue(YamlCheck.problem(file.toFile()).matches("line 4, column \\d+: .+"), YamlCheck.problem(file.toFile()));
     }
 }

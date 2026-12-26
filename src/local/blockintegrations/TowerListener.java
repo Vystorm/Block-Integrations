@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbe;
 import local.blockintegrations.PluginFlags.Key;
 import static local.blockintegrations.BlockIntegrations.flags;
 
@@ -33,7 +34,7 @@ final class TowerListener {
     TowerListener(TowerManager t) { this.t = t; }
 
     void checkHeadPlacement(BlockPlaceEvent event) {
-        if (!t.enabled || event instanceof BuildProbeEvent || flags(t.plugin) == PluginFlags.NONE) return;
+        if (!t.enabled || event instanceof ProtectionProbe || flags(t.plugin) == PluginFlags.NONE) return;
         Block head = event.getBlockPlaced();
         if (!TowerType.isCore(head.getType())) return;
         var portable = t.plugin.portableBlocks().read(event.getItemInHand());
@@ -43,7 +44,7 @@ final class TowerListener {
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void onBlockPlace(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (event instanceof ProtectionProbe) return; // test placement, nothing was placed
         if (!t.enabled || event.isCancelled() || !event.canBuild()) return;
         ItemStack item = event.getItemInHand().clone();
         int before = t.towers.size();

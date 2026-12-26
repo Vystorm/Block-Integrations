@@ -244,7 +244,8 @@ public final class BlockIntegrations implements Listener {
         host().saveDefaultConfig();
         // Missing keys are added with their comments by Core's config editor (registered below); a config from before
         // 2.44.0 with combos.enabled: false keeps the heal block, harvester, warp pads and XP collector off.
-        if (readConfig(host(), false) != null) {
+        if (readConfig(core.data().yaml(), host()) != null) {
+            getLogger().severe("Gameplay is suspended until config.yml is fixed and the plugin restarted.");
             getServer().getPluginManager().disablePlugin(host());
             return;
         }
@@ -409,6 +410,12 @@ public final class BlockIntegrations implements Listener {
         return Objects.requireNonNull(core, "Vystorm Core API is not bound");
     }
 
+    /**
+     * {@code saveConfig()} for the settings menu and migrations through Core (0.91.0): a config.yml with a YAML error is
+     * never saved over (the change stays active until the next restart). True when the file was written.
+     */
+    boolean saveConfig() { return core().data().yaml().safeSave(host()); }
+
     void dashboardCommand(Player player) { if (!off(player, Feature.DASHBOARD)) dashboard.open(player, 0); }
 
     /** Language bundle ({@code lang/<code>.yml}); {@code null} only in unit tests without a server. */
@@ -473,7 +480,7 @@ public final class BlockIntegrations implements Listener {
 
     /** Settings builder whose labels and descriptions are language references ({@code settings.option.<path>.*}). */
     final class LocalizedSettings {
-        private final ConfigSettings settings = ConfigSettings.of(BlockIntegrations.this::getConfig, () -> YamlCheck.saveConfig(host()));
+        private final ConfigSettings settings = ConfigSettings.of(BlockIntegrations.this::getConfig, BlockIntegrations.this::saveConfig);
 
         private String label(String path) { return ref("settings.option." + path.replace('.', '-') + ".label"); }
         private String description(String path) { return ref("settings.option." + path.replace('.', '-') + ".description"); }
@@ -510,7 +517,7 @@ public final class BlockIntegrations implements Listener {
     String reloadAll() { return reloadAll(null); }
 
     String reloadAll(List<String> recovery) {
-        String problem = readConfig(host(), true);
+        String problem = readConfig(core.data().yaml(), host());
         if (problem != null) return problem;
         if (lang != null) {
             lang.reload();
@@ -543,8 +550,8 @@ public final class BlockIntegrations implements Listener {
      * Start and reload read config.yml through here. A file with a YAML error is never saved over: it is reported and
      * left as it is (jar defaults at start, the last good settings on a reload). Returns the problem or null.
      */
-    static String readConfig(JavaPlugin plugin, boolean reload) {
-        String problem = YamlCheck.readConfig(plugin, reload);
+    static String readConfig(Vystorm.vystorm_core.config.YamlFilesInterface yaml, JavaPlugin plugin) {
+        String problem = yaml.safeReload(plugin);
         if (problem == null && FuelSettings.migrateParallel(plugin.getConfig())) {
             plugin.getLogger().warning("Migrated XP burner parallel settings to XP per cycle (1.28 XP per old unit).");
             plugin.saveConfig();
@@ -553,7 +560,7 @@ public final class BlockIntegrations implements Listener {
         if (problem == null && Feature.migrateComboGate(plugin.getConfig())) plugin.saveConfig();
         // 2.46.0: old default warp pad distances (256, +128) become 1500, +850 once, with a backup and a console line
         if (problem == null) WarpPadConfigUpgrade.run(plugin.getDataFolder().toPath(), plugin.getConfig(), plugin.getLogger(),
-                () -> YamlCheck.saveConfig(plugin));
+                () -> yaml.safeSave(plugin));
         return problem;
     }
 

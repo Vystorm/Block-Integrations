@@ -153,6 +153,23 @@ class QolMenusTest {
         verify(messages).send(player, "qol.owner-permission");
     }
 
+    @Test void unknownOwnerNameGivesAnErrorInsteadOfAnEmptyListAndNoMojangLookup() {
+        var manager = new TowerManager(plugin);
+        var messages = mock(Lang.class);
+        when(plugin.lang()).thenReturn(messages);
+        var platform = mock(Vystorm.vystorm_core.compat.PlatformCompatInterface.class);
+        var compat = mock(Vystorm.vystorm_core.compat.CompatInterface.class);
+        when(api.compat()).thenReturn(compat);
+        when(compat.platform()).thenReturn(platform);
+        when(platform.getOfflinePlayerIfCached("Nobody")).thenReturn(null);
+        try (var bukkit = org.mockito.Mockito.mockStatic(org.bukkit.Bukkit.class)) {
+            assertTrue(manager.towerCommand(player, new String[]{"towers", "list", "Nobody"}));
+            bukkit.verify(() -> org.bukkit.Bukkit.getOfflinePlayer(anyString()), never());
+        }
+        verify(messages).send(player, "tower.list.unknown-player", "player", "Nobody");
+        verify(messages, never()).send(eq(player), eq("tower.list.header"), any(Object[].class));
+    }
+
     @Test void towerRemovalRechecksTheExactRecordAndSharingIncludesOfflineMembers() throws Exception {
         var manager = new TowerManager(plugin);
         var key = new BlockKey(worldId, 0, 64, 0);

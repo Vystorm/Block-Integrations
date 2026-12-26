@@ -30,7 +30,7 @@ import org.mockito.Mockito;
  * the placeholders resolve and are empty while their feature is off.
  */
 class SwitchesTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     private static final List<String> PLACEHOLDERS = List.of("combos_owned", "warp_pads_owned", "warp_pads_max", "warp_pads_shared", "warp_pads_public",
             "towers_owned", "furnaces_owned", "combos_total", "towers_total", "furnaces_total");
     private static final Path OLD = Path.of("tests/resources/config-2.43.yml");

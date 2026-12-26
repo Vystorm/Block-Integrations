@@ -59,7 +59,7 @@ class SetupGameplayTest {
             "upgrades",
             "chunk-loaders",
             "grenades");
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
 
     private static SetupDefinition setup() throws SetupDefinition.Invalid {
         return SetupDefinition.fromResources(Path.of("."));

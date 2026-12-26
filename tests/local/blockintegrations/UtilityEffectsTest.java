@@ -73,9 +73,12 @@ class UtilityEffectsTest {
         doReturn(1).when(manager).tier(block, UtilityUpgrade.PLANTER);
         var next = new ArrayList<Runnable>();
         doAnswer(call -> { next.add(call.getArgument(1)); return null; }).when(manager.tasks).region(any(org.bukkit.Location.class), any(Runnable.class));
-        try (var bukkit = mockStatic(Bukkit.class); var probe = mockStatic(BuildProbeEvent.class)) {
+        // Core's protection probe (0.91.0) answers the build checks; nothing is placed by asking
+        var probe = mock(Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbeInterface.class);
+        when(plugin.core().priority().probe()).thenReturn(probe);
+        try (var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getPlayer(id)).thenReturn(player);
-            probe.when(() -> BuildProbeEvent.mayBuild(player, block)).thenReturn(true);
+            when(probe.mayPlace(eq(player), eq(block), nullable(Material.class))).thenReturn(true);
             var first = new BlockDispenseEvent(block, seed, new org.bukkit.util.Vector());
             manager.dispense(first);
             assertTrue(first.isCancelled());
@@ -83,7 +86,7 @@ class UtilityEffectsTest {
             verifyNoInteractions(inventory);
             verify(crop, never()).setType(any());
 
-            probe.when(() -> BuildProbeEvent.mayBuild(player, crop, Material.WHEAT_SEEDS)).thenReturn(true);
+            when(probe.mayPlace(player, crop, Material.WHEAT_SEEDS)).thenReturn(true);
             manager.dispense(new BlockDispenseEvent(block, seed, new org.bukkit.util.Vector()));
             next.getLast().run();
             verify(inventory).removeItem(argThat((ItemStack item) -> item.getType() == Material.WHEAT_SEEDS && item.getAmount() == 1));

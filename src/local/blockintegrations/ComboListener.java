@@ -1,5 +1,6 @@
 package local.blockintegrations;
 
+import Vystorm.vystorm_core._coreMethods.eventRegulator.ProtectionProbe;
 import local.blockintegrations.PluginFlags.Key;
 import static local.blockintegrations.BlockIntegrations.flags;
 
@@ -47,7 +48,7 @@ final class ComboListener {
 
     /** Stage ADJUST, registered in {@link #handleBlockEvents}. */
     public void onHealBlockPlace(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (event instanceof ProtectionProbe) return; // test placement, nothing was placed
         if (m.tracking && flags(m.plugin) != PluginFlags.NONE) {
             Block placed = event.getBlockPlaced();
             for (int up = 0; up <= 2; up++) {
@@ -77,7 +78,7 @@ final class ComboListener {
 
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void onBlockPlace(BlockPlaceEvent event) {
-        if (event instanceof BuildProbeEvent) return; // test placement, nothing was placed
+        if (event instanceof ProtectionProbe) return; // test placement, nothing was placed
         if (!m.tracking || event.isCancelled() || !event.canBuild()) {
             return;
         }
@@ -280,7 +281,7 @@ final class ComboListener {
         }
         if (registered == null && detected.fuelMachine() && m.fuelMachines.refuseForming(player, detected, control)) return;
         Combo combo = m.recognize(control);
-        if (combo != null && combo.owner() == null && !BuildProbeEvent.mayBuild(player, control)) {
+        if (combo != null && combo.owner() == null && !m.plugin.core().priority().probe().mayPlace(player, control, control.getType())) {
             // Ownerless (built before 2.20.0, or an XP collector built before 2.29.0): only someone who could have built
             // it here takes it over, so nobody claims another player's collector (and its XP) by clicking it first.
             m.plugin.lang().send(player, "combo.claim-denied");

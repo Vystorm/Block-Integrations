@@ -10,6 +10,7 @@ language: auto
 
 # The whole plugin. Off: no block combo, tower, trap, furnace, workstation or anvil reacts; /bi status and reload stay.
 blocks:
+  # true = the plugin works; false = everything is paused (machines and their data stay saved).
   enabled: true
 
 # Inventory sorter (light weighted / gold pressure plate on a full copper block):
@@ -24,11 +25,13 @@ include-trapped-chests: true
 
 # The inventory sorter itself (light weighted pressure plate on copper). Off: jumping on the plate does nothing.
 sorter:
+  # true = jumping on the plate sorts; false = the plate is a normal pressure plate.
   enabled: true
 
 # Sort locks and chest order (/bi sortlock, /bi chestpriority). Off: the commands are switched off and the sorter and
 # the vacuum ignore the players' locks and chest order; both stay saved.
 sort-locks:
+  # true = /bi sortlock and /bi chestpriority work; false = they are switched off.
   enabled: true
 
 # The message texts themselves are in lang/<code>.yml (sorter.* and vacuum.*).
@@ -43,8 +46,11 @@ messages:
 vacuum:
   # The item vacuum. Off: the heavy plate does nothing.
   enabled: true
+  # Pickup radius around the copper block, in blocks.
   radius: 20
+  # Ticks between two activations of one vacuum (20 = 1 second).
   cooldown-ticks: 20
+  # Chat lines of the vacuum (the texts are in lang/<code>.yml).
   messages:
     # Chat line "nothing was picked up" when a vacuum found nothing. Off by default (noisy).
     show-when-nothing-moved: false
@@ -72,9 +78,13 @@ vacuum:
 launcher:
   # The directional launcher. Off: the slime block bounces as in vanilla.
   enabled: true
+  # Launch speed in the direction the player looks (1.70 = about 15 blocks far).
   velocity: 1.70
+  # Upward speed a launch always gets, also when looking down (0 to 2.0).
   minimum-upward-velocity: 0.65
+  # Ticks between two launches from the same launcher (20 = 1 second).
   cooldown-ticks: 20
+  # Rocket sound on launch.
   play-sound: true
 
 # Ice, packed ice or blue ice directly on a redstone block (sprint booster):
@@ -82,9 +92,13 @@ launcher:
 booster:
   # The sprint booster. Off: no boost, and the ice may melt again.
   enabled: true
+  # Horizontal speed boost added in the running direction.
   velocity: 1.15
+  # Ticks between two boosts of one player (20 = 1 second).
   cooldown-ticks: 10
+  # Sound on every boost.
   play-sound: false
+  # true = booster ice on redstone does not melt.
   prevent-ice-melting: true
 
 # White terracotta on any full copper building block on redstone (float lift):
@@ -93,10 +107,15 @@ booster:
 float-launcher:
   # The float lift. Off: no launch and no Levitation.
   enabled: true
+  # Upward launch speed when touching the terracotta.
   velocity: 1.25
+  # Ticks of Levitation after the launch (20 = 1 second).
   levitation-duration-ticks: 100
+  # Levitation strength, zero-based: 0 = Levitation I, 1 = Levitation II.
   levitation-amplifier: 0
+  # Ticks between two launches of one player (20 = 1 second).
   cooldown-ticks: 60
+  # Sound on launch.
   play-sound: true
   # 2.51.0: a chain may stand in for the copper block (terracotta on a chain on redstone), the same float lift.
   chain-variant: true
@@ -106,28 +125,43 @@ float-launcher:
 # right-click on the pressure plate, slime block, ice block, white terracotta or
 # honey block. Upgrades are paid with real XP points.
 combos:
+  # true = the upgrade menus of all block combos work; false = no upgrade menu and no upgrade bonus.
   enabled: true
   # Finished machines (harvester, XP collector, warp pad, launcher ...): none of their blocks can be blown up, moved
   # by pistons, washed away or burnt; upgrades, stored items and XP stay. Breaking them by hand works as before.
   # false = vanilla.
   guard:
+    # true = finished machines are protected as described above.
     enabled: true
+  # Upgrade prices of the block combos, in XP points (not levels).
   upgrades:
+    # Highest level of each upgrade path (1 to 10).
     maximum-level: 10
+    # XP points for RANGE level 1, 2, 3 ... (one entry per level).
     range-costs: [50, 75, 110, 150, 200, 275, 375, 500, 650, 850]
+    # XP points for POWER level 1, 2, 3 ...
     power-costs: [75, 110, 160, 225, 300, 400, 525, 675, 850, 1050]
+    # XP points for DURATION level 1, 2, 3 ...
     duration-costs: [60, 90, 130, 180, 250, 335, 440, 570, 725, 900]
+    # XP points for COOLDOWN level 1, 2, 3 ...
     cooldown-costs: [50, 80, 120, 170, 230, 310, 410, 530, 675, 850]
+  # What one upgrade level adds.
   scaling:
+    # Blocks of radius per RANGE level (0 to 5; the radius never goes above 32).
     range-blocks-per-level: 1
     # Float lift: +0.5 seconds of Levitation per level; the base stays 5 seconds.
     duration-ticks-per-level: 10
     # Each level shortens the base cooldown by 5 %.
     cooldown-reduction-per-level: 0.05
+    # Cooldowns never get shorter than this many ticks, whatever the level.
     minimum-cooldown-ticks: 5
+    # Added to the base power per POWER level.
     power-per-level:
+      # Launch speed per level (0 to 1.0).
       launcher: 0.08
+      # Boost speed per level (0 to 1.0).
       booster: 0.05
+      # Upward speed per level (0 to 1.0).
       float-launcher: 0.08
       # Health points per pulse; 2 health points = one heart.
       heal: 0.50
@@ -138,13 +172,21 @@ combos:
   heal:
     # The heal block. Off: no healing.
     enabled: true
+    # Health points healed per pulse (2 = one heart).
     amount: 1.0
+    # Radius of the heal aura in blocks (1 to 32).
     aura-radius: 3
+    # Ticks between two heal pulses (20 = 1 second).
     pulse-cooldown-ticks: 60
+    # Ticks without healing after a player took damage (0 = heal at once).
     damage-cooldown-ticks: 100
+    # Smallest distance in blocks between two heal blocks (1 to 64).
     minimum-distance: 10
+    # How often the heal blocks are checked, in ticks (1 to 20; lower = more precise, more work).
     task-period-ticks: 5
+    # Particles when a player is healed.
     play-particles: true
+    # Sound when a player is healed.
     play-sound: true
 
   # Composter directly on a hay bale (harvester). Harvests ripe crops (wheat, carrots, potatoes,
@@ -156,11 +198,15 @@ combos:
   # At most 64 blocks per pass; never outside the composter's city.
   # RANGE adds blocks per level, COOLDOWN shortens the time between passes.
   harvester:
+    # Sound when the harvester harvests (at most once per second per listener).
     play-sound: true
     # The harvester. Off: no harvest passes; profiles stay saved.
     enabled: true
+    # Harvest radius around the composter at level 0, in blocks.
     radius: 4
+    # Ticks between two harvest passes at level 0 (200 = 10 seconds).
     cooldown-ticks: 200
+    # Particles on harvested crops.
     play-particles: true
     # Skip passes while the touching container and the harvester's storage have no free slot, so ripe crops wait
     # on the field instead of piling up as dropped items. With no container and no storage the yield drops on top.
@@ -177,12 +223,17 @@ combos:
   # The pad you stand on sets how far you can travel. Reach = base-distance + level x distance-per-level:
   # 1500 blocks at level 0, 2350 at level 1 ... 10000 at level 10.
   warp-pad:
+    # true = warp pads work; false = standing on a pad and sneaking does nothing.
     enabled: true
+    # Reach of a pad at level 0, in blocks.
     base-distance: 1500
+    # Extra reach per RANGE level, in blocks.
     distance-per-level: 850
+    # Ticks between two warps of one player at level 0 (100 = 5 seconds).
     cooldown-ticks: 100
     # Warp pads per player (0 = unlimited; admins are exempt).
     max-per-player: 10
+    # Particles at both pads when a player warps.
     play-particles: true
     # Public pads: the owner (or an admin) makes a pad public in its menu, then everybody who may use warp pads
     # can travel to it from a pad within reach. Only the owner or an admin can rename, upgrade, break or make it
@@ -198,24 +249,32 @@ combos:
   # Orbs close to a player stay for that player, orbs in another city stay where they are.
   # Breaking the table spills the stored XP. RANGE adds blocks, POWER adds capacity.
   xp-collector:
+    # Sound when the collector pulls in orbs (at most once per second per listener).
     play-sound: true
+    # true = XP collectors work; false = they collect nothing (stored XP stays).
     enabled: true
+    # Collection radius at level 0, in blocks.
     radius: 6
     # Stored XP points at level 0 and per capacity level (1500 points are roughly 30 levels from zero).
     capacity: 1500
+    # Extra XP points of storage per POWER level.
     capacity-per-level: 1500
     # Orbs within this many blocks of a player are left for the player (0 = collect everything).
     player-safe-radius: 3.0
+    # Particles on collected orbs.
     play-particles: true
 
 # Automatic attack towers. The head is always the attack point and the block
 # that opens the upgrade menu with sneak + right-click.
 # Towers only attack hostile mobs in already loaded chunks.
 towers:
+  # Shot sounds (at most once per second per listener).
   play-sound: true
   # Cosmetic shot trails and hit effects, rendered through Vystorm Core.
   visual-effects: true
+  # true = towers attack; false = all towers stop (towers, levels and loot stay saved).
   enabled: true
+  # How often towers look for targets, in ticks (1 to 20; lower = quicker reactions, more work).
   attack-task-period-ticks: 2
   # Pause attacks when the chest is full or rejects a drop. Rejected loot stays at the kill site.
   # Projectiles already in flight can still create drops that overflow the chest.
@@ -225,12 +284,15 @@ towers:
   max-per-player: 8
   # Save batched after this delay (ticks) instead of after every kill.
   save-delay-ticks: 100
+  # Kill XP stored in the tower.
   experience:
     # Kill XP only if the owner or a town member is within this radius (no AFK farms).
     require-nearby-player: true
+    # Radius for require-nearby-player, in blocks (8 to 128).
     player-radius: 48.0
     # Mobs from spawners give towers no XP.
     spawner-mobs: false
+  # Which mobs a tower shoots at.
   targeting:
     # Only shoot with a clear line of sight (not through walls).
     line-of-sight: true
@@ -240,10 +302,13 @@ towers:
   # Every tower has a virtual loot chest. Mob drops and kill XP go to the tower that
   # last hit the target within this time window. Drops that no longer fit are destroyed.
   loot:
+    # Rows of the virtual loot chest (1 to 6, 9 slots per row).
     inventory-rows: 6
+    # A kill counts for the tower that hit the mob within this many ticks before (200 = 10 seconds).
     kill-credit-duration-ticks: 200
     # Also collects drops that mob plugins spawn directly at the death position.
     capture-nearby-plugin-drops: true
+    # Radius around the death position for capture-nearby-plugin-drops, in blocks (0.5 to 5).
     nearby-plugin-drop-radius: 2.0
     # Breaking a tower drops its stored items and XP instead of deleting them.
     drop-contents-when-broken: true
@@ -251,14 +316,25 @@ towers:
   # Four independent upgrade paths, similar to a tower defense game. Costs are
   # real XP points.
   upgrades:
+    # Highest level of each combat path (damage, range, speed).
     maximum-level: 10
+    # XP points for damage level 1, 2, 3 ... (one entry per level).
     damage-costs: [100, 175, 275, 400, 550, 750, 1000, 1300, 1650, 2050]
+    # XP points for range level 1, 2, 3 ...
     range-costs: [75, 125, 200, 300, 425, 575, 775, 1000, 1300, 1650]
+    # XP points for speed level 1, 2, 3 ...
     speed-costs: [125, 200, 300, 425, 600, 825, 1100, 1450, 1850, 2300]
     # Looting has at most three levels, independent of the combat paths.
     # Each suitable stackable drop gets 0 up to <level> random bonus items.
     looting-costs: [500, 1250, 2500]
 
+  # Combat values per tower type:
+  #   base-damage / damage-per-level: health points per hit at level 0 / added per damage level (2 = one heart)
+  #   base-range / range-per-level: attack radius in blocks at level 0 / added per range level
+  #   base-cooldown-ticks: ticks between two shots at level 0 (20 = 1 second, at least 2)
+  #   speed-multiplier-per-level: the cooldown is multiplied by this per speed level (0.25 to 1.0; 1.0 = no change)
+  #   area-radius: splash radius in blocks of area towers (cannon, dragon); nearby mobs take 65 % of the damage
+  #   fire-ticks: ticks a hit mob burns (flame tower; 0 = no fire)
   types:
     # Cheap starter tower without upgrades:
     # zombie head -> crafting table -> cobblestone; four oak planks in a cross.
@@ -353,11 +429,17 @@ towers:
 # or cooking skill XP (per smelted item). If the owner is offline, the XP is stored
 # and delivered on the next login. Without Vystorm Skills this part does nothing.
 furnaces:
+  # true = furnace upgrades work; false = furnaces smelt as in vanilla (bought levels stay saved).
   enabled: true
+  # Furnace upgrade prices in XP points, one entry per level.
   upgrades:
+    # Highest level of the speed, fuel and yield paths.
     maximum-level: 10
+    # XP points for speed level 1, 2, 3 ...
     speed-costs: [100, 175, 275, 400, 550, 750, 1000, 1300, 1650, 2050]
+    # XP points for fuel level 1, 2, 3 ...
     fuel-costs: [75, 125, 200, 300, 425, 575, 775, 1000, 1300, 1650]
+    # XP points for yield level 1, 2, 3 ...
     yield-costs: [150, 250, 375, 525, 700, 900, 1150, 1450, 1800, 2200]
     # Deliberately more expensive: each level smelts one more input item in the
     # same smelting cycle, so level 10 processes up to 11 items.
@@ -368,7 +450,9 @@ furnaces:
   # result and up to 11 items per smelting cycle. Multismelt is limited by the
   # available input and free space in the output slot.
   speed-multiplier-per-level: 0.12
+  # Extra burn time of fuel per fuel level (0.10 = +10 %).
   fuel-efficiency-per-level: 0.10
+  # Chance of one extra result per yield level (0.025 = 2.5 percentage points).
   bonus-yield-chance-per-level: 0.025
   # +20 % stored vanilla furnace XP and skill XP (smelting/cooking) per level;
   # level 5 doubles both. Also applies to all multismelt items.
@@ -385,69 +469,98 @@ client:
 # Speed: +12% per level. Brewing fuel power: +10% per level.
 # Campfire bonus output chance: +2.5 percentage points per level (one extra item).
 workstations:
+  # Brewing stand "extra" upgrade: XP points times the new rank squared.
   extra-base-xp-cost: 5000
+  # Brewing stand "strength" upgrade: XP points times the new rank squared.
   strength-base-xp-cost: 10000
+  # Brewing stand "duration" upgrade: XP points times the new rank squared.
   duration-base-xp-cost: 1000
+  # true = brewing stands can be upgraded.
   brewing-stands: true
+  # true = campfires can be upgraded.
   campfires: true
+  # Highest upgrade level of brewing stands and campfires.
   maximum-level: 10
   # Price for level N: base-xp-cost * N * N. Creative upgrades are free.
   base-xp-cost: 100
 
 # 3x3 obsidian-frame monster traps. Per-trap mode and 10/15s cooldown are set on the button.
 traps:
+  # true = monster traps work; false = they do nothing (their settings stay saved).
   enabled: true
+  # Mode of new traps: true = automatic, false = on button press only. Existing traps keep theirs.
   default-automatic: true
+  # Cooldown of new traps: 10 or 15 seconds. Existing traps keep theirs.
   default-cooldown-seconds: 15
+  # Throw-trap velocity (0.5 to 3.0).
   throw-power: 2.0
+  # Horizontal sling-trap velocity (0.5 to 3.0).
   sling-power: 2.0
+  # Vertical sling impulse (0.2 to 2.0; downward for ceiling traps).
   sling-lift: 1.1
+  # Spike-trap damage per monster, in health points (0 to 40; 2 = one heart).
   spike-damage: 6.0
 
 # Bee and nest defense upgrades.
 guard-hives:
+  # true = hive and nest defense upgrades can be bought and work.
   enabled: true
+  # true = guard bees survive their sting instead of dying.
   survive-sting: true
+  # true = guard bees also attack players who are not allowed at the hive.
   target-players: false
+  # true = guard bees also attack other players' pets.
   target-pets: false
 # Dispenser crop planting upgrades.
 planters:
+  # true = dispensers can get the crop planting upgrade.
   enabled: true
 # Enchanting table level and bookshelf upgrades.
 enchanting-tables:
+  # true = enchanting table upgrades can be bought and work.
   enabled: true
+  # true = upgraded tables may enchant above the vanilla maximum (see caps).
   extra-levels: true
   # Namespaced enchantment IDs. Unlisted enchantments use the vanilla maximum plus the table tier.
   caps:
+    # Highest Sharpness level an upgraded table can give.
     minecraft:sharpness: 7
 # Spawner inspection and pickup upgrades.
 portable-spawners:
+  # true = spawners can be inspected and picked up with the upgrade.
   enabled: true
 
 # Upgradeable anvils: cheaper use, higher enchantment caps, no wear. Off: anvils work as in vanilla; upgrades stay saved.
 anvils:
+  # true = the anvil upgrade menu and its bonuses work.
   enabled: true
+  # Price of an anvil upgrade: XP points times the new rank squared (1 to 100000).
   base-xp-cost: 100
+  # One-time price in XP points for an anvil that never wears out.
   unbreakable-xp-cost: 2500
 
 # Machine blueprints: in a furnace or combo menu, "Save as blueprint" remembers its upgrade levels (and a harvester's
 # profile); "Apply blueprint" on another machine of the same type buys the missing upgrades one by one at the normal
 # price. Nothing is ever lowered. Each player keeps a blueprint per machine type across restarts.
 machine-blueprints:
+  # true = machine menus offer "Save as blueprint" and "Apply blueprint".
   enabled: true
 
 # Dashboard (/bi dashboard): live list of your machines, alerts on state changes and groups. Off: the command and the
 # alerts are switched off; groups stay saved.
 dashboard:
+  # true = /bi dashboard and its alerts work.
   enabled: true
 
 # The overview menu (/bi, /bi menu, Core main menu entry) with the building guides. Off: the menu is switched off;
 # the other commands keep working.
 menu:
+  # true = the overview menu opens.
   enabled: true
 
 # The "Blocks & Towers" web page (/bi web; needs Core's web platform). Off: the page is removed from Core's web server.
 web:
+  # true = the page is offered on Core's web server.
   enabled: true
 
 # Ranking for Vystorm Boards and placeholders: blocks:machines, the machines a player owns (block combos, attack towers
@@ -455,10 +568,12 @@ web:
 # Core 0.67.0 or newer; with an older Core nothing is offered and the rest of the plugin works as before. Off: the
 # ranking is not offered.
 rankings:
+  # true = the blocks:machines ranking is offered.
   enabled: true
 
 # Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Applies on reload.
 tutorial:
+  # true = the tutorial is listed.
   enabled: true
 
 # Building guide (/bi menu) on Vystorm screens (2.52.0). picture-style: map = the animated flat-colour picture on map
@@ -466,6 +581,7 @@ tutorial:
 # displays the client draws with its own textures, only for the viewer) in front of the picture area, built up step by
 # step. Falls back to the map picture when the screen cannot show maps (floating screens, no resource pack).
 guide:
+  # map or displays (see above).
   picture-style: map
   # 2.52.1: draw the map pictures with the real block textures. No Minecraft files come with the plugin: the textures
   # are read from plugins/BlockIntegrations/textures.zip (your own copy: assets/minecraft/blockstates, models/block and
@@ -505,6 +621,7 @@ guide:
 # real player nearby; on Paper 1.20.6 random ticks (crop growth) need a player within 128 blocks too, on 26.x they
 # also run in held chunks.
 chunk-loader:
+  # true = chunk loaders work; false = they hold no chunks (stored XP and fuel stay).
   enabled: true
   # Chunk loaders per player (0 = unlimited; admins are exempt).
   max-per-player: 2
@@ -520,16 +637,20 @@ chunk-loader:
   xp-per-chunk-minute: 0.1
   # XP the loader can store at level 0 and per Capacity level.
   capacity: 100
+  # Extra XP storage per Capacity (COOLDOWN) level.
   capacity-per-level: 100
   # Efficiency: fuel use drops by this much per level, never below efficiency-floor (0.6 = 60 %).
   efficiency-per-level: 0.04
+  # Lowest fuel use the Efficiency upgrade can reach (0.6 = 60 % of the normal use).
   efficiency-floor: 0.6
+  # Particles at a running loader.
   play-particles: true
   # Player mode: the loader runs its own small spawn pass for hostile mobs in the chunks it holds, as if a player stood
   # there (the server itself spawns natural mobs only around real players). Off by default per loader; the owner
   # switches it in the menu after buying the unlock. Spawned mobs do not despawn while the mode runs and get the normal
   # despawn rules back when it ends. Never inside a mega torch, a protected spawn/safe area or near a real player.
   player-mode:
+    # true = the player mode can be unlocked and switched on.
     enabled: true
     # Fuel use multiplier while the mode is on.
     fuel-factor: 10
@@ -537,13 +658,17 @@ chunk-loader:
     unlock-cost: 3000
     # Loaders in player mode per player (0 = unlimited; admins are exempt) and on the whole server (0 = unlimited).
     max-per-player: 1
+    # Loaders in player mode on the whole server (0 = unlimited).
     server-cap: 10
     # Hostile mobs the held area may hold: per held chunk, and never more than max-mobs per loader.
     mobs-per-chunk: 3
+    # Hostile mobs per loader at most, whatever its size.
     max-mobs: 24
     # One pass every interval-ticks: up to attempts-per-pass random spots, at most spawns-per-pass mobs.
     interval-ticks: 40
+    # Random spawn spots tried per pass.
     attempts-per-pass: 6
+    # Mobs spawned per pass at most.
     spawns-per-pass: 2
     # Mobs and weights per dimension (normal, nether, the_end). Own default list, no biome variants.
     mobs:
@@ -565,21 +690,29 @@ chunk-loader:
 # adds input slots. A full store pauses the burner. Filled containers and bundles are refused.
 # Prices also determine the fuel value of items in the chunk loader and mega torch.
 xp-burner:
+  # true = XP burners work; false = they stop (stored XP and items stay).
   enabled: true
+  # Input slots at level 0 (9 to 54 in rows of 9).
   input-slots: 9
+  # Ticks per burning cycle at level 0 (40 = 2 seconds).
   cycle-ticks: 40
   # XP worth of work per cycle and per Throughput level.
   xp-per-cycle: 1.28
+  # Extra XP worth of work per cycle per Throughput level.
   xp-per-cycle-per-level: 1.28
+  # Extra input slots per Inventory capacity level.
   input-slots-per-level: 9
   # Stored XP points at level 0 and per Capacity level.
   capacity: 1000
+  # Extra stored XP points per Capacity level.
   capacity-per-level: 1000
   # XP for items that are not listed (0 = refuse them).
   default-value: 0.0
   # Extra XP per enchantment level on an item, at most enchantment-bonus-max per item.
   enchantment-bonus-per-level: 0.25
+  # Most enchantment bonus XP one item can give.
   enchantment-bonus-max: 3.0
+  # Particles at a running burner.
   play-particles: true
   # Overrides for the bundled xp-burner-values.yml (exact names or quoted wildcards).
   values: {}
@@ -592,15 +725,21 @@ xp-burner:
 # with a diamond block gone, it stops at once and keeps its owner and upgrades until lava is back. Only the owner, an
 # admin or a player who may build there can change the lava.
 mega-torch:
+  # true = mega torches keep spawns away; false = they do nothing (owner and upgrades stay).
   enabled: true
+  # Protected radius at level 0, in blocks (also up and down).
   radius: 32
+  # Extra radius per RANGE level, in blocks.
   radius-per-level: 4
+  # Largest radius whatever the level, in blocks.
   max-radius: 64
   # Mega torches per player (0 = unlimited; admins are exempt).
   max-per-player: 3
   # On: the torch burns XP like the chunk loader (items in its fuel slots, xp-burner values) and works only while it has some.
   needs-fuel: false
+  # XP points burnt per minute when needs-fuel is on.
   xp-per-minute: 0.1
+  # true = natural animal spawns are kept away too.
   block-animals: false
   # Spawn reasons that count as natural (Bukkit names).
   spawn-reasons:
@@ -614,17 +753,21 @@ mega-torch:
 # protected area or another city, or where the city plugin denies the owner. Not the float lift (players): different
 # names in all texts. POWER = items per trip, COOLDOWN = speed (trip interval and climbing time).
 item-lift:
+  # true = chain lifts move items; false = items stay in the barrel.
   enabled: true
   # Chains at most (longer columns are not used beyond this height).
   max-height: 64
   # Items per trip at level 0 and per level (at most 64).
   items-per-trip: 8
+  # Extra items per trip per POWER level (a trip never carries more than 64).
   items-per-level: 8
   # Ticks between two trips and climbing time per chain at level 0.
   trip-ticks: 20
+  # Climbing time per chain at level 0, in ticks; COOLDOWN levels make it faster.
   ticks-per-block: 2
   # Chain lifts per player (0 = unlimited; admins are exempt).
   max-per-player: 10
+  # Particles along the chains while items travel.
   play-particles: true
 
 # Mob gripper (2.51.0): a lightning rod on a lodestone. Once a second it looks for mobs in its radius and pushes them toward
@@ -632,13 +775,21 @@ item-lift:
 # pull-animals is on; never players, villagers, traders, pets, named mobs, bosses, mobs in a vehicle or on a lead, and
 # never mobs in a protected spawn/safe area it does not stand in. RANGE = radius, POWER = strength.
 mob-gripper:
+  # true = mob grippers pull mobs; false = they do nothing.
   enabled: true
+  # Search radius at level 0, in blocks.
   radius: 12
+  # Extra radius per RANGE level, in blocks.
   radius-per-level: 2
+  # Largest radius whatever the level, in blocks.
   max-radius: 24
+  # Push per pull (four pulls a second) at level 0.
   strength: 0.2
+  # Extra push per POWER level.
   strength-per-level: 0.02
+  # Largest upward part of a push, so mobs are not lifted through floors.
   max-upward: 0.1
+  # true = passive animals are pulled too.
   pull-animals: false
   # Grippers per player (0 = unlimited; admins are exempt).
   max-per-player: 2
@@ -653,6 +804,7 @@ mob-gripper:
 # (throw) and blockintegrations.grenade.craft (craft), everyone by default. Off: grenades cannot be crafted or thrown;
 # grenades already in inventories stay and work again when switched back on.
 grenades:
+  # true = grenades can be crafted and thrown.
   enabled: true
   # Landed grenades handled per server tick at most; the rest wait for the next tick.
   max-per-tick: 4
@@ -664,10 +816,13 @@ grenades:
   # material: holes fill first up to their rim, flat ground rises as a mound, a slope is raised at its foot. Grass
   # grenades pour dirt with a grass block on top of each column. Blocks that find no room drop as items.
   fill:
+    # true = fill grenades can be crafted and work.
     enabled: true
+    # Grenades per craft.
     yield: 1
     # Blocks one grenade places. 32 from a recipe of 8 blocks is a deliberate 4x; lower it if that is too generous.
     blocks: 32
+    # How far a fill grenade pours its blocks, in blocks.
     radius: 4
     # Highest the pile may rise above the surrounding ground.
     max-rise: 3
@@ -678,9 +833,13 @@ grenades:
   # ground around it (never deeper than one block below it); on flat ground it digs a shallow bowl. The blocks drop at
   # the impact as normal drops.
   dig:
+    # true = dig grenades can be crafted and work.
     enabled: true
+    # Grenades per craft.
     yield: 1
+    # Blocks one dig grenade takes.
     blocks: 32
+    # How far a dig grenade takes blocks, in blocks.
     radius: 4
     # Ores are left in place unless this is true.
     ores: false
@@ -725,27 +884,39 @@ grenades:
   # Growth grenade (recipe: TNT and 8 bone meal). One bone-meal step for every crop and sapling nearby, bone meal on a
   # few grass blocks (vanilla grows grass and flowers around them) and bare dirt next to grass turns to grass by chance.
   growth:
+    # true = growth grenades can be crafted and work.
     enabled: true
+    # Grenades per craft.
     yield: 1
+    # Reach of a growth grenade, in blocks.
     radius: 5
     # Bone-meal steps and dirt changes one grenade gives in total.
     applications: 24
     # Grass blocks that get bone meal (at least 4 blocks apart).
     grass-spots: 3
+    # Chance that bare dirt next to grass turns to grass (0.3 = 30 %).
     dirt-to-grass-chance: 0.3
   # Seed grenades (recipe: TNT and 8 wheat seeds, carrots, potatoes or beetroot seeds). Plant that crop on empty
   # farmland nearby, nearest first.
   seeds:
+    # true = seed grenades can be crafted and work.
     enabled: true
+    # Grenades per craft.
     yield: 1
+    # Reach of a seed grenade, in blocks.
     radius: 5
+    # Crops one seed grenade plants.
     plants: 16
   # Light grenade (recipe: TNT and 8 torches). Puts torches on dark floor spots around the impact, spread out so they
   # light the area instead of standing in a cluster.
   light:
+    # true = light grenades can be crafted and work.
     enabled: true
+    # Grenades per craft.
     yield: 1
+    # Reach of a light grenade, in blocks.
     radius: 8
+    # Torches one light grenade places.
     torches: 8
     # Only spots with a block light below this get a torch.
     light-below: 8

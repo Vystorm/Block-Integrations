@@ -443,6 +443,7 @@ tower:
   withdrawn: <green>Вы ушли <yellow>{xp} XP баллов <green>Из башни.
   list:
     header: '<gold>Башни: <white>{count}'
+    unknown-player: "<red>Игрок {player} здесь ещё не играл."
     near-header: "Башни в радиусе 48 блоков: {count} (на странице: {shown})"
     entry: <gray> · {name} <dark_gray>@ <white>{location}{details}
     details: ' <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>|
