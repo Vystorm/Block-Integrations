@@ -28,7 +28,7 @@ import org.junit.jupiter.api.Test;
  * picture, and every language says where the pictures are.
  */
 class GuideScreenTest {
-    static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
+    static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn", "nl", "pl", "id", "ja", "ko", "tr", "vi", "el");
 
     private static GuideBook.Access access(Predicate<String> permission, Feature.Switches switches, Set<ComboType> combosOff) {
         return new GuideBook.Access() {

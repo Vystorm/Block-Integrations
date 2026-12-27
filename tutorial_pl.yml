@@ -1,0 +1,276 @@
+title: 'BlockIntegrations'
+permission: blockintegrations.use
+pages:
+  - title: 'Pierwsze kroki'
+    text: |
+      BlockIntegrations buduje funkcje bezpośrednio z bloków świata. Dwanaście kombinacji bloków, wieże i ulepszalne piece działają niezależnie od siebie.
+
+      1. Zbuduj w całości konstrukcję opisaną poniżej.
+      2. Użyj górnego bloku funkcyjnego lub opisanego ruchu.
+      3. W ulepszalnych konstrukcjach skradaj się + kliknij prawym przyciskiem, aby otworzyć menu i płacić za ulepszenia prawdziwymi punktami XP.
+
+      Przegląd w grze: /vmenu → Building & Tech → Blocks & Upgrades (lub /bi). Znajdziesz tam przewodniki po kombinacjach, wieżach i piecach; na czacie możesz też użyć /bi combos, /bi towers i /bi furnaces. Każdy przewodnik wymaga odpowiedniego uprawnienia.
+
+      Wszystkie menu ulepszeń mają przyciski "← Wstecz" (do przeglądu) i "⌂ Menu główne".
+
+      Jeśli kombinacja lub wieża jest niekompletna, skradaj się + kliknij prawym przyciskiem jej prawdopodobny blok sterujący (z odpowiednim uprawnieniem), aby zobaczyć brakujące lub błędne bloki i ich współrzędne. Sprawdzenie czyta tylko załadowane chunki i niczego nie naprawia.
+  - title: 'Sortownik ekwipunku'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/sorter.gif"
+    text: |
+      Sortownik przenosi przedmioty z twojego głównego ekwipunku do pobliskich skrzyń, które już zawierają ten sam przedmiot.
+
+      1. Postaw lekką (złotą) płytę naciskową na dowolnym pełnym miedzianym bloku budulcowym.
+      2. Ustaw w pobliżu skrzynie i włóż do każdej po jednym przykładowym przedmiocie każdego rodzaju.
+      3. Wskocz na płytę: sloty 9–35 zostają posortowane; pasek szybkiego dostępu, zbroja i druga ręka pozostają nietknięte.
+      4. Skradanie + prawy przycisk na płycie ulepsza zasięg lub czas odnowienia. Domyślny zasięg to 10 bloków.
+  - title: 'Odkurzacz przedmiotów'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/vacuum.gif"
+    text: |
+      Odkurzacz zasysa upuszczone przedmioty i woli sortować je do skrzyń.
+
+      1. Postaw ciężką (żelazną) płytę naciskową na dowolnym pełnym miedzianym bloku budulcowym.
+      2. Ustaw w pobliżu wstępnie posortowane skrzynie, jeśli przedmioty mają tam trafić.
+      3. Wskocz na płytę. Tylko jeśli w obszarze wyszukiwania nie ma żadnej skrzyni, przedmioty trafiają do twojego głównego ekwipunku.
+      4. Skradanie + prawy przycisk na płycie ulepsza zasięg lub czas odnowienia. Domyślnie: promień 20 bloków i 20 ticków odnowienia.
+      5. Właściciel: skradanie + prawy przycisk na płycie i wybór "Automatyczny: włącz". Odkurzacz sam zbiera wtedy pasujące upuszczone przedmioty do skrzyń (domyślnie co 5 sekund), nigdy do ekwipunku.
+  - title: 'Wyrzutnia i pole szlamu'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/launcher.gif"
+    text: |
+      Wyrzutnia kierunkowa wyrzuca cię w kierunku, w którym patrzysz.
+
+      1. Postaw blok szlamu na bloku czerwonego kamienia i wskocz na niego.
+      2. Dla pola ułóż dziewięć bloków szlamu jako płaskie 3×3 na tej samej wysokości; czerwony kamień idzie tylko pod środkowy blok.
+      3. Wszystkie dziewięć bloków używa mocy i czasu odnowienia środkowego. Skradanie + prawy przycisk na dowolnym bloku pola otwiera wspólne menu ulepszeń.
+      4. Moc i czas odnowienia można ulepszać. Domyślna moc 1,70 daje około 15 bloków przy patrzeniu poziomo; czas odnowienia to 20 ticków.
+  - title: 'Przyspieszacz sprintu'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/booster.gif"
+    text: |
+      Przyspieszacz przyspiesza biegnących graczy w kierunku, w którym faktycznie biegną.
+
+      1. Postaw lód, zbity lód lub niebieski lód bezpośrednio na bloku czerwonego kamienia.
+      2. Biegnij sprintem po bloku lodu.
+      3. Skradanie + prawy przycisk na bloku lodu ulepsza moc lub czas odnowienia.
+
+      Wartości domyślne to moc 1,15 i czas odnowienia 10 ticków. Lód przyspieszacza domyślnie nie topnieje.
+  - title: 'Winda lewitacji i blok leczący'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/float-lift-heal.gif"
+    text: |
+      Winda lewitacji i blok leczący to nieruchome konstrukcje pomocnicze.
+
+      1. Winda lewitacji: postaw białą terakotę na pełnym miedzianym bloku budulcowym (lub łańcuchu) na czerwonym kamieniu, skocz i dotknij terakoty. Wyrzuca cię prosto w górę i daje Lewitację.
+      2. Ulepszaj moc, czas lewitacji lub czas odnowienia skradaniem + prawym przyciskiem. Podstawa: 5 sekund Lewitacji, 60 ticków odnowienia.
+      3. Blok leczący: postaw blok miodu bezpośrednio na czerwonym kamieniu.
+      4. Leczy graczy w swojej aurze co 3 sekundy. Po otrzymaniu obrażeń leczenie jest wstrzymane na co najmniej 5 sekund. Zasięg, ilość leczenia i czas odnowienia można ulepszać.
+  - title: "Żniwiarka"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/harvester.gif"
+    text: |
+      Żniwiarka zbiera dojrzałe uprawy wokół siebie, sadzi je ponownie i wypełnia skrzynię, która ją dotyka.
+
+      1. Postaw kompostownik na beli siana.
+      2. Opcjonalnie: ustaw skrzynię bezpośrednio przy kompostowniku lub beli siana. Wypełnia się pierwsza; bez skrzyni lub gdy jest pełna, plon trafia do własnego magazynu żniwiarki (domyślnie 27 slotów).
+      3. Co 10 sekund zbiera dojrzałą pszenicę, marchew, ziemniaki, buraki, brodawki Netheru, kakao, arbuzy, dynie, trzcinę cukrową i bambus w promieniu 4 bloków i sadzi ponownie. Czeka tylko wtedy, gdy skrzynia i jej magazyn są pełne.
+      4. Skradanie + prawy przycisk na kompostowniku otwiera jego ulepszenia (zasięg, czas odnowienia) i pozwala wybrać profil zbiorów.
+      5. Prawy przycisk na kompostowniku pustą ręką (lub Magazyn w jego menu) otwiera magazyn. Lej stykający się z kompostownikiem lub belą siana opróżnia go; zniszczenie kompostownika wyrzuca jego zawartość.
+  - title: "Płyta teleportacyjna"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/warp-pad.gif"
+    text: |
+      Płyty teleportacyjne zabierają cię do twoich innych płyt w tym samym świecie.
+
+      1. Postaw magnetyt na płaczącym obsydianie. Zbuduj drugą płytę gdzie indziej.
+      2. Stań na magnetycie i skradaj się: menu wyświetla twoje inne płyty, płyty udostępnione ci przez znajomych i publiczne płyty w zasięgu. Kliknij jedną, aby podróżować.
+      3. Dwa bloki nad płytą docelową muszą być wolne. Domyślny zasięg: 1500 bloków; czas odnowienia: 5 sekund.
+      4. Skradanie + prawy przycisk na magnetycie pozwala zmienić nazwę, udostępnić lub ustawić jako publiczną albo ulepszyć dystans i czas odnowienia. Udostępnij wszystkie swoje płyty przez /bi warppads share NAME.
+  - title: "Zbieracz XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-collector.gif"
+    text: |
+      Zbieracz XP gromadzi kule doświadczenia, na przykład pod farmą mobów.
+
+      1. Postaw stół do zaklinania na bloku lapis lazuli.
+      2. Wciąga kule w promieniu 6 bloków do bloku, do 1500 punktów XP. Kule w promieniu 3 bloków od gracza zostają dla tego gracza.
+      3. Skradanie + prawy przycisk na stole pozwala zabrać 1 poziom lub wszystko (właściciel i admini). Zwykłe kliknięcie prawym nadal otwiera stół do zaklinania.
+      4. Ulepszenia: zasięg i pojemność (+1500 na poziom). Zniszczenie stołu rozsypuje zgromadzone XP jako kule.
+  - title: "Ładowarka chunków"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      Ładowarka chunków spala XP, aby utrzymać chunki załadowane, także gdy jesteś offline i po restarcie.
+
+      1. Postaw kotwicę odrodzenia na płaczącym obsydianie (kotwica z ładunkami nie jest akceptowana, a ładowarki nigdy nie można naładować). Skradanie + prawy przycisk pustą ręką na kotwicy otwiera jej menu.
+      2. Paliwem jest XP: wrzuć przedmioty, które przyjmuje palnik XP (węgiel, węgiel drzewny, drewno, rudy, sztabki, kamienie szlachetne ...) albo skieruj w kotwicę lej; liczą się dokładnie tyle samo XP co w palniku. Możesz też wrzucić XP z własnego paska. Nic nie wraca.
+      3. Jeden węgiel utrzymuje jeden chunk przez minutę. Zasięg: najpierw 1×1; ulepszenie Zasięgu odblokowuje 3×3 i 5×5, które zużywają 9 i 25 razy więcej. Wydajność obniża zużycie, Pojemność zwiększa zapas XP. Wyłącz ją, aby oszczędzać XP.
+      4. W utrzymywanych chunkach bloki, leje, piece i byty nadal działają. Naturalne pojawianie się mobów i spawnery nadal wymagają prawdziwego gracza w pobliżu; na niektórych serwerach uprawy rosną też tylko w pobliżu graczy.
+      5. Tryb gracza (drogie odblokowanie, 10 razy więcej XP): wrogie moby pojawiają się w ciemnych miejscach utrzymywanych chunków, jakby stał tam gracz, do limitu. Nigdy wewnątrz mega pochodni ani chronionego obszaru.
+      6. Bez XP puszcza chunki, a twój panel ostrzega cię, jeśli go obserwujesz. Zniszczenie kotwicy wyrzuca przedmioty i zgromadzone XP. Najwyżej 2 na gracza.
+  - title: "Palnik XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      Palnik XP zamienia przedmioty w zgromadzone doświadczenie.
+
+      1. Postaw kamień szlifierski na bloku lapis lazuli. Zwykłe kliknięcie prawym nadal otwiera kamień szlifierski.
+      2. Skradanie + prawy przycisk pustą ręką, kliknij Wejście i wrzuć przedmioty lub skieruj w niego lej.
+      3. Każdy cykl obrabia jeden stos. Bloki hurtowe i uprawy dają bardzo mało (stos bruku to około 1 punkt), rudy, sztabki i kamienie szlachetne więcej; zaklęte przedmioty trochę extra. Pełne shulkery i zawiniątka są odrzucane.
+      4. Zabierz 1 poziom lub wszystko w menu (właściciel i admini). Gdy zapas jest pełny, wstrzymuje pracę.
+      5. Przepustowość zwiększa XP na cykl, a Szybkość skraca cykl. Ulepszaj zapas XP i sloty wejściowe osobno. Zniszczenie wyrzuca przedmioty i rozsypuje XP.
+  - title: "Mega pochodnia"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      Mega pochodnia trzyma naturalne wrogie pojawienia się mobów z dala od twojej bazy.
+
+      1. Ułóż dwa bloki diamentu, postaw na nich kocioł i napełnij go wiadrem lawy.
+      2. W promieniu 32 bloków wokół niego (oraz 32 bloków w górę i w dół) nie pojawia się naturalnie żaden wrogi mob. Ulepszenie Zasięgu dodaje 4 bloki na poziom, do 64.
+      3. Działa tylko, dopóki kocioł zawiera lawę. Opróżnij go lub zniszcz blok diamentu, a od razu przestaje działać; po przywróceniu lawy działa znowu ze swoimi ulepszeniami. Tylko ty, admini i gracze, którzy mogą tam budować, mogą zabrać lub zmienić lawę.
+      4. Spawnery, najazdy, patrole, spawnery prób, jajka przywołujące, komendy i pasywne zwierzęta nie są dotknięte, a moby, które wejdą, zostają.
+      5. Skradanie + prawy przycisk pustą ręką na kotle pokazuje zasięg i ulepszenia. Najwyżej 3 na gracza.
+  - title: "Winda łańcuchowa (przedmioty)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      Winda łańcuchowa przenosi przedmioty prosto w górę, na przykład z farmy do magazynu nad nią.
+
+      1. Postaw beczkę i ustaw na niej kolumnę łańcuchów (do 64). Postaw skrzynię, beczkę lub lej bezpośrednio nad najwyższym łańcuchem.
+      2. Przedmioty w beczce (włożone ręcznie lub przez lej) wędrują łańcuchami w górę do pojemnika na wierzchu, na początku po 8 na kurs. Wyższe kolumny trwają trochę dłużej.
+      3. Z beczki wychodzi tylko to, co mieści się na górze; reszta czeka. Zniszczenie łańcucha sprawia, że przedmioty w drodze wracają do beczki.
+      4. Ulepszenia: przedmioty na kurs i szybkość. Skradanie + prawy przycisk pustą ręką na najniższym łańcuchu otwiera menu.
+      5. To nie jest winda lewitacji dla graczy: tamta to biała terakota na miedzi (lub łańcuchu) na czerwonym kamieniu.
+  - title: "Chwytacz mobów"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      Chwytacz mobów powoli przyciąga wrogie moby do siebie, na przykład do miejsca zabijania na farmie.
+
+      1. Postaw piorunochron na magnetycie. Piorunochron zachowuje swoją zwykłą funkcję.
+      2. Raz na sekundę delikatnie popycha wrogie moby w promieniu 12 bloków ku sobie (Zasięg do 24, ulepszenie Siły). Nie teleportuje i prawie nie unosi mobów, więc ściany i podłogi nadal je powstrzymują.
+      3. Nigdy graczy, wieśniaków, handlarzy, zwierzaków, mobów z nazwą, bossów, mobów w pojeździe lub na smyczy i nigdy mobów w chronionym obszarze.
+      4. Działa tylko, gdy gracz jest w promieniu 64 bloków. Najwyżej 2 na gracza.
+  - title: 'Ulepszenia kombinacji i przenoszenie'
+    permission: blockintegrations.combos.upgrade
+    text: |
+      Każda kombinacja ma tylko swoje ścieżki ulepszeń: sortownik/odkurzacz zasięg i czas odnowienia; wyrzutnia/przyspieszacz moc i czas odnowienia; winda lewitacji moc, czas trwania i czas odnowienia; blok leczący zasięg, ilość leczenia i czas odnowienia.
+
+      1. Skradanie + prawy przycisk na bloku funkcyjnym.
+      2. Wybierz ścieżkę w menu; cena XP jest widoczna na przycisku.
+      3. Poziomów jest do 10. Zasięg rośnie o 1 blok na poziom, czas lewitacji o 0,5 sekundy, a czasy odnowienia skracają się o 5 % na poziom, ale nigdy poniżej 5 ticków.
+      4. Zniszcz blok funkcyjny: wyrzucony przedmiot zachowuje ulepszenia i stosuje je po ponownym postawieniu.
+  - title: 'Wieże: jak się je buduje'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/tower-parts.gif"
+    text: |
+      Od góry do dołu każda wieża składa się z głowicy, bloku roboczego i fundamentu. Na wysokości fundamentu cztery bloki pierścienia stoją w krzyż na północy, południu, wschodzie i zachodzie. Głowica to punkt ataku, menu ulepszeń i dostęp do łupów.
+
+      1. Zbuduj jeden z dokładnych typów poniżej.
+      2. Skradanie + prawy przycisk na głowicy otwiera łupy lub ulepszenia.
+      3. Wieże atakują tylko wrogie moby w załadowanych chunkach.
+      4. Dropy mobów i XP za zabójstwa wieży, która trafiła ostatnia, trafiają do jej wirtualnej skrzyni z łupami.
+  - title: 'Wieże: typy startowe'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-starter.gif"
+    text: |
+      Te tanie wieże nie mają ulepszeń.
+
+      1. Wieża strażnicza zombie: głowa zombie → stół rzemieślniczy → bruk; cztery dębowe deski w krzyż na wysokości fundamentu. Atak precyzyjny: 2 obrażenia, zasięg 8 bloków, 30 ticków.
+      2. Wieża rekrutów: głowa gracza → beczka → kamień; cztery bloki bruku w krzyż na wysokości fundamentu. Atak precyzyjny: 3 obrażenia, zasięg 9 bloków, 26 ticków.
+      3. Skradanie + prawy przycisk na głowicy opróżnia skrzynię z łupami.
+  - title: 'Wieże: łuczników i armatnia'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-archer-cannon.gif"
+    text: |
+      1. Wieża łuczników: czaszka szkieleta → stół zbrojmistrza → dowolny pełny miedziany blok budulcowy; cztery kamienne cegły w krzyż na wysokości fundamentu. Ataki precyzyjne, bazowo 4 obrażenia, zasięg 14, 20 ticków.
+      2. Wieża armatnia: głowa creepera → dozownik → wielki piec; cztery bloki obsydianu w krzyż na wysokości fundamentu. Obrażenia obszarowe bez niszczenia bloków, bazowo 8 obrażeń, zasięg 11, 40 ticków.
+      3. Skradanie + prawy przycisk na głowicy otwiera łupy oraz ulepszenia obrażeń, zasięgu, szybkości i grabieży.
+  - title: 'Wieże: ognia, piglinów, smoka'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
+    text: |
+      1. Wieża ognia: czaszka witherowego szkieleta → blok magmy → cegły Netheru; cztery polerowane cegły czarnego kamienia w krzyż. Bazowo 5 obrażeń, zasięg 10, 24 ticki; podpala cele na 3 sekundy.
+      2. Złota wieża piglinów: głowa piglina → stół kowalski → blok złota; cztery polerowane cegły czarnego kamienia. Bazowo 6 obrażeń, zasięg 12, 16 ticków; szybka wieża precyzyjna.
+      3. Wieża smoka: głowa smoka → kotwica odrodzenia → blok purpury; cztery cegły z kamienia Endu. Bazowo 12 obrażeń, zasięg 16, 50 ticków; duże obrażenia obszarowe.
+  - title: 'Ulepszenia wież i łupy'
+    permission: blockintegrations.towers.upgrade
+    text: |
+      1. Skradanie + prawy przycisk na głowicy wieży.
+      2. Kup obrażenia, zasięg lub szybkość do poziomu 10. Grabież ma najwyżej 3 poziomy i może dodawać dodatkowe przedmioty do odpowiednich dropów, które się układają w stosy.
+      3. "Otwórz skrzynię z łupami" pokazuje przedmioty; "Wypłać XP za zabójstwa" wypłaca zebrane XP.
+      4. Gdy zniszczysz głowicę wieży, wyrzucona głowica zachowuje ulepszenia; zawartość skrzyni z łupami zostaje wyrzucona, aby przedmioty i XP nie przepadły.
+  - title: 'Ulepszalne piece'
+    permission: blockintegrations.furnaces
+    text: |
+      Obsługiwane są piece, wielkie piece i wędzarnie. Gdy postawisz jeden, zostajesz jego stałym właścicielem. Skradanie + prawy przycisk przejmuje dla ciebie stary piec bez właściciela.
+
+      1. Postaw obsługiwany piec i używaj go normalnie do przetapiania.
+      2. Skradanie + prawy przycisk otwiera menu ulepszeń.
+      3. Z zainstalowanym Vystorm Skills nawet przetapianie zasilane lejem daje stałemu właścicielowi XP przetapiania/gotowania; XP zdobyte offline jest zapisywane i wypłacane po zalogowaniu.
+      4. Zarządzać nim może tylko właściciel; cudze piece wymagają blockintegrations.furnaces.manage-others.
+  - title: 'Ulepszenia pieców i przenoszenie'
+    permission: blockintegrations.furnaces.upgrade
+    text: |
+      1. Skradanie + prawy przycisk otwiera menu pieca i płacisz prawdziwymi punktami XP.
+      2. Do poziomu 10: szybkość przetapiania, wydajność paliwa, dodatkowy plon i multiprzetapianie. Każdy poziom multiprzetapiania przetwarza jeden dodatkowy przedmiot wejściowy na cykl przetapiania, w granicach wejścia i slotu wyjściowego.
+      3. Bonus XP sięga poziomu 5 i zwiększa zgromadzone zwykłe XP pieca oraz XP umiejętności przetapiania/gotowania (Vystorm Skills) o 20 % na poziom.
+      4. Zebrane zwykłe XP wypłacisz w menu przyciskiem "Wypłać zgromadzone XP". Po zniszczeniu przedmiot pieca zachowuje ulepszenia, stałego właściciela i zgromadzone bonusowe XP.
+
+  - title: 'Statywy alchemiczne i ogniska'
+    permission: blockintegrations.workstations
+    text: |
+      Skradanie + prawy przycisk na statywie alchemicznym, ognisku lub ognisku dusz otwiera menu ulepszeń. Właścicielem jest gracz, który je postawił; stary blok bez właściciela jest przejmowany przy pierwszym użyciu menu ulepszeń.
+      Statywy alchemiczne: +12% szybkości warzenia i +10% mocy paliwa na poziom. Ogniska: +12% szybkości gotowania i +2,5 punktu procentowego szansy na dodatkowy upieczony przedmiot na poziom.
+      Domyślnie: do poziomu 10; następny poziom kosztuje 100 razy kwadrat swojego poziomu w punktach XP. Stój w promieniu ośmiu bloków. Ulepszenia kupują tylko właściciele lub administratorzy. Zwykłe użycie pozostaje dostępne dla wszystkich.
+      Bonusy dotyczą nowo rozpoczętych operacji. Odpowiednie dropy bloków zachowują własność i ulepszenia; ogniska wymagają Jedwabnego dotyku. Przewodnik na czacie: /bi workstations.
+  - title: 'Animacje wież'
+    permission: blockintegrations.towers
+    text: |
+      Każda wieża ma własny efekt wylotu i krótki animowany ślad. Armaty strzelają po łuku. Udane trafienia pokazują cząsteczki; trafienia armaty i ognia rozszerzają się też w pierścienie.
+      Czas ataku i obrażenia pozostają bez zmian. Administratorzy mogą wyłączyć efekty kosmetyczne przez towers.visual-effects w config.yml.
+
+  - title: "Pułapki na potwory"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/traps.gif"
+    text: |
+      Zbuduj ramę 3×3 z obsydianu (osiem bloków). Rdzeń: tłok do rzutu, blok żelaza na kolce, blok miodu do spowolnienia.
+      Przyczep przycisk z przodu bloku ramy. Tłok i przycisk wskazują kierunek efektu. Działają podłogi, ściany i sufity.
+      Pierwsze kliknięcie prawym rejestruje pułapkę. Skradanie + prawy przycisk włącza tryb automatyczny i czas odnowienia 10/15 sekund. Domyślne ustawienia serwera dotyczą tylko nowych pułapek.
+      Przycisk i automatyczne wyzwalanie dzielą zapisany czas odnowienia. Obszar: 3×3 sięgający trzech bloków do przodu, z linią wzroku. Tylko wrogie potwory; bez graczy i zwierzaków.
+      Ustawienia serwera: /vsettings server → BlockIntegrations → Pułapki. Pełny przewodnik: /bi traps.
+
+  - title: "Pułapki z procą"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/sling-trap.gif"
+    text: |
+      Pułapka z procą: blok szlamu w obsydianowej ramie z dokładnie jednym przyciskiem z przodu. Podłogi/sufity wyrzucają od przycisku; ściany wyrzucają do przodu i w górę.
+      Naciśnij przycisk, aby wystrzelić; skradanie + prawy przycisk włącza tryb automatyczny i czas odnowienia 10/15 sekund. Admini konfigurują siłę proca i wyrzut w ustawieniach Pułapek.
+
+  - title: "Ulepszanie kowadła"
+    permission: blockintegrations.anvils
+    text: |
+      Kliknij kowadło prawym przyciskiem, aby otworzyć jego menu. Lewy dolny: ulepsz kowadło. Środek: użyj kowadła.
+      Wydajność: 5% mniej poziomów XP na rangę (maks. 50%). Zaklęcia: +1 do normalnych limitów na rangę (maks. +5), usuwa Zbyt drogie. Wytrzymałość: brak zużycia przy używaniu. Ulepszenia kosztują punkty XP.
+      Cena domyślna: 100 razy kwadrat nowej rangi. Wytrzymałość kosztuje jednorazowo 2500 punktów XP. Własność i ulepszenia przetrwają wykopanie i spadnięcie.
+
+  - title: "Menu statywu alchemicznego"
+    permission: blockintegrations.workstations
+    text: |
+      Prawy przycisk otwiera menu statywu alchemicznego. Lewy dolny: ulepsz statyw alchemiczny; środek: użyj statywu alchemicznego. Shift + prawy przycisk nadal otwiera ulepszenia bezpośrednio. Szybkość i wydajność paliwa mają do 10 rang; cena domyślna to 100 razy kwadrat nowej rangi w punktach XP.
+
+  - title: "Bonusy mikstur"
+    permission: blockintegrations.workstations
+    text: |
+      Dodatkowy efekt: 5 rang po 1%, maksymalnie 5%. Moc: 10 rang po 10% szansy na +1 poziom efektu, maksymalnie 100%. Czas trwania: 10 rang po 25s, maksymalnie +250s; efekty natychmiastowe pozostają natychmiastowe.
+      Ceny bazowe razy kwadrat nowej rangi: dodatek 5000, moc 10000, czas trwania 1000 punktów XP. Jedno losowanie na gotową butelkę, łącznie z nieudanymi losowaniami. Dodatek: losowy pozytywny efekt poziomu I na 30s plus bonus czasu trwania.
+
+  - title: 'Granaty'
+    permission: blockintegrations.grenade.use
+    text: |
+      Połóż jedno TNT na środku siatki rzemiosła i osiem takich samych przedmiotów wokół: dostaniesz jeden granat. Rzucaj je prawym przyciskiem jak śnieżkę; dozowniki też je wystrzeliwują. Granaty nikogo nie ranią.
+      Granat wypełniający (blok ziemi, piasku, kamienia, głębokołupku lub trawy): wysypuje 32 bloki jak sypką ziemię. Dziura wypełnia się po brzegi, płaski teren wznosi się jako niski kopiec, u podnóża zbocza materiał opiera się o nie. Granaty trawy kładą na wierzchu trawę.
+      Granat kopiący (krzemień): zabiera do 32 bloków naturalnego terenu, od najwyższych, więc pagórek zostaje spłaszczony. Bloki wypadają tam, gdzie wyląduje.
+      Granat wzrostu (mączka kostna): uprawy, sadzonki i trawa w promieniu 5 bloków rosną. Granat nasion (nasiona pszenicy, marchew, ziemniaki lub nasiona buraka): sadzi na maksymalnie 16 pustych blokach ziemi uprawnej. Granat światła (pochodnie): stawia do 8 pochodni w ciemnych miejscach, rozproszonych.
+      Granaty zmieniają tylko to, co mógłbyś tam sam zbudować, i nigdy chronionych obszarów spawnu.

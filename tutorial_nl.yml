@@ -1,0 +1,276 @@
+title: 'BlockIntegrations'
+permission: blockintegrations.use
+pages:
+  - title: 'Aan de slag'
+    text: |
+      BlockIntegrations bouwt functies direct uit wereldblokken. De twaalf blokcombo's, de torens en de upgradebare ovens werken onafhankelijk van elkaar.
+
+      1. Bouw de hieronder beschreven constructie volledig.
+      2. Gebruik het bovenste functieblok of de beschreven beweging.
+      3. Voor upgradebare constructies sluip je + rechtsklik je om het menu te openen en betaal je upgrades met echte XP-punten.
+
+      Overzicht in het spel: /vmenu → Building & Tech → Blocks & Upgrades (of /bi). Daar vind je de gidsen voor combo's, torens en ovens; in de chat kun je ook /bi combos, /bi towers en /bi furnaces gebruiken. Elke gids vereist de bijbehorende permissie.
+
+      Alle upgrademenu's hebben de knoppen "← Terug" (naar het overzicht) en "⌂ Hoofdmenu".
+
+      Als een combo of toren onvolledig is, sluip + rechtsklik dan op het waarschijnlijke bedieningsblok (met de bijbehorende permissie) om ontbrekende of verkeerde blokken en hun coördinaten te zien. De controle leest alleen geladen chunks en repareert nooit iets.
+  - title: 'Inventarissorteerder'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/sorter.gif"
+    text: |
+      De sorteerder verplaatst items uit je hoofdinventaris naar nabije kisten die al hetzelfde item bevatten.
+
+      1. Plaats een licht gewogen (gouden) drukplaat op een vol koperen bouwblok.
+      2. Zet kisten in de buurt en leg in elk een voorbeelditem van elke soort.
+      3. Spring op de plaat: slots 9–35 worden gesorteerd; hotbar, harnas en off-hand blijven onaangetast.
+      4. Sluip + rechtsklik op de plaat om bereik of afkoeltijd te upgraden. Het standaardbereik is 10 blokken.
+  - title: 'Itemstofzuiger'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/vacuum.gif"
+    text: |
+      De stofzuiger zuigt gevallen items op en sorteert ze bij voorkeur in kisten.
+
+      1. Plaats een zwaar gewogen (ijzeren) drukplaat op een vol koperen bouwblok.
+      2. Zet voorgesorteerde kisten in de buurt als de items daar moeten belanden.
+      3. Spring op de plaat. Alleen als er helemaal geen kist in het zoekgebied is, gaan de items naar je hoofdinventaris.
+      4. Sluip + rechtsklik op de plaat om bereik of afkoeltijd te upgraden. Standaard: straal van 20 blokken en 20 ticks afkoeltijd.
+      5. Eigenaar: sluip + rechtsklik op de plaat en kies "Automatisch: inschakelen". De stofzuiger verzamelt dan zelf passende gevallen items in kisten (standaard elke 5 seconden), nooit in een inventaris.
+  - title: 'Lanceerder en slijmveld'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/launcher.gif"
+    text: |
+      De richtingslanceerder lanceert je in de richting waarin je kijkt.
+
+      1. Plaats een slijmblok op een redstoneblok en spring erop.
+      2. Voor een veld leg je negen slijmblokken als een plat 3×3 op dezelfde hoogte; redstone komt alleen onder het middelste blok.
+      3. Alle negen blokken gebruiken kracht en afkoeltijd van het midden. Sluip + rechtsklik op een willekeurig veldblok om het gedeelde upgrademenu te openen.
+      4. Kracht en afkoeltijd kunnen worden geüpgraded. De standaardkracht 1,70 geeft ongeveer 15 blokken bij horizontaal kijken; de afkoeltijd is 20 ticks.
+  - title: 'Sprintversneller'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/booster.gif"
+    text: |
+      De versneller versnelt sprintende spelers in de richting waarin ze echt rennen.
+
+      1. Plaats ijs, samengeperst ijs of blauw ijs direct op een redstoneblok.
+      2. Sprint over het ijsblok.
+      3. Sluip + rechtsklik op het ijsblok om kracht of afkoeltijd te upgraden.
+
+      Standaardwaarden zijn kracht 1,15 en een afkoeltijd van 10 ticks. Versnellerijs smelt standaard niet.
+  - title: 'Zweeflift en genezingsblok'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/float-lift-heal.gif"
+    text: |
+      De zweeflift en het genezingsblok zijn stationaire ondersteunende constructies.
+
+      1. Zweeflift: plaats witte terracotta op een vol koperen bouwblok (of een ketting) op redstone, spring en raak de terracotta aan. Hij lanceert je recht omhoog en geeft Zweven.
+      2. Upgrade kracht, zweeftijd of afkoeltijd met sluip + rechtsklik. Basis: 5 seconden Zweven, 60 ticks afkoeltijd.
+      3. Genezingsblok: plaats een honingblok direct op redstone.
+      4. Het geneest spelers in zijn aura elke 3 seconden. Na schade pauzeert de genezing minstens 5 seconden. Bereik, genezingshoeveelheid en afkoeltijd kunnen worden geüpgraded.
+  - title: "Oogster"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/harvester.gif"
+    text: |
+      De oogster plukt rijpe gewassen eromheen, plant ze opnieuw en vult een kist die ertegenaan staat.
+
+      1. Plaats een composteerbak op een hooibaal.
+      2. Optioneel: zet een kist direct tegen de composteerbak of de hooibaal. Die wordt eerst gevuld; zonder kist, of zolang hij vol is, neemt de eigen opslag van de oogster de opbrengst op (standaard 27 slots).
+      3. Elke 10 seconden oogst hij rijpe tarwe, wortels, aardappels, rode bieten, netherwrat, cacao, meloenen, pompoenen, suikerriet en bamboe binnen 4 blokken en plant opnieuw. Hij wacht alleen zolang de kist en zijn opslag allebei vol zijn.
+      4. Sluip + rechtsklik op de composteerbak voor de upgrades (bereik, afkoeltijd) en om een oogstprofiel te kiezen.
+      5. Rechtsklik met een lege hand op de composteerbak (of Opslag in het menu) om de opslag te openen. Een trechter die de composteerbak of de hooibaal raakt, leegt hem; als je de composteerbak breekt, valt zijn inhoud eruit.
+  - title: "Warppad"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/warp-pad.gif"
+    text: |
+      Warppads brengen je naar je andere pads in dezelfde wereld.
+
+      1. Plaats een magneetsteen op huilend obsidiaan. Bouw ergens anders een tweede pad.
+      2. Ga op de magneetsteen staan en sluip: een menu toont je andere pads, pads die vrienden met je deelden en openbare pads binnen bereik. Klik op een pad om te reizen.
+      3. De twee blokken boven het doelpad moeten vrij zijn. Standaardbereik: 1500 blokken; afkoeltijd: 5 seconden.
+      4. Sluip + rechtsklik op de magneetsteen om te hernoemen, te delen of openbaar te maken, of om afstand en afkoeltijd te upgraden. Deel al je pads met /bi warppads share NAME.
+  - title: "XP-verzamelaar"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-collector.gif"
+    text: |
+      De XP-verzamelaar slaat ervaringsorbs op, bijvoorbeeld onder een mobfarm.
+
+      1. Plaats een betoveringstafel op een lapis lazuliblok.
+      2. Hij trekt orbs binnen 6 blokken het blok in, tot 1500 XP-punten. Orbs binnen 3 blokken van een speler blijven voor die speler.
+      3. Sluip + rechtsklik op de tafel om 1 niveau of alles te nemen (eigenaar en admins). Een gewone rechtsklik opent nog steeds de betoveringstafel.
+      4. Upgrades: bereik en capaciteit (+1500 per niveau). Als je de tafel breekt, valt de opgeslagen XP als orbs eruit.
+  - title: "Chunkloader"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      De chunkloader verbrandt XP om chunks geladen te houden, ook als je offline bent en na een herstart.
+
+      1. Plaats een respawn-anker op huilend obsidiaan (een anker met ladingen wordt niet geaccepteerd en een loader kan nooit worden opgeladen). Sluip + rechtsklik met een lege hand op het anker voor het menu.
+      2. Brandstof is XP: stop items erin die de XP-brander accepteert (kool, houtskool, hout, ertsen, staven, edelstenen ...) of laat een trechter in het anker wijzen; ze tellen precies even zwaar als in de brander. Je kunt ook XP van je eigen balk erin stoppen. Er komt niets meer uit.
+      3. Eén kool houdt één chunk een minuut vast. Bereik: eerst 1×1; de upgrade Bereik ontgrendelt 3×3 en 5×5, die 9 en 25 keer zoveel gebruiken. Efficiëntie verlaagt het verbruik, Capaciteit vergroot de XP-voorraad. Schakel hem uit om XP te sparen.
+      4. In vastgehouden chunks blijven blokken, trechters, ovens en entiteiten werken. Natuurlijke mobspawns en spawners hebben nog steeds een echte speler in de buurt nodig; op sommige servers groeien gewassen ook alleen in de buurt van spelers.
+      5. Spelermodus (dure ontgrendeling, 10 keer de XP): vijandige mobs spawnen op donkere plekken in de vastgehouden chunks alsof er een speler staat, tot een limiet. Nooit binnen een megafakkel of een beschermd gebied.
+      6. Zonder XP laat hij de chunks los en je dashboard waarschuwt je als je hem volgt. Als je het anker breekt, vallen de items en de opgeslagen XP eruit. Maximaal 2 per speler.
+  - title: "XP-brander"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      De XP-brander zet items om in opgeslagen ervaring.
+
+      1. Plaats een slijpsteen op een lapis lazuliblok. Een gewone rechtsklik opent nog steeds de slijpsteen.
+      2. Sluip + rechtsklik met een lege hand, klik op Invoer en stop items erin, of laat een trechter erin wijzen.
+      3. Elke cyclus verwerkt één stapel. Bulkblokken en gewassen geven heel weinig (een stapel keien is ongeveer 1 punt), ertsen, staven en edelstenen meer; betoverde items een beetje extra. Volle shulkerdozen en bundels worden geweigerd.
+      4. Neem 1 niveau of alles in het menu (eigenaar en admins). Als de voorraad vol is, pauzeert hij.
+      5. Doorvoer verhoogt de XP per cyclus en Snelheid verkort de cyclus. Upgrade XP-voorraad en invoerslots apart. Als je hem breekt, vallen de items en de XP eruit.
+  - title: "Megafakkel"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      De megafakkel houdt natuurlijke vijandige mobspawns weg bij je basis.
+
+      1. Stapel twee diamantblokken, zet er een ketel bovenop en vul hem met een lavaemmer.
+      2. Binnen 32 blokken eromheen (en 32 blokken omhoog en omlaag) spawnt van nature geen vijandige mob. De upgrade Bereik voegt 4 blokken per niveau toe, tot 64.
+      3. Hij werkt alleen zolang de ketel lava bevat. Leeg hem of breek een diamantblok en hij stopt meteen; met lava terug werkt hij weer met zijn upgrades. Alleen jij, admins en spelers die daar mogen bouwen kunnen de lava nemen of veranderen.
+      4. Spawners, raids, patrouilles, trial spawners, spawn-eieren, commando's en passieve dieren worden niet beïnvloed, en mobs die binnenlopen blijven.
+      5. Sluip + rechtsklik met een lege hand op de ketel om de straal en de upgrades te zien. Maximaal 3 per speler.
+  - title: "Kettinglift (items)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      De kettinglift voert items recht omhoog, bijvoorbeeld van een farm naar een opslagruimte erboven.
+
+      1. Zet een vat neer en plaats een kolom kettingen erop (tot 64). Zet een kist, vat of trechter direct boven de bovenste ketting.
+      2. Items in het vat (met de hand of door een trechter erin gedaan) reizen langs de kettingen omhoog naar de container bovenop, eerst 8 per rit. Hogere kolommen duren iets langer.
+      3. Alleen wat bovenaan past, verlaat het vat; de rest wacht. Als je een ketting breekt, komen de items onderweg terug in het vat.
+      4. Upgrades: items per rit en snelheid. Sluip + rechtsklik met een lege hand op de onderste ketting voor het menu.
+      5. Dit is niet de zweeflift voor spelers: die is van witte terracotta op koper (of een ketting) op redstone.
+  - title: "Mobgrijper"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      De mobgrijper trekt vijandige mobs langzaam naar zich toe, bijvoorbeeld naar de dodingsplek van een farm.
+
+      1. Plaats een bliksemafleider op een magneetsteen. De bliksemafleider behoudt zijn vanilla-taak.
+      2. Eens per seconde duwt hij vijandige mobs binnen 12 blokken zachtjes naar zich toe (Bereik tot 24, upgrade Sterkte). Hij teleporteert niet en tilt mobs nauwelijks op, dus muren en vloeren houden ze nog tegen.
+      3. Nooit spelers, dorpelingen, handelaren, huisdieren, benoemde mobs, bazen, mobs in een voertuig of aan een lijn, en nooit mobs in een beschermd gebied.
+      4. Hij werkt alleen zolang een speler binnen 64 blokken is. Maximaal 2 per speler.
+  - title: 'Combo-upgrades en verplaatsen'
+    permission: blockintegrations.combos.upgrade
+    text: |
+      Elke combo heeft alleen zijn eigen upgradepaden: sorteerder/stofzuiger bereik en afkoeltijd; lanceerder/versneller kracht en afkoeltijd; zweeflift kracht, duur en afkoeltijd; genezingsblok bereik, genezingshoeveelheid en afkoeltijd.
+
+      1. Sluip + rechtsklik op het functieblok.
+      2. Kies het pad in het menu; de XP-prijs staat op de knop.
+      3. Er zijn tot 10 niveaus. Bereik groeit met 1 blok per niveau, zweeftijd met 0,5 seconde, en afkoeltijden worden 5 % korter per niveau, maar nooit onder 5 ticks.
+      4. Breek het functieblok: het gedropte item behoudt zijn upgrades en past ze toe als je het opnieuw plaatst.
+  - title: 'Torens: hoe ze worden gebouwd'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/tower-parts.gif"
+    text: |
+      Van boven naar beneden bestaat elke toren uit een kop, een werkblok en een fundering. Op funderingshoogte staan vier ringblokken in een kruis naar het noorden, zuiden, oosten en westen. De kop is het aanvalspunt, upgrademenu en toegang tot de buit.
+
+      1. Bouw een van de exacte typen hieronder.
+      2. Sluip + rechtsklik op de kop om buit of upgrades te openen.
+      3. Torens vallen alleen vijandige mobs in geladen chunks aan.
+      4. Mobdrops en kill-XP van de toren die het laatst raakte, gaan naar zijn virtuele buitkist.
+  - title: 'Torens: starttypen'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-starter.gif"
+    text: |
+      Deze goedkope torens hebben geen upgrades.
+
+      1. Zombiewachttoren: zombiekop → werkbank → keien; vier eikenhouten planken in een kruis op funderingshoogte. Precisieaanval: 2 schade, 8 blokken bereik, 30 ticks.
+      2. Rekruteringstoren: spelerskop → vat → steen; vier keiblokken in een kruis op funderingshoogte. Precisieaanval: 3 schade, 9 blokken bereik, 26 ticks.
+      3. Sluip + rechtsklik op de kop om de buitkist te legen.
+  - title: 'Torens: boogschutter en kanon'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-archer-cannon.gif"
+    text: |
+      1. Boogschuttertoren: skeletschedel → pijlenmakerstafel → een vol koperen bouwblok; vier stenen bakstenen in een kruis op funderingshoogte. Precisieaanvallen, basis 4 schade, bereik 14, 20 ticks.
+      2. Kanontoren: creeperkop → werper → hoogoven; vier obsidiaanblokken in een kruis op funderingshoogte. Gebiedsschade zonder blokken te vernietigen, basis 8 schade, bereik 11, 40 ticks.
+      3. Sluip + rechtsklik op de kop voor buit en upgrades voor schade, bereik, snelheid en plundering.
+  - title: 'Torens: vlam, piglin, draak'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
+    text: |
+      1. Vlammentoren: witherskeletschedel → magmablok → netherstenen; vier gepolijste zwartsteenstenen in een kruis. Basis 5 schade, bereik 10, 24 ticks; steekt doelen 3 seconden in brand.
+      2. Piglin-goudtoren: piglinkop → smeedtafel → goudblok; vier gepolijste zwartsteenstenen. Basis 6 schade, bereik 12, 16 ticks; snelle precisietoren.
+      3. Drakentoren: drakenkop → respawn-anker → purpurblok; vier endsteenstenen. Basis 12 schade, bereik 16, 50 ticks; grote gebiedsschade.
+  - title: 'Toren-upgrades en buit'
+    permission: blockintegrations.towers.upgrade
+    text: |
+      1. Sluip + rechtsklik op de torenkop.
+      2. Koop schade, bereik of snelheid tot niveau 10. Plundering heeft maximaal 3 niveaus en kan extra items toevoegen aan geschikte stapelbare drops.
+      3. "Buitkist openen" toont de items; "Kill-XP opnemen" betaalt de verzamelde XP uit.
+      4. Als je de torenkop breekt, behoudt de gedropte kop de upgrades; de inhoud van de buitkist wordt gedropt, zodat items en XP niet verloren gaan.
+  - title: 'Upgradebare ovens'
+    permission: blockintegrations.furnaces
+    text: |
+      Ovens, hoogovens en rookovens worden ondersteund. Als je er een plaatst, word je zijn vaste eigenaar. Sluip + rechtsklik neemt een oude oven zonder eigenaar voor je over.
+
+      1. Plaats een ondersteunde oven en gebruik hem normaal om te smelten.
+      2. Sluip + rechtsklik erop voor het upgrademenu.
+      3. Met Vystorm Skills geïnstalleerd geeft zelfs smelten via trechters de vaste eigenaar smelt-/kook-XP; XP die offline is verdiend, wordt opgeslagen en bij het inloggen uitgekeerd.
+      4. Alleen de eigenaar kan hem beheren; de ovens van andere spelers vereisen blockintegrations.furnaces.manage-others.
+  - title: 'Ovenupgrades en verplaatsen'
+    permission: blockintegrations.furnaces.upgrade
+    text: |
+      1. Sluip + rechtsklik om het ovenmenu te openen en betaal met echte XP-punten.
+      2. Tot niveau 10: smeltsnelheid, brandstofefficiëntie, bonusopbrengst en multismelt. Elk multismelt-niveau verwerkt één extra invoeritem per smeltcyclus, beperkt door de invoer en het uitvoerslot.
+      3. De XP-boost gaat tot niveau 5 en verhoogt de opgeslagen vanilla-oven-XP en smelt-/kook-skill-XP (Vystorm Skills) met 20 % per niveau.
+      4. Haal verzamelde vanilla-XP in het menu eruit met "Opgeslagen XP opnemen". Als hij wordt gebroken, behoudt het ovenitem zijn upgrades, vaste eigenaar en opgeslagen bonus-XP.
+
+  - title: 'Brouwstandaarden en kampvuren'
+    permission: blockintegrations.workstations
+    text: |
+      Sluip + rechtsklik op een brouwstandaard, kampvuur of zielenkampvuur om het upgrademenu te openen. De speler die het plaatst, is de eigenaar; een oud blok zonder eigenaar wordt bij het eerste gebruik van het upgrademenu overgenomen.
+      Brouwstandaarden: +12% brouwsnelheid en +10% brandstofkracht per niveau. Kampvuren: +12% kooksnelheid en +2,5 procentpunt kans op een extra gekookt item per niveau.
+      Standaard: tot niveau 10; het volgende niveau kost 100 keer zijn niveau in het kwadraat aan XP-punten. Blijf binnen acht blokken. Alleen eigenaars of beheerders kunnen upgrades kopen. Gewoon gebruik blijft voor iedereen beschikbaar.
+      Bonussen gelden voor nieuw gestarte bewerkingen. Bijpassende blokdrops behouden eigendom en upgrades; kampvuren vereisen Zijdezachte aanraking. Chatgids: /bi workstations.
+  - title: 'Torenanimaties'
+    permission: blockintegrations.towers
+    text: |
+      Elke toren heeft zijn eigen mondingseffect en een kort geanimeerd spoor. Kanonnen vuren langs een boog. Geslaagde treffers tonen deeltjes; kanon- en vlamtreffers breiden ook uit tot ringen.
+      Aanvalstiming en schade blijven ongewijzigd. Beheerders kunnen de cosmetica uitschakelen met towers.visual-effects in config.yml.
+
+  - title: "Monstervallen"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/traps.gif"
+    text: |
+      Bouw een 3×3 obsidiaanframe (acht blokken). Kern: zuiger om te werpen, ijzerblok voor spijkers, honingblok om te vertragen.
+      Bevestig een knop aan de voorkant van een frameblok. Zuiger en knop wijzen in de effectrichting. Vloeren, muren en plafonds werken.
+      De eerste rechtsklik registreert de val. Sluip-rechtsklik voor automatische modus en 10/15 seconden afkoeltijd. Serverstandaarden gelden alleen voor nieuwe vallen.
+      Knop en automatisch activeren delen een bewaarde afkoeltijd. Gebied: 3×3 en drie blokken naar voren, met zichtlijn. Alleen vijandige monsters; geen spelers of huisdieren.
+      Serverinstellingen: /vsettings server → BlockIntegrations → Vallen. Volledige gids: /bi traps.
+
+  - title: "Slingervallen"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/sling-trap.gif"
+    text: |
+      Slingerval: slijmblok in het obsidiaanframe met precies één knop aan de voorkant. Vloeren/plafonds slingeren weg van de knop; muren slingeren naar voren en omhoog.
+      Druk op de knop om te vuren; sluip-rechtsklik voor automatische modus en 10/15 seconden afkoeltijd. Admins stellen slingerkracht en lift in bij de instellingen voor Vallen.
+
+  - title: "Aambeeld upgraden"
+    permission: blockintegrations.anvils
+    text: |
+      Rechtsklik op het aambeeld om het menu te openen. Linksonder: aambeeld upgraden. Midden: aambeeld gebruiken.
+      Efficiëntie: 5% minder XP-niveaus per rang (max. 50%). Betoveringen: +1 op de normale limieten per rang (max. +5), verwijdert Te duur. Duurzaamheid: geen slijtage door gebruik. Upgrades kosten XP-punten.
+      Standaardprijs: 100 keer nieuwe rang in het kwadraat. Duurzaamheid kost eenmalig 2500 XP-punten. Eigendom en upgrades blijven behouden bij het delven en vallen.
+
+  - title: "Menu van de brouwstandaard"
+    permission: blockintegrations.workstations
+    text: |
+      Rechtsklik opent het menu van de brouwstandaard. Linksonder: brouwstandaard upgraden; midden: brouwstandaard gebruiken. Shift + rechtsklik opent de upgrades nog steeds direct. Snelheid en brandstofefficiëntie hebben tot 10 rangen; de standaardprijs is 100 keer de nieuwe rang in het kwadraat in XP-punten.
+
+  - title: "Drankbonussen"
+    permission: blockintegrations.workstations
+    text: |
+      Extra effect: 5 rangen van elk 1%, maximaal 5%. Sterkte: 10 rangen met elk 10% kans op +1 effectniveau, maximaal 100%. Duur: 10 rangen van elk 25s, maximaal +250s; directe effecten blijven direct.
+      Basisprijzen maal nieuwe rang in het kwadraat: extra 5000, sterkte 10000, duur 1000 XP-punten. Eén worp per afgewerkt flesje, inclusief mislukte worpen. Extra: willekeurig positief effect van niveau I gedurende 30s plus duurbonus.
+
+  - title: 'Granaten'
+    permission: blockintegrations.grenade.use
+    text: |
+      Leg één TNT in het midden van het craftingrooster en acht van hetzelfde item eromheen: je krijgt één granaat. Gooi ze met een rechtsklik als een sneeuwbal; dispensers schieten ze ook af. Granaten doen niemand pijn.
+      Vulgranaat (aarde-, zand-, steen-, diepleisteen- of grasblok): stort 32 blokken als losse aarde. Een gat wordt tot de rand gevuld, vlakke grond stijgt als een lage heuvel, aan de voet van een helling leunt het materiaal ertegenaan. Grasgranaten leggen er gras bovenop.
+      Graafgranaat (vuursteen): haalt tot 32 blokken natuurlijke grond weg, de hoogste eerst, zodat een heuveltje wordt vlakgemaakt. De blokken vallen waar hij landt.
+      Groeigranaat (beendermeel): gewassen, jonge boompjes en gras binnen 5 blokken groeien. Zaadgranaat (tarwezaad, wortels, aardappels of rodebietzaad): plant op maximaal 16 lege akkerblokken. Lichtgranaat (fakkels): zet tot 8 fakkels verspreid op donkere plekken.
+      Granaten veranderen alleen wat je daar zelf zou mogen bouwen, en nooit beschermde spawngebieden.

@@ -8,7 +8,7 @@ depend: [vystorm_core]
 softdepend: [VystormSkills]
 permissions:
   blockintegrations.*:
-    description: Alle Rechte von BlockIntegrations
+    description: All BlockIntegrations permissions
     default: op
     children:
       blockintegrations.admin: true
@@ -28,6 +28,8 @@ permissions:
       blockintegrations.workstations.manage-others: true
       blockintegrations.grenade.use: true
       blockintegrations.grenade.craft: true
+      blockintegrations.utility.upgrade: true
+      blockintegrations.spawners.pickup: true
   blockintegrations.grenade.use:
     description: Throw grenades (fill, dig, growth, seed, light)
     default: true
@@ -35,7 +37,7 @@ permissions:
     description: Craft grenades
     default: true
   blockintegrations.admin:
-    description: Verwaltung - Status, Reload, Turmliste/Entfernen für alle Spieler, Server-Einstellungen; enthält fremde Öfen verwalten
+    description: Admin - status, reload, tower list/removal for all players, server settings; includes managing other players' furnaces
     default: op
     children:
       blockintegrations.use: true
@@ -43,38 +45,40 @@ permissions:
       blockintegrations.anvils: true
       blockintegrations.furnaces.manage-others: true
       blockintegrations.workstations.manage-others: true
+      blockintegrations.utility.upgrade: true
+      blockintegrations.spawners.pickup: true
   blockintegrations.use:
-    description: Sortierer, Vakuum, Werfer, Sprint-Booster, Schwebelift, Heilblock benutzen; /blockintegrations sortlock und chestpriority
+    description: Use sorters, vacuums, launchers, sprint boosters, levitation lifts and healing blocks; /blockintegrations sortlock and chestpriority
     default: true
   blockintegrations.combos:
-    description: Block-Kombos öffnen und ansehen (/blockintegrations combos)
+    description: Open and view block combos (/blockintegrations combos)
     default: true
   blockintegrations.combos.upgrade:
-    description: Block-Kombos aufwerten
+    description: Upgrade block combos
     default: true
   blockintegrations.towers:
-    description: Angriffstürme bauen, benutzen und ansehen (/blockintegrations towers list|near)
+    description: Build, use and view attack towers (/blockintegrations towers list|near)
     default: true
   blockintegrations.towers.upgrade:
-    description: Angriffstürme aufwerten
+    description: Upgrade attack towers
     default: true
   blockintegrations.furnaces:
-    description: Aufwertbare Öfen besitzen und verwalten (/blockintegrations furnaces)
+    description: Own and manage upgradable furnaces (/blockintegrations furnaces)
     default: true
   blockintegrations.furnaces.upgrade:
-    description: Eigene Öfen aufwerten
+    description: Upgrade your own furnaces
     default: true
   blockintegrations.furnaces.manage-others:
-    description: Öfen anderer Spieler öffnen und aufwerten
+    description: Open and upgrade other players' furnaces
     default: op
   blockintegrations.workstations:
-    description: Braustand- und Lagerfeuer-Upgrades ansehen und besitzen
+    description: View and own brewing stand and campfire upgrades
     default: true
   blockintegrations.workstations.upgrade:
-    description: Eigene Braustände und Lagerfeuer mit XP aufwerten
+    description: Upgrade your own brewing stands and campfires with XP
     default: true
   blockintegrations.workstations.manage-others:
-    description: Werkstationen anderer Spieler aufwerten
+    description: Upgrade other players' workstations
     default: op
 
   blockintegrations.traps:
@@ -92,6 +96,6 @@ permissions:
     default: true
 
   blockintegrations.warppads:
-    description: Warp-Felder benutzen, umbenennen und mit anderen Spielern teilen (/blockintegrations warppads)
+    description: Use, rename and share warp pads with other players (/blockintegrations warppads)
     default: true
 folia-supported: true

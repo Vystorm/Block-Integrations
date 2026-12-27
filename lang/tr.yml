@@ -1,0 +1,1856 @@
+# BlockIntegrations – Türkçe metinler (MiniMessage; {placeholders} eklenti tarafından doldurulur).
+# Bu dosyanın üzerine asla yazılmaz. Eksik anahtarlar jar içindeki sürüme döner.
+# Dil eklemek için bu dosyayı aynı klasördeki fr.yml gibi bir dosyaya kopyalayın, çevirin ve /bi reload çalıştırın.
+
+general:
+  no-permission: "<red>Bunu yapmaya iznin yok."
+  reloaded: "<green>BlockIntegrations yeniden yüklendi."
+  players-only: "<red>Bu komutu yalnızca oyuncular kullanabilir."
+  settings-unavailable: "<red>Bu ayarlar kullanılamıyor."
+
+menu:
+  title: "Bloklar ve Yükseltmeler"
+  description: "Blok kombinasyonları, saldırı kuleleri ve yükseltilebilir fırınlar"
+
+guide:
+  title: "Bloklar ve Yükseltmeler"
+  body:
+    - "Fırınlar, kuleler ve blok kombinasyonları doğrudan yapının kendisinden yönetilir."
+    - "Eğil ve ilgili bloğa sağ tıkla; yükseltmeleri açılır."
+    - "Blok kombinasyonları: en üstteki işlev bloğuna eğilerek sağ tıkla."
+    - "Saldırı kuleleri: kule başına eğilerek sağ tıkla."
+    - "Yükseltilebilir fırınlar: fırına eğilerek sağ tıkla."
+  combos:
+    label: "Blok kombinasyonları"
+    tooltip: "Yapılar, yükseltme yolları ve iyileştirme bloğu"
+  towers:
+    label: "Saldırı kuleleri"
+    tooltip: "Kule yapımı, yükseltmeler ve ganimet sandığı"
+  furnaces:
+    label: "Yükseltilebilir fırınlar"
+    tooltip: "Sahiplik, yetenek XP'si ve yükseltme yolları"
+  settings:
+    label: "⚙ Sunucu ayarları"
+    tooltip: "Yarıçaplar, fırlatıcılar, kombinasyonlar, kuleler ve fırınlar (yönetici)"
+  pictures-note: "Yapı resimleri: Vystorm kaynak paketi yüklüyken /bi menu her yapıyı hareketli resim olarak gösterir (Vystorm ekranları). Eğitimde de var: /vmenu → Tutorials → BlockIntegrations. Paket yoksa bu metin rehberini görürsün."
+  pictures-screen:
+    label: "Resimli yapı rehberi"
+    tooltip: "Hareketli yapı resimlerinin olduğu rehber ekranına döner"
+  tutorial:
+    label: "Resimli eğitim"
+    tooltip: "Core'un BlockIntegrations eğitimini açar (/vmenu → Tutorials): her yapı hareketli resim olarak"
+    unavailable: "<red>Eğitim senin için kullanılamıyor."
+  screen:
+    title: "Bloklar ve Yükseltmeler · Yapı rehberi"
+    close: "Kapat"
+    back: "Geri"
+    more: "Daha fazla seçenek"
+    up: "Yukarı"
+    down: "Aşağı"
+    picture-pinned-only: "Yapı resimleri için Vystorm kaynak paketi ve sabitlenmiş ekranlar gerekir (/screen settings)."
+    tower-parts: "Kule nasıl yapılır"
+    upgrade: "{name}: {from} → {to} ({max} seviye), seviye başına XP: {costs}"
+    group-other: "Fırınlar ve çalışma istasyonları"
+    tab-combos: "Kombinasyonlar"
+    tab-towers: "Kuleler"
+    tab-traps: "Tuzaklar"
+    tab-other: "Atölye"
+    tower-build: "{core}, {pedestal} üstünde, o da {foundation} üstünde; etrafında haç şeklinde 4× {ring}"
+    picture-number: "Resimde: {number} numara"
+  legend:
+    title: "Bloklar"
+    title-number: "{number} numaralı bloklar"
+    more: "+{count} tane daha"
+    line: "Bloklar: {blocks}"
+    label:
+      any-copper: "Herhangi bir tam bakır blok"
+      copper-or-chain: "Bakır blok veya zincir"
+      any-ice: "Herhangi bir buz"
+      anchor-uncharged: "Yeniden Doğma Çapası (şarjsız)"
+      lava-cauldron: "Lavalı kazan"
+      any-chain: "Herhangi bir zincir"
+      any-container: "Herhangi bir kap (sandık, fıçı…)"
+      any-button: "Herhangi bir düğme"
+    note:
+      optional: "isteğe bağlı alan"
+      head: "baş"
+      pedestal: "kaide"
+      foundation: "temel"
+      ring: "halka"
+
+status:
+  line: "<green>BlockIntegrations <gray>- Kuleler: <white>{towers} <gray>| Saldırılar: <white>{attacks} <gray>| Döngüler: <white>{cycles} <gray>| Kule maks.: <white>{tower_max} <gray>| Fırın maks.: <white>{furnace_max} <gray>| Kombinasyonlar: <white>{combos} <gray>| Kombinasyon maks.: <white>{combo_max}"
+  switches-on: "<gray>Tüm özellikler açık."
+  switches-off: "<gray>Kapalı: <white>{features}"
+  next: "<gray>Sonraki: "
+  furnaces: "<gray>Sunucudaki yükseltilmiş fırınlar: <white>{furnaces}"
+  towers-button: "Kuleler"
+  towers-hover: "Tıkla: tüm kuleleri konumlarıyla listele"
+  settings-button: "Sunucu ayarları"
+  settings-hover: "Tıkla: ayarları aç"
+  vacuum-auto: "<gray>Otomatik vakumlar: <white>{active}</white> açık, {runs} çalışma, {moved} eşya taşındı, {deferred} sonraki tick'i bekledi, {skipped} atlandı (yüklü değil veya yakında kimse yok), çalışma başına {average} µs (maks. {max} µs)"
+  harvester-storage: "<gray>Hasatçı depoları: hunilerle <white>{moves}</white> eşya alındı"
+
+chat:
+  upgrades: "Yükseltmeler"
+  upgrades-hover: "Tıkla: yükseltmeleri aç"
+  location: " <gray>Konum: "
+  too-far:
+    combo: "<yellow>Bu blok kombinasyonuna çok uzaksın."
+    tower: "<yellow>Bu kuleye çok uzaksın."
+    furnace: "<yellow>Bu fırına çok uzaksın."
+
+sorter:
+  success: "<green>{moved} eşya {chests} sandığa ayrıldı."
+  nothing: "<gray>Yakında uygun, önceden ayrılmış sandık bulunamadı."
+
+sort-locks:
+  hold-item: "<gray>Önce ana elinde bir eşya tut."
+  item-locked: "<gray>Ayırıcı artık bu türdeki her eşyayı tutuyor: "
+  item-unlocked: "<gray>Ayırıcı bu eşya türünü yine taşıyabilir: "
+  items-empty: "<gray>Ayırmadan kilitlediğin eşya türü yok."
+  items-title: "<gray>Ayırıcının yerinde bıraktığı eşya türleri (tüm varyantlar, her slotta):"
+  items-cleared: "<gray>Ayırıcı için tüm eşya türü kilitlerin temizlendi."
+  usage: "<yellow>Kullanım: /bi sortlock list|clear|slot|item|items|clearitems (slot numaraları ana envanterin dahili slotları 9–35)."
+  invalid: "<red>Ana envanterden 9 ile 35 arasında bir dahili slot seç veya list/clear kullan."
+  list-empty: "<gray>Kilitli ana envanter slotu yok. Slot numaraları Minecraft'ın dahili 9–35 numaralandırmasını kullanır."
+  list: "<gray>Kilitli ana envanter slotları (Minecraft dahili numaralandırması 9–35): <white>{slots}"
+  locked: "<green>Ana envanterin {slot}. slotu artık ayırmaya karşı kilitli."
+  unlocked: "<green>Ana envanterin {slot}. slotunun ayırma kilidi kalktı."
+  cleared: "<green>Ayırıcı için tüm kişisel slot kilitlerin temizlendi."
+
+chest-priority:
+  menu:
+    title: "Sandık öncelikleri"
+    button: "Sandık sırası"
+    tooltip: "Ayırıcın ve vakumun hangi sandıkları önce doldurur"
+    intro: "Tercih edilen sandıklar önce dolar. Taşma sandığını ayarlarken eğilirsen artan her şeyi o alır."
+    row: "{number}. {chest}"
+    row-overflow: "Taşma: {chest}"
+    empty: "Henüz sandık önceliği yok."
+    count: "{max} tercih edilen sandıktan {count} tanesi"
+    add: "Sandık ekle"
+    remove: "Kaldır"
+    remove-confirm: "Bu sandık önceliklerinden kaldırılsın mı?"
+    clear: "Temizle"
+    clear-confirm: "Tüm sandık önceliklerin kaldırılsın mı?"
+    confirm-button: "Evet"
+    chest-remove: "Tıkla: kaldır"
+    pick-hint: "Sandık ekle: tıkla, sonra bir sandığa nişan al ve sol tıkla."
+    look-hint: "Sandık ekle: 6 blok içindeki bir sandığa bak, sonra düğmeye tıkla."
+    look-again: "<red>6 blok içindeki yüklü bir sandığa bak ve düğmeye tekrar tıkla."
+    select-first: "<red>Önce listeden bir sandık seç."
+    pick-title: "Önceliklerine sandık ekle"
+    pick-subtitle: "Bir sandığa nişan al ve sol tıkla"
+  usage: "<yellow>Kullanım: /bi chestpriority add|overflow|remove|list|clear. add/overflow/remove için 6 blok içindeki yüklü bir sandığa bak. Artanların hepsini kabul etmesi için overflow ayarlarken eğil."
+  look-at-chest: "<red>Önce 6 blok içindeki yüklü bir sandığa bak."
+  limit: "<red>En fazla 8 tercih edilen sandık konumu ve 1 taşma konumu kaydedebilirsin."
+  add: "<green>Tercih edilen sandık eklendi: {chest}"
+  overflow: "<green>Taşma sandığı ayarlandı: {chest}"
+  remove: "<green>Sandık tercihi kaldırıldı: {chest}"
+  cleared: "<green>Kişisel sandık önceliklerin temizlendi."
+  list-empty: "<gray>Kişisel sandık önceliğin yok."
+  list: "<gray>Tercih edilen sandıklar (sırayla): <white>{chests}<gray> | Taşma (son, yalnızca uyan eşyalar): <white>{overflow}"
+
+vacuum:
+  chests: "<green>Yere düşen {moved} eşya {chests} sandığa çekildi."
+  inventory: "<green>Yere düşen {moved} eşya envanterine çekildi."
+  nothing: "<gray>Uyan düşmüş eşya çekilmedi."
+
+upgrade:
+  maxed: "<yellow>Bu yükseltme yolu zaten son seviyede."
+  offer-changed: "<yellow>Yükseltme teklifi değişti."
+  need-xp: "<red>Bu yükseltme için {cost} XP puanı gerekiyor."
+  done: "<green>{upgrade} {level}. seviyeye yükseltildi. <gray>Bedel: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray> yapı raporu:"
+  unloaded: "<yellow>{machine}: yüklü olmayan bir chunk'taki parçalar henüz incelenemiyor."
+  finding: "<gray>• {part}: beklenen <white>{expected}<gray>, bulunan <white>{actual}<gray>, konum <white>{x}, {y}, {z}<gray>."
+  part:
+    control: "kontrol bloğu"
+    base: "taban"
+    lower-base: "alt taban"
+    pedestal: "kaide"
+    foundation: "temel"
+    ring: "halka"
+
+combo:
+  mine:
+    header: "<gold>Blok kombinasyonların <gray>({count}):"
+    empty: "<gray>Henüz hiç blok kombinasyonu yapmadın. /bi combos nasıl yapılacağını gösterir."
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | {blocks} m uzakta"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… ve {count} tane daha."
+    hint: "<dark_gray>2.20.0'dan önce yapılan kombinasyonlar, kullandığında burada görünür."
+  sorter:
+    name: "Envanter Ayırıcı"
+    structure: "herhangi bir tam bakır yapı bloğunun üstünde hafif (altın) basınç plakası"
+  vacuum:
+    name: "Eşya Vakumu"
+    structure: "herhangi bir tam bakır yapı bloğunun üstünde ağır (demir) basınç plakası"
+  launcher:
+    name: "Yönlü Fırlatıcı"
+    structure: "kızıltaş bloğunun üstünde balçık bloğu; isteğe bağlı olarak merkezin çevresinde 3×3 balçık alanı"
+  booster:
+    name: "Koşu Hızlandırıcı"
+    structure: "kızıltaş bloğunun üstünde buz, sıkıştırılmış buz veya mavi buz"
+  float-launcher:
+    name: "Süzülme Asansörü"
+    structure: "kızıltaş bloğunun üstünde tam bakır blok veya zincir, onun üstünde beyaz kil"
+  heal:
+    name: "İyileştirme Bloğu"
+    structure: "kızıltaş bloğunun üstünde bal bloğu"
+  harvester:
+    name: "Hasatçı"
+    structure: "saman balyasının üstünde kompostlayıcı"
+  warp-pad:
+    name: "Işınlanma Plakası"
+    structure: "ağlayan obsidyenin üstünde mıknatıs taşı"
+    unnamed: "Plaka {x} {y} {z}"
+    limit: "<red>Zaten en fazla <white>{max}</white> ışınlanma plakasına sahipsin. <gray>Önce birini kır."
+    disabled: "<red>Işınlanma plakaları bu sunucuda kapalı."
+    no-access: "<red>Bu ışınlanma plakasını kullanamazsın. <gray>Sahibi seninle paylaşabilir."
+    no-destinations: "<yellow>Bu dünyada <white>{blocks}</white> blok içinde kullanabileceğin başka bir ışınlanma plakası yok. <gray>İkinci bir plaka yap veya bir arkadaşından kendisininkini paylaşmasını iste."
+    gone: "<red>O ışınlanma plakası yok veya eksik."
+    stand-on-pad: "<yellow>Seyahat etmek için ışınlanma plakasının üzerinde dur."
+    too-far: "<red>O plaka menzil dışında (<white>{blocks}</white> blok). <gray>Bu plakanın mesafesini yükselt."
+    cooldown: "<yellow>Işınlanman şarj oluyor: <white>{seconds}</white> sn."
+    blocked: "<red>{name} engellenmiş: <gray>üstündeki iki blok boş olmalı."
+    arrived: "<light_purple><white>{name}</white> plakasına ışınlandın."
+    not-yours: "<red>Bunu yalnızca bu ışınlanma plakasının sahibi yapabilir."
+    usage: "<yellow>Kullanım: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>Ad: <white>{name}"
+      use: "<gray>Plakanın üstünde durup eğilerek seyahat et. Tüm plakalar için <white>{guests}</white> oyuncuyla, yalnızca bu plaka için <white>{pad_guests}</white> oyuncuyla paylaşıldı."
+      rename: "Yeniden adlandır"
+      rename-tooltip: "Bu plakaya seyahat menüsü için bir ad ver (yalnızca sahibi)"
+      public-yes: "<gray>Herkese açık: <green>evet</green>. Işınlanma plakalarını kullanabilen herkes buraya seyahat edebilir."
+      public-no: "<gray>Herkese açık: <white>hayır</white>"
+      public-off: "<gray>Herkese açık: <yellow>bu sunucuda kapalı</yellow>. Anahtar tekrar açılana kadar plaka özel sayılır."
+      owner-upgrades: "<gray>Bu plakayı yalnızca sahibi veya bir yönetici yükseltebilir."
+      make-public: "Herkese açık yap"
+      make-public-tooltip: "Herkes bu plakaya seyahat edebilir. Oyuncu başına en fazla {max} herkese açık plaka."
+      make-private: "Özel yap"
+      make-private-tooltip: "Buraya yine yalnızca sen ve paylaştığın oyuncular seyahat edebilir."
+      share: "Paylaş"
+      share-tooltip: "Yalnızca bu plakaya veya tüm plakalarına seyahat edebilecek oyuncuları seç"
+      distance-tooltip: "Menzil {from} → {to} blok (en yüksek seviye: {max}). Üstünde durduğun plaka ne kadar uzağa seyahat edebileceğini belirler."
+    rename:
+      title: "Işınlanma plakasını yeniden adlandır"
+      question: "Yeni ad (harf, rakam, boşluk):"
+      invalid: "<red>Bu ad boş veya geçersiz. <gray>En fazla {max} harf, rakam ve boşluk kullan."
+      done: "<green>Işınlanma plakasının adı <white>{name}</white> oldu."
+    travel:
+      title: "Işınlanma Plakası"
+      body: "<gray><white>{name}</white> <gray>plakasından | menzil <white>{blocks}</white> blok. Hedefini seç:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "Senin plakan"
+      shared: "{owner} paylaştı"
+      page: "<gray>Sayfa {page}/{pages} ({count})"
+      button-public: "[Herkese açık] {name} ({distance} m)"
+      shared-pad: "{owner} paylaştı (bu plaka)"
+      public: "{owner} oyuncusunun herkese açık plakası"
+      reach-note: "Üstünde durduğun plakanın menzili: {blocks} blok"
+    state:
+      active: "etkin"
+      incomplete: "eksik"
+      unloaded: "yüklü değil"
+    list:
+      header: "<light_purple>Işınlanma plakaların <gray>({count}/{max}):"
+      empty: "<gray>Henüz yok. Bir tane yap: ağlayan obsidyenin üstünde mıknatıs taşı."
+      entry: "<gray>• <white>{name}</white> <gray>| menzil {blocks} blok | {state}"
+      guests: "<gray>Paylaşılanlar: <white>{players}"
+      no-guests: "<gray>Kimseyle paylaşılmadı."
+      hint: "<gray>Bir oyuncuyla paylaş: ona eğilerek sağ tıkla → Işınlanma plakaları, veya /bi warppads share NAME."
+      public: "<gray>  herkese açık: herkes buraya seyahat edebilir"
+      pad-guests: "<gray>  yalnızca bu plaka: <white>{players}"
+    share:
+      added: "<green>{player} artık tüm ışınlanma plakalarını kullanabilir."
+      removed: "<yellow>{player} artık ışınlanma plakalarını kullanamaz."
+      unchanged: "<gray>{player} için bir şey değişmedi."
+      full: "<red>Plakalarını zaten {max} oyuncuyla paylaşıyorsun."
+      self: "<red>Kendi plakaların her zaman senindir."
+      unknown: "<red>{player} adlı bir oyuncu burada hiç oynamadı."
+      pad-added: "<green>{player} artık {name} plakasına seyahat edebilir."
+      pad-removed: "<yellow>{player} artık {name} plakasına seyahat edemez."
+      pad-full: "<red>Bu plaka zaten {max} oyuncuyla paylaşılıyor."
+    menu:
+      shared: "<light_purple>Işınlanma plakaları: paylaşıldı"
+      not-shared: "<gray>Işınlanma plakaları: paylaşılmadı"
+      lore-shared: "<gray>{player}, {pads} ışınlanma plakanla seyahat edebilir.\n<yellow>Tıkla: erişimi geri al"
+      lore-not-shared: "<gray>{player} oyuncusunun {pads} ışınlanma plakanla seyahat etmesine izin ver.\n<yellow>Tıkla: paylaş"
+    public:
+      confirm-public-title: "Işınlanma plakası herkese açık yapılsın mı?"
+      confirm-public: "<white>{name}</white> <gray>herkese açık olur: ışınlanma plakalarını kullanabilen herkes menzildeki bir plakadan buraya seyahat edebilir. Yeniden adlandırmayı, yükseltmeyi, kırmayı ve tekrar özel yapmayı yalnızca sen veya bir yönetici yapabilir."
+      confirm-public-button: "Herkese açık yap"
+      confirm-private-title: "Işınlanma plakası özel yapılsın mı?"
+      confirm-private: "<white>{name}</white> <gray>özel olur: buraya yalnızca sen ve paylaştığın oyuncular seyahat edebilir."
+      confirm-private-button: "Özel yap"
+      now-public: "<green>{name} artık herkese açık."
+      now-private: "<yellow>{name} yine özel."
+      switched-off: "<red>Herkese açık ışınlanma plakaları bu sunucuda kapalı."
+      cap: "<red>Zaten {max} herkese açık ışınlanma plakan var. <gray>Önce birini özel yap."
+      no-owner: "<red>Bu ışınlanma plakasının henüz sahibi yok. <gray>Devralmak için bir kez eğilerek sağ tıkla."
+      protected: "<red>Bu herkese açık ışınlanma plakası {owner} oyuncusuna ait. <gray>Yalnızca sahibi veya bir yönetici kırabilir."
+    share-page:
+      title: "{name} paylaş"
+      body: "<gray>Sol: yalnızca <white>{name}</white> plakasına seyahat edebilir. Sağ: {owner} oyuncusunun tüm ışınlanma plakaları (/bi warppads share ile aynı). Değiştirmek için tıkla."
+      empty: "<gray>Çevrimiçi başka kimse yok ve henüz kimsenin erişimi yok."
+      offline: "{player} (çevrimdışı)"
+      pad-on: "<green>{player} | bu plaka: evet"
+      pad-off: "<gray>{player} | bu plaka: hayır"
+      pad-on-tooltip: "{player}, {name} plakasına seyahat edebilir. Tıkla: geri al"
+      pad-off-tooltip: "Tıkla: {player} yalnızca {name} plakasına seyahat edebilsin"
+      all-on: "<green>{player} | tüm plakalar: evet"
+      all-off: "<gray>{player} | tüm plakalar: hayır"
+      all-on-tooltip: "{player}, {owner} oyuncusunun tüm plakalarına seyahat edebilir. Tıkla: geri al"
+      all-off-tooltip: "Tıkla: {player}, {owner} oyuncusunun tüm plakalarına seyahat edebilsin"
+  xp-collector:
+    name: "XP Toplayıcı"
+    structure: "lapis lazuli bloğunun üstünde büyü masası"
+    owner-only: "<red>Bu XP toplayıcının XP'sini yalnızca sahibi alabilir."
+    empty: "<gray>XP toplayıcı boş."
+    taken: "<green><white>{points}</white> XP puanı aldın. <gray>Toplayıcıda kalan: {left}."
+    dialog:
+      stored: "<gray>Depolanan: <white>{stored}</white> / {capacity} XP puanı"
+      take-level: "1 seviye al"
+      take-all: "Hepsini al ({stored} XP)"
+      owner-only: "<gray>Depolanan XP'yi yalnızca sahibi alabilir."
+  slime-field:
+    name: "Balçık Alanı 3×3"
+    info: "Dokuz balçık bloğunun hepsi için ortak yükseltmeler. Orta blok kırılsa da yükseltmeleri korur."
+  guide:
+    header: "<gold><bold>Blok kombinasyonları</bold></gold> <gray>- Yükseltmeler"
+    open: "<gray>Yükseltme menüsünü açmak için en üstteki işlev bloğuna eğilerek sağ tıkla."
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>Yapıya göre menzil, güç, efekt süresi ve bekleme süresi <white>{max}<gray>. seviyeye kadar yükseltilebilir."
+    float: "<gray>Süzülme asansörü 0. seviyede bile beş saniye Levitation I verir."
+    heal: "<gray>İyileştirme bloğu auranın içindeki oyuncuları yavaşça iyileştirir. Hasar aldıktan sonra {seconds} saniye bekler; en az mesafe: <white>{distance} blok<gray>."
+    warp: "<gray>Işınlanma plakası: mıknatıs taşının üstünde durup eğilerek hedef seç. Plakalarını oyuncu menüsünden veya /bi warppads ile arkadaşlarınla paylaş."
+    xp: "<gray>XP toplayıcı: yanında oyuncu durmayan orbları toplar; XP'yi menüsünden al. Kırarsan depolanan XP etrafa saçılır."
+    harvester-storage: "<gray>Hasatçı: temas eden sandık önce dolar, sonra kendi <white>{slots}</white> slotluk deposu (boş elle kompostlayıcıya sağ tıkla veya menüsündeki Depo düğmesi). Kompostlayıcıya veya saman balyasına değen bir huni onu boşaltır. Yalnızca ikisi de doluyken bekler; kırarsan depo düşer."
+    vacuum-automatic: "<gray>Eşya vakumu: sahibi menüsünden onu Otomatik yapabilir; sonra her <white>{seconds}</white> sn uyan düşmüş eşyaları sandıklara toplar, asla envantere değil (oyuncu başına en fazla {max})."
+    chunk-loader: "<gray>Chunk yükleyici: XP yakar (yakıt slotlarındaki eşyalar XP yakıcının verdiği değerde, veya XP çubuğundan) ve XP kaldığı sürece 1×1'den {side}×{side} chunk'a kadar yüklü tutar; kimse çevrimiçi olmasa da. Bir kömür bir chunk'ı bir dakika tutar. Oyuncu başına en fazla {max}."
+    xp-burner: "<gray>XP yakıcı: içine koyduğun eşyalar depolanan XP'ye dönüşerek yanar, toplu bloklar ve ürünler için hızlıdır; XP'yi menüsünden al."
+    mega-torch: "<gray>Mega meşale: {radius} blok içinde doğal düşman mob doğmaz (yükseltmelerle en fazla {max}). Spawner'lar, baskınlar ve doğma yumurtaları yine çalışır."
+    mega-torch-fuel: "<gray>Mega meşale: yakıtı olduğu sürece {radius} blok içinde doğal düşman mob doğmaz (yükseltmelerle en fazla {max}). Spawner'lar, baskınlar ve doğma yumurtaları yine çalışır."
+    item-lift: "<gray>Zincir asansörü (eşyalar): bir fıçının üstüne zincirler dik, onların üstüne sandık, fıçı veya huni koy; fıçıdaki eşyalar zincirlerden yukarı ona taşınır (en fazla {max} zincir). Oyuncular için süzülme asansörü değildir."
+    mob-gripper: "<gray>Mob tutucu: {radius} blok içindeki düşman mobları (yükseltmelerle en fazla {max}) yavaşça kendine çeker. Oyuncuları, köylüleri, evcil hayvanları, adlı mobları ve bosları asla çekmez."
+  heal-too-close: "<red>Sonraki iyileştirme bloğu çok yakın. <gray>En az mesafe: <white>{distance} blok<gray>."
+  claimed: "<gray>Bu blok kombinasyonunun henüz sahibi yoktu ve artık sana ait (web sayfanda listelenir)."
+  claim-denied: "<gray>Bu blok kombinasyonunun henüz sahibi yok. Yalnızca burada inşa edebilen biri devralabilir; o zamana kadar yalnızca yöneticiler XP alabilir veya yeniden adlandırabilir."
+  recognized: "<green>{name} tanındı. <gray>Yükseltmeleri açmak için en üstteki bloğa eğilerek sağ tıkla. "
+  no-use: "<red>Blok kombinasyonlarını kullanma iznin yok."
+  no-upgrade: "<red>Blok kombinasyonlarını yükseltme iznin yok."
+  incomplete: "<red>Blok kombinasyonu artık tam değil."
+  dialog:
+    title: "{name} yükseltmeleri"
+    header: "{name} | en yüksek seviye {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "{blocks} blok aura"
+    hearts: "nabız başına {hearts} kalp"
+    heal-cooldown: "{pulse} sn nabız / hasardan {damage} sn sonra"
+    blocks: "{blocks} blok"
+    velocity: "{value} hız"
+    seconds: "{value} saniye"
+    xp: "{points} XP puanı"
+    chunks: "{side}×{side} chunk"
+    fuel-percent: "%{percent} yakıt kullanımı"
+    unlocked: "açık"
+    locked: "kilitli"
+    items: "döngü başına {items} eşya"
+    items-trip: "yolculuk başına {items} eşya"
+    lift-speed: "her {seconds} sn bir yolculuk, zincir başına {block} sn"
+    pull: "saniyede {value} çekim"
+  chunk-loader:
+    name: "Chunk Yükleyici"
+    structure: "ağlayan obsidyenin üstünde yeniden doğma çapası"
+  xp-burner:
+    name: "XP Yakıcı"
+    structure: "lapis lazuli bloğunun üstünde bileme taşı"
+  mega-torch:
+    name: "Mega Meşale"
+    structure: "iki elmas bloğun üstünde lavayla dolu bir kazan"
+  item-lift:
+    name: "Zincir Asansörü (eşyalar)"
+    structure: "bir fıçının üstünde duran zincirler, onların üstünde bir kap"
+  mob-gripper:
+    name: "Mob Tutucu"
+    structure: "mıknatıs taşının üstünde paratoner"
+
+combo-upgrade:
+  range: "Menzil"
+  power: "Güç"
+  duration: "Efekt süresi"
+  cooldown: "Bekleme süresi"
+  distance: "Mesafe"
+  capacity: "Kapasite"
+  efficiency: "Verimlilik"
+  player-mode: "Oyuncu modu"
+  throughput: "Aktarım hızı"
+  inventory: "Envanter kapasitesi"
+  speed: "Hız"
+  items-per-trip: "Yolculuk başına eşya"
+  strength: "Dayanıklılık"
+
+tower:
+  zombie-starter:
+    name: "Zombi Gözetleme Kulesi"
+  player-starter:
+    name: "Acemi Kulesi"
+  archer:
+    name: "Okçu Kulesi"
+  cannon:
+    name: "Top Kulesi"
+  flame:
+    name: "Alev Kulesi"
+  piglin:
+    name: "Piglin Altın Kulesi"
+  dragon:
+    name: "Ejderha Kulesi"
+  any-copper: "herhangi bir tam bakır blok"
+  guide:
+    header: "<gold><bold>BlockIntegrations kuleleri"
+    intro: "<gray>Bu yapılardan birini kur ve başı en son yerleştir. Yükseltmeleri açmak için başa eğilerek sağ tıkla."
+    structure: "{name}<gray>: {core}, {pedestal} üstünde, o da {foundation} üstünde; etrafında haç şeklinde 4× {ring}{upgrades}"
+    upgradeable: "<dark_gray> [savaş 10'a, yağma 3'e kadar]"
+    starter: "<green> [ucuz başlangıç kulesi, yükseltme yok]"
+    levels: "<gray>Beş normal kule hasarı, menzili ve saldırı hızını <white>{max}<gray>. seviyeye, yağmayı <white>{looting}<gray>. seviyeye kadar yükseltebilir. İki ucuz başlangıç kulesi yükseltilemez."
+    loot: "<gray>Kule menüsünde mob düşenleri için bir ganimet sandığı ve toplanan öldürme XP'sini çekme düğmesi var. Fazla düşenler kaybolur."
+    ring: "<gray>Halka, temel yüksekliğinde dört bloktan oluşur: kuzey, güney, doğu ve batı."
+  built: "<green>Saldırı kulesi kuruldu ve sana atandı. <gray>Açmak için başa eğilerek sağ tıkla. "
+  open-hover: "Tıkla: kuleyi aç"
+  incomplete-structure: "<red>Tam bir kule yapısı tanınmadı."
+  no-use: "<red>Saldırı kulelerini kullanma iznin yok."
+  no-build: "<red>Saldırı kulesi kurma iznin yok."
+  no-upgrade-permission: "<red>Kuleleri yükseltme iznin yok."
+  not-complete: "<red>Kule artık tam değil."
+  starter-no-upgrades: "<yellow>Bu ucuz başlangıç kulesinin yükseltmesi yok."
+  owned-by: "<red>Bu kule {owner} oyuncusuna ait."
+  nobody: "kimse"
+  claimed: "<gray>Bu kulenin henüz sahibi yoktu ve artık sana ait."
+  limit: "<red>Zaten {owned} kulen var (en fazla {max}). "
+  my-towers: "Kulelerim"
+  my-towers-hover: "Tıkla: kulelerini konumlarıyla listele"
+  loot-full: "<yellow>{name} ganimet sandığında düşenler için yer yok. Etkinse yeni saldırılar duraklar; zaten havadaki mermiler yine de taşırabilir. "
+  loot-button: "Ganimet sandığı"
+  loot-hover: "Tıkla: ganimet sandığını aç"
+  loot-title: "{name}<dark_gray> | Ganimet"
+  no-xp: "<yellow>Bu kule henüz öldürme XP'si toplamadı."
+  withdrawn: "<green>Kuleden <yellow>{xp} XP puanı <green>çektin."
+  list:
+    header: "<gold>Kuleler: <white>{count}"
+    unknown-player: "<red>{player} adlı bir oyuncu burada hiç oynamadı."
+    near-header: "48 blok içindeki kuleler: {count} (bu sayfada {shown})"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>yüklü değil"
+    active: "<green>etkin"
+    incomplete: "<red>eksik"
+  remove:
+    look: "<yellow>Bir kulenin başına bak."
+    done: "<green>Kule kaldırıldı; ganimeti ve XP'si başın olduğu yere düştü."
+  dialog:
+    title: "{name} yükseltmeleri"
+    header: "{name} | Sahip: {owner} | Öldürme XP'si: {xp}"
+    stats: "Hasar {damage} | Menzil {range} blok | Her {ticks} tick'te saldırır{xp_rule}"
+    xp-rule: " | XP yalnızca {radius} blok içinde oyuncu varsa"
+    starter: "Yükseltmesiz ucuz başlangıç kulesi."
+    loot: "Ganimet sandığını aç"
+    withdraw: "Öldürme XP'sini çek"
+  value:
+    damage: "{value} hasar"
+    range: "{value} blok"
+    speed: "{ticks} tick"
+    looting-none: "Ek ganimet yok"
+    looting: "düşen yığın başına 0-{level} ek eşya"
+
+tower-upgrade:
+  damage: "Hasar"
+  range: "Menzil"
+  speed: "Saldırı hızı"
+  looting: "Yağma"
+
+furnace:
+  name:
+    furnace: "Fırın"
+    blast-furnace: "Yüksek Fırın"
+    smoker: "Isıtıcı"
+  guide:
+    intro:
+      - "<gold><bold>Yükseltilebilir fırınlar"
+      - "<gray>Desteklenenler: <white>fırın, yüksek fırın ve ısıtıcı<gray>."
+      - "<gray>Birini yerleştiren oyuncu onun kalıcı sahibi olur. Mevcut fırınlar eğilerek sağ tıklamayla devralınır."
+      - "<gray>Vystorm Skills kuruluysa huniyle beslenen otomatik eritme sahibine eritme/pişirme yetenek XP'si verir ve sahibinin eritme yeteneklerini kullanır."
+      - "<gray>Fırın çalışırken toplanan vanilla XP, fırın menüsünde \"Depolanan XP'yi çek\" ile çekilebilir."
+    paths: "<gray>{max}. seviyeye kadar yükseltme yolları: <white>eritme hızı, yakıt verimliliği, bonus verim ve çoklu eritme<gray>."
+    outro:
+      - "<gray>XP artışı en fazla <white>5 seviyedir <gray>ve hem depolanan vanilla XP'yi hem de eritme/pişirme yetenek XP'sini (Vystorm Skills) artırır."
+      - "<gray>Her çoklu eritme seviyesi aynı eritme döngüsünde bir eşya daha işler ve bunun için fırın ve yetenek XP'si verir."
+  placed: "<green>Bu {name} artık kalıcı olarak sana ait. <gray>Yükseltmeleri açmak için eğilerek sağ tıkla. "
+  no-use: "<red>Yükseltilebilir fırınları kullanma iznin yok."
+  claimed: "<green>Fırın devralındı ve kalıcı olarak yetenek profiline bağlandı."
+  owned-by: "<red>Bu fırın kalıcı olarak <white>{owner}<red> oyuncusuna ait."
+  unknown-owner: "Bilinmiyor"
+  gone: "<red>Fırın artık yok."
+  no-upgrade-permission: "<red>Fırınları yükseltme iznin yok."
+  maxed: "<yellow>Bu fırın yükseltme yolu zaten son seviyede."
+  no-owner: "<red>Bu fırının kalıcı sahibi yok."
+  only-owner: "<red>Depolanan XP'yi yalnızca kalıcı sahip çekebilir."
+  no-xp: "<yellow>Bu fırın henüz tam bir XP puanı depolamadı."
+  withdraw-failed: "<red>Fırın XP'si çekilemedi."
+  withdrawn: "<green>{name} içinden <yellow>{xp} XP puanı <green>çektin."
+  dialog:
+    title: "{name} yükseltmeleri"
+    header: "{name} | Sahip: {owner}"
+    withdraw: "Depolanan XP'yi çek ({xp})"
+  metrics:
+    pending-skill: "<gray>Bu sahip için sıradaki fırın yetenek XP'si (tüm fırınlar): <white>{xp}<gray>. Fırının çekilebilir XP'sinden ayrıdır."
+    observed: "<gray>Son yaklaşık {seconds} sn içinde gözlenen: <white>{smelts} tamamlanan eritme, {fuel} yakıt eşyası tüketildi, {outputs} çıktı eşyası işlendi; {yield} bonus verim eşyası tetiklendi."
+    speed-preview: "<gray>Bu yükseltmeyle beklenen hız çarpanı: <white>{current}× → {next}×<gray>."
+    yield-preview: "<gray>Bu yükseltmeyle beklenen bonus verim şansı: <white>{current} → {next}<gray>."
+  value:
+    speed: "{value}× hız"
+    fuel: "{value}× yanma süresi"
+    yield: "{value} bonus eşya şansı"
+    multismelt: "eritme döngüsü başına {items} eşya"
+    xp-boost: "{value}× fırın ve yetenek XP'si"
+
+furnace-upgrade:
+  speed: "Eritme hızı"
+  fuel: "Yakıt verimliliği"
+  yield: "Bonus verim"
+  multismelt: "Çoklu eritme"
+  xp-boost: "XP artışı"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>Kalıcı sahip: <white>{owner}"
+  experience: "<gray>Depolanan bonus XP: <white>{xp}"
+  footer: "<dark_gray>Yükseltmeler yerleştirildiğinde uygulanır."
+
+settings:
+  dialog:
+    title: "BlockIntegrations – Sunucu"
+    body: "Değişiklikler config.yml dosyasına kaydedilir ve hemen yeniden yüklenir."
+  section:
+    blocks:
+      title: "Temel bloklar"
+      header: "BlockIntegrations: Temel bloklar"
+      description: "Ayırıcı, vakum, fırlatıcı, koşu hızlandırıcı ve süzülme asansörü"
+    combos:
+      title: "Blok kombinasyonları"
+      header: "BlockIntegrations: Blok kombinasyonları"
+      description: "Kombinasyon yükseltmeleri, iyileştirme bloğu, ışınlanma plakaları ve XP toplayıcı"
+    towers:
+      title: "Saldırı kuleleri"
+      header: "BlockIntegrations: Saldırı kuleleri"
+      description: "Kuleler, öldürme XP'si ve hedefleme"
+    furnaces:
+      title: "Yükseltilebilir fırınlar"
+      header: "BlockIntegrations: Yükseltilebilir fırınlar"
+      description: "Fırın yükseltmeleri ve seviye başına bonuslar"
+    anvils:
+      header: "BlockIntegrations: Örsler"
+      title: "Örsler"
+      description: "Örs yükseltmeleri ve fiyatlar"
+    traps:
+      title: "Tuzaklar"
+      header: "BlockIntegrations: Tuzaklar"
+      description: "Tuzakları etkinleştir, varsayılanlar, fırlatma gücü ve hasar"
+    fuel-machines:
+      title: "Yakıt makineleri"
+      header: "BlockIntegrations: Yakıt makineleri"
+      description: "Chunk yükleyici, XP yakıcı ve mega meşale"
+  option:
+    grenades-max-per-tick:
+      label: "Tick başına bomba"
+      description: "Sunucu tick'i başına işlenen, yere inmiş en fazla bomba; kalanlar sonraki tick'i bekler."
+    grenades-fill-blocks:
+      label: "Dolgu bombası blokları"
+      description: "Bir dolgu bombasının yerleştirdiği bloklar."
+    grenades-fill-radius:
+      label: "Dolgu bombası yarıçapı"
+      description: "Dolgu bombasının bloklarını ne kadar uzağa döktüğü."
+    grenades-fill-max-rise:
+      label: "Dolgu bombası yüksekliği"
+      description: "Yığının çevresindeki zeminin üstünde çıkabileceği en yüksek nokta."
+    grenades-dig-blocks:
+      label: "Kazma bombası blokları"
+      description: "Bir kazma bombasının aldığı bloklar."
+    grenades-dig-radius:
+      label: "Kazma bombası yarıçapı"
+      description: "Kazma bombasının blokları ne kadar uzaktan aldığı."
+    grenades-growth-applications:
+      label: "Büyüme bombası adımları"
+      description: "Bir büyüme bombasının verdiği kemik tozu adımları ve toprak değişimleri."
+    grenades-seeds-plants:
+      label: "Tohum bombası ürünleri"
+      description: "Bir tohum bombasının diktiği ürünler."
+    grenades-light-torches:
+      label: "Işık bombası meşaleleri"
+      description: "Bir ışık bombasının yerleştirdiği meşaleler."
+    grenades-light-light-below:
+      label: "Işık bombası karanlığı"
+      description: "Yalnızca blok ışığı bu değerin altındaki yerlere meşale konur."
+    workstations-extra-base-xp-cost:
+      label: "İksir yükseltmesi taban fiyatı: ekstra"
+      description: "XP puanı çarpı yeni kademenin karesi."
+    workstations-strength-base-xp-cost:
+      label: "İksir yükseltmesi taban fiyatı: güç"
+      description: "XP puanı çarpı yeni kademenin karesi."
+    workstations-duration-base-xp-cost:
+      label: "İksir yükseltmesi taban fiyatı: süre"
+      description: "XP puanı çarpı yeni kademenin karesi."
+    traps-sling-power:
+      label: "Sapan gücü"
+      description: "Sapan tuzağının 0,5 ile 3,0 arasındaki yatay hızı."
+    traps-sling-lift:
+      label: "Sapan kaldırması"
+      description: "0,2 ile 2,0 arasında dikey itki; tavan tuzaklarında aşağı doğru."
+    anvils-enabled:
+      label: "Örs yükseltmelerini etkinleştir"
+      description: "Menüyü ve bonusları etkinleştirir."
+    anvils-base-xp-cost:
+      label: "Taban XP puanı maliyeti"
+      description: "Fiyat çarpı yeni kademenin karesi."
+    anvils-unbreakable-xp-cost:
+      label: "Kırılmazlık fiyatı"
+      description: "XP puanı olarak tek seferlik fiyat."
+    traps-enabled:
+      label: "Tuzakları etkinleştir"
+      description: "Otomatik ve elle canavar tuzaklarını etkinleştirir."
+    traps-default-automatic:
+      label: "Yeni tuzaklar otomatik"
+      description: "Yeni tuzakların başlangıç modu; mevcut ayarlar korunur."
+    traps-default-cooldown-seconds:
+      label: "Varsayılan bekleme süresi"
+      description: "Yeni tuzaklar için 10 veya 15 saniye. Mevcut tuzaklar ayarlarını korur."
+    traps-throw-power:
+      label: "Fırlatma gücü"
+      description: "Fırlatma tuzağı hızı, 0,5 ile 3,0 arası."
+    traps-spike-damage:
+      label: "Diken hasarı"
+      description: "Canavar başına hasar puanı; 2 puan bir kalptir."
+    radius:
+      label: "Ayırıcı yarıçapı"
+      description: "Bakır bloğun çevresindeki arama yarıçapı, blok olarak"
+    cooldown-ticks:
+      label: "Ayırıcı bekleme süresi"
+      description: "İki etkinleşme arasındaki tick (20 = 1 sn)"
+    include-trapped-chests:
+      label: "Tuzaklı sandıklar"
+      description: "Tuzaklı sandıklara da ayır"
+    messages-show-when-nothing-moved:
+      label: "Ayırıcı: hiçbir şey ayrılmadığında sohbet satırı"
+      description: "Hiçbir şey ayrılmadığında mesaj"
+    vacuum-radius:
+      label: "Vakum yarıçapı"
+      description: "Toplama yarıçapı, blok olarak"
+    vacuum-cooldown-ticks:
+      label: "Vakum bekleme süresi"
+      description: "İki etkinleşme arasındaki tick"
+    vacuum-messages-show-when-nothing-moved:
+      label: "Vakum: hiçbir şey toplanmadığında sohbet satırı"
+      description: "Hiçbir şey toplanmadığında mesaj"
+    launcher-velocity:
+      label: "Fırlatıcı gücü"
+      description: "Balçık bloğunun fırlatma hızı"
+    launcher-minimum-upward-velocity:
+      label: "Fırlatıcı: en az yükselme"
+      description: "En az yukarı yönlü hız"
+    launcher-cooldown-ticks:
+      label: "Fırlatıcı bekleme süresi"
+      description: "İki fırlatma arasındaki tick"
+    towers-play-sound:
+      label: "Kule atış sesleri"
+      description: "Yakındaki sesleri dinleyici başına saniyede en fazla bir kez çal."
+    combos-harvester-play-sound:
+      label: "Hasat sesleri"
+      description: "Yakındaki sesleri dinleyici başına saniyede en fazla bir kez çal."
+    combos-xp-collector-play-sound:
+      label: "XP toplayıcı sesleri"
+      description: "Yakındaki sesleri dinleyici başına saniyede en fazla bir kez çal."
+    launcher-play-sound:
+      label: "Fırlatıcı sesi"
+      description: "Fırlatırken roket sesi"
+    booster-velocity:
+      label: "Hızlandırıcı gücü"
+      description: "Buz üzerinde yatay hızlanma"
+    booster-cooldown-ticks:
+      label: "Hızlandırıcı bekleme süresi"
+      description: "İki hızlanma arasındaki tick"
+    booster-play-sound:
+      label: "Hızlandırıcı sesi"
+      description: "Hızlanırken ses"
+    booster-prevent-ice-melting:
+      label: "Hızlandırıcı buzunu koru"
+      description: "Kızıltaş üzerindeki buz erimez"
+    float-launcher-velocity:
+      label: "Süzülme asansörü gücü"
+      description: "Dikey fırlatma hızı"
+    float-launcher-levitation-duration-ticks:
+      label: "Süzülme asansörü: havalanma süresi"
+      description: "Levitation tick'i (20 = 1 sn)"
+    float-launcher-levitation-amplifier:
+      label: "Süzülme asansörü: güçlendirici"
+      description: "0 = Levitation I"
+    float-launcher-cooldown-ticks:
+      label: "Süzülme asansörü bekleme süresi"
+      description: "İki fırlatma arasındaki tick"
+    float-launcher-play-sound:
+      label: "Süzülme asansörü sesi"
+      description: "Fırlatırken ses"
+    combos-enabled:
+      label: "Kombinasyon yükseltmeleri"
+      description: "Blok kombinasyonlarının XP yükseltme menüleri; iyileştirme bloğu, hasatçı, ışınlanma plakaları ve XP toplayıcının kendi anahtarları var"
+    combos-upgrades-maximum-level:
+      label: "En yüksek seviye"
+      description: "Yol başına en yüksek yükseltme seviyesi"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "Seviye başına bekleme süresi"
+      description: "Seviye başına göreli azalma (0.05 = %5)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "En kısa bekleme süresi"
+      description: "Tick olarak alt sınır"
+    combos-heal-amount:
+      label: "Nabız başına iyileştirme"
+      description: "Can puanı (2 = bir kalp)"
+    combos-heal-aura-radius:
+      label: "İyileştirme aurası"
+      description: "Blok olarak yarıçap"
+    combos-heal-pulse-cooldown-ticks:
+      label: "İyileştirme aralığı"
+      description: "İki iyileştirme nabzı arasındaki tick"
+    combos-heal-damage-cooldown-ticks:
+      label: "Hasar sonrası ara"
+      description: "Hasar alındıktan sonra iyileştirme olmayan tick"
+    combos-heal-minimum-distance:
+      label: "İyileştirme bloğu mesafesi"
+      description: "İyileştirme blokları arasındaki en az mesafe"
+    combos-heal-play-particles:
+      label: "İyileştirme parçacıkları"
+      description: "İyileştirirken parçacıklar"
+    combos-heal-play-sound:
+      label: "İyileştirme sesi"
+      description: "İyileştirirken ses"
+    combos-warp-pad-enabled:
+      label: "Işınlanma plakaları"
+      description: "Ağlayan obsidyen üstündeki mıknatıs taşı plakalar arasında ışınlar"
+    combos-warp-pad-base-distance:
+      label: "Işınlanma menzili"
+      description: "Bir plakanın 0. seviyede ulaştığı blok"
+    combos-warp-pad-distance-per-level:
+      label: "Seviye başına ışınlanma menzili"
+      description: "Mesafe yükseltmesi başına ek blok"
+    combos-warp-pad-cooldown-ticks:
+      label: "Işınlanma bekleme süresi"
+      description: "Bir oyuncunun iki ışınlanması arasındaki tick"
+    combos-warp-pad-max-per-player:
+      label: "Oyuncu başına ışınlanma plakası"
+      description: "0 = sınırsız; yöneticiler muaf"
+    combos-warp-pad-public-enabled:
+      label: "Herkese açık ışınlanma plakaları"
+      description: "Sahipler bir plakayı herkese açık yapabilir; kapalı: herkese açık plakalar özel sayılır"
+    combos-warp-pad-public-max-per-player:
+      label: "Oyuncu başına herkese açık plaka"
+      description: "-1 = sınır yok, 0 = hiç; yöneticiler muaf"
+    combos-warp-pad-play-particles:
+      label: "Işınlanma parçacıkları"
+      description: "Işınlanırken portal parçacıkları"
+    combos-xp-collector-enabled:
+      label: "XP toplayıcılar"
+      description: "Lapis üstündeki büyü masası XP orblarını toplar"
+    combos-xp-collector-radius:
+      label: "XP toplayıcı yarıçapı"
+      description: "0. seviyede blok"
+    combos-xp-collector-capacity:
+      label: "XP toplayıcı kapasitesi"
+      description: "0. seviyede depolanan XP puanı"
+    combos-xp-collector-capacity-per-level:
+      label: "Seviye başına kapasite"
+      description: "Kapasite yükseltmesi başına ek XP puanı"
+    combos-xp-collector-player-safe-radius:
+      label: "Orbları oyunculara bırak"
+      description: "Bir oyuncuya bu kadar yakın orblar o oyuncu için kalır"
+    combos-xp-collector-play-particles:
+      label: "XP toplayıcı parçacıkları"
+      description: "Orblar çekilirken parçacıklar"
+    towers-enabled:
+      label: "Kuleler etkin"
+      description: "Saldırı kulelerini tanı ve saldırmalarına izin ver"
+    towers-upgrades-maximum-level:
+      label: "En yüksek seviye"
+      description: "Hasar, menzil ve hız için en yüksek seviye"
+    towers-max-per-player:
+      label: "Oyuncu başına kule"
+      description: "0 = sınırsız; yöneticiler muaf"
+    towers-attack-task-period-ticks:
+      label: "Saldırı aralığı"
+      description: "İki hedef kontrolü arasındaki tick"
+    towers-pause-when-loot-full:
+      label: "Ganimet sandığı doluyken saldırıları duraklat"
+      description: "Her ganimet slotu yığın sınırındayken yeni saldırı başlatma; zaten havadaki mermiler yine de düşen eşya oluşturabilir"
+    towers-experience-require-nearby-player:
+      label: "Öldürme XP'si yalnızca oyuncuyla"
+      description: "XP yalnızca sahip veya bir şehir üyesi yakındayken"
+    towers-experience-player-radius:
+      label: "XP için oyuncu yarıçapı"
+      description: "Blok"
+    towers-experience-spawner-mobs:
+      label: "Spawner mob'larından XP"
+      description: "Spawner'lardan çıkan mob'lar kulelere XP verir"
+    towers-targeting-line-of-sight:
+      label: "Görüş hattı gerekli"
+      description: "Duvarların içinden ateş etme"
+    towers-targeting-ignore-named-mobs:
+      label: "Adlı mob'ları yok say"
+      description: "Evcil hayvanları ve etkinlik mob'larını koru"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "Eklenti drop'larını yakala"
+      description: "Mob eklentilerinin oluşturduğu drop'ları da topla"
+    towers-loot-drop-contents-when-broken:
+      label: "Kırılınca ganimeti düşür"
+      description: "Depolanan eşyalar ve XP kaybolmaz"
+    furnaces-enabled:
+      label: "Fırın yükseltmeleri etkin"
+      description: "Fırınların sahipliği, yükseltmeleri ve yetenek XP'si"
+    furnaces-upgrades-maximum-level:
+      label: "En yüksek seviye"
+      description: "Ana yolların en yüksek seviyesi"
+    furnaces-speed-multiplier-per-level:
+      label: "Seviye başına hız"
+      description: "Ek eritme hızı (0.12 = +%12)"
+    furnaces-fuel-efficiency-per-level:
+      label: "Seviye başına yanma süresi"
+      description: "Ek yanma süresi (0.10 = +%10)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "Seviye başına bonus verim"
+      description: "Ek sonuç şansı (0.025 = %2,5)"
+    furnaces-xp-boost-per-level:
+      label: "Seviye başına XP artışı"
+      description: "Daha fazla fırın ve yetenek XP'si (0.20 = +%20)"
+    vacuum-automatic-interval-ticks:
+      label: "Otomatik vakum: aralık"
+      description: "Bir otomatik vakumun iki çalışması arasındaki tick (20 = 1 saniye, en düşük)"
+    vacuum-automatic-max-per-player:
+      label: "Oyuncu başına otomatik vakum"
+      description: "Bir oyuncunun otomatiğe alabileceği vakum sayısı; yöneticiler muaf; 0 = sınır yok"
+    vacuum-automatic-player-distance:
+      label: "Otomatik vakum: oyuncu mesafesi"
+      description: "0 = chunk yüklü olduğu sürece çalış; aksi halde yalnızca bir oyuncu bu kadar blok içindeyken"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Otomatik vakum: tick başına süre"
+      description: "Tüm otomatik vakumların birlikte tick başına kullanabileceği milisaniye; kalanı sonraki tick'i bekler"
+    combos-harvester-storage-slots:
+      label: "Hasatçı depo slotları"
+      description: "Her hasatçının kendi deposunun boyutu (0 = yok, 9 ile 54); azaltmak eşyaları asla silmez"
+    fuel-slots:
+      label: "Yakıt slotları"
+      description: "Bir makinenin yakıt envanterinin slotları (0 = yok)"
+    chunk-loader-enabled:
+      label: "Chunk yükleyiciler"
+      description: "Ağlayan obsidyen üstündeki yeniden doğma çapası, yakıt yanarken chunk'ları yüklü tutar"
+    chunk-loader-max-per-player:
+      label: "Oyuncu başına chunk yükleyici"
+      description: "0 = sınırsız; yöneticiler muaf"
+    chunk-loader-max-range:
+      label: "En büyük menzil"
+      description: "Chunk olarak karenin kenarı (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Sunucudaki chunk'lar"
+      description: "Tüm yükleyicilerin birlikte tutabileceği chunk'lar"
+    chunk-loader-tickets-per-tick:
+      label: "Tick başına yeni chunk"
+      description: "Oyun tick'i başına eklenen chunk biletleri (her biri chunk'ını yükler)"
+    chunk-loader-efficiency-per-level:
+      label: "Seviye başına verimlilik"
+      description: "Verimlilik seviyesi başına daha az yakıt kullanımı"
+    chunk-loader-efficiency-floor:
+      label: "En düşük yakıt kullanımı"
+      description: "Verimlilik kullanımı asla bu payın altına indirmez"
+    chunk-loader-play-particles:
+      label: "Chunk yükleyici parçacıkları"
+      description: "Çalışan yükleyicilerin üstünde portal parçacıkları"
+    chunk-loader-player-mode-enabled:
+      label: "Oyuncu modu"
+      description: "Yükleyiciler, orada bir oyuncu duruyormuş gibi chunk'larında düşman mob doğurabilir"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Oyuncu modu yakıt çarpanı"
+      description: "Oyuncu modu açıkken yakıt kullanımı çarpanı"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Oyuncu modu fiyatı"
+      description: "Tek seferlik kilit açma için XP puanı"
+    chunk-loader-player-mode-max-per-player:
+      label: "Oyuncu başına oyuncu modlu yükleyici"
+      description: "0 = sınırsız; yöneticiler muaf"
+    chunk-loader-player-mode-server-cap:
+      label: "Sunucudaki oyuncu modlu yükleyiciler"
+      description: "0 = sınırsız"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Tutulan chunk başına mob"
+      description: "Tutulan alanın chunk başına barındırabileceği düşman mob"
+    chunk-loader-player-mode-max-mobs:
+      label: "Yükleyici başına mob"
+      description: "Bir yükleyicinin alanındaki düşman mob'lar için kesin sınır"
+    xp-burner-enabled:
+      label: "XP yakıcılar"
+      description: "Lapis bloğu üstündeki bileme taşı eşyaları XP'ye yakar"
+    xp-burner-input-slots:
+      label: "Yakıcı giriş slotları"
+      description: "Giriş envanterinin slotları (0 = yok)"
+    xp-burner-input-slots-per-level:
+      label: "Seviye başına giriş slotu"
+      description: "Envanter kapasitesi seviyesi başına ek giriş slotları"
+    xp-burner-xp-per-cycle:
+      label: "Döngü başına XP"
+      description: "Sıfırıncı seviyede döngü başına işlenen eşyaların XP değeri"
+    xp-burner-xp-per-cycle-per-level:
+      label: "Aktarım hızı seviyesi başına XP"
+      description: "Aktarım hızı seviyesi başına döngüde ek işlenen XP"
+    xp-burner-cycle-ticks:
+      label: "Yakma döngüsü"
+      description: "0. seviyede iki döngü arasındaki tick"
+    xp-burner-capacity:
+      label: "Yakıcı kapasitesi"
+      description: "0. seviyede depolanan XP puanı"
+    xp-burner-capacity-per-level:
+      label: "Seviye başına kapasite"
+      description: "Kapasite seviyesi başına ek XP puanı"
+    xp-burner-default-value:
+      label: "Listede olmayan eşyalar için XP"
+      description: "0 = tabloda olmayan eşyalar reddedilir"
+    xp-burner-play-particles:
+      label: "Yakıcı parçacıkları"
+      description: "Yanarken parçacıklar ve ses"
+    mega-torch-enabled:
+      label: "Mega meşaleler"
+      description: "Elmas blokları üstündeki lavalı kazan doğal düşman doğmalarını uzak tutar"
+    mega-torch-radius:
+      label: "Meşale yarıçapı"
+      description: "0. seviyede blok"
+    mega-torch-radius-per-level:
+      label: "Seviye başına yarıçap"
+      description: "Menzil seviyesi başına ek blok"
+    mega-torch-max-radius:
+      label: "En büyük meşale yarıçapı"
+      description: "Menzil yükseltmeleri burada durur"
+    mega-torch-max-per-player:
+      label: "Oyuncu başına mega meşale"
+      description: "0 = sınırsız; yöneticiler muaf"
+    mega-torch-needs-fuel:
+      label: "Meşale yakıt ister"
+      description: "Açık: meşale yakıt yakar ve yalnızca yakıtı varken çalışır"
+    mega-torch-block-animals:
+      label: "Meşale hayvanları engeller"
+      description: "Doğal hayvan doğmalarını da uzak tut"
+    chunk-loader-fuel-slots:
+      label: "Yükleyici yakıt slotları"
+      description: "Yakılacak eşyalar için slotlar (0 = yok)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "Chunk ve dakika başına XP"
+      description: "Tutulan bir chunk'ın dakikada harcadığı XP (0.1 = bir kömür)"
+    chunk-loader-capacity:
+      label: "Yükleyici XP deposu"
+      description: "Bir yükleyicinin 0. seviyede tuttuğu XP puanı"
+    chunk-loader-capacity-per-level:
+      label: "Seviye başına depo"
+      description: "Kapasite seviyesi başına ek XP puanı"
+    mega-torch-xp-per-minute:
+      label: "Meşale dakika başına XP"
+      description: "needs-fuel açık bir meşalenin dakikada harcadığı XP"
+    float-launcher-chain-variant:
+      label: "Zincirli süzülme asansörü"
+      description: "Süzülme asansörünün bakır bloğunun yerine zincir kullanılabilir"
+    item-lift-enabled:
+      label: "Zincir asansörleri (eşyalar)"
+      description: "Fıçı, zincir sütunu ve üstteki kap eşyaları yukarı taşır"
+    item-lift-max-height:
+      label: "Zincir asansörü yüksekliği"
+      description: "Bir asansörün kullandığı en fazla zincir"
+    item-lift-items-per-trip:
+      label: "Yolculuk başına eşya"
+      description: "Bir yolculuğun 0. seviyede taşıdığı eşya"
+    item-lift-items-per-level:
+      label: "Seviye başına eşya"
+      description: "Yolculuk ve seviye başına ek eşya (en fazla 64)"
+    item-lift-trip-ticks:
+      label: "Yolculuk aralığı"
+      description: "0. seviyede iki yolculuk arasındaki tick"
+    item-lift-ticks-per-block:
+      label: "Tırmanma süresi"
+      description: "0. seviyede zincir başına tick"
+    item-lift-max-per-player:
+      label: "Oyuncu başına zincir asansörü"
+      description: "0 = sınırsız; yöneticiler muaf"
+    item-lift-play-particles:
+      label: "Zincir asansörü parçacıkları"
+      description: "Küçük parçacıklar zincirde tırmanır"
+    mob-gripper-enabled:
+      label: "Mob tutucular"
+      description: "Mıknatıs taşı üstündeki paratoner düşman mob'ları çeker"
+    mob-gripper-radius:
+      label: "Tutucu yarıçapı"
+      description: "0. seviyede blok"
+    mob-gripper-radius-per-level:
+      label: "Seviye başına yarıçap"
+      description: "Menzil seviyesi başına ek blok"
+    mob-gripper-max-radius:
+      label: "En büyük tutucu yarıçapı"
+      description: "Menzil yükseltmeleri burada durur"
+    mob-gripper-strength:
+      label: "Çekme gücü"
+      description: "0. seviyede saniyede itki"
+    mob-gripper-strength-per-level:
+      label: "Seviye başına güç"
+      description: "Dayanıklılık seviyesi başına ek itki"
+    mob-gripper-max-upward:
+      label: "Yukarı çekme"
+      description: "En fazla yukarı itki, mob'lar havaya kalkmasın diye"
+    mob-gripper-pull-animals:
+      label: "Tutucu hayvanları çeker"
+      description: "Pasif hayvanları da çek"
+    mob-gripper-max-per-player:
+      label: "Oyuncu başına tutucu"
+      description: "0 = sınırsız; yöneticiler muaf"
+    mob-gripper-player-distance:
+      label: "Tutucu oyuncu mesafesi"
+      description: "Yalnızca bu kadar yakında bir oyuncu varken çalışır (0 = her zaman)"
+
+web:
+  module:
+    title: "Bloklar ve Kuleler"
+    description: "Kuleleriniz, fırınlarınız ve blok kombinasyonlarınız: yükseltmeler, ganimet ve yapı rehberleri"
+  button:
+    label: "🌐 Webde aç"
+    tooltip: "Bloklar ve Kuleler sayfasını tarayıcıda veya oyun içi katmanda açar"
+  unavailable: "<yellow>Web sayfası şu anda bu sunucuda kullanılamıyor."
+  error:
+    unknown: "Bu yapı artık yok."
+    not-yours: "Bu yapı sana ait değil."
+    offline: "Bunu yapmak için oyuna katıl."
+    not-loaded: "Bu yapının bulunduğu alan şu anda yüklü değil. Yaklaş ve tekrar dene."
+    in-game-only: "Bu sunucuda yükseltmeler ve kule ganimeti yalnızca oyun içinde yönetilir."
+    bad-request: "Geçersiz istek."
+    loot-changed: "Ganimet sandığı bu arada değişti. Liste yeniden yüklendi."
+    inventory-full: "Envanterin dolu."
+    loot-empty: "Alınacak bir şey yok."
+  loot:
+    offline: "Eşya almak için oyuna katıl. Ganimete yine de bakabilirsin."
+    not-loaded: "Kule yüklü değil veya eksik, bu yüzden ganimete yalnızca bakabilirsin."
+    too-far: "Eşya almak kuleye {range} blok içinde mümkündür (sohbetteki ganimet düğmesi gibi). Ganimete yine de bakabilirsin."
+    taken: "{moved} eşya envanterine taşındı."
+    taken-partly: "{moved} eşya envanterine taşındı, envanterin artık dolu."
+  guide:
+    view:
+      side: "Yan görünüm (yukarıdan aşağıya)"
+      foundation: "Yukarıdan temel katmanı"
+      slime-field: "Yukarıdan isteğe bağlı 3×3 balçık alanı"
+    any-ice: "buz, sıkıştırılmış buz veya mavi buz"
+    tower:
+      style:
+        precision: "Tek hedef: en yakın düşman mob'a ateş eder."
+        area: "Patlayıcı atışlar: hedefin çevresindeki düşman mob'lara da vurur (%65 hasar)."
+        fire: "Ateş atışları: hedefi ayrıca yakar."
+      xp-rule: "Öldürme XP'si yalnızca sahip veya bir şehir üyesi {radius} blok içindeyken toplanır."
+      limit: "Her oyuncu en fazla {max} kuleye sahip olabilir."
+    combo:
+      sorter: "Plakaya zıpla: ana envanterindeki eşyalar, aynı eşyayı zaten içeren yakındaki sandıklara gider."
+      vacuum: "Plakaya zıpla: yakındaki düşmüş eşyalar uyan sandıklara, yakında sandık yoksa envanterine gider. Sahibi tarafından Otomatik yapılırsa uyan sandıklara kendi başına toplar."
+      launcher: "Baktığın yöne fırlatılmak için balçık bloğuna zıpla."
+      booster: "Hız patlaması için buzun üstünde koş."
+      float-launcher: "Levitation ile yukarı süzülmek için kile in."
+      heal: "Bir süre hasar almamış auranın içindeki oyuncuları yavaşça iyileştirir."
+      harvester: "Çevresindeki olgun buğday, havuç, patates, pancar, nether yumrusu, kakao, kavun, kabak, şeker kamışı ve bambuyu hasat edip yeniden diker. Ürün önce temas eden sandığı, sonra hasatçının kendi deposunu doldurur; yalnızca ikisi de doluyken bekler."
+      warp-pad: "Üstünde durup eğil: aynı dünyadaki diğer plakalarından (veya bir arkadaşının paylaştığı plakadan) birini seç ve oraya ışınlan."
+      xp-collector: "Çevresindeki deneyim orblarını dolana kadar bloğun içine çeker. Sahibi XP'yi menüsünden alır."
+      chunk-loader: "Bir chunk karesini (1×1, 3×3 veya 5×5) yüklü tutmak için XP yakar, sahibi çevrimdışıyken de: slotlarındaki eşyalar XP yakıcıdaki kadar XP eder ve sahibi çubuğundaki XP'yi koyabilir. Bir kömür bir chunk'ı bir dakika tutar. Bloklar, huniler, fırınlar ve varlıklar orada çalışmaya devam eder; doğal mob doğması ve spawner'lar, pahalı oyuncu modu açık değilse yine de yakında gerçek bir oyuncu ister."
+      xp-burner: "İçine konan eşyaları depolanan XP puanına yakar, eşya başına azar azar: toplu bloklar ve ürünler çok az, değerli eşyalar daha fazla verir. Sahibi XP'yi menüsünden alır."
+      mega-torch: "İki elmas bloğun üstündeki lavalı kazan, lava orada olduğu sürece geniş bir yarıçapta doğal düşman mob doğmalarını uzak tutar. Spawner'lar, baskınlar, devriyeler, doğma yumurtaları ve hayvanlar etkilenmez."
+      item-lift: "Bir fıçıdaki eşyaları zincir sütunundan yukarıdaki kaba, birkaçar birkaçar, eşya varlığı olmadan taşır. Fıçıdan yalnızca üstte sığan kadarı çıkar."
+      mob-gripper: "Yarıçapındaki düşman mob'ları nazikçe kendine çeker, örneğin bir çiftliğin öldürme noktasına. Oyuncular, köylüler, evcil hayvanlar, adlı mob'lar ve bosslar asla çekilmez."
+    furnace:
+      speed: "Daha kısa eritme süresi."
+      fuel: "Her yakıt eşyası daha uzun yanar."
+      yield: "Bir ek sonuç eşyası şansı."
+      multismelt: "Aynı eritme döngüsünde ek eşyalar işler."
+      xp-boost: "Daha fazla depolanan vanilla XP ve daha fazla eritme/pişirme yetenek XP'si."
+  ui:
+    tab-mine: "Yapılarım"
+    tab-guide: "Yapı rehberi"
+    tab-admin: "Tüm yapılar"
+    loading: "Yükleniyor…"
+    refresh: "Yenile"
+    error: "Yüklenemedi: {message}"
+    offline-note: "Oyunda değilsin. Yükseltmeler ve ganimet almak için çevrimiçi olman gerekir."
+    unloaded-note: "Yüklü olmayan alanlardaki yapılar son bilinen değerlerini gösterir ve alan yeniden yüklenene kadar yükseltilemez."
+    empty: "Henüz hiç kule, fırın veya blok kombinasyonun yok. Yapı rehberi nasıl yapılacaklarını gösterir."
+    towers: "Saldırı kuleleri"
+    furnaces: "Fırınlar"
+    combos: "Blok kombinasyonları"
+    state-active: "Etkin"
+    state-incomplete: "Eksik"
+    state-unloaded: "Yüklü değil"
+    location: "{world} · {x} {y} {z}"
+    owner: "Sahip: {owner}"
+    no-owner: "sahipsiz"
+    tower-xp: "Depolanan öldürme XP'si: {xp}"
+    furnace-xp: "Depolanan XP: {xp}"
+    tower-stats: "Hasar {damage} · Menzil {range} blok · her {ticks} tick'te saldırır"
+    level: "Seviye {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "Yükselt ({cost} XP)"
+    upgrading: "Yükseltiliyor…"
+    maxed: "En yüksek"
+    blocked-offline: "Yükseltmek için oyuna katıl."
+    blocked-state: "Yalnızca yapı tamamken ve alanı yüklüyken mümkündür."
+    starter: "Başlangıç kulesi: yükseltme yok."
+    tower-limit: "Kuleler: {owned}/{max}"
+    loot-show: "Ganimet sandığı ({stacks} yığın)"
+    loot-hide: "Ganimet sandığını gizle"
+    loot-empty: "Ganimet sandığı boş."
+    loot-take: "Al"
+    loot-take-all: "Hepsini al"
+    loot-view-only: "Yalnızca görüntüleme: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "Yalnızca ilk {limit} listelendi."
+    in-game-hint: "Tüm seçenekler (XP çekme, ganimet sandığı) için oyunda bir yapıya eğilerek sağ tıkla."
+    focus: "Oyundan açıldı"
+    guide-intro: "Her yapının nasıl kurulacağı, ne yaptığı ve yükseltmelerin maliyeti. Tüm değerler bu sunucunun ayarlarını izler. Hareketli yapı resimleri: oyunda /bi menu ile (Vystorm kaynak paketi) ve /vmenu → Tutorials → BlockIntegrations içinde."
+    guide-base: "Temel değerler: {damage} hasar · {range} blok · her {ticks} tick"
+    guide-no-upgrades: "Yükseltme yok (ucuz başlangıç kulesi)."
+    guide-blocks: "Bloklar"
+    guide-upgrades: "Yükseltme tablosu"
+    guide-level: "Seviye"
+    guide-value: "Etki"
+    guide-cost: "Sonraki seviyenin maliyeti"
+    guide-build: "Yapım: {structure}"
+    guide-furnace-build: "Bir fırın, yüksek fırın veya ısıtıcı yerleştir. Kalıcı sahibi olursun; yükseltmeleri açmak için eğilerek sağ tıkla."
+    guide-empty-cell: "herhangi bir blok veya hava"
+    admin-filter: "Sahip, ad, tür veya dünyaya göre süz"
+    admin-kind-all: "Tüm türler"
+    admin-search: "Ara"
+    admin-totals: "{total} içinden {shown}"
+    admin-hint: "Yöneticiler burada her yapıyı yükseltebilir; maliyet tıpkı oyundaki gibi kendi XP'nden ödenir."
+    settings-link: "BlockIntegrations sunucu ayarları"
+admin:
+  title: "BlockIntegrations"
+  status: "Durum"
+  towers-all: "Tüm kuleler"
+  towers-of: "Bir oyuncunun kuleleri"
+  towers-near: "Yakınımdaki kuleler"
+  tower-remove: "Baktığım kuleyi kaldır"
+  reload: "Yeniden yükle"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "Kule ganimet sandığı dolu"
+  loot-full-text: "{name}: saldırılar duraklıyor; havadaki mermiler yine de taşırabilir"
+  loot-open: "Ganimeti aç"
+  tooltip-title: "Taşınabilir: {name}"
+  tooltip-tower: "Uygun yapının üstüne yerleştir – yükseltmeler aktarılır"
+  tooltip-combo: "Uygun düzenekte yerleştir – yükseltmeler aktarılır"
+  tooltip-furnace: "Yerleştir – fırın yükseltmeleri aktarılır"
+diagnostics:
+  storage-readonly: "Depolama okunamıyor; özgün dosyayı korumak için kaydetme kapalı."
+  storage-failed: "Son kaydetme başarısız oldu; mevcut değişiklikler yalnızca bellekte olabilir."
+  storage-active: "Depolama okunabiliyor; kayıtlı bir kaydetme hatası yok."
+
+tower-controls:
+  status: "Hedefler: {profile}; kontrol: {mode}. Ayrı kızıltaş girişi: {x}, {y}, {z} (başın 3 blok doğusu)."
+  change-profile: "Sonraki hedef profili"
+  change-redstone: "Sonraki kızıltaş modu"
+  share: "Kişisel erişimi yönet"
+  share-help: "Bir oyuncu seç, sonra haklarını aç/kapat. Kule menüsünü açabilmesi için Kullan hakkını ver. En fazla 32 oyuncuyla paylaşabilirsin. Şehir ve yönetici erişimi yine geçerlidir. Kişisel haklar yıkma veya sahiplik devri vermez."
+  member: "Çevrimiçi oyuncu adı veya UUID"
+  toggle-right: "Aç/kapat: {right}"
+  revoke: "Tüm kişisel hakları kaldır"
+  invalid-member: "En fazla 32 oyuncuyla paylaşabilirsin."
+  right:
+    use: "Kullan / menüyü aç"
+    loot: "Ganimeti ve depolanan XP'yi topla"
+    upgrade: "Yükseltme satın al"
+  profile:
+    all: "İzin verilen tüm düşman mob'lar"
+    undead: "Yalnızca ölümsüzler"
+    arthropods: "Yalnızca eklem bacaklılar"
+    raiders: "Yalnızca baskın mob'ları"
+    none: "Hedef yok"
+  redstone:
+    always: "Her zaman açık"
+    powered: "Sinyalle açık"
+    unpowered: "Sinyalsiz açık"
+    disabled: "Kapalı"
+
+workstation:
+  potion-description: "Ekstra efekt: 5 kademe, her biri rastgele olumlu bir efekt için +%1 şans (I, 30sn). Güç: 10 kademe, her biri efekt seviyesi +1 için +%10 şans. Süre: 10 kademe, her biri +25sn, anlık efektleri hariç tutar. Şişe başına tek zar; sonraki demleme yeniden zar atamaz."
+  brew-use: "Simya sehpasını kullan"
+  brew-upgrade: "Simya sehpasını yükselt"
+  name:
+    brewing_stand: "Simya sehpası"
+    campfire: "Kamp ateşi"
+    soul_campfire: "Ruh kamp ateşi"
+  upgrade:
+    extra: "Rastgele ekstra efekt"
+    strength: "İksir gücü"
+    duration: "Efekt süresi"
+    speed: "İşleme hızı"
+    fuel: "Demleme yakıt verimliliği"
+    yield: "Ekstra pişmiş sonuç"
+  description: "Her seviye: +%12 hız; demleme yakıtı +%10; kamp ateşi bonus şansı +%2,5. Normal malzemeler ve tarifler yine geçerlidir."
+  level: "{upgrade}: seviye {level}/{max}"
+  guide-title: "Simya sehpaları ve kamp ateşleri"
+  guide:
+    - "Yükseltmeleri açmak için bir simya sehpasına veya iki kamp ateşinden birine eğilerek sağ tıkla. Sahipsiz mevcut bloklar ilk kullanımda devralınır."
+    - "Simya sehpaları: daha hızlı demleme ve alev tozu başına daha fazla demleme işlemi. Kamp ateşleri: daha hızlı pişirme ve bir ek sonuç şansı."
+    - "10 seviyeye kadar: 2,2x hız, 2x demleme yakıtı ve %25 ek kamp ateşi verimi. Her seviye varsayılan olarak 100 × yeni seviyenin karesi XP puanı tutar."
+    - "Yalnızca sahibi veya yetkili bir yönetici, 8 blok içinde yükseltebilir. Normal kullanım diğer oyunculara açık kalır."
+    - "Sahiplik ve yükseltmeler düşen istasyon eşyasında kalır. Kamp ateşleri İpeksi Dokunuş ister; sıradan kömür/odun kömürü düşenleri yükseltme taşıyamaz."
+    - "Yükseltmeler yeni başlayan işlemlere uygulanır. Malzeme iadesi eklemez ve iksir tariflerini değiştirmez."
+  unavailable: "İstasyon kullanılamıyor, kapalı, çok uzakta veya kaydedilemedi."
+  not-owner: "Bu istasyon başka bir oyuncuya ait."
+  denied: "Bu istasyonu yükseltemezsin."
+  changed: "Bu yükseltme teklifi değişti. İstasyon menüsünü yeniden aç."
+  need-xp: "Bu yükseltme için yeterli XP puanın yok."
+  upgraded: "İstasyon yükseltildi."
+trap:
+  wait-remove: "Kaydı kaldırmadan önce mevcut bekleme süresini bekle."
+  title: "Tuzaklar"
+  status: "{type} · {mode} · Bekleme süresi {seconds} saniye"
+  auto: "Otomatik"
+  manual: "Yalnızca düğme"
+  toggle: "Otomatik tetiklemeyi aç/kapat"
+  change-cooldown: "10 / 15 saniye arasında geç"
+  remove: "Tuzağın kaydını kaldır"
+  limit: "Oyuncu başına en fazla 32, sunucuda 2048 tuzak; depolama okuma hatasından sonra yeni kayıt kapalıdır."
+  denied: "Bu tuzak başkasına ait veya korumalı bir bölgede."
+  registered: "Tuzak kaydedildi: {mode}, {seconds} saniye bekleme süresi. Ayarlar için düğmeye eğilerek sağ tıkla."
+  cooldown: "Tuzak {seconds} saniye içinde hazır."
+  no-target: "Menzilde uygun canavar yok."
+  guide:
+    - "Bir pistonun (fırlatma), demir bloğun (dikenler) veya bal bloğunun (yavaşlatma) çevresine 3×3 obsidyen çerçeve (sekiz blok) kur."
+    - "Sapan tuzağı: obsidyen çerçevenin içinde balçık bloğu ve önde tam bir düğme. Zeminler/tavanlar düğmeden uzağa, duvarlar ileri ve yukarı fırlatır."
+    - "Pistonu fırlatma yönüne çevir. Zemine, duvara veya tavana monte et."
+    - "Obsidyen çerçeve bloklarından birinin önüne düğme tak. İlk sağ tık, otomatik tetikleme açık olarak tuzağı kaydeder."
+    - "Düğme: elle ateşle. Düğmeye eğilerek sağ tık: otomatik modu ve 10/15 saniye bekleme süresini seç. İki mod aynı bekleme süresini paylaşır."
+    - "Alan: 3×3 geniş, 3 blok ileri uzanır, görüş hattıyla. Yalnızca düşman canavarlar; oyuncular veya evcil hayvanlar değil."
+    - "Dikenler varsayılan olarak 6 hasar verir; katran 5 saniye yavaşlatır. İki mod da uygun bir hedef ister."
+    - "Eksik çerçeve/düğme tuzağı duraklatır. Çekirdeği kaldırmak bekleme süresinden sonra kaydını siler. Yüklü olmayan chunk'lar yüklenmez."
+  type:
+    sling: "Sapan tuzağı"
+    throw: "Fırlatma tuzağı"
+    spikes: "Diken tuzağı"
+    tar: "Katran tuzağı"
+
+anvil:
+  title: "Örs"
+  use: "Örsü kullan"
+  upgrade: "Örsü yükselt"
+  description: "Verimlilik: kademe başına %5 daha az XP seviyesi (en fazla %50). Büyüler: kademe başına normal sınırlara +1 (en fazla +5), Çok Pahalı'yı kaldırır. Dayanıklılık: kullanımdan aşınma olmaz. Yükseltmeler XP puanı tutar."
+  denied: "Bu örsü yükseltemezsin."
+  unavailable: "Örs kullanılamıyor veya yükseltme kaydedilemedi."
+  changed: "Teklif değişti. Lütfen yeniden aç."
+  need-xp: "Daha fazla XP puanına ihtiyacın var."
+  upgraded: "Örs yükseltildi."
+  path:
+    efficiency: "XP maliyeti indirimi"
+    enchantments: "Büyü sınırı"
+    durability: "Sınırsız dayanıklılık"
+
+# /blockintegrations (/bi) Vystorm Core üzerinden: açıklama, yardım ve oyuncu başına sekme tamamlama. commands.blockintegrations altındaki "aliases"
+# ek kök komutlardır (sunucu genelinde, hangi dillerin kullanılacağını yönetici seçer: Core ayarı
+# commands.localized-aliases); bir alt komutun "name" ve "aliases" değerleri her dilde kabul edilir, İngilizce her zaman çalışır.
+commands:
+  blockintegrations:
+    description: "Blok kombinasyonları, kuleler, fırınlar ve istasyonlar: rehberler, menü, ışınlanma plakaları, sandık ayırma ve durum"
+    aliases: []
+    values:
+      guide: rehber
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Blok rehberi menüsünü aç"
+      web:
+        name: web
+        aliases: []
+        description: "BlockIntegrations web sayfasını aç (rehber: yapı rehberi)"
+        args:
+          page: "rehber"
+      status:
+        name: status
+        aliases: []
+        description: "Bu sunucunun kuleleri, saldırıları, kombinasyonları ve yükseltme sınırları"
+      combos:
+        name: combos
+        aliases: []
+        description: "Blok kombinasyonları nasıl yapılır"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "Kendi blok kombinasyonların konum ve mesafeyle, en yakın önce"
+            args:
+              page: PAGE
+      traps:
+        name: traps
+        aliases: []
+        description: "Canavar tuzakları nasıl yapılır ve kullanılır"
+      towers:
+        name: towers
+        aliases: []
+        description: "Saldırı kuleleri nasıl yapılır"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Kulelerini listele (yöneticiler: hepsi veya bir oyuncunun)"
+            args:
+              player: PLAYER
+              page: PAGE
+          near:
+            name: near
+            aliases: []
+            description: "48 blok içindeki kuleler, en yakın önce"
+            args:
+              page: PAGE
+          remove:
+            name: remove
+            aliases: []
+            description: "Baktığın kuleyi kaldır"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "Yükseltilebilir fırınlar nasıl çalışır"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "Simya sehpası ve kamp ateşi yükseltmeleri"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "Işınlanma plakaların ve onları paylaştığın oyuncular"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Işınlanma plakalarını ve konuklarını listele"
+          share:
+            name: share
+            aliases: []
+            description: "Bir oyuncunun tüm ışınlanma plakalarını kullanmasına izin ver"
+            args:
+              player: PLAYER
+          unshare:
+            name: unshare
+            aliases: []
+            description: "Bir oyuncunun ışınlanma plakalarına erişimini geri al"
+            args:
+              player: PLAYER
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "Envanter slotlarını (9–35) veya eşya türlerini ayırıcıdan koru"
+        args:
+          slot: SLOT
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Kilitli slotlarını göster"
+          clear:
+            name: clear
+            aliases: []
+            description: "Tüm slotların kilidini aç"
+          item:
+            name: item
+            aliases: []
+            description: "Elindeki eşya türünü her slotta tut veya bırak"
+          items:
+            name: items
+            aliases: []
+            description: "Kilitli eşya türlerini listele"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "Tüm eşya türlerinin kilidini aç"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "Ayırıcının önce doldurduğu sandıklar ve bir taşma sandığı"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "Baktığın sandığı önce doldur"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "Baktığın sandığı artanlar için kullan"
+          remove:
+            name: remove
+            aliases: []
+            description: "Baktığın sandığı listenden kaldır"
+          list:
+            name: list
+            aliases: []
+            description: "Tercih edilen ve taşma sandıklarını göster"
+          clear:
+            name: clear
+            aliases: []
+            description: "Tüm sandık tercihlerini unut"
+      reload:
+        name: reload
+        aliases: []
+        description: "Ayar ve dil dosyalarını yeniden yükle"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "Makine paneli"
+harvest-profile:
+  title: "Hasatçı profilleri"
+  open: "Hasat profilini seç"
+  current: "Geçerli profil: {profile}"
+  help: "Sahip veya bir yönetici sonraki tur için ürünleri seçer. Kompostlayıcı taşınınca bu profili korur."
+  unavailable: "Bu hasatçıyı şu anda değiştiremezsin. Tam, etkin ve sana ait olmalı (veya yönetici olmalısın)."
+  changed: "Hasat profili: {profile}"
+  names:
+    all: "Tüm bitkiler"
+    replanted: "Yeniden dikilen ürünler"
+    fruit: "Kavunlar ve kabaklar"
+    stalks: "Şeker kamışı ve bambu"
+    paused: "Duraklatıldı"
+  details:
+    all: "Desteklenen tüm bitkileri hasat et."
+    replanted: "Buğday, havuç, patates, pancar, nether yumrusu ve kakao; her zamanki gibi yeniden dik."
+    fruit: "Yalnızca gövdede büyüyen kavun ve kabaklar."
+    stalks: "Yalnızca şeker kamışı ve bambunun üst bölümleri; tabanı bırak."
+    paused: "Başka bir profil seçene kadar tüm bitkilere dokunma."
+
+groups:
+  button: "⚙ Gruplar ({count})"
+  title: "Makine grupları"
+  intro: "Makine grupların (en fazla {max}). Tüm makinelerini aynı anda görmek, hasatçıları duraklatmak veya uyarıları değiştirmek için birini seç."
+  intro-empty: "Bir arada çalışan makineleri – bir çiftlik, bir eritme tesisi, üs savunması – gruplayıp durumlarını bir bakışta gör. Bir grup oluştur, sonra makineleri ayrıntı sayfalarından ekle."
+  row: "{group} ({count})"
+  empty-group: "henüz makine yok"
+  count: "{count}× {state}"
+  new: "＋ Yeni grup"
+  new-title: "Yeni makine grubu"
+  rename-title: "Grubu yeniden adlandır"
+  name-hint: "Kısa bir ad, en fazla {max} karakter."
+  name: "Ad"
+  save: "Kaydet"
+  detail: "{group}: {count} makine"
+  how-to-add: "Panelde bir makineyi aç ve \"Şuraya ekle …\" seçeneğini kullan."
+  pause: "⏸ Hasatçıları duraklat"
+  resume: "▶ Hasatçıları sürdür"
+  paused: "{count} hasatçı duraklatıldı."
+  resumed: "{count} hasatçı önceki profiliyle sürdürüldü."
+  watch-all: "🔔 Hepsi için uyarılar"
+  unwatch-all: "🔕 Uyarı yok"
+  watched: "{count} makine için uyarılar açık."
+  unwatched: "{count} makine için uyarılar kapalı."
+  rename: "✎ Yeniden adlandır"
+  delete: "🗑 Grubu sil"
+  deleted: "{group} grubu silindi (makineler olduğu gibi kalır)."
+  add-to: "{group} grubuna ekle"
+  remove-from: "{group} grubundan çıkar"
+  error-name: "Bir ad gir."
+  error-exists: "Bu adda bir grubun zaten var."
+  error-limit: "En fazla {max} grubun olabilir."
+  error-unknown: "Bu grup artık yok."
+  error-full: "Bir grup en fazla {max} makine alır."
+dashboard:
+  title: "Makine paneli"
+  intro: "{count} makineye sahipsin. Sayfa {page}. Darboğazını ve isteğe bağlı uyarıları görmek için bir makine seç."
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{world} dünyasındaki {name} ({x}, {y}, {z}): {state}"
+  alert: "Makine güncellemesi: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "Fırın"
+  previous: "Önceki"
+  next: "Sonraki"
+  refresh: "Yenile"
+  back: "Geri"
+  watch: "Bu makine için uyarıları etkinleştir"
+  unwatch: "Bu makine için uyarıları devre dışı bırak"
+  limit: "En fazla {count} makineyi izleyebilirsin."
+  state-unloaded: "Chunk yüklü değil"
+  state-incomplete: "Yapı eksik"
+  state-paused: "Duraklatıldı"
+  state-output: "Çıktı dolu"
+  state-ready: "Hazır"
+  state-idle: "Girdi yok"
+  state-running: "Çalışıyor"
+  state-fuel: "Yakıt yok"
+  state-waiting: "İlerleme bekleniyor"
+  hint-unloaded: "Alanı ziyaret et; panel asla chunk yüklemez."
+  hint-incomplete: "Özgün makine yapısını onar."
+  hint-paused: "Hasat profilini veya kulenin kızıltaş/hedef kontrollerini kontrol et."
+  hint-output: "Kulenin ganimet sandığını, hasatçının çıktısını veya fırının sonuç slotunu boşalt."
+  hint-ready: "Yapı hazır; yine de etkinleştirme veya uygun bir hedef gerekebilir."
+  hint-idle: "Uyumlu bir girdi eşyası ekle."
+  hint-running: "İşleme ilerliyor."
+  hint-fuel: "Uygun yakıt ekle."
+  hint-waiting: "Tarifi, yakıt uyumluluğunu ve kullanılabilir çıktı alanını kontrol et."
+
+blueprint:
+  save: "📋 Plan olarak kaydet"
+  save-hover: "Bu yükseltme seviyelerini aynı türdeki diğer makinelere kopyalamak için hatırla"
+  saved: "<green>📋 Plan kaydedildi. Aynı türde başka bir makineyi aç ve \"Planı uygula\"yı seç."
+  apply: "📋 Planı uygula ({steps} yükseltme, {cost} XP)"
+  apply-hover: "Planındaki eksik yükseltmeleri normal fiyatla satın al; hiçbir şey düşürülmez"
+  applied: "<green>📋 Plan uygulandı: {cost} XP karşılığında {steps} yükseltme."
+  partial: "<yellow>📋 Plan {steps} yükseltmeden sonra durdu ({cost} XP): sonrakine {need} XP gerekiyor."
+  stopped: "<yellow>📋 Plan {steps} yükseltmeden sonra durdu ({cost} XP)."
+feature-off: "<red>Bu özellik bu sunucuda kapalı."
+feature-needs: "<red>Bunun için bu sunucuda kapalı olan “{name}” ({switch}) gerekiyor."
+spawner-delay: "Doğma gecikmesi (tick): {ticks}"
+switch-names:
+  machine-guard: "Makine bekçisi"
+  hive: "Bekçi arılar"
+  guard-survival: "Bekçi sokmalarından hayatta kal"
+  guard-players: "Oyuncuları hedefle"
+  guard-pets: "Evcil hayvanları hedefle"
+  planter: "Fırlatıcılı ekici"
+  enchanting: "Büyü masası"
+  overenchant: "Daha yüksek büyüler"
+  spawner: "Taşınabilir spawner"
+  grenades: "Bombalar"
+  grenades-fill: "Dolgu bombaları"
+  grenades-dig: "Kazma bombası"
+  grenades-growth: "Büyüme bombası"
+  grenades-seeds: "Tohum bombaları"
+  grenades-light: "Işık bombası"
+  blocks: "BlockIntegrations"
+  sorter: "Envanter ayırıcı"
+  sort-locks: "Ayırma kilitleri ve sandık sırası"
+  vacuum: "Eşya vakumu"
+  launcher: "Yönlü fırlatıcı"
+  booster: "Koşu hızlandırıcı"
+  float-lift: "Süzülme asansörü"
+  combo-upgrades: "Kombinasyon yükseltmeleri"
+  heal: "İyileştirme bloğu"
+  harvester: "Hasatçı"
+  warp-pads: "Işınlanma plakaları"
+  warp-pads-public: "Herkese açık ışınlanma plakaları"
+  xp-collector: "XP toplayıcı"
+  towers: "Saldırı kuleleri"
+  tower-effects: "Kule efektleri"
+  traps: "Canavar tuzakları"
+  furnaces: "Yükseltilebilir fırınlar"
+  brewing: "Simya sehpası yükseltmeleri"
+  campfires: "Kamp ateşi yükseltmeleri"
+  anvils: "Yükseltilebilir örsler"
+  blueprints: "Makine planları"
+  dashboard: "Panel"
+  menu: "Genel bakış menüsü"
+  web: "Web sayfası"
+  tower-markers: "Kule işaretleri"
+  portable-tooltips: "Taşınabilir makine ipuçları"
+  rankings: "Sıralamalar"
+  tutorial: "Eğitim"
+  vacuum-auto: "Otomatik vakum"
+  chunk-loader: "Chunk yükleyici"
+  chunk-loader-player-mode: "Chunk yükleyici oyuncu modu"
+  xp-burner: "XP yakıcı"
+  mega-torch: "Mega meşale"
+  item-lift: "Zincir asansörü (eşyalar)"
+  mob-gripper: "Mob tutucu"
+switches:
+  machine-guard: "Makineler patlamalardan, pistonlardan ve sudan zarar görmez"
+  hive: "Bir arı altı blok içinde nöbet tutar. İkinci kademede iki arı on iki blok içinde nöbet tutar."
+  guard-survival: "Bekçi arılar kovanı savunduktan sonra iğnelerini kaybetmez."
+  guard-players: "Bekçi arılar hayatta kalma ve macera modundaki oyunculara saldırabilir."
+  guard-pets: "Bekçi arılar evcilleştirilmiş hayvanlara saldırabilir."
+  planter: "Fırlatıcının önüne buğday eker. İkinci kademe havuç, patates ve pancar ekler. Sahibi çevrimiçi olmalı."
+  enchanting: "Üç yarıçapındaki ek kitaplıklar 50'ye kadar teklifleri açar. İkinci kademe dört yarıçapına ve 100. seviyeye ulaşır."
+  overenchant: "Yükseltilmiş masaların ayarlanan sınırlar içinde vanilla büyü seviyelerini aşmasına izin ver."
+  spawner: "Birinci kademede doğma sayacını incele. İkinci kademede izni olan oyuncular spawner'ı kazıp taşıyabilir."
+  grenades: "Düştüğü yeri dolduran, kazan, büyüten, ekim yapan veya aydınlatan fırlatılabilir bombalar"
+  grenades-fill: "Dolgu bombaları düştükleri yere toprak, kum, taş, derin arduvaz veya çim döker"
+  grenades-dig: "Kazma bombası doğal zeminin bir tümseğini düzleştirir"
+  grenades-growth: "Büyüme bombası yakındaki ürünlere, fidanlara ve çime kemik tozu verir"
+  grenades-seeds: "Tohum bombaları boş tarım arazisine ürün eker"
+  grenades-light: "Işık bombası karanlık noktalara meşale koyar"
+  blocks: "Eklentinin tamamı: kombinasyonlar, kuleler, tuzaklar, fırınlar, istasyonlar ve örsler"
+  sorter: "Altın basınç plakasındaki envanter ayırıcı"
+  sort-locks: "Ayırma kilitleri ve kişisel sandık sırası"
+  vacuum: "Demir basınç plakasındaki eşya vakumu"
+  launcher: "Balçık bloğundaki yönlü fırlatıcı"
+  booster: "Buz üstündeki koşu hızlandırıcı"
+  float-lift: "Beyaz kil üstündeki süzülme asansörü"
+  combo-upgrades: "Blok kombinasyonları için XP yükseltmeleri"
+  heal: "İyileştirme bloğu"
+  harvester: "Ürünleri yeniden diken hasatçı"
+  warp-pads: "Işınlanma plakaları"
+  warp-pads-public: "Sahipler ışınlanma plakalarını her oyuncuya açık yapabilir"
+  xp-collector: "XP toplayıcı"
+  towers: "Saldırı kuleleri"
+  tower-effects: "Kulelerin atış izleri ve isabet efektleri"
+  traps: "Canavar tuzakları"
+  furnaces: "Yükseltilebilir fırınlar"
+  brewing: "Simya sehpası yükseltmeleri"
+  campfires: "Kamp ateşi yükseltmeleri"
+  anvils: "Yükseltilebilir örsler"
+  blueprints: "Makine planları"
+  dashboard: "Uyarılar ve gruplarla panel"
+  menu: "Yapı rehberli genel bakış menüsü"
+  web: "Bloklar ve Kuleler web sayfası"
+  tower-markers: "İstemci modu için kule işaretleri"
+  portable-tooltips: "İstemci modu için taşınabilir makine ipuçları"
+  rankings: "Panolar ve yer tutucular için blocks:machines sıralaması (Vystorm Core 0.67.0 gerekir)"
+  tutorial: "Ana menüde eğitim"
+  vacuum-auto: "Sahibi Otomatik seçen vakumlar düşmüş eşyaları kendi başına toplar"
+  chunk-loader: "Yeniden doğma çapasındaki chunk yükleyici"
+  chunk-loader-player-mode: "Chunk yükleyicinin oyuncu modu (kendi doğma turu, daha fazla yakıt)"
+  xp-burner: "Bileme taşındaki XP yakıcı"
+  mega-torch: "Lava kazanındaki mega meşale"
+  item-lift: "Eşyaları zincir sütunundan yukarı taşıyan zincir asansörü"
+  mob-gripper: "Paratonerdeki mob tutucu"
+placeholder:
+  combos_owned: "Oyuncunun kurduğu blok kombinasyonları"
+  warp_pads_owned: "Oyuncunun sahip olduğu ışınlanma plakaları"
+  warp_pads_max: "Oyuncunun ışınlanma plakası sınırı, -1 sınır yok"
+  warp_pads_shared: "Işınlanma plakalarının paylaşıldığı oyuncular"
+  warp_pads_public: "Sunucudaki herkese açık ışınlanma plakaları"
+  towers_owned: "Oyuncunun sahip olduğu saldırı kuleleri"
+  furnaces_owned: "Oyuncunun sahip olduğu yükseltilmiş fırınlar"
+  combos_total: "Sunucudaki tüm blok kombinasyonları"
+  towers_total: "Sunucudaki tüm saldırı kuleleri"
+  furnaces_total: "Sunucudaki tüm yükseltilmiş fırınlar"
+config-error: "<red>config.yml yüklenmedi: {problem} konumunda YAML hatası. Dosya değiştirilmeden bırakıldı ve son geçerli ayarlar etkin kalıyor."
+rankings:
+  machines:
+    label: "Makine kuranlar"
+    description: "Bir oyuncunun sahip olduğu blok kombinasyonları, saldırı kuleleri ve yükseltilmiş fırınlar"
+harvester-storage:
+  title: "{name} deposu"
+  line: "<gray>Depo: <white>{used}/{slots}</white> slot dolu"
+  button: "📦 Depo ({used}/{slots})"
+  button-tooltip: "Bu hasatçının depoladıklarını aç. Ayrıca: boş elle kompostlayıcıya sağ tıkla."
+  no-access: "<red>Bu hasatçının deposunu yalnızca {owner}, yöneticiler ve {owner} oyuncusunun tüm ışınlanma plakalarını paylaştığı oyuncular açabilir."
+  unavailable: "<red>Bu hasatçı eksik veya kapalı, bu yüzden deposu açılamıyor."
+vacuum-auto:
+  line-on: "<gray>Otomatik: <green>açık</green> · her <white>{seconds}</white> sn toplar"
+  line-off: "<gray>Otomatik: <white>kapalı</white> (her {seconds} sn toplardı)"
+  line-disabled: "<gray>Otomatik mod bu sunucuda kapalı; ayar kayıtlı kalır."
+  last: "<gray>Son otomatik çalışma: <white>{ago}</white> sn önce, <white>{moved}</white> eşya taşındı"
+  never: "<gray>Henüz otomatik çalışma yok."
+  turn-on: "⚙ Otomatik: aç"
+  turn-off: "⚙ Otomatik: kapat"
+  tooltip: "Otomatik: uyan düşmüş eşyaları her {seconds} sn, aynı eşyayı zaten içeren sandıklara toplar, sen yokken de. Asla envanterine değil. Oyuncu başına en fazla {max}."
+  limit: "<red>Zaten <white>{max}</white> otomatik vakum çalıştırıyorsun. <gray>Önce birini kapat."
+  owner-only: "<gray>Otomatik modu yalnızca sahibi veya bir yönetici değiştirebilir."
+  no-owner: "<red>Bu vakumun henüz sahibi yok. <gray>Burada inşa edebilen biri önce eğilerek sağ tıklayıp devralır."
+fuel-machines:
+  fuel-title: "Yakıt"
+  input-title: "XP yakıcı girişi"
+  owner-only: "<gray>Bunu yalnızca sahibi (ve sahibinin tüm ışınlanma plakalarını paylaştığı oyuncular) kullanabilir."
+  limit: "<red>Bunlardan zaten en çok sayıdasın ({name}: {max}). <gray>Önce birini kır."
+  fuel-button: "Yakıt ({used}/{slots} slot)"
+  fuel-tooltip: "XP yakıcının kabul ettiği eşyaları koy (kömür, odun, cevher, külçe ...): yükleyici için XP'ye dönüşerek yanarlar. Bloğa bakan bir huni de doldurur."
+  fuel-line: "<gray>Yakıt: {chunks} chunk için <white>{time}</white> kaldı · yanan: {burning} · {used}/{slots} slot"
+  nothing: "hiçbir şey"
+  time-none: "yok"
+  time-hours: "{hours} sa {minutes} dk"
+  time-minutes: "{minutes} dk {seconds} sn"
+  status: "<gray>Yakıt makineleri: yükleyicilerin tuttuğu {chunks}/{cap} chunk, {pending} bekliyor · {torches} mega meşale, {blocked} doğma engellendi · oyuncu modu {spawned} doğurdu"
+chunk-loader:
+  status:
+    idle: "<gray>Henüz başlatılmadı."
+    switched-off: "<red>Chunk yükleyiciler bu sunucuda kapalı."
+    incomplete: "<red>Eksik: yeniden doğma çapasının altında ağlayan obsidyen olmalı."
+    no-owner: "<red>Henüz sahibi yok: devralmak için bir kez eğilerek sağ tıkla."
+    paused: "<yellow>Kapalı: hiç chunk tutmuyor."
+    fuel: "<red>XP bitti: hiç chunk tutmuyor."
+    capped: "<yellow>{wanted} chunk'tan {held} tanesini tutuyor: sunucunun yüklü chunk sınırına ulaşıldı."
+    starting: "<yellow>Başlıyor: {held} chunk yükleniyor…"
+    running: "<green>{held} chunk'ı yüklü tutuyor."
+    charged: "<red>Şarjlı çapa: önce boşalt; hiç chunk tutmuyor."
+  ticking-note: "<gray>Tutulan chunk'larda bloklar, huniler, fırınlar ve varlıklar çalışmaya devam eder. Doğal mob doğması ve spawner'lar yakında gerçek bir oyuncu (veya oyuncu modu) ister."
+  range-button: "Menzil: {side}×{side} (sonraki: {next}×{next})"
+  range-tooltip: "Menzil seviyenle en fazla {max}×{max} chunk. Daha çok chunk daha çok yakıt harcar (3×3 = 9 kat)."
+  turn-on: "Aç"
+  turn-off: "Kapat"
+  skipped: "<yellow>{count} chunk dışarıda bırakıldı: orada inşa etme iznin yok (korumalı alan veya başkasının arsası)."
+  player-mode:
+    line-on: "<light_purple>Oyuncu modu açık: mob'lar, burada bir oyuncu duruyormuş gibi tutulan chunk'larda doğar ({factor}× yakıt)."
+    line-off: "<gray>Oyuncu modu kapalı."
+    turn-on: "Oyuncu modu: aç"
+    turn-off: "Oyuncu modu: kapat"
+    tooltip: "Düşman mob'lar, burada bir oyuncu duruyormuş gibi tutulan chunk'ların karanlık noktalarında bir sınıra kadar doğar. {factor} kat yakıt harcar. Ürünler ve spawner'lar etkilenmez. Oyuncu başına en fazla {max}."
+    limit: "<red>Zaten oyuncu modunda {max} yükleyici çalıştırıyorsun."
+    server-cap: "<red>Sunucu zaten oyuncu modunda {max} yükleyici çalıştırıyor."
+  charged: "<red>Yeniden doğma çapası hâlâ şarj taşıyor: patlayabilir. Chunk yükleyiciye dönüşmeden önce şarjı bitir veya kırıp yenisini koy."
+  no-charge: "<red>Chunk yükleyici parlak taşla şarj edilemez."
+  xp-line: "<gray>XP deposu: <white>{xp}</white> / {capacity} puan"
+  deposit-level: "1 seviye koy"
+  deposit-all: "Tüm XP'mi koy"
+  deposit-tooltip: "Kendi çubuğundaki XP'yi yükleyiciye taşır. Orada yalnızca yanar; geri almanın yolu yok (kırılırsa yükleyici onu orb olarak düşürür)."
+  deposit-none: "<red>Koyacak XP'n yok."
+  deposit-full: "<yellow>Yükleyicinin XP deposu dolu."
+  deposited: "<green><white>{points}</white> XP puanı koydun. <gray>Depolanan: {stored}."
+xp-burner:
+  nothing-to-take: "<gray>Henüz alınacak bir şey yok: {fraction} XP depolandı."
+  take-owner-only: "<gray>Yakıcının XP'sini yalnızca sahibi veya bir yönetici alabilir."
+  stored: "<gray>Depolanan: <white>{stored}</white> / {capacity} XP puanı <dark_gray>({fraction})"
+  slots: "<gray>Slotlar: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/dk"
+  refused: "<yellow>Yakılamaz: {item}"
+  full: "<yellow>Dolu: XP'yi alana kadar duraklar."
+  input-button: "Giriş ({used}/{slots} slot)"
+  input-tooltip: "Yakılacak eşyaları koy. Bileme taşına bakan bir huni de doldurur. XP vermeyen eşyalar yakılmaz."
+mega-torch:
+  active: "<green>Etkin: {radius} blok içinde doğal düşman doğması yok."
+  inactive: "<red>Etkin değil (yarıçap {radius} blok)."
+  note: "<gray>Spawner'lar, baskınlar, devriyeler, deneme spawner'ları, doğma yumurtaları, komutlar ve diğer eklentilerin doğmaları engellenmez."
+  lava-protected: "<red>Bu lava bir mega meşaleye ait. <gray>Yalnızca sahibi veya burada inşa edebilen biri değiştirebilir."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Toprak Dolgu Bombası"
+    fill-sand: "<!italic><#e3d28f>Kum Dolgu Bombası"
+    fill-stone: "<!italic><#a0a0a0>Taş Dolgu Bombası"
+    fill-deepslate: "<!italic><#6b6b78>Derin Arduvaz Dolgu Bombası"
+    fill-grass: "<!italic><#6fb33e>Çim Dolgu Bombası"
+    dig: "<!italic><#c98a4b>Kazma Bombası"
+    growth: "<!italic><#9be36f>Büyüme Bombası"
+    seed-wheat: "<!italic><#e8c84a>Buğday Tohumu Bombası"
+    seed-carrot: "<!italic><#f08a24>Havuç Tohumu Bombası"
+    seed-potato: "<!italic><#c9a35a>Patates Tohumu Bombası"
+    seed-beetroot: "<!italic><#c0304a>Pancar Tohumu Bombası"
+    light: "<!italic><#ffd75a>Işık Bombası"
+  lore:
+    fill:
+      - "<!italic><gray>Fırlat: {radius} blok içine {blocks} blok döker."
+      - "<!italic><gray>Önce çukurları doldurur, sonra zemini yükseltir."
+    dig:
+      - "<!italic><gray>Fırlat: {radius} blok içinde en fazla {blocks} blok doğal zemin alır."
+      - "<!italic><gray>Tümsekleri düzleştirir; bloklar düştüğü yere düşer."
+    growth:
+      - "<!italic><gray>Fırlat: {radius} blok içinde {blocks} kemik tozu adımı."
+      - "<!italic><gray>Ürünler, fidanlar ve çim büyür."
+    seeds:
+      - "<!italic><gray>Fırlat: boş tarım arazisine en fazla {blocks} ürün eker"
+      - "<!italic><gray>{radius} blok içinde."
+    light:
+      - "<!italic><gray>Fırlat: karanlık noktalara en fazla {blocks} meşale"
+      - "<!italic><gray>{radius} blok içinde."
+  no-permission: "<red>Bomba fırlatma iznin yok."
+
+item-lift:
+  status:
+    idle: "<gray>Henüz başlatılmadı."
+    switched-off: "<red>Zincir asansörleri bu sunucuda kapalı."
+    incomplete: "<red>Eksik: en alttaki zincir bir fıçının üstünde durmalı."
+    no-target: "<red>En üstteki zincirin üstünde kap yok (sandık, fıçı, huni ...)."
+    denied: "<red>Fıçı veya üstteki kap korumalı bir alanda ya da sahibinin kullanamayacağı bir yerde."
+    waiting: "<gray>Fıçıdaki eşyalar bekleniyor. Zincirler: {height}."
+    full: "<yellow>Üstteki kap dolu: eşyalar fıçıda bekliyor."
+    running: "<green>Çalışıyor: {height} zincir, yolda {moving} yolculuk, {delivered} eşya teslim edildi."
+  note: "<gray>Fıçıdaki eşyalar (elle veya huniyle) en üstteki zincirin üstündeki kaba kadar yukarı çıkar, en fazla {max} zincir. Bir zinciri kırmak yoldaki eşyaları fıçıya geri gönderir."
+mob-gripper:
+  line: "<gray><white>{radius}</white> blok içindeki düşman mob'ları saniyede bir kendine çeker (yalnızca bir oyuncu {distance} blok içindeyken; 0 = her zaman)."
+  note: "<gray>Asla oyuncuları, köylüleri, tüccarları, evcil hayvanları, adlı mob'ları, bossları, araçtaki veya iple bağlı mob'ları çekmez ve korumalı alanlardan hiç çekmez."
+
+area-flag:
+  combos: "Blok kombinasyonları"
+  combos-desc: "Oyuncular blok kombinasyonlarını tamamlayamaz veya kombinasyon yükseltmesi satın alamaz."
+  sorter: "Ayırıcı plakaları"
+  sorter-desc: "Ayırıcı plakaları envanterlere dokunmaz."
+  vacuum: "Eşya vakumları"
+  vacuum-desc: "Vakum plakaları ve otomatik vakumlar düşmüş eşyaları yerde bırakır."
+  launcher: "Zıplama fırlatıcıları"
+  launcher-desc: "Fırlatıcı blokları oyuncuları artık ileri itmez."
+  booster: "Zemin hızlandırıcıları"
+  booster-desc: "Hızlandırıcı blokları koşan oyuncuları artık hızlandırmaz."
+  float-lift: "Süzülme asansörleri"
+  float-lift-desc: "Süzülme asansörleri oyuncuları artık havaya kaldırmaz."
+  heal-block: "İyileştirme blokları"
+  heal-block-desc: "İyileştirme blokları yakındaki oyuncuları iyileştirmeyi bırakır."
+  harvester: "Hasatçılar"
+  harvester-desc: "Hasatçılar ürün hasat etmeyi ve yeniden dikmeyi bırakır."
+  warp-pads: "Işınlanma plakaları"
+  warp-pads-desc: "Oyuncular burada bir ışınlanma plakasından yolculuk başlatamaz."
+  xp-collector: "XP toplayıcılar"
+  xp-collector-desc: "Toplayıcılar deneyim orblarını toplamayı bırakır."
+  chunk-loader: "Chunk yükleyiciler"
+  chunk-loader-desc: "Chunk yükleyiciler chunk'larını bırakır ve yakıt harcamayı durdurur."
+  xp-burner: "XP yakıcılar"
+  xp-burner-desc: "XP yakıcılar eşyaları deneyime çevirmeyi bırakır."
+  mega-torch: "Mega meşaleler"
+  mega-torch-desc: "Mega meşaleler yakındaki doğmaları engellemeyi bırakır."
+  item-lift: "Eşya asansörleri"
+  item-lift-desc: "Eşya asansörleri eşyaları zincirlerle yukarı taşımayı bırakır."
+  mob-gripper: "Mob tutucular"
+  mob-gripper-desc: "Mob tutucular yakındaki yaratıkları çekmeyi bırakır."
+  towers: "Kuleler"
+  towers-desc: "Yeni kuleler oluşamaz ve mevcut kuleler ateş etmeyi bırakır."
+  traps: "Tuzaklar"
+  traps-desc: "Tuzaklar düğmelere ve yakındaki hedeflere tepki vermeyi bırakır."
+  furnace-upgrades: "Fırın yükseltmeleri"
+  furnace-upgrades-desc: "Fırınlar eritme bonuslarını kaybeder."
+  workstations: "İstasyon bonusları"
+  workstations-desc: "Simya sehpaları ve kamp ateşleri yükseltme bonuslarını kaybeder."
+  anvils: "Örs kuralları"
+  anvils-desc: "Oyuncular standart örs kurallarını kullanır."
+  grenades: "Bombalar"
+  grenades-desc: "Oyuncular burada bomba fırlatamaz ve bomba isabetleri burada blokları değiştiremez."
+
+qol:
+  workstation-click: "Yükseltmeleri açmak için boş elle eğilerek sağ tıkla."
+  cancel: "İptal"
+  locks: "Ayırıcı kilitleri"
+  slot: "Slot {slot} · {state}"
+  held: "Elde tutulan eşya türü · {state}"
+  locked: "Kilitli"
+  unlocked: "Kilitsiz"
+  clear-locks: "Kilitleri temizle"
+  clear-question: "Tüm slot ve eşya türü kilitleri temizlensin mi?"
+  clear-types: "Tüm eşya türü kilitleri temizlensin mi?"
+  clear-slots: "Tüm slot kilitleri temizlensin mi?"
+  delete-group: "{group} ve {count} makinelik listesi silinsin mi?"
+  remove-title: "Kuleyi kaldır"
+  remove-drop: "{owner} oyuncusuna ait {world} ({x}, {y}, {z}) konumundaki kule kaldırılsın mı? Yükseltmeler kaybolur. Depolanan ganimet ve XP oraya düşer."
+  remove-loss: "{owner} oyuncusuna ait {world} ({x}, {y}, {z}) konumundaki kule kaldırılsın mı? Yükseltmeler, depolanan ganimet ve XP kaybolur."
+  owner-permission: "Sahibe göre süzmek için blockintegrations.admin gerekir."
+  overflow: "Hedeflenen sandığı taşma için kullan"
+  my-machines: "Makinelerim"
+  overflow-short: "Taşma sandığı"
+
+warp-failed: "Yolculuk başarısız oldu. Şimdi tekrar deneyebilirsin."
+upgrade-storage: "Bir yönetici makine depolamasını onarana kadar yükseltmeler askıda. XP'n korundu."
+warp-one-way: "Tek yön · dönüş menzili {blocks} blok kısa"
+anvil-claim: "Bu örs devralınsın mı?"
+trap-storage: "Bir yöneticiden tuzak depolamasını onarmasını iste."
+trap-server-limit: "Sunucu tuzakları: {count}/2048. Bir yöneticiden yer açmasını iste."
+trap-owner-limit: "Tuzakların: {count}/32. Başka birini kaydetmek için birini kaldır."
+break-upgraded: "Yükseltmeleri korumak için İpeksi Dokunuş kullan veya atmak için kırarken eğil."
+sort-no-items: "Ana envanterinde ayrılacak kilitsiz eşya yok."
+sort-no-space: "Uyan sandıklarda yer yok."
+markers-hide: "Kule işaretlerimi gizle"
+markers-show: "Kule işaretlerimi göster"
+vacuum-result: "{moved} taşındı; {left} yerde kaldı."
+blueprint-partial: "{total} yükseltmeden {count} tanesi {cost} XP karşılığında satın alınsın mı?"
+restore-sharing: "Kayıtlı erişim geri yüklensin mi? {details}"
+overflow-all: "Her şeyi alan taşma sandığı: {chest}"
+transfer-furnace: "Fırın sahipliğini devret"
+transfer-nearby: "Sekiz blok içinde bir alıcı seç."
+transfer-confirm: "Bu fırın {name} oyuncusuna verilsin mi? Tüm XP puanlarını sen alırsın."
+transfer-done: "{name} oyuncusuna devredildi. {xp} XP aldın."
+clear-watches: "Kullanılamayan makineleri izlemeyi bırak ({count})"
+trap-incomplete: "Bu eksik tuzak kaydı kaldırılsın mı?"
+blueprint-purchase: "Kısmi plan satın alma"

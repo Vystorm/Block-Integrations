@@ -1,0 +1,276 @@
+title: 'BlockIntegrations'
+permission: blockintegrations.use
+pages:
+  - title: 'Başlarken'
+    text: |
+      BlockIntegrations işlevleri doğrudan dünya bloklarından kurar. On iki blok kombinasyonu, kuleler ve yükseltilebilir fırınlar birbirinden bağımsız çalışır.
+
+      1. Aşağıda anlatılan yapıyı eksiksiz kur.
+      2. En üstteki işlev bloğunu veya anlatılan hareketi kullan.
+      3. Yükseltilebilir yapılarda menüyü açmak için eğilerek sağ tıkla ve yükseltmeleri gerçek XP puanıyla öde.
+
+      Oyun içi genel bakış: /vmenu → Building & Tech → Blocks & Upgrades (veya /bi). Orada kombinasyonlar, kuleler ve fırınlar için rehberler var; sohbette /bi combos, /bi towers ve /bi furnaces de kullanabilirsin. Her rehber ilgili izni ister.
+
+      Tüm yükseltme menülerinde "← Geri" (genel bakışa) ve "⌂ Ana menü" düğmeleri bulunur.
+
+      Bir kombinasyon veya kule eksikse, eksik veya yanlış blokları ve koordinatlarını görmek için büyük olasılıkla kontrol bloğu olan yere (ilgili izinle) eğilerek sağ tıkla. Kontrol yalnızca yüklü chunk'ları okur ve hiçbir şeyi onarmaz.
+  - title: 'Envanter ayırıcı'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/sorter.gif"
+    text: |
+      Ayırıcı, ana envanterindeki eşyaları, aynı eşyayı zaten içeren yakındaki sandıklara taşır.
+
+      1. Herhangi bir tam bakır yapı bloğunun üstüne hafif (altın) basınç plakası koy.
+      2. Yakına sandıklar koy ve her birine her türden bir örnek eşya bırak.
+      3. Plakaya zıpla: 9–35. slotlar ayrılır; hızlı çubuk, zırh ve ikinci el dokunulmaz kalır.
+      4. Menzili veya bekleme süresini yükseltmek için plakaya eğilerek sağ tıkla. Varsayılan menzil 10 bloktur.
+  - title: 'Eşya vakumu'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/vacuum.gif"
+    text: |
+      Vakum düşmüş eşyaları çeker ve onları tercihen sandıklara ayırır.
+
+      1. Herhangi bir tam bakır yapı bloğunun üstüne ağır (demir) basınç plakası koy.
+      2. Eşyaların oraya gitmesini istiyorsan yakına önceden ayrılmış sandıklar koy.
+      3. Plakaya zıpla. Yalnızca arama alanında hiç sandık yoksa eşyalar ana envanterine gider.
+      4. Menzili veya bekleme süresini yükseltmek için plakaya eğilerek sağ tıkla. Varsayılan: 20 blok yarıçap ve 20 tick bekleme süresi.
+      5. Sahip: plakaya eğilerek sağ tıkla ve "Otomatik: aç"ı seç. Vakum bundan sonra uyan düşmüş eşyaları kendi başına sandıklara toplar (varsayılan her 5 saniyede), asla envantere değil.
+  - title: 'Fırlatıcı ve balçık alanı'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/launcher.gif"
+    text: |
+      Yönlü fırlatıcı seni baktığın yöne fırlatır.
+
+      1. Kızıltaş bloğunun üstüne balçık bloğu koy ve üstüne zıpla.
+      2. Alan için dokuz balçık bloğunu aynı yükseklikte düz bir 3×3 olarak diz; kızıltaş yalnızca orta bloğun altına gider.
+      3. Dokuz blok da ortadakinin gücünü ve bekleme süresini kullanır. Ortak yükseltme menüsünü açmak için alandaki herhangi bir bloğa eğilerek sağ tıkla.
+      4. Güç ve bekleme süresi yükseltilebilir. Varsayılan 1,70 güç, yatay bakarken yaklaşık 15 blok verir; bekleme süresi 20 tick'tir.
+  - title: 'Koşu hızlandırıcı'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/booster.gif"
+    text: |
+      Hızlandırıcı, koşan oyuncuları gerçekte koştukları yönde hızlandırır.
+
+      1. Buzu, sıkıştırılmış buzu veya mavi buzu doğrudan bir kızıltaş bloğunun üstüne koy.
+      2. Buz bloğunun üstünde sprint at.
+      3. Gücü veya bekleme süresini yükseltmek için buz bloğuna eğilerek sağ tıkla.
+
+      Varsayılanlar 1,15 güç ve 10 tick bekleme süresidir. Varsayılan olarak hızlandırıcı buzu erimez.
+  - title: 'Süzülme asansörü ve iyileştirme bloğu'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/float-lift-heal.gif"
+    text: |
+      Süzülme asansörü ve iyileştirme bloğu sabit destek yapılarıdır.
+
+      1. Süzülme asansörü: kızıltaş üstündeki tam bakır yapı bloğunun (veya zincirin) üstüne beyaz kil koy, zıpla ve kile dokun. Seni dosdoğru yukarı fırlatır ve Levitation verir.
+      2. Gücü, süzülme süresini veya bekleme süresini eğilerek sağ tıklamayla yükselt. Temel: 5 saniye Levitation, 60 tick bekleme süresi.
+      3. İyileştirme bloğu: bal bloğunu doğrudan kızıltaşın üstüne koy.
+      4. Aurasındaki oyuncuları her 3 saniyede iyileştirir. Hasar alındıktan sonra iyileştirme en az 5 saniye durur. Menzil, iyileştirme miktarı ve bekleme süresi yükseltilebilir.
+  - title: "Hasatçı"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/harvester.gif"
+    text: |
+      Hasatçı çevresindeki olgun ürünleri toplar, yeniden diker ve kendisine değen bir sandığı doldurur.
+
+      1. Bir saman balyasının üstüne kompostlayıcı koy.
+      2. İsteğe bağlı: kompostlayıcıya veya saman balyasına doğrudan bir sandık yaslat. Önce o dolar; sandık yoksa ya da doluysa ürünü hasatçının kendi deposu alır (varsayılan 27 slot).
+      3. Her 10 saniyede 4 blok içindeki olgun buğday, havuç, patates, pancar, nether yumrusu, kakao, kavun, kabak, şeker kamışı ve bambuyu hasat eder ve yeniden diker. Yalnızca sandık ve deposu ikisi de doluyken bekler.
+      4. Yükseltmeler (menzil, bekleme süresi) ve hasat profili seçimi için kompostlayıcıya eğilerek sağ tıkla.
+      5. Depoyu açmak için kompostlayıcıya boş elle sağ tıkla (veya menüsündeki Depo). Kompostlayıcıya veya saman balyasına değen bir huni onu boşaltır; kompostlayıcıyı kırarsan içindekiler düşer.
+  - title: "Işınlanma plakası"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/warp-pad.gif"
+    text: |
+      Işınlanma plakaları seni aynı dünyadaki diğer plakalarına götürür.
+
+      1. Ağlayan obsidyenin üstüne mıknatıs taşı koy. Başka bir yere ikinci bir plaka yap.
+      2. Mıknatıs taşının üstünde durup eğil: menü diğer plakalarını, arkadaşlarının seninle paylaştığı plakaları ve menzildeki herkese açık plakaları listeler. Seyahat etmek için birine tıkla.
+      3. Hedef plakanın üstündeki iki blok boş olmalı. Varsayılan menzil: 1500 blok; bekleme süresi: 5 saniye.
+      4. Yeniden adlandırmak, paylaşmak, herkese açık yapmak veya mesafeyi ve bekleme süresini yükseltmek için mıknatıs taşına eğilerek sağ tıkla. Tüm plakalarını /bi warppads share NAME ile paylaş.
+  - title: "XP toplayıcı"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-collector.gif"
+    text: |
+      XP toplayıcı deneyim orblarını depolar, örneğin bir mob çiftliğinin altında.
+
+      1. Lapis bloğunun üstüne büyü masası koy.
+      2. 6 blok içindeki orbları bloğa çeker, 1500 XP puanına kadar. Bir oyuncuya 3 blok içindeki orblar o oyuncu için kalır.
+      3. 1 seviye veya hepsini almak için masaya eğilerek sağ tıkla (sahip ve yöneticiler). Normal sağ tık yine büyü masasını açar.
+      4. Yükseltmeler: menzil ve kapasite (seviye başına +1500). Masayı kırmak depolanan XP'yi orb olarak saçar.
+  - title: "Chunk yükleyici"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      Chunk yükleyici, chunk'ları yüklü tutmak için XP yakar; sen çevrimdışıyken ve yeniden başlatmadan sonra da.
+
+      1. Ağlayan obsidyenin üstüne yeniden doğma çapası koy (şarjlı çapa kabul edilmez ve bir yükleyici asla şarj edilemez). Menüsü için çapaya boş elle eğilerek sağ tıkla.
+      2. Yakıt XP'dir: XP yakıcının kabul ettiği eşyaları (kömür, odun kömürü, odun, cevher, külçe, mücevher ...) koy veya çapaya bakan bir huni kullan; yakıcıdakiyle tam aynı XP değerindedirler. Kendi çubuğundan XP de koyabilirsin. Hiçbir şey geri çıkmaz.
+      3. Bir kömür bir chunk'ı bir dakika tutar. Menzil: başta 1×1; Menzil yükseltmesi 3×3 ve 5×5'i açar, bunlar 9 ve 25 kat fazla harcar. Verimlilik kullanımı düşürür, Kapasite XP deposunu artırır. XP'den tasarruf için kapat.
+      4. Tutulan chunk'larda bloklar, huniler, fırınlar ve varlıklar çalışmaya devam eder. Doğal mob doğması ve spawner'lar yine yakında gerçek bir oyuncu ister; bazı sunucularda ürünler de yalnızca oyuncuların yakınında büyür.
+      5. Oyuncu modu (pahalı kilit açma, 10 kat XP): düşman mob'lar, orada bir oyuncu duruyormuş gibi tutulan chunk'ların karanlık noktalarında bir sınıra kadar doğar. Asla mega meşalenin veya korumalı alanın içinde.
+      6. XP bitince chunk'ları bırakır ve izliyorsan panelin seni uyarır. Çapayı kırmak eşyaları ve depolanan XP'yi düşürür. Oyuncu başına en fazla 2.
+  - title: "XP yakıcı"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      XP yakıcı eşyaları depolanan deneyime çevirir.
+
+      1. Lapis bloğunun üstüne bileme taşı koy. Normal sağ tık yine bileme taşını açar.
+      2. Boş elle eğilerek sağ tıkla, Giriş'e tıkla ve eşyaları koy veya bir huniyi ona çevir.
+      3. Her döngü bir yığını işler. Toplu bloklar ve ürünler çok az verir (bir yığın kırık taş yaklaşık 1 puan), cevherler, külçeler ve mücevherler daha fazla; büyülü eşyalar biraz ekstra. Dolu shulker kutuları ve demetler reddedilir.
+      4. Menüde 1 seviye veya hepsini al (sahip ve yöneticiler). Depo dolunca duraklar.
+      5. Aktarım hızı döngü başına XP'yi artırır, Hız döngüyü kısaltır. XP deposunu ve giriş slotlarını ayrı ayrı yükselt. Kırmak eşyaları düşürür ve XP'yi saçar.
+  - title: "Mega meşale"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      Mega meşale, doğal düşman mob doğmalarını üssünden uzak tutar.
+
+      1. İki elmas bloğu üst üste koy, üstüne bir kazan yerleştir ve lava kovasıyla doldur.
+      2. Çevresindeki 32 blok içinde (ve yukarı-aşağı 32 blok) doğal olarak hiçbir düşman mob doğmaz. Menzil yükseltmesi seviye başına 4 blok ekler, 64'e kadar.
+      3. Yalnızca kazanda lava varken çalışır. Boşalt veya bir elmas bloğu kır, hemen durur; lava geri gelince yükseltmeleriyle yine çalışır. Lavayı yalnızca sen, yöneticiler ve orada inşa edebilen oyuncular alabilir veya değiştirebilir.
+      4. Spawner'lar, baskınlar, devriyeler, deneme spawner'ları, doğma yumurtaları, komutlar ve pasif hayvanlar etkilenmez, içeri yürüyen mob'lar kalır.
+      5. Yarıçapı ve yükseltmeleri görmek için kazana boş elle eğilerek sağ tıkla. Oyuncu başına en fazla 3.
+  - title: "Zincir asansörü (eşyalar)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      Zincir asansörü eşyaları dosdoğru yukarı taşır, örneğin bir çiftlikten üstteki depo odasına.
+
+      1. Bir fıçı koy ve üstüne bir zincir sütunu dik (64'e kadar). En üstteki zincirin hemen üstüne sandık, fıçı veya huni koy.
+      2. Fıçıdaki eşyalar (elle veya huniyle konmuş) zincirlerden yukarı üstteki kaba gider, başta yolculuk başına 8. Daha yüksek sütunlar biraz daha uzun sürer.
+      3. Fıçıdan yalnızca üstte sığan kadarı çıkar; kalanı bekler. Bir zinciri kırarsan yoldaki eşyalar fıçıya geri döner.
+      4. Yükseltmeler: yolculuk başına eşya ve hız. Menü için en alttaki zincire boş elle eğilerek sağ tıkla.
+      5. Bu, oyuncular için süzülme asansörü değildir: o, kızıltaş üstündeki bakır (veya zincir) üstünde beyaz kildir.
+  - title: "Mob tutucu"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      Mob tutucu düşman mob'ları yavaşça kendine çeker, örneğin bir çiftliğin öldürme noktasına.
+
+      1. Mıknatıs taşının üstüne paratoner koy. Paratoner vanilla görevini korur.
+      2. Saniyede bir, 12 blok içindeki düşman mob'ları nazikçe kendine doğru iter (Menzil 24'e kadar, Güç yükseltmesi). Işınlamaz ve mob'ları neredeyse hiç kaldırmaz, bu yüzden duvarlar ve zeminler onları yine tutar.
+      3. Asla oyuncuları, köylüleri, tüccarları, evcil hayvanları, adlı mob'ları, bossları, araçtaki veya iple bağlı mob'ları çekmez ve korumalı alandaki mob'ları hiç çekmez.
+      4. Yalnızca 64 blok içinde bir oyuncu varken çalışır. Oyuncu başına en fazla 2.
+  - title: 'Kombinasyon yükseltmeleri ve taşıma'
+    permission: blockintegrations.combos.upgrade
+    text: |
+      Her kombinasyonun yalnızca kendine uygun yükseltme yolları vardır: ayırıcı/vakum menzil ve bekleme süresi; fırlatıcı/hızlandırıcı güç ve bekleme süresi; süzülme asansörü güç, süre ve bekleme süresi; iyileştirme bloğu menzil, iyileştirme miktarı ve bekleme süresi.
+
+      1. İşlev bloğuna eğilerek sağ tıkla.
+      2. Menüden yolu seç; XP fiyatı düğmede yazar.
+      3. 10 seviyeye kadar var. Menzil seviye başına 1 blok, süzülme süresi 0,5 saniye artar ve bekleme süreleri seviye başına %5 kısalır, ama asla 5 tick'in altına inmez.
+      4. İşlev bloğunu kır: düşen eşya yükseltmelerini korur ve yeniden yerleştirilince uygular.
+  - title: 'Kuleler: nasıl yapılır'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/tower-parts.gif"
+    text: |
+      Yukarıdan aşağıya her kule bir baştan, bir iş bloğundan ve bir temelden oluşur. Temel yüksekliğinde dört halka bloğu kuzeye, güneye, doğuya ve batıya haç şeklinde durur. Baş, saldırı noktası, yükseltme menüsü ve ganimet erişimidir.
+
+      1. Aşağıdaki tam türlerden birini yap.
+      2. Ganimeti veya yükseltmeleri açmak için başa eğilerek sağ tıkla.
+      3. Kuleler yalnızca yüklü chunk'lardaki düşman mob'lara saldırır.
+      4. En son vuran kulenin mob düşenleri ve öldürme XP'si sanal ganimet sandığına gider.
+  - title: 'Kuleler: başlangıç türleri'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-starter.gif"
+    text: |
+      Bu ucuz kulelerin yükseltmesi yoktur.
+
+      1. Zombi Gözetleme Kulesi: zombi kafası → çalışma masası → kırık taş; temel yüksekliğinde haç şeklinde dört meşe tahtası. Hassas saldırı: 2 hasar, 8 blok menzil, 30 tick.
+      2. Acemi Kulesi: oyuncu kafası → fıçı → taş; temel yüksekliğinde haç şeklinde dört kırık taş bloğu. Hassas saldırı: 3 hasar, 9 blok menzil, 26 tick.
+      3. Ganimet sandığını boşaltmak için başa eğilerek sağ tıkla.
+  - title: 'Kuleler: okçu ve top'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-archer-cannon.gif"
+    text: |
+      1. Okçu Kulesi: iskelet kafatası → okçuluk masası → herhangi bir tam bakır yapı bloğu; temel yüksekliğinde haç şeklinde dört taş tuğla. Hassas saldırılar, temel 4 hasar, menzil 14, 20 tick.
+      2. Top Kulesi: creeper kafası → fırlatıcı → yüksek fırın; temel yüksekliğinde haç şeklinde dört obsidyen bloğu. Blokları yıkmayan alan hasarı, temel 8 hasar, menzil 11, 40 tick.
+      3. Ganimet ile hasar, menzil, hız ve yağma yükseltmeleri için başa eğilerek sağ tıkla.
+  - title: 'Kuleler: alev, piglin, ejderha'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
+    text: |
+      1. Alev Kulesi: wither iskelet kafatası → magma bloğu → nether tuğlası; haç şeklinde dört cilalı kara taş tuğla. Temel 5 hasar, menzil 10, 24 tick; hedefleri 3 saniye yakar.
+      2. Piglin Altın Kulesi: piglin kafası → demircilik masası → altın blok; dört cilalı kara taş tuğla. Temel 6 hasar, menzil 12, 16 tick; hızlı hassas kule.
+      3. Ejderha Kulesi: ejderha kafası → yeniden doğma çapası → purpur blok; dört end taşı tuğlası. Temel 12 hasar, menzil 16, 50 tick; geniş alan hasarı.
+  - title: 'Kule yükseltmeleri ve ganimet'
+    permission: blockintegrations.towers.upgrade
+    text: |
+      1. Kule başına eğilerek sağ tıkla.
+      2. Hasarı, menzili veya hızı 10. seviyeye kadar satın al. Yağma en fazla 3 seviyedir ve uygun, üst üste binen düşenlere ek eşya ekleyebilir.
+      3. "Ganimet sandığını aç" eşyaları gösterir; "Öldürme XP'sini çek" toplanan XP'yi öder.
+      4. Kule başını kırdığında düşen baş yükseltmeleri korur; eşya ve XP kaybolmasın diye ganimet sandığının içeriği de düşer.
+  - title: 'Yükseltilebilir fırınlar'
+    permission: blockintegrations.furnaces
+    text: |
+      Fırınlar, yüksek fırınlar ve ısıtıcılar desteklenir. Birini yerleştirdiğinde kalıcı sahibi olursun. Eğilerek sağ tık, sahipsiz eski bir fırını senin adına devralır.
+
+      1. Desteklenen bir fırın yerleştir ve eritme için normal kullan.
+      2. Yükseltme menüsü için eğilerek sağ tıkla.
+      3. Vystorm Skills kuruluysa huniyle beslenen eritme bile kalıcı sahibine eritme/pişirme XP'si verir; çevrimdışıyken kazanılan XP saklanır ve girişte teslim edilir.
+      4. Yalnızca sahibi yönetebilir; başkalarının fırınları blockintegrations.furnaces.manage-others ister.
+  - title: 'Fırın yükseltmeleri ve taşıma'
+    permission: blockintegrations.furnaces.upgrade
+    text: |
+      1. Fırın menüsünü açmak için eğilerek sağ tıkla ve gerçek XP puanıyla öde.
+      2. 10. seviyeye kadar: eritme hızı, yakıt verimliliği, bonus verim ve çoklu eritme. Her çoklu eritme seviyesi, girişe ve çıkış slotuna bağlı olarak bir eritme döngüsünde bir girdi eşyası daha işler.
+      3. XP artışı 5. seviyeye kadar çıkar ve depolanan vanilla fırın XP'sini ve eritme/pişirme yetenek XP'sini (Vystorm Skills) seviye başına %20 artırır.
+      4. Toplanan vanilla XP'yi menüde "Depolanan XP'yi çek" ile al. Kırıldığında fırın eşyası yükseltmelerini, kalıcı sahibini ve depolanan bonus XP'yi korur.
+
+  - title: 'Simya sehpaları ve kamp ateşleri'
+    permission: blockintegrations.workstations
+    text: |
+      Yükseltme menüsünü açmak için bir simya sehpasına, kamp ateşine veya ruh kamp ateşine eğilerek sağ tıkla. Yerleştiren oyuncu sahibidir; sahipsiz eski bir blok yükseltme menüsünün ilk kullanımında devralınır.
+      Simya sehpaları: seviye başına +%12 demleme hızı ve +%10 yakıt gücü. Kamp ateşleri: seviye başına +%12 pişirme hızı ve ekstra pişmiş eşya şansında +2,5 yüzde puanı.
+      Varsayılanlar: 10. seviyeye kadar; sonraki seviye, seviyesinin karesinin 100 katı XP puanı tutar. Sekiz blok içinde kal. Yalnızca sahipler veya yöneticiler yükseltme satın alabilir. Normal kullanım herkese açık kalır.
+      Bonuslar yeni başlayan işlemlere uygulanır. Uygun blok düşenleri sahipliği ve yükseltmeleri korur; kamp ateşleri İpeksi Dokunuş ister. Sohbet rehberi: /bi workstations.
+  - title: 'Kule animasyonları'
+    permission: blockintegrations.towers
+    text: |
+      Her kulenin kendi namlu efekti ve kısa bir animasyonlu izi vardır. Toplar yay çizerek ateş eder. Başarılı isabetler parçacık gösterir; top ve alev isabetleri ayrıca halkalara genişler.
+      Saldırı zamanlaması ve hasar değişmez. Yöneticiler kozmetikleri config.yml içindeki towers.visual-effects ile kapatabilir.
+
+  - title: "Canavar tuzakları"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/traps.gif"
+    text: |
+      3×3 obsidyen çerçeve (sekiz blok) kur. Çekirdek: fırlatmak için piston, dikenler için demir blok, yavaşlatmak için bal bloğu.
+      Çerçeve bloklarından birinin önüne düğme tak. Piston ve düğme etki yönüne bakar. Zemin, duvar ve tavan çalışır.
+      İlk sağ tık tuzağı kaydeder. Otomatik mod ve 10/15 saniye bekleme süresi için eğilerek sağ tıkla. Sunucu varsayılanları yalnızca yeni tuzaklara uygulanır.
+      Düğme ve otomatik tetikleme, saklanan ortak bir bekleme süresini paylaşır. Alan: 3×3, üç blok ileri uzanır, görüş hattıyla. Yalnızca düşman canavarlar; oyuncular veya evcil hayvanlar değil.
+      Sunucu ayarları: /vsettings server → BlockIntegrations → Tuzaklar. Tam rehber: /bi traps.
+
+  - title: "Sapan tuzakları"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/sling-trap.gif"
+    text: |
+      Sapan tuzağı: obsidyen çerçevenin içinde balçık bloğu ve önde tam bir düğme. Zeminler/tavanlar düğmeden uzağa, duvarlar ileri ve yukarı fırlatır.
+      Ateşlemek için düğmeye bas; otomatik mod ve 10/15 saniye bekleme süresi için eğilerek sağ tıkla. Yöneticiler sapan gücünü ve kaldırmasını Tuzaklar ayarlarında yapılandırır.
+
+  - title: "Örs yükseltme"
+    permission: blockintegrations.anvils
+    text: |
+      Menüsünü açmak için örse sağ tıkla. Sol alt: örsü yükselt. Orta: örsü kullan.
+      Verimlilik: kademe başına %5 daha az XP seviyesi (en fazla %50). Büyüler: kademe başına normal sınırlara +1 (en fazla +5), Çok Pahalı'yı kaldırır. Dayanıklılık: kullanımdan aşınma olmaz. Yükseltmeler XP puanı tutar.
+      Varsayılan fiyat: yeni kademenin karesinin 100 katı. Dayanıklılık bir kez 2500 XP puanı tutar. Sahiplik ve yükseltmeler kazılınca ve düşünce korunur.
+
+  - title: "Simya sehpası menüsü"
+    permission: blockintegrations.workstations
+    text: |
+      Sağ tık simya sehpası menüsünü açar. Sol alt: simya sehpasını yükselt; orta: simya sehpasını kullan. Shift + sağ tık yine yükseltmeleri doğrudan açar. Hız ve yakıt verimliliği 10 kademeye kadar çıkar; varsayılan fiyat yeni kademenin karesinin 100 katı XP puanıdır.
+
+  - title: "İksir bonusları"
+    permission: blockintegrations.workstations
+    text: |
+      Ekstra efekt: her biri %1 olan 5 kademe, en fazla %5. Güç: her biri efekt seviyesi +1 için %10 şans olan 10 kademe, en fazla %100. Süre: her biri 25sn olan 10 kademe, en fazla +250sn; anlık efektler anlık kalır.
+      Taban fiyatlar çarpı yeni kademenin karesi: ekstra 5000, güç 10000, süre 1000 XP puanı. Biten şişe başına tek zar, başarısız zarlar dahil. Ekstra: 30sn süreyle rastgele olumlu seviye I efekt artı süre bonusu.
+
+  - title: 'Bombalar'
+    permission: blockintegrations.grenade.use
+    text: |
+      Üretim ızgarasının ortasına bir TNT, çevresine aynı eşyadan sekiz tane koy: bir bomba elde edersin. Kar topu gibi sağ tıkla fırlat; fırlatıcılar da atar. Bombalar kimseye zarar vermez.
+      Dolgu bombası (toprak, kum, taş, derin arduvaz veya çim bloğu): 32 bloğu gevşek toprak gibi döker. Çukur kenarına kadar dolar, düz zemin alçak bir tümsek olarak yükselir, yamacın eteğinde malzeme yamaca yaslanır. Çim bombaları üstüne çim koyar.
+      Kazma bombası (çakmaktaşı): doğal zeminden 32 bloğa kadar alır, en yüksekten başlayarak, böylece bir tümsek düzleşir. Bloklar düştüğü yere düşer.
+      Büyüme bombası (kemik tozu): 5 blok içindeki ürünler, fidanlar ve çim büyür. Tohum bombası (buğday tohumu, havuç, patates veya pancar tohumu): en fazla 16 boş tarım arazisi bloğuna eker. Işık bombası (meşaleler): karanlık noktalara dağılmış en fazla 8 meşale koyar.
+      Bombalar yalnızca orada kendin inşa edebileceğin şeyleri değiştirir, korumalı doğuş alanlarını asla.

@@ -1,0 +1,276 @@
+title: 'BlockIntegrations'
+permission: blockintegrations.use
+pages:
+  - title: 'Memulai'
+    text: |
+      BlockIntegrations membangun fungsi langsung dari blok dunia. Dua belas kombinasi blok, menara, dan tungku yang bisa di-upgrade bekerja sendiri-sendiri.
+
+      1. Bangun bangunan yang dijelaskan di bawah sampai lengkap.
+      2. Gunakan blok fungsi paling atas atau gerakan yang dijelaskan.
+      3. Untuk bangunan yang bisa di-upgrade, menyelinap + klik kanan untuk membuka menu dan bayar upgrade dengan poin XP asli.
+
+      Ikhtisar di game: /vmenu → Building & Tech → Blocks & Upgrades (atau /bi). Di sana ada panduan kombinasi, menara, dan tungku; di chat kamu juga bisa memakai /bi combos, /bi towers, dan /bi furnaces. Setiap panduan memerlukan izin yang sesuai.
+
+      Semua menu upgrade punya tombol "← Kembali" (ke ikhtisar) dan "⌂ Menu utama".
+
+      Jika sebuah kombinasi atau menara tidak lengkap, menyelinap + klik kanan blok kontrolnya yang paling mungkin (dengan izin yang sesuai) untuk melihat blok yang hilang atau salah beserta koordinatnya. Pemeriksaan hanya membaca chunk yang termuat dan tidak pernah memperbaiki apa pun.
+  - title: 'Penyortir inventaris'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/sorter.gif"
+    text: |
+      Penyortir memindahkan item dari inventaris utamamu ke peti terdekat yang sudah berisi item yang sama.
+
+      1. Pasang pelat tekan ringan (emas) di atas blok bangunan tembaga penuh apa pun.
+      2. Taruh peti di dekatnya dan letakkan satu contoh item tiap jenis di dalamnya.
+      3. Lompat ke pelat: slot 9–35 disortir; hotbar, armor, dan tangan kiri tidak disentuh.
+      4. Menyelinap + klik kanan pelat untuk meng-upgrade jangkauan atau cooldown. Jangkauan default 10 blok.
+  - title: 'Penyedot item'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/vacuum.gif"
+    text: |
+      Penyedot menarik item jatuh dan lebih suka menyortirnya ke dalam peti.
+
+      1. Pasang pelat tekan berat (besi) di atas blok bangunan tembaga penuh apa pun.
+      2. Taruh peti pra-sortir di dekatnya jika item harus berakhir di sana.
+      3. Lompat ke pelat. Hanya jika tidak ada peti sama sekali di area pencarian, item masuk ke inventaris utamamu.
+      4. Menyelinap + klik kanan pelat untuk meng-upgrade jangkauan atau cooldown. Default: radius 20 blok dan cooldown 20 tick.
+      5. Pemilik: menyelinap + klik kanan pelat lalu pilih "Otomatis: nyalakan". Penyedot lalu mengumpulkan sendiri item jatuh yang cocok ke peti (default tiap 5 detik), tidak pernah ke inventaris.
+  - title: 'Peluncur dan bidang slime'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/launcher.gif"
+    text: |
+      Peluncur arah melontarkanmu ke arah yang kamu lihat.
+
+      1. Pasang blok slime di atas blok redstone dan lompat ke atasnya.
+      2. Untuk bidang, susun sembilan blok slime sebagai 3×3 datar pada ketinggian yang sama; redstone hanya di bawah blok tengah.
+      3. Kesembilan blok memakai kekuatan dan cooldown blok tengah. Menyelinap + klik kanan blok bidang mana pun untuk membuka menu upgrade bersama.
+      4. Kekuatan dan cooldown bisa di-upgrade. Kekuatan default 1,70 memberi sekitar 15 blok saat melihat mendatar; cooldown-nya 20 tick.
+  - title: 'Penguat lari'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/booster.gif"
+    text: |
+      Penguat mempercepat pemain yang berlari ke arah lari yang sebenarnya.
+
+      1. Pasang es, es padat, atau es biru langsung di atas blok redstone.
+      2. Berlarilah di atas blok es.
+      3. Menyelinap + klik kanan blok es untuk meng-upgrade kekuatan atau cooldown.
+
+      Default: kekuatan 1,15 dan cooldown 10 tick. Secara default, es penguat tidak mencair.
+  - title: 'Lift melayang dan blok penyembuh'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/float-lift-heal.gif"
+    text: |
+      Lift melayang dan blok penyembuh adalah bangunan pendukung yang diam.
+
+      1. Lift melayang: pasang terakota putih di atas blok bangunan tembaga penuh (atau rantai) di atas redstone, lompat dan sentuh terakotanya. Ia melontarkanmu lurus ke atas dan memberi Levitation.
+      2. Upgrade kekuatan, waktu melayang, atau cooldown dengan menyelinap + klik kanan. Dasar: 5 detik Levitation, cooldown 60 tick.
+      3. Blok penyembuh: pasang blok madu langsung di atas redstone.
+      4. Ia menyembuhkan pemain dalam auranya tiap 3 detik. Setelah terkena damage, penyembuhan berhenti minimal 5 detik. Jangkauan, jumlah penyembuhan, dan cooldown bisa di-upgrade.
+  - title: "Pemanen"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/harvester.gif"
+    text: |
+      Pemanen memetik tanaman matang di sekitarnya, menanamnya lagi, dan mengisi peti yang menempel padanya.
+
+      1. Pasang komposter di atas jerami.
+      2. Opsional: taruh peti langsung menempel pada komposter atau jerami. Peti diisi lebih dulu; tanpa peti, atau saat penuh, penyimpanan sendiri pemanen menampung hasilnya (default 27 slot).
+      3. Tiap 10 detik ia memanen gandum, wortel, kentang, bit, nether wart, kakao, semangka, labu, tebu, dan bambu yang matang dalam 4 blok lalu menanam ulang. Ia hanya menunggu saat peti dan penyimpanannya sama-sama penuh.
+      4. Menyelinap + klik kanan komposter untuk upgrade-nya (jangkauan, cooldown) dan untuk memilih profil panen.
+      5. Klik kanan komposter dengan tangan kosong (atau Penyimpanan di menunya) untuk membuka penyimpanan. Hopper yang menyentuh komposter atau jerami mengosongkannya; menghancurkan komposter menjatuhkan isinya.
+  - title: "Pad warp"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/warp-pad.gif"
+    text: |
+      Pad warp membawamu ke padmu yang lain di dunia yang sama.
+
+      1. Pasang lodestone di atas obsidian menangis. Bangun pad kedua di tempat lain.
+      2. Berdiri di atas lodestone dan menyelinap: menu mendaftar padmu yang lain, pad yang dibagikan teman, dan pad publik dalam jangkauan. Klik satu untuk bepergian.
+      3. Dua blok di atas pad tujuan harus kosong. Jangkauan default: 1500 blok; cooldown: 5 detik.
+      4. Menyelinap + klik kanan lodestone untuk mengganti nama, membagikan, atau menjadikannya publik, atau untuk meng-upgrade jarak dan cooldown. Bagikan semua padmu dengan /bi warppads share NAME.
+  - title: "Pengumpul XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-collector.gif"
+    text: |
+      Pengumpul XP menyimpan orb pengalaman, misalnya di bawah farm mob.
+
+      1. Pasang meja pesona di atas blok lapis lazuli.
+      2. Ia menarik orb dalam 6 blok ke dalam blok, hingga 1500 poin XP. Orb dalam 3 blok dari seorang pemain tetap untuk pemain itu.
+      3. Menyelinap + klik kanan meja untuk mengambil 1 level atau semuanya (pemilik dan admin). Klik kanan biasa tetap membuka meja pesona.
+      4. Upgrade: jangkauan dan kapasitas (+1500 per level). Menghancurkan meja menumpahkan XP tersimpan sebagai orb.
+  - title: "Pemuat chunk"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      Pemuat chunk membakar XP untuk menjaga chunk tetap termuat, juga saat kamu offline dan setelah restart.
+
+      1. Pasang jangkar pembangkit di atas obsidian menangis (jangkar bermuatan tidak diterima, dan pemuat tidak pernah bisa diisi). Menyelinap + klik kanan jangkar dengan tangan kosong untuk menu-nya.
+      2. Bahan bakarnya XP: masukkan item yang diterima pembakar XP (batu bara, arang, kayu, bijih, batangan, permata ...) atau arahkan hopper ke jangkar; nilainya persis sama dengan XP di pembakar. Kamu juga bisa memasukkan XP dari bar-mu sendiri. Tidak ada yang kembali keluar.
+      3. Satu batu bara menahan satu chunk selama semenit. Jangkauan: awalnya 1×1; upgrade Jangkauan membuka 3×3 dan 5×5, yang memakai 9 dan 25 kali lipat. Efisiensi menurunkan pemakaian, Kapasitas menaikkan simpanan XP. Matikan untuk menghemat XP.
+      4. Di chunk yang ditahan, blok, hopper, tungku, dan entitas tetap bekerja. Spawn mob alami dan spawner tetap butuh pemain sungguhan di dekat; di beberapa server tanaman juga hanya tumbuh di dekat pemain.
+      5. Mode pemain (pembukaan mahal, 10 kali XP): mob musuh muncul di tempat gelap di chunk yang ditahan seolah ada pemain di sana, hingga batas tertentu. Tidak pernah di dalam mega obor atau area terlindungi.
+      6. Saat XP habis, ia melepas chunk dan dasbormu memperingatkanmu jika kamu memantaunya. Menghancurkan jangkar menjatuhkan item dan XP tersimpan. Maksimal 2 per pemain.
+  - title: "Pembakar XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      Pembakar XP mengubah item menjadi pengalaman tersimpan.
+
+      1. Pasang batu asah di atas blok lapis lazuli. Klik kanan biasa tetap membuka batu asah.
+      2. Menyelinap + klik kanan dengan tangan kosong, klik Masukan lalu masukkan item, atau arahkan hopper ke dalamnya.
+      3. Setiap siklus memproses satu tumpukan. Blok massal dan tanaman memberi sangat sedikit (satu tumpukan cobblestone sekitar 1 poin), bijih, batangan, dan permata lebih banyak; item berenchant sedikit ekstra. Shulker box penuh dan bundle ditolak.
+      4. Ambil 1 level atau semuanya di menu (pemilik dan admin). Saat simpanan penuh, ia berhenti.
+      5. Laju menambah XP per siklus dan Kecepatan memperpendek siklus. Upgrade simpanan XP dan slot masukan secara terpisah. Menghancurkannya menjatuhkan item dan menumpahkan XP.
+  - title: "Mega obor"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      Mega obor menjauhkan spawn mob musuh alami dari basemu.
+
+      1. Tumpuk dua blok berlian, taruh kuali di atasnya, dan isi dengan ember lava.
+      2. Tidak ada mob musuh yang muncul secara alami dalam 32 blok di sekelilingnya (dan 32 blok ke atas dan bawah). Upgrade Jangkauan menambah 4 blok per level, hingga 64.
+      3. Ia hanya bekerja selama kuali berisi lava. Kosongkan atau hancurkan satu blok berlian dan ia langsung berhenti; setelah lava kembali ia bekerja lagi dengan upgrade-nya. Hanya kamu, admin, dan pemain yang boleh membangun di sana yang bisa mengambil atau mengubah lava.
+      4. Spawner, raid, patroli, trial spawner, spawn egg, perintah, dan hewan pasif tidak terpengaruh, dan mob yang berjalan masuk tetap ada.
+      5. Menyelinap + klik kanan kuali dengan tangan kosong untuk melihat radius dan upgrade. Maksimal 3 per pemain.
+  - title: "Lift rantai (item)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      Lift rantai membawa item lurus ke atas, misalnya dari farm ke ruang penyimpanan di atasnya.
+
+      1. Taruh tong dan tegakkan kolom rantai di atasnya (hingga 64). Taruh peti, tong, atau hopper langsung di atas rantai teratas.
+      2. Item di dalam tong (dimasukkan dengan tangan atau hopper) naik lewat rantai ke wadah di atas, awalnya 8 per perjalanan. Kolom yang lebih tinggi butuh waktu sedikit lebih lama.
+      3. Hanya yang muat di atas yang keluar dari tong; sisanya menunggu. Hancurkan sebuah rantai dan item yang sedang berjalan kembali ke tong.
+      4. Upgrade: item per perjalanan dan kecepatan. Menyelinap + klik kanan rantai paling bawah dengan tangan kosong untuk menu-nya.
+      5. Ini bukan lift melayang untuk pemain: itu terakota putih di atas tembaga (atau rantai) di atas redstone.
+  - title: "Pencengkeram mob"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      Pencengkeram mob perlahan menarik mob musuh ke arahnya, misalnya ke tempat pembantaian sebuah farm.
+
+      1. Pasang penangkal petir di atas lodestone. Penangkal petir tetap menjalankan fungsi vanilla-nya.
+      2. Sekali per detik ia mendorong mob musuh dalam 12 blok dengan lembut ke arahnya (Jangkauan hingga 24, upgrade Daya). Ia tidak berteleportasi dan hampir tidak mengangkat mob, jadi dinding dan lantai tetap menahan mereka.
+      3. Tidak pernah pemain, penduduk desa, pedagang, hewan peliharaan, mob bernama, boss, mob di kendaraan atau yang diikat tali, dan tidak pernah mob di dalam area terlindungi.
+      4. Ia hanya bekerja selama ada pemain dalam 64 blok. Maksimal 2 per pemain.
+  - title: 'Upgrade kombinasi dan memindahkan'
+    permission: blockintegrations.combos.upgrade
+    text: |
+      Setiap kombinasi hanya punya jalur upgrade yang sesuai: penyortir/penyedot jangkauan dan cooldown; peluncur/penguat kekuatan dan cooldown; lift melayang kekuatan, durasi, dan cooldown; blok penyembuh jangkauan, jumlah penyembuhan, dan cooldown.
+
+      1. Menyelinap + klik kanan blok fungsi.
+      2. Pilih jalur di menu; harga XP tertera di tombol.
+      3. Ada hingga 10 level. Jangkauan bertambah 1 blok per level, durasi melayang 0,5 detik, dan cooldown menyusut 5 % per level, tetapi tidak pernah di bawah 5 tick.
+      4. Hancurkan blok fungsi: item yang jatuh tetap menyimpan upgrade-nya dan menerapkannya saat dipasang lagi.
+  - title: 'Menara: cara membangunnya'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/tower-parts.gif"
+    text: |
+      Dari atas ke bawah, setiap menara terdiri dari kepala, blok kerja, dan fondasi. Pada ketinggian fondasi, empat blok cincin berdiri membentuk salib ke utara, selatan, timur, dan barat. Kepala adalah titik serang, menu upgrade, dan akses jarahan.
+
+      1. Bangun salah satu tipe persis di bawah.
+      2. Menyelinap + klik kanan kepala untuk membuka jarahan atau upgrade.
+      3. Menara hanya menyerang mob musuh di chunk yang termuat.
+      4. Drop mob dan XP kill dari menara yang terakhir memukul masuk ke peti jarahan virtualnya.
+  - title: 'Menara: tipe pemula'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-starter.gif"
+    text: |
+      Menara murah ini tidak punya upgrade.
+
+      1. Menara Pengawas Zombie: kepala zombie → meja kerajinan → cobblestone; empat papan kayu ek membentuk salib pada ketinggian fondasi. Serangan presisi: 2 damage, jangkauan 8 blok, 30 tick.
+      2. Menara Rekrut: kepala pemain → tong → batu; empat blok cobblestone membentuk salib pada ketinggian fondasi. Serangan presisi: 3 damage, jangkauan 9 blok, 26 tick.
+      3. Menyelinap + klik kanan kepala untuk mengosongkan peti jarahan.
+  - title: 'Menara: pemanah dan meriam'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-archer-cannon.gif"
+    text: |
+      1. Menara Pemanah: tengkorak skeleton → meja pembuat panah → blok bangunan tembaga penuh apa pun; empat bata batu membentuk salib pada ketinggian fondasi. Serangan presisi, dasar 4 damage, jangkauan 14, 20 tick.
+      2. Menara Meriam: kepala creeper → dispenser → tungku ledak; empat blok obsidian membentuk salib pada ketinggian fondasi. Damage area tanpa merusak blok, dasar 8 damage, jangkauan 11, 40 tick.
+      3. Menyelinap + klik kanan kepala untuk jarahan dan upgrade damage, jangkauan, kecepatan, dan looting.
+  - title: 'Menara: api, piglin, naga'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
+    text: |
+      1. Menara Api: tengkorak wither skeleton → blok magma → bata nether; empat bata blackstone halus membentuk salib. Dasar 5 damage, jangkauan 10, 24 tick; membakar target selama 3 detik.
+      2. Menara Emas Piglin: kepala piglin → meja smithing → blok emas; empat bata blackstone halus. Dasar 6 damage, jangkauan 12, 16 tick; menara presisi cepat.
+      3. Menara Naga: kepala naga → jangkar pembangkit → blok purpur; empat bata end stone. Dasar 12 damage, jangkauan 16, 50 tick; damage area besar.
+  - title: 'Upgrade menara dan jarahan'
+    permission: blockintegrations.towers.upgrade
+    text: |
+      1. Menyelinap + klik kanan kepala menara.
+      2. Beli damage, jangkauan, atau kecepatan hingga level 10. Looting punya paling banyak 3 level dan bisa menambah item ekstra pada drop yang cocok dan bisa ditumpuk.
+      3. "Buka peti jarahan" menampilkan item; "Ambil XP kill" membayarkan XP yang terkumpul.
+      4. Saat kamu menghancurkan kepala menara, kepala yang jatuh menyimpan upgrade-nya; isi peti jarahan dijatuhkan agar item dan XP tidak hilang.
+  - title: 'Tungku yang bisa di-upgrade'
+    permission: blockintegrations.furnaces
+    text: |
+      Tungku, tungku ledak, dan pengasap didukung. Saat kamu memasang satu, kamu menjadi pemilik tetapnya. Menyelinap + klik kanan mengambil alih tungku lama tanpa pemilik untukmu.
+
+      1. Pasang tungku yang didukung dan pakai seperti biasa untuk melebur.
+      2. Menyelinap + klik kanan untuk menu upgrade.
+      3. Dengan Vystorm Skills terpasang, bahkan peleburan lewat hopper memberi pemilik tetap XP peleburan/memasak; XP yang didapat saat offline disimpan dan diberikan saat login.
+      4. Hanya pemilik yang bisa mengelolanya; tungku pemain lain memerlukan blockintegrations.furnaces.manage-others.
+  - title: 'Upgrade tungku dan memindahkan'
+    permission: blockintegrations.furnaces.upgrade
+    text: |
+      1. Menyelinap + klik kanan untuk membuka menu tungku dan bayar dengan poin XP asli.
+      2. Hingga level 10: kecepatan peleburan, efisiensi bahan bakar, hasil bonus, dan multi-lebur. Setiap level multi-lebur memproses satu item masukan lagi per siklus peleburan, dibatasi oleh masukan dan slot keluaran.
+      3. Peningkatan XP sampai level 5 dan menaikkan XP tungku vanilla tersimpan serta XP skill peleburan/memasak (Vystorm Skills) sebesar 20 % per level.
+      4. Ambil XP vanilla yang terkumpul di menu dengan "Ambil XP tersimpan". Saat dihancurkan, item tungku menyimpan upgrade, pemilik tetap, dan XP bonus tersimpan.
+
+  - title: 'Alat peracik dan api unggun'
+    permission: blockintegrations.workstations
+    text: |
+      Menyelinap + klik kanan alat peracik, api unggun, atau api unggun jiwa untuk membuka menu upgrade-nya. Pemain yang memasangnya menjadi pemilik; blok lama tanpa pemilik diambil alih saat pertama memakai menu upgrade.
+      Alat peracik: +12% kecepatan peracikan dan +10% daya bahan bakar per level. Api unggun: +12% kecepatan memasak dan +2,5 poin persentase peluang item masakan ekstra per level.
+      Default: hingga level 10; level berikutnya berbiaya 100 kali kuadrat levelnya dalam poin XP. Tetaplah dalam delapan blok. Hanya pemilik atau administrator yang bisa membeli upgrade. Pemakaian biasa tetap tersedia untuk semua orang.
+      Bonus berlaku untuk operasi yang baru dimulai. Drop blok yang sesuai mempertahankan kepemilikan dan upgrade; api unggun memerlukan Sentuhan Sutra. Panduan chat: /bi workstations.
+  - title: 'Animasi menara'
+    permission: blockintegrations.towers
+    text: |
+      Setiap menara punya efek moncong sendiri dan jejak animasi pendek. Meriam menembak melengkung. Tembakan yang kena menampilkan partikel; tembakan meriam dan api juga meluas menjadi cincin.
+      Waktu serangan dan damage tidak berubah. Administrator bisa menonaktifkan kosmetiknya dengan towers.visual-effects di config.yml.
+
+  - title: "Jebakan monster"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/traps.gif"
+    text: |
+      Bangun bingkai obsidian 3×3 (delapan blok). Inti: piston untuk melempar, blok besi untuk paku, blok madu untuk memperlambat.
+      Pasang tombol di depan sebuah blok bingkai. Piston dan tombol menghadap arah efek. Lantai, dinding, dan langit-langit bisa dipakai.
+      Klik kanan pertama mendaftarkan jebakan. Menyelinap + klik kanan untuk mode otomatis dan cooldown 10/15 detik. Default server hanya berlaku untuk jebakan baru.
+      Tombol dan pemicu otomatis berbagi cooldown yang tersimpan. Area: 3×3 memanjang tiga blok ke depan, dengan garis pandang. Hanya monster musuh; tidak untuk pemain atau hewan peliharaan.
+      Pengaturan server: /vsettings server → BlockIntegrations → Jebakan. Panduan lengkap: /bi traps.
+
+  - title: "Jebakan ketapel"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/sling-trap.gif"
+    text: |
+      Jebakan ketapel: blok slime di dalam bingkai obsidian dengan tepat satu tombol di depan. Lantai/langit-langit melempar menjauhi tombol; dinding melempar ke depan dan ke atas.
+      Tekan tombol untuk menembak; menyelinap + klik kanan untuk mode otomatis dan cooldown 10/15 detik. Admin mengatur kekuatan dan dorongan ketapel di pengaturan Jebakan.
+
+  - title: "Upgrade landasan"
+    permission: blockintegrations.anvils
+    text: |
+      Klik kanan landasan untuk membuka menu-nya. Kiri bawah: upgrade landasan. Tengah: pakai landasan.
+      Efisiensi: 5% lebih sedikit level XP per peringkat (maks. 50%). Enchantment: +1 pada batas normal per peringkat (maks. +5), menghapus Terlalu Mahal. Daya tahan: tidak aus saat dipakai. Upgrade memakai poin XP.
+      Harga default: 100 kali kuadrat peringkat baru. Daya tahan berbiaya 2500 poin XP sekali. Kepemilikan dan upgrade tetap ada saat ditambang dan jatuh.
+
+  - title: "Menu alat peracik"
+    permission: blockintegrations.workstations
+    text: |
+      Klik kanan membuka menu alat peracik. Kiri bawah: upgrade alat peracik; tengah: pakai alat peracik. Shift + klik kanan tetap membuka upgrade langsung. Kecepatan dan efisiensi bahan bakar punya hingga 10 peringkat; harga default 100 kali kuadrat peringkat baru dalam poin XP.
+
+  - title: "Bonus ramuan"
+    permission: blockintegrations.workstations
+    text: |
+      Efek ekstra: 5 peringkat masing-masing 1%, maksimum 5%. Kekuatan: 10 peringkat masing-masing peluang 10% untuk +1 level efek, maksimum 100%. Durasi: 10 peringkat masing-masing 25d, maksimum +250d; efek instan tetap instan.
+      Harga dasar dikali kuadrat peringkat baru: ekstra 5000, kekuatan 10000, durasi 1000 poin XP. Satu kali acak per botol jadi, termasuk acakan yang gagal. Ekstra: efek positif level I acak selama 30d plus bonus durasi.
+
+  - title: 'Granat'
+    permission: blockintegrations.grenade.use
+    text: |
+      Taruh satu TNT di tengah grid kerajinan dan delapan item yang sama di sekelilingnya: kamu mendapat satu granat. Lempar dengan klik kanan seperti bola salju; dispenser juga menembakkannya. Granat tidak melukai siapa pun.
+      Granat pengisi (blok tanah, pasir, batu, deepslate, atau rumput): menuangkan 32 blok seperti tanah lepas. Lubang diisi sampai tepinya, tanah datar naik sebagai gundukan rendah, di kaki lereng bahan bersandar ke lereng. Granat rumput menaruh rumput di atasnya.
+      Granat penggali (batu api): mengambil hingga 32 blok tanah alami, dari yang tertinggi, sehingga gundukan diratakan. Balok jatuh di tempat ia mendarat.
+      Granat pertumbuhan (tepung tulang): tanaman, bibit pohon, dan rumput dalam 5 blok tumbuh. Granat benih (benih gandum, wortel, kentang, atau benih bit): menanam di hingga 16 blok tanah garapan kosong. Granat cahaya (obor): memasang hingga 8 obor di tempat gelap, tersebar.
+      Granat hanya mengubah apa yang bisa kamu bangun sendiri di sana, dan tidak pernah area spawn terlindungi.

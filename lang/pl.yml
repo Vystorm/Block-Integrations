@@ -1,0 +1,1856 @@
+# BlockIntegrations – polskie teksty (MiniMessage; {placeholders} są wypełniane przez plugin).
+# Ten plik nigdy nie jest nadpisywany. Brakujące klucze wracają do wersji dołączonej w jarze.
+# Aby dodać język, skopiuj ten plik np. do fr.yml w tym samym folderze, przetłumacz go i użyj /bi reload.
+
+general:
+  no-permission: "<red>Nie masz uprawnień, żeby to zrobić."
+  reloaded: "<green>BlockIntegrations zostało przeładowane."
+  players-only: "<red>Tej komendy mogą używać tylko gracze."
+  settings-unavailable: "<red>Te ustawienia są niedostępne."
+
+menu:
+  title: "Bloki i ulepszenia"
+  description: "Kombinacje bloków, wieże ataku i ulepszalne piece"
+
+guide:
+  title: "Bloki i ulepszenia"
+  body:
+    - "Piece, wieże i kombinacje bloków obsługujesz bezpośrednio przy samej konstrukcji."
+    - "Skradaj się i kliknij prawym przyciskiem odpowiedni blok, aby otworzyć jego ulepszenia."
+    - "Kombinacje bloków: skradanie + prawy przycisk na górnym bloku funkcyjnym."
+    - "Wieże ataku: skradanie + prawy przycisk na głowicy wieży."
+    - "Ulepszalne piece: skradanie + prawy przycisk na piecu."
+  combos:
+    label: "Kombinacje bloków"
+    tooltip: "Konstrukcje, ścieżki ulepszeń i blok leczący"
+  towers:
+    label: "Wieże ataku"
+    tooltip: "Budowa wież, ulepszenia i skrzynia z łupami"
+  furnaces:
+    label: "Ulepszalne piece"
+    tooltip: "Własność, XP umiejętności i ścieżki ulepszeń"
+  settings:
+    label: "⚙ Ustawienia serwera"
+    tooltip: "Zasięgi, wyrzutnie, kombinacje, wieże i piece (admin)"
+  pictures-note: "Obrazki budowy: /bi menu pokazuje każdą konstrukcję jako animowany obrazek, gdy załadowany jest pakiet zasobów Vystorm (ekrany Vystorm). Są też w samouczku: /vmenu → Tutorials → BlockIntegrations. Bez pakietu dostaniesz ten przewodnik tekstowy."
+  pictures-screen:
+    label: "Przewodnik budowy z obrazkami"
+    tooltip: "Wróć do ekranu przewodnika z animowanymi obrazkami budowy"
+  tutorial:
+    label: "Samouczek z obrazkami"
+    tooltip: "Otwiera samouczek BlockIntegrations z Core (/vmenu → Tutorials): każda konstrukcja jako animowany obrazek"
+    unavailable: "<red>Samouczek jest dla ciebie niedostępny."
+  screen:
+    title: "Bloki i ulepszenia · Przewodnik budowy"
+    close: "Zamknij"
+    back: "Wstecz"
+    more: "Więcej opcji"
+    up: "W górę"
+    down: "W dół"
+    picture-pinned-only: "Obrazki budowy wymagają pakietu zasobów Vystorm i przypiętych ekranów (/screen settings)."
+    tower-parts: "Jak zbudowana jest wieża"
+    upgrade: "{name}: {from} → {to} ({max} poziomów), XP za poziom: {costs}"
+    group-other: "Piece i stanowiska"
+    tab-combos: "Kombinacje"
+    tab-towers: "Wieże"
+    tab-traps: "Pułapki"
+    tab-other: "Warsztat"
+    tower-build: "{core} na {pedestal} na {foundation}, z 4× {ring} w krzyż dookoła"
+    picture-number: "Na obrazku: numer {number}"
+  legend:
+    title: "Bloki"
+    title-number: "Bloki numeru {number}"
+    more: "+{count} więcej"
+    line: "Bloki: {blocks}"
+    label:
+      any-copper: "Dowolny pełny blok miedzi"
+      copper-or-chain: "Blok miedzi lub łańcuch"
+      any-ice: "Dowolny lód"
+      anchor-uncharged: "Kotwica odrodzenia (nienaładowana)"
+      lava-cauldron: "Kocioł z lawą"
+      any-chain: "Dowolny łańcuch"
+      any-container: "Dowolny pojemnik (skrzynia, beczka…)"
+      any-button: "Dowolny przycisk"
+    note:
+      optional: "pole opcjonalne"
+      head: "głowica"
+      pedestal: "cokół"
+      foundation: "fundament"
+      ring: "pierścień"
+
+status:
+  line: "<green>BlockIntegrations <gray>- Wieże: <white>{towers} <gray>| Ataki: <white>{attacks} <gray>| Cykle: <white>{cycles} <gray>| Maks. wieży: <white>{tower_max} <gray>| Maks. pieca: <white>{furnace_max} <gray>| Kombinacje: <white>{combos} <gray>| Maks. kombinacji: <white>{combo_max}"
+  switches-on: "<gray>Wszystkie funkcje są włączone."
+  switches-off: "<gray>Wyłączone: <white>{features}"
+  next: "<gray>Następne: "
+  furnaces: "<gray>Ulepszone piece na serwerze: <white>{furnaces}"
+  towers-button: "Wieże"
+  towers-hover: "Kliknij: pokaż wszystkie wieże z lokalizacją"
+  settings-button: "Ustawienia serwera"
+  settings-hover: "Kliknij: otwórz ustawienia"
+  vacuum-auto: "<gray>Automatyczne odkurzacze: <white>{active}</white> włączone, {runs} uruchomień, {moved} przeniesionych przedmiotów, {deferred} czekało na następny tick, {skipped} pominiętych (niezaładowane lub nikogo w pobliżu), {average} µs na uruchomienie (maks. {max} µs)"
+  harvester-storage: "<gray>Magazyny żniwiarek: <white>{moves}</white> przedmiotów zabranych przez leje"
+
+chat:
+  upgrades: "Ulepszenia"
+  upgrades-hover: "Kliknij: otwórz ulepszenia"
+  location: " <gray>Lokalizacja: "
+  too-far:
+    combo: "<yellow>Jesteś za daleko od tej kombinacji bloków."
+    tower: "<yellow>Jesteś za daleko od tej wieży."
+    furnace: "<yellow>Jesteś za daleko od tego pieca."
+
+sorter:
+  success: "<green>Posortowano {moved} przedmiotów do skrzyń: {chests}."
+  nothing: "<gray>W pobliżu nie ma pasującej, wstępnie posortowanej skrzyni."
+
+sort-locks:
+  hold-item: "<gray>Najpierw weź przedmiot do głównej ręki."
+  item-locked: "<gray>Sortownik zatrzymuje teraz każdy przedmiot tego typu: "
+  item-unlocked: "<gray>Sortownik może znowu przenosić ten typ przedmiotu: "
+  items-empty: "<gray>Nie masz typów przedmiotów zablokowanych przed sortowaniem."
+  items-title: "<gray>Typy przedmiotów zatrzymywane przez sortownik (wszystkie warianty, w każdym slocie):"
+  items-cleared: "<gray>Wszystkie twoje blokady typów przedmiotów dla sortownika zostały usunięte."
+  usage: "<yellow>Użycie: /bi sortlock list|clear|slot|item|items|clearitems (numery slotów to wewnętrzne sloty 9–35 głównego ekwipunku)."
+  invalid: "<red>Wybierz wewnętrzny slot głównego ekwipunku od 9 do 35 albo użyj list/clear."
+  list-empty: "<gray>Żaden slot głównego ekwipunku nie jest zablokowany. Numery slotów używają wewnętrznej numeracji Minecrafta 9–35."
+  list: "<gray>Zablokowane sloty głównego ekwipunku (wewnętrzna numeracja Minecrafta 9–35): <white>{slots}"
+  locked: "<green>Slot {slot} głównego ekwipunku jest teraz zablokowany przed sortowaniem."
+  unlocked: "<green>Slot {slot} głównego ekwipunku nie jest już zablokowany przed sortowaniem."
+  cleared: "<green>Wszystkie twoje osobiste blokady slotów sortownika zostały usunięte."
+
+chest-priority:
+  menu:
+    title: "Priorytety skrzyń"
+    button: "Kolejność"
+    tooltip: "Które skrzynie twój sortownik i odkurzacz wypełniają jako pierwsze"
+    intro: "Preferowane skrzynie wypełniają się pierwsze. Skradaj się przy ustawianiu skrzyni nadmiarowej, aby przyjmowała wszystkie resztki."
+    row: "{number}. {chest}"
+    row-overflow: "Nadmiar: {chest}"
+    empty: "Brak priorytetów skrzyń."
+    count: "{count} z {max} preferowanych skrzyń"
+    add: "Dodaj skrzynię"
+    remove: "Usuń"
+    remove-confirm: "Usunąć tę skrzynię z priorytetów?"
+    clear: "Wyczyść"
+    clear-confirm: "Usunąć wszystkie twoje priorytety skrzyń?"
+    confirm-button: "Tak"
+    chest-remove: "Kliknij: usuń"
+    pick-hint: "Dodaj skrzynię: kliknij, potem wskaż skrzynię i kliknij ją lewym przyciskiem."
+    look-hint: "Dodaj skrzynię: spójrz na skrzynię w odległości do 6 bloków, potem kliknij przycisk."
+    look-again: "<red>Spójrz na załadowaną skrzynię w odległości do 6 bloków i kliknij przycisk jeszcze raz."
+    select-first: "<red>Najpierw wybierz skrzynię z listy."
+    pick-title: "Dodaj skrzynię do priorytetów"
+    pick-subtitle: "Wskaż skrzynię i kliknij ją lewym przyciskiem"
+  usage: "<yellow>Użycie: /bi chestpriority add|overflow|remove|list|clear. Przy add/overflow/remove spójrz na załadowaną skrzynię w odległości do 6 bloków. Skradaj się przy overflow, aby przyjmowała wszystkie resztki."
+  look-at-chest: "<red>Najpierw spójrz na załadowaną skrzynię w odległości do 6 bloków."
+  limit: "<red>Możesz zapisać najwyżej 8 pozycji preferowanych skrzyń i 1 pozycję nadmiaru."
+  add: "<green>Dodano preferowaną skrzynię: {chest}"
+  overflow: "<green>Ustawiono skrzynię nadmiarową: {chest}"
+  remove: "<green>Usunięto preferencję skrzyni: {chest}"
+  cleared: "<green>Wyczyszczono twoje osobiste priorytety skrzyń."
+  list-empty: "<gray>Nie masz osobistych priorytetów skrzyń."
+  list: "<gray>Preferowane skrzynie (po kolei): <white>{chests}<gray> | Nadmiar (ostatni, tylko pasujące przedmioty): <white>{overflow}"
+
+vacuum:
+  chests: "<green>Odkurzono {moved} upuszczonych przedmiotów do skrzyń: {chests}."
+  inventory: "<green>Odkurzono {moved} upuszczonych przedmiotów do twojego ekwipunku."
+  nothing: "<gray>Nie odkurzono żadnych pasujących upuszczonych przedmiotów."
+
+upgrade:
+  maxed: "<yellow>Ta ścieżka ulepszeń jest już na maksimum."
+  offer-changed: "<yellow>Oferta ulepszenia się zmieniła."
+  need-xp: "<red>Potrzebujesz {cost} punktów XP na to ulepszenie."
+  done: "<green>{upgrade} ulepszono do poziomu {level}. <gray>Koszt: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray> raport z budowy:"
+  unloaded: "<yellow>{machine}: części w niezaładowanym chunku nie mogą jeszcze zostać sprawdzone."
+  finding: "<gray>• {part}: oczekiwano <white>{expected}<gray>, znaleziono <white>{actual}<gray> na <white>{x}, {y}, {z}<gray>."
+  part:
+    control: "blok sterujący"
+    base: "podstawa"
+    lower-base: "dolna podstawa"
+    pedestal: "cokół"
+    foundation: "fundament"
+    ring: "pierścień"
+
+combo:
+  mine:
+    header: "<gold>Twoje kombinacje bloków <gray>({count}):"
+    empty: "<gray>Nie zbudowałeś jeszcze żadnych kombinacji bloków. /bi combos pokazuje jak."
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | {blocks} m stąd"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… i {count} więcej."
+    hint: "<dark_gray>Kombinacje zbudowane przed 2.20.0 pojawią się tutaj, gdy ich użyjesz."
+  sorter:
+    name: "Sortownik ekwipunku"
+    structure: "lekka (złota) płyta naciskowa na dowolnym pełnym miedzianym bloku budulcowym"
+  vacuum:
+    name: "Odkurzacz przedmiotów"
+    structure: "ciężka (żelazna) płyta naciskowa na dowolnym pełnym miedzianym bloku budulcowym"
+  launcher:
+    name: "Wyrzutnia kierunkowa"
+    structure: "szlamowy blok na bloku czerwonego kamienia; opcjonalnie pole szlamu 3×3 wokół środka"
+  booster:
+    name: "Przyspieszacz sprintu"
+    structure: "lód, zbity lód lub niebieski lód na bloku czerwonego kamienia"
+  float-launcher:
+    name: "Winda lewitacji"
+    structure: "biała terakota na pełnym bloku miedzi lub łańcuchu, na bloku czerwonego kamienia"
+  heal:
+    name: "Blok leczący"
+    structure: "blok miodu na bloku czerwonego kamienia"
+  harvester:
+    name: "Żniwiarka"
+    structure: "kompostownik na belce siana"
+  warp-pad:
+    name: "Płyta teleportacyjna"
+    structure: "magnetyt na płaczącym obsydianie"
+    unnamed: "Płyta {x} {y} {z}"
+    limit: "<red>Masz już maksymalną liczbę <white>{max}</white> płyt teleportacyjnych. <gray>Najpierw zniszcz jedną ze swoich."
+    disabled: "<red>Płyty teleportacyjne są wyłączone na tym serwerze."
+    no-access: "<red>Nie możesz używać tej płyty teleportacyjnej. <gray>Jej właściciel może ci ją udostępnić."
+    no-destinations: "<yellow>W tym świecie w promieniu <white>{blocks}</white> bloków nie ma innej płyty teleportacyjnej, której możesz użyć. <gray>Zbuduj drugą płytę lub poproś znajomego o udostępnienie swojej."
+    gone: "<red>Ta płyta teleportacyjna zniknęła lub jest niekompletna."
+    stand-on-pad: "<yellow>Stań na płycie teleportacyjnej, aby podróżować."
+    too-far: "<red>Ta płyta jest poza zasięgiem (<white>{blocks}</white> bloków). <gray>Ulepsz dystans tej płyty."
+    cooldown: "<yellow>Twój warp się ładuje: <white>{seconds}</white> s."
+    blocked: "<red>{name} jest zablokowana: <gray>dwa bloki nad nią muszą być wolne."
+    arrived: "<light_purple>Teleportowano do <white>{name}</white>."
+    not-yours: "<red>Tylko właściciel tej płyty teleportacyjnej może to zrobić."
+    usage: "<yellow>Użycie: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>Nazwa: <white>{name}"
+      use: "<gray>Stań na płycie i skradaj się, aby podróżować. Udostępniono <white>{guests}</white> graczom dla wszystkich płyt, <white>{pad_guests}</white> tylko dla tej płyty."
+      rename: "Zmień nazwę"
+      rename-tooltip: "Nadaj tej płycie nazwę do menu podróży (tylko właściciel)"
+      public-yes: "<gray>Publiczna: <green>tak</green>. Każdy, kto może używać płyt teleportacyjnych, może tu podróżować."
+      public-no: "<gray>Publiczna: <white>nie</white>"
+      public-off: "<gray>Publiczna: <yellow>wyłączone na tym serwerze</yellow>. Płyta jest traktowana jako prywatna, dopóki przełącznik nie zostanie włączony."
+      owner-upgrades: "<gray>Tylko właściciel lub admin może ulepszyć tę płytę."
+      make-public: "Ustaw jako publiczną"
+      make-public-tooltip: "Każdy może podróżować do tej płyty. Do {max} publicznych płyt na gracza."
+      make-private: "Ustaw jako prywatną"
+      make-private-tooltip: "Tylko ty i gracze, którym udostępnisz, znowu będziecie mogli tu podróżować."
+      share: "Udostępnij"
+      share-tooltip: "Wybierz graczy, którzy mogą podróżować tylko do tej płyty lub do wszystkich twoich płyt"
+      distance-tooltip: "Zasięg {from} → {to} bloków (najwyższy poziom: {max}). Płyta, na której stoisz, określa, jak daleko możesz podróżować."
+    rename:
+      title: "Zmień nazwę płyty teleportacyjnej"
+      question: "Nowa nazwa (litery, cyfry, spacje):"
+      invalid: "<red>Ta nazwa jest pusta lub nieprawidłowa. <gray>Użyj do {max} liter, cyfr i spacji."
+      done: "<green>Zmieniono nazwę płyty teleportacyjnej na <white>{name}</white>."
+    travel:
+      title: "Płyta teleportacyjna"
+      body: "<gray>Z <white>{name}</white> <gray>| zasięg <white>{blocks}</white> bloków. Wybierz cel podróży:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "Twoja płyta"
+      shared: "Udostępnione przez {owner}"
+      page: "<gray>Strona {page}/{pages} ({count})"
+      button-public: "[Publiczna] {name} ({distance} m)"
+      shared-pad: "Udostępnione przez {owner} (ta płyta)"
+      public: "Publiczna płyta gracza {owner}"
+      reach-note: "Zasięg płyty, na której stoisz: {blocks} bloków"
+    state:
+      active: "aktywna"
+      incomplete: "niekompletna"
+      unloaded: "niezaładowana"
+    list:
+      header: "<light_purple>Twoje płyty teleportacyjne <gray>({count}/{max}):"
+      empty: "<gray>Na razie brak. Zbuduj jedną: magnetyt na płaczącym obsydianie."
+      entry: "<gray>• <white>{name}</white> <gray>| zasięg {blocks} bloków | {state}"
+      guests: "<gray>Udostępnione: <white>{players}"
+      no-guests: "<gray>Nikomu nie udostępniono."
+      hint: "<gray>Udostępnij graczowi: skradanie + prawy przycisk na nim → Płyty teleportacyjne, lub /bi warppads share NAME."
+      public: "<gray>  publiczna: każdy może tu podróżować"
+      pad-guests: "<gray>  tylko ta płyta: <white>{players}"
+    share:
+      added: "<green>{player} może teraz używać wszystkich twoich płyt teleportacyjnych."
+      removed: "<yellow>{player} nie może już używać twoich płyt teleportacyjnych."
+      unchanged: "<gray>Nic się nie zmieniło dla {player}."
+      full: "<red>Udostępniasz już swoje płyty {max} graczom."
+      self: "<red>Twoje własne płyty zawsze są twoje."
+      unknown: "<red>Gracz o nazwie {player} nigdy tu nie grał."
+      pad-added: "<green>{player} może teraz podróżować do {name}."
+      pad-removed: "<yellow>{player} nie może już podróżować do {name}."
+      pad-full: "<red>Ta płyta jest już udostępniona {max} graczom."
+    menu:
+      shared: "<light_purple>Płyty teleportacyjne: udostępnione"
+      not-shared: "<gray>Płyty teleportacyjne: nieudostępnione"
+      lore-shared: "<gray>{player} może podróżować na twoich płytach teleportacyjnych ({pads}).\n<yellow>Kliknij: cofnij dostęp"
+      lore-not-shared: "<gray>Pozwól graczowi {player} podróżować na twoich płytach teleportacyjnych ({pads}).\n<yellow>Kliknij: udostępnij"
+    public:
+      confirm-public-title: "Ustawić płytę jako publiczną?"
+      confirm-public: "<white>{name}</white> <gray>staje się publiczna: każdy, kto może używać płyt teleportacyjnych, może tu podróżować z płyty w zasięgu. Tylko ty lub admin możecie zmienić jej nazwę, ulepszyć ją, zniszczyć i znowu ustawić jako prywatną."
+      confirm-public-button: "Ustaw jako publiczną"
+      confirm-private-title: "Ustawić płytę jako prywatną?"
+      confirm-private: "<white>{name}</white> <gray>staje się prywatna: tylko ty i gracze, którym udostępnisz, możecie tu podróżować."
+      confirm-private-button: "Ustaw jako prywatną"
+      now-public: "<green>{name} jest teraz publiczna."
+      now-private: "<yellow>{name} jest znowu prywatna."
+      switched-off: "<red>Publiczne płyty teleportacyjne są wyłączone na tym serwerze."
+      cap: "<red>Masz już {max} publicznych płyt teleportacyjnych. <gray>Najpierw ustaw jedną jako prywatną."
+      no-owner: "<red>Ta płyta teleportacyjna nie ma jeszcze właściciela. <gray>Skradaj się + kliknij ją prawym przyciskiem raz, aby ją przejąć."
+      protected: "<red>Ta publiczna płyta teleportacyjna należy do {owner}. <gray>Tylko właściciel lub admin może ją zniszczyć."
+    share-page:
+      title: "Udostępnij {name}"
+      body: "<gray>Lewo: może podróżować tylko do <white>{name}</white>. Prawo: wszystkie płyty teleportacyjne gracza {owner} (tak samo jak /bi warppads share). Kliknij, aby przełączyć."
+      empty: "<gray>Nikogo innego nie ma online i nikt nie ma jeszcze dostępu."
+      offline: "{player} (offline)"
+      pad-on: "<green>{player} | ta płyta: tak"
+      pad-off: "<gray>{player} | ta płyta: nie"
+      pad-on-tooltip: "{player} może podróżować do {name}. Kliknij: cofnij"
+      pad-off-tooltip: "Kliknij: {player} może podróżować tylko do {name}"
+      all-on: "<green>{player} | wszystkie płyty: tak"
+      all-off: "<gray>{player} | wszystkie płyty: nie"
+      all-on-tooltip: "{player} może podróżować do wszystkich płyt gracza {owner}. Kliknij: cofnij"
+      all-off-tooltip: "Kliknij: {player} może podróżować do wszystkich płyt gracza {owner}"
+  xp-collector:
+    name: "Zbieracz XP"
+    structure: "stół do zaklinania na bloku lapis lazuli"
+    owner-only: "<red>Tylko właściciel tego zbieracza XP może zabrać z niego XP."
+    empty: "<gray>Zbieracz XP jest pusty."
+    taken: "<green>Zabrano <white>{points}</white> punktów XP. <gray>Zostało w zbieraczu: {left}."
+    dialog:
+      stored: "<gray>Zgromadzono: <white>{stored}</white> / {capacity} punktów XP"
+      take-level: "Zabierz 1 poziom"
+      take-all: "Zabierz wszystko ({stored} XP)"
+      owner-only: "<gray>Tylko właściciel może zabrać zgromadzone XP."
+  slime-field:
+    name: "Pole szlamu 3×3"
+    info: "Wspólne ulepszenia dla wszystkich dziewięciu bloków szlamu. Środkowy blok zachowuje ulepszenia po zniszczeniu."
+  guide:
+    header: "<gold><bold>Kombinacje bloków</bold></gold> <gray>- Ulepszenia"
+    open: "<gray>Skradanie + prawy przycisk na górnym bloku funkcyjnym otwiera menu ulepszeń."
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>W zależności od konstrukcji zasięg, moc, czas działania efektu i czas odnowienia można ulepszyć do poziomu <white>{max}<gray>."
+    float: "<gray>Winda lewitacji daje już na poziomie 0 pięć sekund Lewitacji I."
+    heal: "<gray>Blok leczący powoli leczy graczy w swojej aurze. Po otrzymaniu obrażeń czeka {seconds} sekund; minimalny dystans: <white>{distance} bloków<gray>."
+    warp: "<gray>Płyta teleportacyjna: stań na magnetycie i skradaj się, aby wybrać cel. Udostępniaj płyty znajomym przez menu gracza lub /bi warppads."
+    xp: "<gray>Zbieracz XP: zbiera kule, obok których nie stoi żaden gracz; zabierz XP z jego menu. Zniszczenie go rozsypuje zgromadzone XP."
+    harvester-storage: "<gray>Żniwiarka: najpierw wypełnia się przylegająca skrzynia, potem jej własny magazyn z <white>{slots}</white> slotami (prawy przycisk na kompostowniku pustą ręką lub przycisk Magazyn w jej menu). Lej stykający się z kompostownikiem lub belą siana opróżnia go. Czeka tylko wtedy, gdy oba są pełne; zniszczenie wyrzuca zawartość magazynu."
+    vacuum-automatic: "<gray>Odkurzacz przedmiotów: jego właściciel może przełączyć go w menu na Automatyczny; wtedy co <white>{seconds}</white> s zbiera pasujące upuszczone przedmioty do skrzyń, nigdy do ekwipunku (do {max} na gracza)."
+    chunk-loader: "<gray>Ładowarka chunków: spala XP (przedmioty w slotach paliwa, warte tyle, ile daje palnik XP, lub XP z twojego paska) i utrzymuje załadowane od 1×1 do {side}×{side} chunków, dopóki jest XP, także gdy nikogo nie ma online. Jeden węgiel utrzymuje jeden chunk przez minutę. Maks. {max} na gracza."
+    xp-burner: "<gray>Palnik XP: wrzucone przedmioty spalają się na zgromadzone XP, szybko w przypadku bloków hurtowych i upraw; zabierz XP z jego menu."
+    mega-torch: "<gray>Mega pochodnia: w promieniu {radius} bloków nie pojawiają się naturalne wrogie moby (do {max} z ulepszeniami). Spawnery, najazdy i jajka przywołujące nadal działają."
+    mega-torch-fuel: "<gray>Mega pochodnia: dopóki ma paliwo, w promieniu {radius} bloków nie pojawiają się naturalne wrogie moby (do {max} z ulepszeniami). Spawnery, najazdy i jajka przywołujące nadal działają."
+    item-lift: "<gray>Winda łańcuchowa (przedmioty): ustaw łańcuchy na beczce, a na wierzchu skrzynię, beczkę lub lej; przedmioty z beczki wędrują łańcuchami w górę do niego (do {max} łańcuchów). To nie winda lewitacji dla graczy."
+    mob-gripper: "<gray>Chwytacz mobów: powoli przyciąga wrogie moby w promieniu {radius} bloków (do {max} z ulepszeniami). Nigdy graczy, wieśniaków, zwierzaków, mobów z nazwą ani bossów."
+  heal-too-close: "<red>Następny blok leczący jest zbyt blisko. <gray>Minimalny dystans: <white>{distance} bloków<gray>."
+  claimed: "<gray>Ta kombinacja bloków nie miała jeszcze właściciela i teraz należy do ciebie (jest widoczna na twojej stronie)."
+  claim-denied: "<gray>Ta kombinacja bloków nie ma jeszcze właściciela. Przejąć ją może tylko ktoś, kto może tu budować; do tego czasu tylko admini mogą zabrać z niej XP lub zmienić jej nazwę."
+  recognized: "<green>Rozpoznano: {name}. <gray>Skradanie + prawy przycisk na górnym bloku otwiera ulepszenia. "
+  no-use: "<red>Nie możesz używać kombinacji bloków."
+  no-upgrade: "<red>Nie możesz ulepszać kombinacji bloków."
+  incomplete: "<red>Kombinacja bloków nie jest już kompletna."
+  dialog:
+    title: "Ulepszenia: {name}"
+    header: "{name} | maksymalny poziom {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "aura {blocks} bloków"
+    hearts: "{hearts} serc na impuls"
+    heal-cooldown: "impuls co {pulse} s / {damage} s po obrażeniach"
+    blocks: "{blocks} bloków"
+    velocity: "prędkość {value}"
+    seconds: "{value} sekund"
+    xp: "{points} punktów XP"
+    chunks: "{side}×{side} chunków"
+    fuel-percent: "{percent} % zużycia paliwa"
+    unlocked: "odblokowane"
+    locked: "zablokowane"
+    items: "{items} przedmiotów na cykl"
+    items-trip: "{items} przedmiotów na kurs"
+    lift-speed: "kurs co {seconds} s, {block} s na łańcuch"
+    pull: "{value} przyciągania na sekundę"
+  chunk-loader:
+    name: "Ładowarka chunków"
+    structure: "kotwica odrodzenia na płaczącym obsydianie"
+  xp-burner:
+    name: "Palnik XP"
+    structure: "kamień szlifierski na bloku lapis lazuli"
+  mega-torch:
+    name: "Mega pochodnia"
+    structure: "kocioł wypełniony lawą na dwóch blokach diamentu"
+  item-lift:
+    name: "Winda łańcuchowa (przedmioty)"
+    structure: "łańcuchy ustawione na beczce, pojemnik na wierzchu"
+  mob-gripper:
+    name: "Chwytacz mobów"
+    structure: "piorunochron na magnetycie"
+
+combo-upgrade:
+  range: "Zasięg"
+  power: "Moc"
+  duration: "Czas działania efektu"
+  cooldown: "Czas odnowienia"
+  distance: "Dystans"
+  capacity: "Pojemność"
+  efficiency: "Wydajność"
+  player-mode: "Tryb gracza"
+  throughput: "Przepustowość"
+  inventory: "Pojemność ekwipunku"
+  speed: "Prędkość"
+  items-per-trip: "Przedmioty na kurs"
+  strength: "Siła"
+
+tower:
+  zombie-starter:
+    name: "Wieża strażnicza zombie"
+  player-starter:
+    name: "Wieża rekrutów"
+  archer:
+    name: "Wieża łuczników"
+  cannon:
+    name: "Wieża armatnia"
+  flame:
+    name: "Wieża ognia"
+  piglin:
+    name: "Złota wieża piglinów"
+  dragon:
+    name: "Wieża smoka"
+  any-copper: "dowolny pełny blok miedzi"
+  guide:
+    header: "<gold><bold>Wieże BlockIntegrations"
+    intro: "<gray>Zbuduj jedną z tych konstrukcji i głowicę postaw na końcu. Skradanie + prawy przycisk na głowicy otwiera ulepszenia."
+    structure: "{name}<gray>: {core} na {pedestal} na {foundation}, z 4× {ring} w krzyż dookoła{upgrades}"
+    upgradeable: "<dark_gray> [walka do 10, grabież do 3]"
+    starter: "<green> [tania wieża startowa, bez ulepszeń]"
+    levels: "<gray>Pięć zwykłych wież może ulepszać obrażenia, zasięg i szybkość ataku do poziomu <white>{max} <gray>oraz grabież do poziomu <white>{looting}<gray>. Dwóch tanich wież startowych nie można ulepszać."
+    loot: "<gray>Menu wieży ma skrzynię na łupy z mobów i przycisk do wypłaty zebranego XP za zabójstwa. Nadmiar łupów przepada."
+    ring: "<gray>Pierścień składa się z czterech bloków na wysokości fundamentu: północ, południe, wschód i zachód."
+  built: "<green>Wieża ataku zbudowana i przypisana do ciebie. <gray>Skradanie + prawy przycisk na głowicy ją otwiera. "
+  open-hover: "Kliknij: otwórz wieżę"
+  incomplete-structure: "<red>Nie rozpoznano kompletnej konstrukcji wieży."
+  no-use: "<red>Nie możesz używać wież ataku."
+  no-build: "<red>Nie możesz budować wież ataku."
+  no-upgrade-permission: "<red>Nie możesz ulepszać wież."
+  not-complete: "<red>Wieża nie jest już kompletna."
+  starter-no-upgrades: "<yellow>Ta tania wieża startowa nie ma ulepszeń."
+  owned-by: "<red>Ta wieża należy do {owner}."
+  nobody: "nikt"
+  claimed: "<gray>Ta wieża nie miała jeszcze właściciela i teraz należy do ciebie."
+  limit: "<red>Masz już {owned} wież (maksimum {max}). "
+  my-towers: "Moje wieże"
+  my-towers-hover: "Kliknij: pokaż twoje wieże z lokalizacją"
+  loot-full: "<yellow>W skrzyni z łupami twojej wieży ({name}) nie ma miejsca na łupy. Nowe ataki są wstrzymywane, jeśli ta opcja jest włączona; pociski już w locie nadal mogą ją przepełnić. "
+  loot-button: "Skrzynia z łupami"
+  loot-hover: "Kliknij: otwórz skrzynię z łupami"
+  loot-title: "{name}<dark_gray> | Łupy"
+  no-xp: "<yellow>Ta wieża nie zebrała jeszcze XP za zabójstwa."
+  withdrawn: "<green>Wypłacono <yellow>{xp} punktów XP <green>z wieży."
+  list:
+    header: "<gold>Wieże: <white>{count}"
+    unknown-player: "<red>Gracz o nazwie {player} nigdy tu nie grał."
+    near-header: "Wieże w promieniu 48 bloków: {count} ({shown} na tej stronie)"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>niezaładowana"
+    active: "<green>aktywna"
+    incomplete: "<red>niekompletna"
+  remove:
+    look: "<yellow>Spójrz na głowicę wieży."
+    done: "<green>Wieża usunięta; jej łupy i XP wypadły przy głowicy."
+  dialog:
+    title: "Ulepszenia: {name}"
+    header: "{name} | Właściciel: {owner} | XP za zabójstwa: {xp}"
+    stats: "Obrażenia {damage} | Zasięg {range} bloków | Atakuje co {ticks} ticków{xp_rule}"
+    xp-rule: " | XP tylko gdy gracz jest w promieniu {radius} bloków"
+    starter: "Tania wieża startowa bez ulepszeń."
+    loot: "Otwórz skrzynię z łupami"
+    withdraw: "Wypłać XP za zabójstwa"
+  value:
+    damage: "{value} obrażeń"
+    range: "{value} bloków"
+    speed: "{ticks} ticków"
+    looting-none: "Brak dodatkowych łupów"
+    looting: "0-{level} dodatkowych przedmiotów na stos łupów"
+
+tower-upgrade:
+  damage: "Obrażenia"
+  range: "Zasięg"
+  speed: "Szybkość ataku"
+  looting: "Grabież"
+
+furnace:
+  name:
+    furnace: "Piec"
+    blast-furnace: "Wielki piec"
+    smoker: "Wędzarnia"
+  guide:
+    intro:
+      - "<gold><bold>Ulepszalne piece"
+      - "<gray>Obsługiwane: <white>piec, wielki piec i wędzarnia<gray>."
+      - "<gray>Gracz, który go postawi, zostaje jego stałym właścicielem. Istniejące piece przejmuje się skradaniem + prawym przyciskiem."
+      - "<gray>Z zainstalowanym Vystorm Skills automatyczne przetapianie zasilane lejem daje właścicielowi XP umiejętności przetapiania/gotowania i korzysta z jego zdolności przetapiania."
+      - "<gray>Zwykłe XP zebrane podczas pracy pieca można wypłacić w menu pieca przyciskiem \"Wypłać zgromadzone XP\"."
+    paths: "<gray>Ścieżki ulepszeń do poziomu {max}: <white>szybkość przetapiania, wydajność paliwa, dodatkowy plon i multiprzetapianie<gray>."
+    outro:
+      - "<gray>Bonus XP ma najwyżej <white>5 poziomów <gray>i zwiększa zarówno zgromadzone zwykłe XP, jak i XP umiejętności przetapiania/gotowania (Vystorm Skills)."
+      - "<gray>Każdy poziom multiprzetapiania przetwarza jeden dodatkowy przedmiot w tym samym cyklu przetapiania i daje za niego XP pieca i umiejętności."
+  placed: "<green>Ten {name} należy teraz do ciebie na stałe. <gray>Skradanie + prawy przycisk otwiera ulepszenia. "
+  no-use: "<red>Nie możesz używać ulepszalnych pieców."
+  claimed: "<green>Piec przejęty i na stałe powiązany z twoim profilem umiejętności."
+  owned-by: "<red>Ten piec należy na stałe do <white>{owner}<red>."
+  unknown-owner: "Nieznany"
+  gone: "<red>Piec już nie istnieje."
+  no-upgrade-permission: "<red>Nie możesz ulepszać pieców."
+  maxed: "<yellow>Ta ścieżka ulepszeń pieca jest już na maksimum."
+  no-owner: "<red>Ten piec nie ma stałego właściciela."
+  only-owner: "<red>Tylko stały właściciel może wypłacić zgromadzone XP."
+  no-xp: "<yellow>Ten piec nie zgromadził jeszcze pełnego punktu XP."
+  withdraw-failed: "<red>Nie udało się wypłacić XP z pieca."
+  withdrawn: "<green>Wypłacono <yellow>{xp} punktów XP <green>z: {name}."
+  dialog:
+    title: "Ulepszenia: {name}"
+    header: "{name} | Właściciel: {owner}"
+    withdraw: "Wypłać zgromadzone XP ({xp})"
+  metrics:
+    pending-skill: "<gray>XP umiejętności pieców w kolejce dla tego właściciela (wszystkie piece): <white>{xp}<gray>. Oddzielnie od XP do wypłaty z pieca."
+    observed: "<gray>Zaobserwowano w ciągu ostatnich ok. {seconds}s: <white>{smelts} ukończonych przetopień, {fuel} zużytych przedmiotów paliwa, {outputs} przetworzonych przedmiotów wyjściowych; {yield} wywołanych przedmiotów dodatkowego plonu."
+    speed-preview: "<gray>Oczekiwany mnożnik szybkości z tym ulepszeniem: <white>{current}× → {next}×<gray>."
+    yield-preview: "<gray>Oczekiwana szansa na dodatkowy plon z tym ulepszeniem: <white>{current} → {next}<gray>."
+  value:
+    speed: "{value}× szybkość"
+    fuel: "{value}× czas palenia"
+    yield: "{value} szansy na dodatkowy przedmiot"
+    multismelt: "{items} przedmiotów na cykl przetapiania"
+    xp-boost: "{value}× XP pieca i umiejętności"
+
+furnace-upgrade:
+  speed: "Szybkość przetapiania"
+  fuel: "Wydajność paliwa"
+  yield: "Dodatkowy plon"
+  multismelt: "Multiprzetapianie"
+  xp-boost: "Bonus XP"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>Stały właściciel: <white>{owner}"
+  experience: "<gray>Zgromadzone bonusowe XP: <white>{xp}"
+  footer: "<dark_gray>Ulepszenia są stosowane po postawieniu."
+
+settings:
+  dialog:
+    title: "BlockIntegrations – Serwer"
+    body: "Zmiany są zapisywane w config.yml i od razu przeładowywane."
+  section:
+    blocks:
+      title: "Bloki podstawowe"
+      header: "BlockIntegrations: Bloki podstawowe"
+      description: "Sortownik, odkurzacz, wyrzutnia, przyspieszacz sprintu i winda lewitacji"
+    combos:
+      title: "Kombinacje bloków"
+      header: "BlockIntegrations: Kombinacje bloków"
+      description: "Ulepszenia kombinacji, blok leczący, płyty teleportacyjne i zbieracz XP"
+    towers:
+      title: "Wieże ataku"
+      header: "BlockIntegrations: Wieże ataku"
+      description: "Wieże, XP za zabójstwa i namierzanie"
+    furnaces:
+      title: "Ulepszalne piece"
+      header: "BlockIntegrations: Ulepszalne piece"
+      description: "Ulepszenia pieców i bonusy na poziom"
+    anvils:
+      header: "BlockIntegrations: Kowadła"
+      title: "Kowadła"
+      description: "Ulepszenia kowadeł i ceny"
+    traps:
+      title: "Pułapki"
+      header: "BlockIntegrations: Pułapki"
+      description: "Włączanie pułapek, wartości domyślne, siła rzutu i obrażenia"
+    fuel-machines:
+      title: "Maszyny paliwowe"
+      header: "BlockIntegrations: Maszyny paliwowe"
+      description: "Ładowarka chunków, palnik XP i mega pochodnia"
+  option:
+    grenades-max-per-tick:
+      label: "Granaty na tick"
+      description: "Maksymalna liczba wylądowanych granatów obsługiwanych w jednym ticku serwera; reszta czeka na następny tick."
+    grenades-fill-blocks:
+      label: "Bloki granatu wypełniającego"
+      description: "Bloki, które stawia jeden granat wypełniający."
+    grenades-fill-radius:
+      label: "Zasięg granatu wypełniającego"
+      description: "Jak daleko granat wypełniający wysypuje swoje bloki."
+    grenades-fill-max-rise:
+      label: "Wysokość granatu wypełniającego"
+      description: "Największa wysokość, o jaką stos może wyrosnąć ponad otaczający teren."
+    grenades-dig-blocks:
+      label: "Bloki granatu kopiącego"
+      description: "Bloki, które zabiera jeden granat kopiący."
+    grenades-dig-radius:
+      label: "Zasięg granatu kopiącego"
+      description: "Jak daleko granat kopiący zabiera bloki."
+    grenades-growth-applications:
+      label: "Kroki granatu wzrostu"
+      description: "Kroki mączki kostnej i zmiany ziemi, które daje jeden granat wzrostu."
+    grenades-seeds-plants:
+      label: "Uprawy granatu nasion"
+      description: "Uprawy sadzone przez jeden granat nasion."
+    grenades-light-torches:
+      label: "Pochodnie granatu światła"
+      description: "Pochodnie stawiane przez jeden granat światła."
+    grenades-light-light-below:
+      label: "Ciemność granatu światła"
+      description: "Pochodnię dostają tylko miejsca o poziomie światła bloku poniżej tej wartości."
+    workstations-extra-base-xp-cost:
+      label: "Cena bazowa ulepszenia mikstury: dodatek"
+      description: "Punkty XP pomnożone przez kwadrat nowej rangi."
+    workstations-strength-base-xp-cost:
+      label: "Cena bazowa ulepszenia mikstury: moc"
+      description: "Punkty XP pomnożone przez kwadrat nowej rangi."
+    workstations-duration-base-xp-cost:
+      label: "Cena bazowa ulepszenia mikstury: czas trwania"
+      description: "Punkty XP pomnożone przez kwadrat nowej rangi."
+    traps-sling-power:
+      label: "Siła proca"
+      description: "Pozioma prędkość pułapki z procą od 0,5 do 3,0."
+    traps-sling-lift:
+      label: "Wyrzut proca"
+      description: "Pionowy impuls od 0,2 do 2,0; w dół dla pułapek sufitowych."
+    anvils-enabled:
+      label: "Włącz ulepszenia kowadeł"
+      description: "Włącz menu i bonusy."
+    anvils-base-xp-cost:
+      label: "Bazowy koszt w punktach XP"
+      description: "Cena pomnożona przez kwadrat nowej rangi."
+    anvils-unbreakable-xp-cost:
+      label: "Cena nieniszczalności"
+      description: "Jednorazowa cena w punktach XP."
+    traps-enabled:
+      label: "Włącz pułapki"
+      description: "Włącza automatyczne i ręczne pułapki na potwory."
+    traps-default-automatic:
+      label: "Nowe pułapki automatyczne"
+      description: "Początkowy tryb nowych pułapek; istniejące ustawienia są zachowane."
+    traps-default-cooldown-seconds:
+      label: "Domyślny czas odnowienia"
+      description: "10 lub 15 sekund dla nowych pułapek. Istniejące pułapki zachowują swoje ustawienia."
+    traps-throw-power:
+      label: "Siła rzutu"
+      description: "Prędkość pułapki miotającej, od 0,5 do 3,0."
+    traps-spike-damage:
+      label: "Obrażenia kolców"
+      description: "Punkty obrażeń na potwora; 2 punkty to jedno serce."
+    radius:
+      label: "Zasięg sortownika"
+      description: "Promień wyszukiwania wokół bloku miedzi, w blokach"
+    cooldown-ticks:
+      label: "Czas odnowienia sortownika"
+      description: "Ticki między dwoma aktywacjami (20 = 1 s)"
+    include-trapped-chests:
+      label: "Skrzynie z pułapką"
+      description: "Sortuj także do skrzyń z pułapką"
+    messages-show-when-nothing-moved:
+      label: "Sortownik: wiadomość, gdy nic nie posortowano"
+      description: "Wiadomość, gdy nic nie zostało posortowane"
+    vacuum-radius:
+      label: "Zasięg odkurzacza"
+      description: "Promień zbierania w blokach"
+    vacuum-cooldown-ticks:
+      label: "Czas odnowienia odkurzacza"
+      description: "Ticki między dwoma aktywacjami"
+    vacuum-messages-show-when-nothing-moved:
+      label: "Odkurzacz: wiadomość, gdy nic nie zebrano"
+      description: "Wiadomość, gdy nic nie zostało zebrane"
+    launcher-velocity:
+      label: "Siła wyrzutni"
+      description: "Prędkość wyrzutu bloku szlamu"
+    launcher-minimum-upward-velocity:
+      label: "Wyrzutnia: minimalny wznios"
+      description: "Minimalna prędkość w górę"
+    launcher-cooldown-ticks:
+      label: "Czas odnowienia wyrzutni"
+      description: "Ticki między dwoma wyrzutami"
+    towers-play-sound:
+      label: "Dźwięki strzałów wież"
+      description: "Odtwarzaj dźwięki w pobliżu najwyżej raz na sekundę na słuchacza."
+    combos-harvester-play-sound:
+      label: "Dźwięki żniw"
+      description: "Odtwarzaj dźwięki w pobliżu najwyżej raz na sekundę na słuchacza."
+    combos-xp-collector-play-sound:
+      label: "Dźwięki zbieracza XP"
+      description: "Odtwarzaj dźwięki w pobliżu najwyżej raz na sekundę na słuchacza."
+    launcher-play-sound:
+      label: "Dźwięk wyrzutni"
+      description: "Dźwięk rakiety przy wyrzucie"
+    booster-velocity:
+      label: "Siła przyspieszacza"
+      description: "Poziome przyspieszenie na lodzie"
+    booster-cooldown-ticks:
+      label: "Czas odnowienia przyspieszacza"
+      description: "Ticki między dwoma przyspieszeniami"
+    booster-play-sound:
+      label: "Dźwięk przyspieszacza"
+      description: "Dźwięk przy przyspieszeniu"
+    booster-prevent-ice-melting:
+      label: "Chroń lód przyspieszacza"
+      description: "Lód na czerwonym kamieniu nie topnieje"
+    float-launcher-velocity:
+      label: "Siła windy lewitacji"
+      description: "Pionowa prędkość wyrzutu"
+    float-launcher-levitation-duration-ticks:
+      label: "Winda lewitacji: czas lewitacji"
+      description: "Ticki Lewitacji (20 = 1 s)"
+    float-launcher-levitation-amplifier:
+      label: "Winda lewitacji: wzmocnienie"
+      description: "0 = Lewitacja I"
+    float-launcher-cooldown-ticks:
+      label: "Czas odnowienia windy lewitacji"
+      description: "Ticki między dwoma wyrzutami"
+    float-launcher-play-sound:
+      label: "Dźwięk windy lewitacji"
+      description: "Dźwięk przy wyrzucie"
+    combos-enabled:
+      label: "Ulepszenia kombinacji"
+      description: "Menu ulepszeń za XP dla kombinacji bloków; blok leczący, żniwiarka, płyty teleportacyjne i zbieracz XP mają własne przełączniki"
+    combos-upgrades-maximum-level:
+      label: "Maksymalny poziom"
+      description: "Najwyższy poziom ulepszenia na ścieżkę"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "Czas odnowienia na poziom"
+      description: "Względne skrócenie na poziom (0.05 = 5 %)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "Minimalny czas odnowienia"
+      description: "Dolna granica w tickach"
+    combos-heal-amount:
+      label: "Leczenie na impuls"
+      description: "Punkty zdrowia (2 = jedno serce)"
+    combos-heal-aura-radius:
+      label: "Aura leczenia"
+      description: "Promień w blokach"
+    combos-heal-pulse-cooldown-ticks:
+      label: "Odstęp leczenia"
+      description: "Ticki między dwoma impulsami leczenia"
+    combos-heal-damage-cooldown-ticks:
+      label: "Przerwa po obrażeniach"
+      description: "Ticki bez leczenia po otrzymaniu obrażeń"
+    combos-heal-minimum-distance:
+      label: "Odległość bloków leczących"
+      description: "Minimalna odległość między blokami leczącymi"
+    combos-heal-play-particles:
+      label: "Cząsteczki leczenia"
+      description: "Cząsteczki podczas leczenia"
+    combos-heal-play-sound:
+      label: "Dźwięk leczenia"
+      description: "Dźwięk podczas leczenia"
+    combos-warp-pad-enabled:
+      label: "Płyty teleportacyjne"
+      description: "Magnetyt na płaczącym obsydianie teleportuje między płytami"
+    combos-warp-pad-base-distance:
+      label: "Zasięg teleportacji"
+      description: "Bloki, które płyta obejmuje na poziomie 0"
+    combos-warp-pad-distance-per-level:
+      label: "Zasięg teleportacji na poziom"
+      description: "Dodatkowe bloki za każde ulepszenie dystansu"
+    combos-warp-pad-cooldown-ticks:
+      label: "Czas odnowienia teleportacji"
+      description: "Ticki między dwiema teleportacjami gracza"
+    combos-warp-pad-max-per-player:
+      label: "Płyty teleportacyjne na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    combos-warp-pad-public-enabled:
+      label: "Publiczne płyty teleportacyjne"
+      description: "Właściciele mogą ustawić płytę jako publiczną; wyłączone: publiczne płyty liczą się jako prywatne"
+    combos-warp-pad-public-max-per-player:
+      label: "Publiczne płyty na gracza"
+      description: "-1 = bez limitu, 0 = brak; admini są zwolnieni"
+    combos-warp-pad-play-particles:
+      label: "Cząsteczki teleportacji"
+      description: "Cząsteczki portalu podczas teleportacji"
+    combos-xp-collector-enabled:
+      label: "Zbieracze XP"
+      description: "Stół do zaklinania na lapisie zbiera kule XP"
+    combos-xp-collector-radius:
+      label: "Zasięg zbieracza XP"
+      description: "Bloki na poziomie 0"
+    combos-xp-collector-capacity:
+      label: "Pojemność zbieracza XP"
+      description: "Zgromadzone punkty XP na poziomie 0"
+    combos-xp-collector-capacity-per-level:
+      label: "Pojemność na poziom"
+      description: "Dodatkowe punkty XP za każde ulepszenie pojemności"
+    combos-xp-collector-player-safe-radius:
+      label: "Zostaw kule graczom"
+      description: "Kule tak blisko gracza zostają dla niego"
+    combos-xp-collector-play-particles:
+      label: "Cząsteczki zbieracza XP"
+      description: "Cząsteczki, gdy kule są wciągane"
+    towers-enabled:
+      label: "Wieże włączone"
+      description: "Rozpoznawaj wieże ataku i pozwalaj im atakować"
+    towers-upgrades-maximum-level:
+      label: "Maksymalny poziom"
+      description: "Najwyższy poziom obrażeń, zasięgu i szybkości"
+    towers-max-per-player:
+      label: "Wieże na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    towers-attack-task-period-ticks:
+      label: "Odstęp ataków"
+      description: "Ticki między dwoma sprawdzeniami celu"
+    towers-pause-when-loot-full:
+      label: "Wstrzymaj ataki przy pełnej skrzyni z łupami"
+      description: "Nie rozpoczynaj nowych ataków, gdy każdy slot łupów jest na limicie stosu; pociski już w locie nadal mogą tworzyć drop"
+    towers-experience-require-nearby-player:
+      label: "XP za zabójstwa tylko z graczem"
+      description: "XP tylko gdy w pobliżu jest właściciel lub członek miasta"
+    towers-experience-player-radius:
+      label: "Promień gracza dla XP"
+      description: "Bloki"
+    towers-experience-spawner-mobs:
+      label: "XP z mobów ze spawnerów"
+      description: "Moby ze spawnerów dają wieżom XP"
+    towers-targeting-line-of-sight:
+      label: "Wymagana linia wzroku"
+      description: "Nie strzelaj przez ściany"
+    towers-targeting-ignore-named-mobs:
+      label: "Ignoruj moby z nazwą"
+      description: "Oszczędzaj zwierzaki i moby wydarzeń"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "Przechwytuj dropy z pluginów"
+      description: "Zbieraj także dropy stworzone przez pluginy z mobami"
+    towers-loot-drop-contents-when-broken:
+      label: "Wyrzuć łupy po zniszczeniu"
+      description: "Zgromadzone przedmioty i XP nie przepadają"
+    furnaces-enabled:
+      label: "Ulepszenia pieców włączone"
+      description: "Własność, ulepszenia i XP umiejętności pieców"
+    furnaces-upgrades-maximum-level:
+      label: "Maksymalny poziom"
+      description: "Najwyższy poziom głównych ścieżek"
+    furnaces-speed-multiplier-per-level:
+      label: "Szybkość na poziom"
+      description: "Dodatkowa szybkość przetapiania (0.12 = +12 %)"
+    furnaces-fuel-efficiency-per-level:
+      label: "Czas palenia na poziom"
+      description: "Dodatkowy czas palenia (0.10 = +10 %)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "Dodatkowy plon na poziom"
+      description: "Szansa na dodatkowy wynik (0.025 = 2,5 %)"
+    furnaces-xp-boost-per-level:
+      label: "Bonus XP na poziom"
+      description: "Więcej XP pieca i umiejętności (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "Automatyczny odkurzacz: odstęp"
+      description: "Ticki między dwoma uruchomieniami jednego automatycznego odkurzacza (20 = 1 sekunda, minimum)"
+    vacuum-automatic-max-per-player:
+      label: "Automatyczne odkurzacze na gracza"
+      description: "Ile odkurzaczy jeden gracz może przełączyć na automatyczne; admini są zwolnieni; 0 = bez limitu"
+    vacuum-automatic-player-distance:
+      label: "Automatyczny odkurzacz: odległość gracza"
+      description: "0 = działaj, gdy chunk jest załadowany; w przeciwnym razie tylko gdy gracz jest w promieniu tylu bloków"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Automatyczny odkurzacz: czas na tick"
+      description: "Milisekundy, które wszystkie automatyczne odkurzacze razem mogą zużyć na tick; reszta czeka na następny tick"
+    combos-harvester-storage-slots:
+      label: "Sloty magazynu żniwiarki"
+      description: "Rozmiar własnego magazynu każdej żniwiarki (0 = brak, od 9 do 54); zmniejszenie nigdy nie usuwa przedmiotów"
+    fuel-slots:
+      label: "Sloty paliwa"
+      description: "Sloty ekwipunku paliwa maszyny (0 = brak)"
+    chunk-loader-enabled:
+      label: "Ładowarki chunków"
+      description: "Kotwica odrodzenia na płaczącym obsydianie utrzymuje chunki załadowane, gdy pali się paliwo"
+    chunk-loader-max-per-player:
+      label: "Ładowarki chunków na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    chunk-loader-max-range:
+      label: "Największy zasięg"
+      description: "Bok kwadratu w chunkach (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunki na serwerze"
+      description: "Chunki, które wszystkie ładowarki razem mogą utrzymywać"
+    chunk-loader-tickets-per-tick:
+      label: "Nowe chunki na tick"
+      description: "Bilety chunków dodawane w jednym ticku gry (każdy ładuje swój chunk)"
+    chunk-loader-efficiency-per-level:
+      label: "Wydajność na poziom"
+      description: "Mniejsze zużycie paliwa na poziom Wydajności"
+    chunk-loader-efficiency-floor:
+      label: "Najniższe zużycie paliwa"
+      description: "Wydajność nigdy nie obniża zużycia poniżej tego udziału"
+    chunk-loader-play-particles:
+      label: "Cząsteczki ładowarki chunków"
+      description: "Cząsteczki portalu nad działającymi ładowarkami"
+    chunk-loader-player-mode-enabled:
+      label: "Tryb gracza"
+      description: "Ładowarki mogą wywoływać wrogie moby w swoich chunkach, jakby stał tam gracz"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Mnożnik paliwa trybu gracza"
+      description: "Mnożnik zużycia paliwa przy włączonym trybie gracza"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Cena trybu gracza"
+      description: "Punkty XP za jednorazowe odblokowanie"
+    chunk-loader-player-mode-max-per-player:
+      label: "Ładowarki w trybie gracza na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    chunk-loader-player-mode-server-cap:
+      label: "Ładowarki w trybie gracza na serwerze"
+      description: "0 = bez limitu"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Moby na utrzymywany chunk"
+      description: "Wrogie moby, które utrzymywany obszar może pomieścić na chunk"
+    chunk-loader-player-mode-max-mobs:
+      label: "Moby na ładowarkę"
+      description: "Twardy limit wrogich mobów w obszarze ładowarki"
+    xp-burner-enabled:
+      label: "Palniki XP"
+      description: "Kamień szlifierski na bloku lapis lazuli spala przedmioty na XP"
+    xp-burner-input-slots:
+      label: "Sloty wejściowe palnika"
+      description: "Sloty ekwipunku wejściowego (0 = brak)"
+    xp-burner-input-slots-per-level:
+      label: "Sloty wejściowe na poziom"
+      description: "Dodatkowe sloty wejściowe za każdy poziom Pojemności ekwipunku"
+    xp-burner-xp-per-cycle:
+      label: "XP na cykl"
+      description: "Wartość XP przedmiotów przetwarzanych w cyklu na poziomie zero"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP na poziom Przepustowości"
+      description: "Dodatkowe XP przetwarzane w cyklu za każdy poziom Przepustowości"
+    xp-burner-cycle-ticks:
+      label: "Cykl palenia"
+      description: "Ticki między dwoma cyklami na poziomie 0"
+    xp-burner-capacity:
+      label: "Pojemność palnika"
+      description: "Zgromadzone punkty XP na poziomie 0"
+    xp-burner-capacity-per-level:
+      label: "Pojemność na poziom"
+      description: "Dodatkowe punkty XP za każdy poziom Pojemności"
+    xp-burner-default-value:
+      label: "XP dla przedmiotów spoza listy"
+      description: "0 = przedmioty, których nie ma w tabeli, są odrzucane"
+    xp-burner-play-particles:
+      label: "Cząsteczki palnika"
+      description: "Cząsteczki i dźwięk podczas palenia"
+    mega-torch-enabled:
+      label: "Mega pochodnie"
+      description: "Kocioł z lawą na blokach diamentu trzyma z dala naturalne wrogie spawny"
+    mega-torch-radius:
+      label: "Zasięg pochodni"
+      description: "Bloki na poziomie 0"
+    mega-torch-radius-per-level:
+      label: "Zasięg na poziom"
+      description: "Dodatkowe bloki za każdy poziom Zasięgu"
+    mega-torch-max-radius:
+      label: "Największy zasięg pochodni"
+      description: "Ulepszenia zasięgu kończą się tutaj"
+    mega-torch-max-per-player:
+      label: "Mega pochodnie na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    mega-torch-needs-fuel:
+      label: "Pochodnia potrzebuje paliwa"
+      description: "Włączone: pochodnia zużywa paliwo i działa tylko, dopóki je ma"
+    mega-torch-block-animals:
+      label: "Pochodnia blokuje zwierzęta"
+      description: "Trzymaj z dala także naturalne spawny zwierząt"
+    chunk-loader-fuel-slots:
+      label: "Sloty paliwa ładowarki"
+      description: "Sloty na przedmioty do spalenia (0 = brak)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP na chunk i minutę"
+      description: "XP zużywane przez jeden utrzymywany chunk na minutę (0.1 = jeden węgiel)"
+    chunk-loader-capacity:
+      label: "Magazyn XP ładowarki"
+      description: "Punkty XP, które ładowarka mieści na poziomie 0"
+    chunk-loader-capacity-per-level:
+      label: "Magazyn na poziom"
+      description: "Dodatkowe punkty XP za każdy poziom Pojemności"
+    mega-torch-xp-per-minute:
+      label: "XP pochodni na minutę"
+      description: "XP zużywane na minutę przez pochodnię z needs-fuel"
+    float-launcher-chain-variant:
+      label: "Winda lewitacji z łańcuchem"
+      description: "Łańcuch może zastąpić blok miedzi windy lewitacji"
+    item-lift-enabled:
+      label: "Windy łańcuchowe (przedmioty)"
+      description: "Beczka, kolumna łańcuchów i pojemnik na wierzchu przenoszą przedmioty w górę"
+    item-lift-max-height:
+      label: "Wysokość windy łańcuchowej"
+      description: "Największa liczba łańcuchów używanych przez windę"
+    item-lift-items-per-trip:
+      label: "Przedmioty na kurs"
+      description: "Przedmioty przenoszone w jednym kursie na poziomie 0"
+    item-lift-items-per-level:
+      label: "Przedmioty na poziom"
+      description: "Dodatkowe przedmioty na kurs i poziom (najwyżej 64)"
+    item-lift-trip-ticks:
+      label: "Odstęp kursów"
+      description: "Ticki między dwoma kursami na poziomie 0"
+    item-lift-ticks-per-block:
+      label: "Czas wspinaczki"
+      description: "Ticki na łańcuch na poziomie 0"
+    item-lift-max-per-player:
+      label: "Windy łańcuchowe na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    item-lift-play-particles:
+      label: "Cząsteczki windy łańcuchowej"
+      description: "Małe cząsteczki wspinają się po łańcuchu"
+    mob-gripper-enabled:
+      label: "Chwytacze mobów"
+      description: "Piorunochron na magnetycie przyciąga wrogie moby"
+    mob-gripper-radius:
+      label: "Zasięg chwytacza"
+      description: "Bloki na poziomie 0"
+    mob-gripper-radius-per-level:
+      label: "Zasięg na poziom"
+      description: "Dodatkowe bloki za każdy poziom Zasięgu"
+    mob-gripper-max-radius:
+      label: "Największy zasięg chwytacza"
+      description: "Ulepszenia zasięgu kończą się tutaj"
+    mob-gripper-strength:
+      label: "Siła przyciągania"
+      description: "Popchnięcie na sekundę na poziomie 0"
+    mob-gripper-strength-per-level:
+      label: "Siła na poziom"
+      description: "Dodatkowe popchnięcie za każdy poziom Siły"
+    mob-gripper-max-upward:
+      label: "Przyciąganie w górę"
+      description: "Największe popchnięcie w górę, aby moby nie były unoszone"
+    mob-gripper-pull-animals:
+      label: "Chwytacz przyciąga zwierzęta"
+      description: "Przyciągaj także pasywne zwierzęta"
+    mob-gripper-max-per-player:
+      label: "Chwytacze na gracza"
+      description: "0 = bez limitu; admini są zwolnieni"
+    mob-gripper-player-distance:
+      label: "Odległość gracza od chwytacza"
+      description: "Działa tylko z graczem tak blisko (0 = zawsze)"
+
+web:
+  module:
+    title: "Bloki i wieże"
+    description: "Twoje wieże, piece i kombinacje bloków: ulepszenia, łupy i przewodniki budowy"
+  button:
+    label: "🌐 Otwórz w sieci"
+    tooltip: "Otwórz stronę Bloki i wieże w przeglądarce lub w nakładce w grze"
+  unavailable: "<yellow>Strona internetowa jest teraz niedostępna na tym serwerze."
+  error:
+    unknown: "Ta konstrukcja już nie istnieje."
+    not-yours: "Ta konstrukcja nie należy do ciebie."
+    offline: "Wejdź do gry, aby to zrobić."
+    not-loaded: "Obszar tej konstrukcji nie jest teraz załadowany. Podejdź do niej i spróbuj ponownie."
+    in-game-only: "Na tym serwerze ulepszenia i łupy z wież obsługuje się tylko w grze."
+    bad-request: "Nieprawidłowe żądanie."
+    loot-changed: "Skrzynia z łupami w międzyczasie się zmieniła. Lista została przeładowana."
+    inventory-full: "Twój ekwipunek jest pełny."
+    loot-empty: "Nie ma czego zabrać."
+  loot:
+    offline: "Wejdź do gry, aby zabierać przedmioty. Łupy nadal możesz oglądać."
+    not-loaded: "Wieża nie jest załadowana lub jest niekompletna, więc możesz tylko oglądać łupy."
+    too-far: "Zabieranie przedmiotów działa w promieniu {range} bloków od wieży (jak przycisk łupów na czacie). Łupy nadal możesz oglądać."
+    taken: "Przeniesiono {moved} przedmiotów do twojego ekwipunku."
+    taken-partly: "Przeniesiono {moved} przedmiotów do twojego ekwipunku, który jest teraz pełny."
+  guide:
+    view:
+      side: "Widok z boku (od góry do dołu)"
+      foundation: "Warstwa fundamentu z góry"
+      slime-field: "Opcjonalne pole szlamu 3×3 z góry"
+    any-ice: "lód, zbity lód lub niebieski lód"
+    tower:
+      style:
+        precision: "Pojedynczy cel: strzela do najbliższego wrogiego moba."
+        area: "Wybuchowe strzały: trafiają też wrogie moby wokół celu (65 % obrażeń)."
+        fire: "Ogniste strzały: podpalają także cel."
+      xp-rule: "XP za zabójstwa jest zbierane tylko wtedy, gdy właściciel lub członek miasta jest w promieniu {radius} bloków."
+      limit: "Każdy gracz może posiadać najwyżej {max} wież."
+    combo:
+      sorter: "Wskocz na płytę: przedmioty z twojego głównego ekwipunku trafiają do pobliskich skrzyń, które już zawierają ten sam przedmiot."
+      vacuum: "Wskocz na płytę: upuszczone przedmioty w pobliżu trafiają do pasujących skrzyń, a gdy żadnej nie ma w pobliżu, do twojego ekwipunku. Przełączony przez właściciela na Automatyczny, sam zbiera do pasujących skrzyń."
+      launcher: "Wskocz na blok szlamu, aby zostać wyrzuconym w kierunku, w którym patrzysz."
+      booster: "Biegnij po lodzie, aby dostać zastrzyk prędkości."
+      float-launcher: "Wyląduj na terakocie, aby unieść się w górę dzięki Lewitacji."
+      heal: "Powoli leczy graczy w swojej aurze, gdy przez jakiś czas nie otrzymali obrażeń."
+      harvester: "Zbiera dojrzałą pszenicę, marchew, ziemniaki, buraki, brodawki Netheru, kakao, arbuzy, dynie, trzcinę cukrową i bambus wokół siebie i sadzi ponownie. Plon wypełnia najpierw przylegającą skrzynię, potem własny magazyn żniwiarki; czeka tylko wtedy, gdy oba są pełne."
+      warp-pad: "Stań na niej i skradaj się: wybierz jedną ze swoich innych płyt (lub płytę, którą udostępnił ci znajomy) w tym samym świecie i teleportuj się tam."
+      xp-collector: "Wciąga do bloku kule doświadczenia wokół siebie, aż się zapełni. Właściciel zabiera XP w jego menu."
+      chunk-loader: "Spala XP, aby utrzymać załadowany kwadrat chunków (1×1, 3×3 lub 5×5), także gdy właściciel jest offline: przedmioty w jego slotach liczą się tak samo jak XP w palniku XP, a właściciel może wrzucić XP ze swojego paska. Jeden węgiel utrzymuje jeden chunk przez minutę. Bloki, leje, piece i byty działają tam dalej; naturalne pojawianie się mobów i spawnery nadal wymagają prawdziwego gracza w pobliżu, chyba że włączony jest drogi tryb gracza."
+      xp-burner: "Spala wrzucone przedmioty na zgromadzone punkty XP, po trochu za przedmiot: bloki hurtowe i uprawy dają bardzo mało, kosztowności więcej. Właściciel zabiera XP w jego menu."
+      mega-torch: "Kocioł z lawą na dwóch blokach diamentu trzyma z dala naturalne wrogie moby w dużym promieniu, dopóki jest tam lawa. Spawnery, najazdy, patrole, jajka przywołujące i zwierzęta nie są dotknięte."
+      item-lift: "Przenosi przedmioty z beczki w górę kolumny łańcuchów do pojemnika na wierzchu, po kilka naraz, bez bytów przedmiotów. Z beczki wychodzi tylko to, co zmieści się na górze."
+      mob-gripper: "Delikatnie przyciąga wrogie moby w swoim promieniu do siebie, np. do miejsca zabijania na farmie. Gracze, wieśniacy, zwierzaki, moby z nazwą i bossowie nigdy nie są przyciągani."
+    furnace:
+      speed: "Krótszy czas przetapiania."
+      fuel: "Każdy przedmiot paliwa pali się dłużej."
+      yield: "Szansa na jeden dodatkowy przedmiot wynikowy."
+      multismelt: "Przetwarza dodatkowe przedmioty w tym samym cyklu przetapiania."
+      xp-boost: "Więcej zgromadzonego zwykłego XP i więcej XP umiejętności przetapiania/gotowania."
+  ui:
+    tab-mine: "Moje konstrukcje"
+    tab-guide: "Przewodnik budowy"
+    tab-admin: "Wszystkie konstrukcje"
+    loading: "Ładowanie…"
+    refresh: "Odśwież"
+    error: "Nie udało się załadować: {message}"
+    offline-note: "Nie jesteś w grze. Ulepszenia i zabieranie łupów wymagają, abyś był online."
+    unloaded-note: "Konstrukcje w niezaładowanych obszarach pokazują ostatnie znane wartości i nie można ich ulepszać, dopóki obszar nie zostanie znowu załadowany."
+    empty: "Nie masz jeszcze żadnych wież, pieców ani kombinacji bloków. Przewodnik budowy pokazuje, jak je zbudować."
+    towers: "Wieże ataku"
+    furnaces: "Piece"
+    combos: "Kombinacje bloków"
+    state-active: "Aktywna"
+    state-incomplete: "Niekompletna"
+    state-unloaded: "Niezaładowana"
+    location: "{world} · {x} {y} {z}"
+    owner: "Właściciel: {owner}"
+    no-owner: "brak właściciela"
+    tower-xp: "Zgromadzone XP za zabójstwa: {xp}"
+    furnace-xp: "Zgromadzone XP: {xp}"
+    tower-stats: "Obrażenia {damage} · Zasięg {range} bloków · atakuje co {ticks} ticków"
+    level: "Poziom {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "Ulepsz ({cost} XP)"
+    upgrading: "Ulepszanie…"
+    maxed: "Maksimum"
+    blocked-offline: "Wejdź do gry, aby ulepszać."
+    blocked-state: "Możliwe tylko, gdy konstrukcja jest kompletna, a jej obszar załadowany."
+    starter: "Wieża startowa: bez ulepszeń."
+    tower-limit: "Wieże: {owned} z {max}"
+    loot-show: "Skrzynia z łupami ({stacks} stosów)"
+    loot-hide: "Ukryj skrzynię z łupami"
+    loot-empty: "Skrzynia z łupami jest pusta."
+    loot-take: "Zabierz"
+    loot-take-all: "Zabierz wszystko"
+    loot-view-only: "Tylko podgląd: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "Wyświetlono tylko pierwsze {limit}."
+    in-game-hint: "Skradanie + prawy przycisk na konstrukcji w grze daje wszystkie opcje (wypłata XP, skrzynia z łupami)."
+    focus: "Otwarto z gry"
+    guide-intro: "Jak zbudować każdą konstrukcję, co robi i ile kosztują ulepszenia. Wszystkie wartości wynikają z ustawień tego serwera. Animowane obrazki budowy: w grze przez /bi menu (resource pack Vystorm) oraz w /vmenu → Tutorials → BlockIntegrations."
+    guide-base: "Wartości bazowe: {damage} obrażeń · {range} bloków · co {ticks} ticków"
+    guide-no-upgrades: "Bez ulepszeń (tania wieża startowa)."
+    guide-blocks: "Bloki"
+    guide-upgrades: "Tabela ulepszeń"
+    guide-level: "Poziom"
+    guide-value: "Efekt"
+    guide-cost: "Koszt następnego poziomu"
+    guide-build: "Budowa: {structure}"
+    guide-furnace-build: "Postaw piec, wielki piec lub wędzarnię. Zostajesz jego stałym właścicielem; skradanie + prawy przycisk otwiera ulepszenia."
+    guide-empty-cell: "dowolny blok lub powietrze"
+    admin-filter: "Filtruj według właściciela, nazwy, typu lub świata"
+    admin-kind-all: "Wszystkie rodzaje"
+    admin-search: "Szukaj"
+    admin-totals: "{shown} z {total}"
+    admin-hint: "Admini mogą tutaj ulepszać każdą konstrukcję; koszty płaci się twoim własnym XP, dokładnie jak w grze."
+    settings-link: "Ustawienia serwera BlockIntegrations"
+admin:
+  title: "BlockIntegrations"
+  status: "Status"
+  towers-all: "Wszystkie wieże"
+  towers-of: "Wieże gracza"
+  towers-near: "Wieże w pobliżu"
+  tower-remove: "Usuń wieżę, na którą patrzę"
+  reload: "Przeładuj"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "Skrzynia z łupami wieży pełna"
+  loot-full-text: "{name}: ataki wstrzymane; pociski w locie nadal mogą ją przepełnić"
+  loot-open: "Otwórz łupy"
+  tooltip-title: "Przenośne: {name}"
+  tooltip-tower: "Postaw na pasującej konstrukcji – ulepszenia zostaną przeniesione"
+  tooltip-combo: "Postaw w pasującym układzie – ulepszenia zostaną przeniesione"
+  tooltip-furnace: "Postaw – ulepszenia pieca zostaną przeniesione"
+diagnostics:
+  storage-readonly: "Magazyn jest nieczytelny; zapis jest wyłączony, aby zachować oryginalny plik."
+  storage-failed: "Ostatni zapis się nie powiódł; bieżące zmiany mogą istnieć tylko w pamięci."
+  storage-active: "Magazyn jest czytelny; nie zarejestrowano błędu zapisu."
+
+tower-controls:
+  status: "Cele: {profile}; sterowanie: {mode}. Osobne wejście redstone: {x}, {y}, {z} (3 bloki na wschód od głowicy)."
+  change-profile: "Następny profil celów"
+  change-redstone: "Następny tryb redstone"
+  share: "Zarządzaj dostępem osobistym"
+  share-help: "Wybierz gracza, a potem przełącz jego uprawnienia. Nadaj Użycie, aby mógł otworzyć menu wieży. Możesz udostępniać do 32 graczom. Dostęp miasta i admina nadal obowiązuje. Uprawnienia osobiste nie dają prawa do rozbiórki ani przekazania własności."
+  member: "Nazwa lub UUID gracza online"
+  toggle-right: "Przełącz: {right}"
+  revoke: "Usuń wszystkie uprawnienia osobiste"
+  invalid-member: "Możesz udostępniać do 32 graczom."
+  right:
+    use: "Używanie / otwieranie menu"
+    loot: "Zbieranie łupów i zgromadzonego XP"
+    upgrade: "Kupowanie ulepszeń"
+  profile:
+    all: "Wszystkie dozwolone wrogie moby"
+    undead: "Tylko nieumarli"
+    arthropods: "Tylko stawonogi"
+    raiders: "Tylko moby najazdu"
+    none: "Brak celów"
+  redstone:
+    always: "Zawsze włączona"
+    powered: "Włączona przy sygnale"
+    unpowered: "Włączona bez sygnału"
+    disabled: "Wyłączona"
+
+workstation:
+  potion-description: "Dodatkowy efekt: 5 rang, +1% szansy za każdą na losowy pozytywny efekt (I, 30s). Moc: 10 rang, +10% szansy za każdą na +1 poziom efektu. Czas trwania: 10 rang, +25s za każdą, wyklucza efekty natychmiastowe. Jedno losowanie na butelkę; dalsze warzenie nie pozwala losować ponownie."
+  brew-use: "Użyj statywu alchemicznego"
+  brew-upgrade: "Ulepsz statyw alchemiczny"
+  name:
+    brewing_stand: "Statyw alchemiczny"
+    campfire: "Ognisko"
+    soul_campfire: "Ognisko dusz"
+  upgrade:
+    extra: "Losowy dodatkowy efekt"
+    strength: "Moc mikstury"
+    duration: "Czas trwania efektu"
+    speed: "Szybkość przetwarzania"
+    fuel: "Wydajność paliwa do warzenia"
+    yield: "Dodatkowy upieczony wynik"
+  description: "Każdy poziom: +12% szybkości; paliwo do warzenia +10%; bonusowa szansa ogniska +2,5%. Zwykłe składniki i receptury nadal obowiązują."
+  level: "{upgrade}: poziom {level}/{max}"
+  guide-title: "Statywy alchemiczne i ogniska"
+  guide:
+    - "Skradanie + prawy przycisk na statywie alchemicznym lub na którymś z ognisk otwiera jego ulepszenia. Istniejące bloki bez właściciela są przejmowane przy pierwszym użyciu."
+    - "Statywy alchemiczne: szybsze warzenie i więcej operacji warzenia na jeden proszek z płomyków. Ogniska: szybsze gotowanie i szansa na jeden dodatkowy wynik."
+    - "Do 10 poziomów: 2,2x szybkości, 2x paliwa do warzenia i 25% dodatkowego plonu ogniska. Każdy poziom kosztuje domyślnie 100 × kwadrat nowego poziomu punktów XP."
+    - "Ulepszać może tylko właściciel lub uprawniony admin, w promieniu 8 bloków. Zwykłe użycie pozostaje dostępne dla innych graczy."
+    - "Własność i ulepszenia zostają na wyrzuconym przedmiocie stanowiska. Ogniska wymagają Jedwabnego dotyku; zwykły węgiel/węgiel drzewny nie może nosić ulepszeń."
+    - "Ulepszenia dotyczą nowo rozpoczętych operacji. Nie dodają zwrotu składników ani nie zmieniają receptur mikstur."
+  unavailable: "Stanowisko jest niedostępne, wyłączone, zbyt daleko lub nie udało się go zapisać."
+  not-owner: "To stanowisko należy do innego gracza."
+  denied: "Nie możesz ulepszyć tego stanowiska."
+  changed: "Ta oferta ulepszenia się zmieniła. Otwórz menu stanowiska ponownie."
+  need-xp: "Nie masz dość punktów XP na to ulepszenie."
+  upgraded: "Stanowisko ulepszone."
+trap:
+  wait-remove: "Poczekaj na koniec bieżącego czasu odnowienia, zanim wyrejestrujesz."
+  title: "Pułapki"
+  status: "{type} · {mode} · Czas odnowienia {seconds} sekund"
+  auto: "Automatyczna"
+  manual: "Tylko przycisk"
+  toggle: "Przełącz automatyczne wyzwalanie"
+  change-cooldown: "Przełącz 10 / 15 sekund"
+  remove: "Wyrejestruj pułapkę"
+  limit: "Maksymalnie 32 pułapki na gracza, 2048 na serwer; nowa rejestracja jest wyłączona po błędzie odczytu magazynu."
+  denied: "Ta pułapka należy do kogoś innego lub jest w chronionym regionie."
+  registered: "Pułapka zarejestrowana: {mode}, czas odnowienia {seconds} sekund. Skradanie + prawy przycisk na przycisku otwiera ustawienia."
+  cooldown: "Pułapka gotowa za {seconds} sekund."
+  no-target: "Brak odpowiedniego potwora w zasięgu."
+  guide:
+    - "Zbuduj ramę 3×3 z obsydianu (osiem bloków) wokół tłoka (rzut), bloku żelaza (kolce) lub bloku miodu (spowolnienie)."
+    - "Pułapka z procą: blok szlamu w obsydianowej ramie z dokładnie jednym przyciskiem z przodu. Podłogi/sufity wyrzucają od przycisku; ściany wyrzucają do przodu i w górę."
+    - "Skieruj tłok w stronę wyrzutu. Montuj na podłogach, ścianach lub sufitach."
+    - "Przyczep przycisk z przodu bloku obsydianowej ramy. Pierwsze kliknięcie prawym rejestruje pułapkę z włączonym automatycznym wyzwalaniem."
+    - "Przycisk: odpal ręcznie. Skradanie + prawy przycisk na przycisku: wybierz tryb automatyczny i czas odnowienia 10/15 sekund. Oba tryby dzielą ten sam czas odnowienia."
+    - "Obszar: 3×3 szerokości, 3 bloki do przodu, z linią wzroku. Tylko wrogie potwory; bez graczy i zwierzaków."
+    - "Kolce zadają domyślnie 6 obrażeń; smoła spowalnia na 5 sekund. Oba tryby wymagają odpowiedniego celu."
+    - "Brak ramy/przycisku wstrzymuje pułapkę. Usunięcie rdzenia wyrejestrowuje ją po czasie odnowienia. Niezaładowane chunki pozostają niezaładowane."
+  type:
+    sling: "Pułapka z procą"
+    throw: "Pułapka miotająca"
+    spikes: "Pułapka z kolcami"
+    tar: "Pułapka ze smołą"
+
+anvil:
+  title: "Kowadło"
+  use: "Użyj kowadła"
+  upgrade: "Ulepsz kowadło"
+  description: "Wydajność: 5% mniej poziomów XP na rangę (maks. 50%). Zaklęcia: +1 do normalnych limitów na rangę (maks. +5), usuwa Zbyt drogie. Wytrzymałość: brak zużycia przy używaniu. Ulepszenia kosztują punkty XP."
+  denied: "Nie możesz ulepszyć tego kowadła."
+  unavailable: "Kowadło niedostępne lub nie udało się zapisać ulepszenia."
+  changed: "Oferta się zmieniła. Otwórz ponownie."
+  need-xp: "Potrzebujesz więcej punktów XP."
+  upgraded: "Kowadło ulepszone."
+  path:
+    efficiency: "Obniżka kosztu XP"
+    enchantments: "Limit zaklęć"
+    durability: "Nieograniczona wytrzymałość"
+
+# /blockintegrations (/bi) przez Vystorm Core: opis, pomoc i uzupełnianie tabulatorem dla każdego gracza. "aliases" w
+# commands.blockintegrations to dodatkowe komendy główne (dla całego serwera, admin wybiera języki: konfiguracja Core
+# commands.localized-aliases); "name" i "aliases" podkomendy są akceptowane w każdym języku, angielski zawsze działa.
+commands:
+  blockintegrations:
+    description: "Kombinacje bloków, wieże, piece i stanowiska: przewodniki, menu, płyty teleportacyjne, sortowanie skrzyń i status"
+    aliases: []
+    values:
+      guide: przewodnik
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Otwórz menu przewodnika po blokach"
+      web:
+        name: web
+        aliases: []
+        description: "Otwórz stronę internetową BlockIntegrations (przewodnik: przewodnik budowy)"
+        args:
+          page: "przewodnik"
+      status:
+        name: status
+        aliases: []
+        description: "Wieże, ataki, kombinacje i limity ulepszeń tego serwera"
+      combos:
+        name: combos
+        aliases: []
+        description: "Jak zbudować kombinacje bloków"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "Twoje kombinacje bloków z pozycją i odległością, najbliższe najpierw"
+            args:
+              page: PAGE
+      traps:
+        name: traps
+        aliases: []
+        description: "Jak budować i używać pułapek na potwory"
+      towers:
+        name: towers
+        aliases: []
+        description: "Jak budować wieże ataku"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Wyświetl swoje wieże (admini: wszystkie lub jednego gracza)"
+            args:
+              player: PLAYER
+              page: PAGE
+          near:
+            name: near
+            aliases: []
+            description: "Wieże w promieniu 48 bloków, najbliższe najpierw"
+            args:
+              page: PAGE
+          remove:
+            name: remove
+            aliases: []
+            description: "Usuń wieżę, na którą patrzysz"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "Jak działają ulepszalne piece"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "Ulepszenia statywu alchemicznego i ogniska"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "Twoje płyty teleportacyjne i gracze, którym je udostępniasz"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Wyświetl swoje płyty teleportacyjne i gości"
+          share:
+            name: share
+            aliases: []
+            description: "Pozwól graczowi używać wszystkich twoich płyt teleportacyjnych"
+            args:
+              player: PLAYER
+          unshare:
+            name: unshare
+            aliases: []
+            description: "Cofnij graczowi dostęp do twoich płyt teleportacyjnych"
+            args:
+              player: PLAYER
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "Chroń sloty ekwipunku (9–35) lub typy przedmiotów przed sortownikiem"
+        args:
+          slot: SLOT
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Pokaż twoje zablokowane sloty"
+          clear:
+            name: clear
+            aliases: []
+            description: "Odblokuj wszystkie sloty"
+          item:
+            name: item
+            aliases: []
+            description: "Zachowaj lub zwolnij trzymany typ przedmiotu w każdym slocie"
+          items:
+            name: items
+            aliases: []
+            description: "Wyświetl twoje zablokowane typy przedmiotów"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "Odblokuj wszystkie typy przedmiotów"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "Skrzynie, które sortownik wypełnia najpierw, i skrzynia nadmiarowa"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "Wypełniaj najpierw skrzynię, na którą patrzysz"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "Użyj skrzyni, na którą patrzysz, na resztki"
+          remove:
+            name: remove
+            aliases: []
+            description: "Usuń skrzynię, na którą patrzysz, z twojej listy"
+          list:
+            name: list
+            aliases: []
+            description: "Pokaż twoje preferowane i nadmiarowe skrzynie"
+          clear:
+            name: clear
+            aliases: []
+            description: "Zapomnij wszystkie preferencje skrzyń"
+      reload:
+        name: reload
+        aliases: []
+        description: "Przeładuj pliki konfiguracji i języków"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "Panel maszyn"
+harvest-profile:
+  title: "Profile żniwiarki"
+  open: "Wybierz profil zbiorów"
+  current: "Bieżący profil: {profile}"
+  help: "Właściciel lub admin wybiera uprawy na następny obchód. Kompostownik zachowuje ten profil po przeniesieniu."
+  unavailable: "Nie możesz teraz zmienić tej żniwiarki. Musi być kompletna, włączona i należeć do ciebie (lub musisz być adminem)."
+  changed: "Profil zbiorów: {profile}"
+  names:
+    all: "Wszystkie rośliny"
+    replanted: "Uprawy z ponownym sadzeniem"
+    fruit: "Arbuzy i dynie"
+    stalks: "Trzcina cukrowa i bambus"
+    paused: "Wstrzymane"
+  details:
+    all: "Zbieraj wszystkie obsługiwane rośliny."
+    replanted: "Pszenica, marchew, ziemniaki, buraki, brodawki Netheru i kakao; sadź ponownie jak zwykle."
+    fruit: "Tylko arbuzy i dynie rosnące na łodydze."
+    stalks: "Tylko górne segmenty trzciny cukrowej i bambusa; zostaw podstawę."
+    paused: "Zostaw wszystkie rośliny w spokoju, dopóki nie wybierzesz innego profilu."
+
+groups:
+  button: "⚙ Grupy ({count})"
+  title: "Grupy maszyn"
+  intro: "Twoje grupy maszyn (do {max}). Wybierz jedną, aby zobaczyć wszystkie jej maszyny naraz, wstrzymać żniwiarki lub przełączyć alerty."
+  intro-empty: "Grupuj maszyny, które do siebie pasują – farmę, hutę, obronę bazy – i zobacz ich stan na pierwszy rzut oka. Utwórz grupę, potem dodaj maszyny z ich strony szczegółów."
+  row: "{group} ({count})"
+  empty-group: "brak maszyn"
+  count: "{count}× {state}"
+  new: "＋ Nowa grupa"
+  new-title: "Nowa grupa maszyn"
+  rename-title: "Zmień nazwę grupy"
+  name-hint: "Krótka nazwa, najwyżej {max} znaków."
+  name: "Nazwa"
+  save: "Zapisz"
+  detail: "{group}: maszyn: {count}"
+  how-to-add: "Otwórz maszynę w panelu i użyj \"Dodaj do …\"."
+  pause: "⏸ Wstrzymaj żniwiarki"
+  resume: "▶ Wznów żniwiarki"
+  paused: "Wstrzymano żniwiarki: {count}."
+  resumed: "Wznowiono żniwiarki ({count}) z ich poprzednim profilem."
+  watch-all: "🔔 Alerty dla wszystkich"
+  unwatch-all: "🔕 Bez alertów"
+  watched: "Alerty włączone dla maszyn: {count}."
+  unwatched: "Alerty wyłączone dla maszyn: {count}."
+  rename: "✎ Zmień nazwę"
+  delete: "🗑 Usuń grupę"
+  deleted: "Grupa {group} usunięta (maszyny pozostają bez zmian)."
+  add-to: "Dodaj do {group}"
+  remove-from: "Usuń z {group}"
+  error-name: "Wpisz nazwę."
+  error-exists: "Masz już grupę o tej nazwie."
+  error-limit: "Możesz mieć najwyżej {max} grup."
+  error-unknown: "Ta grupa już nie istnieje."
+  error-full: "Grupa mieści najwyżej {max} maszyn."
+dashboard:
+  title: "Panel maszyn"
+  intro: "Posiadane maszyny: {count}. Strona {page}. Wybierz maszynę, aby zobaczyć jej wąskie gardło i opcjonalne alerty."
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{name} w {world} ({x}, {y}, {z}): {state}"
+  alert: "Aktualizacja maszyny: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "Piec"
+  previous: "Poprzednia"
+  next: "Następna"
+  refresh: "Odśwież"
+  back: "Wstecz"
+  watch: "Włącz alerty dla tej maszyny"
+  unwatch: "Wyłącz alerty dla tej maszyny"
+  limit: "Możesz obserwować najwyżej {count} maszyn."
+  state-unloaded: "Chunk niezaładowany"
+  state-incomplete: "Konstrukcja niekompletna"
+  state-paused: "Wstrzymana"
+  state-output: "Wyjście pełne"
+  state-ready: "Gotowa"
+  state-idle: "Brak wsadu"
+  state-running: "Działa"
+  state-fuel: "Brak paliwa"
+  state-waiting: "Czeka na postęp"
+  hint-unloaded: "Odwiedź ten obszar; panel nigdy nie ładuje chunków."
+  hint-incomplete: "Napraw oryginalną konstrukcję maszyny."
+  hint-paused: "Sprawdź profil zbiorów albo sterowanie redstone/celami wieży."
+  hint-output: "Opróżnij skrzynię z łupami wieży, wyjście żniwiarki lub slot wyniku pieca."
+  hint-ready: "Konstrukcja jest gotowa; może być jeszcze potrzebna aktywacja lub pasujący cel."
+  hint-idle: "Dodaj zgodny przedmiot wejściowy."
+  hint-running: "Przetwarzanie postępuje."
+  hint-fuel: "Dodaj odpowiednie paliwo."
+  hint-waiting: "Sprawdź recepturę, zgodność paliwa i dostępne miejsce na wyjściu."
+
+blueprint:
+  save: "📋 Zapisz jako plan"
+  save-hover: "Zapamiętaj te poziomy ulepszeń, aby skopiować je na inne maszyny tego samego typu"
+  saved: "<green>📋 Plan zapisany. Otwórz inną maszynę tego samego typu i wybierz \"Zastosuj plan\"."
+  apply: "📋 Zastosuj plan ({steps} ulepszeń, {cost} XP)"
+  apply-hover: "Kup brakujące ulepszenia z twojego planu za normalną cenę; nic nie jest obniżane"
+  applied: "<green>📋 Plan zastosowany: {steps} ulepszeń za {cost} XP."
+  partial: "<yellow>📋 Plan zatrzymany po {steps} ulepszeniach ({cost} XP): następne wymaga {need} XP."
+  stopped: "<yellow>📋 Plan zatrzymany po {steps} ulepszeniach ({cost} XP)."
+feature-off: "<red>Ta funkcja jest wyłączona na tym serwerze."
+feature-needs: "<red>To wymaga „{name}” ({switch}), które jest wyłączone na tym serwerze."
+spawner-delay: "Opóźnienie pojawiania w tickach: {ticks}"
+switch-names:
+  machine-guard: "Strażnik maszyn"
+  hive: "Pszczoły strażnicze"
+  guard-survival: "Przeżywaj użądlenia strażników"
+  guard-players: "Atakuj graczy"
+  guard-pets: "Atakuj zwierzaki"
+  planter: "Sadzarka z dozownikiem"
+  enchanting: "Stół do zaklinania"
+  overenchant: "Wyższe zaklęcia"
+  spawner: "Przenośny spawner"
+  grenades: "Granaty"
+  grenades-fill: "Granaty wypełniające"
+  grenades-dig: "Granat kopiący"
+  grenades-growth: "Granat wzrostu"
+  grenades-seeds: "Granaty nasion"
+  grenades-light: "Granat światła"
+  blocks: "BlockIntegrations"
+  sorter: "Sortownik ekwipunku"
+  sort-locks: "Blokady sortowania i kolejność skrzyń"
+  vacuum: "Odkurzacz przedmiotów"
+  launcher: "Wyrzutnia kierunkowa"
+  booster: "Przyspieszacz sprintu"
+  float-lift: "Winda lewitacji"
+  combo-upgrades: "Ulepszenia kombinacji"
+  heal: "Blok leczący"
+  harvester: "Żniwiarka"
+  warp-pads: "Płyty teleportacyjne"
+  warp-pads-public: "Publiczne płyty teleportacyjne"
+  xp-collector: "Zbieracz XP"
+  towers: "Wieże ataku"
+  tower-effects: "Efekty wież"
+  traps: "Pułapki na potwory"
+  furnaces: "Ulepszalne piece"
+  brewing: "Ulepszenia statywu alchemicznego"
+  campfires: "Ulepszenia ogniska"
+  anvils: "Ulepszalne kowadła"
+  blueprints: "Plany maszyn"
+  dashboard: "Panel"
+  menu: "Menu przeglądu"
+  web: "Strona internetowa"
+  tower-markers: "Znaczniki wież"
+  portable-tooltips: "Podpowiedzi przenośnych maszyn"
+  rankings: "Rankingi"
+  tutorial: "Samouczek"
+  vacuum-auto: "Automatyczny odkurzacz"
+  chunk-loader: "Ładowarka chunków"
+  chunk-loader-player-mode: "Tryb gracza ładowarki chunków"
+  xp-burner: "Palnik XP"
+  mega-torch: "Mega pochodnia"
+  item-lift: "Winda łańcuchowa (przedmioty)"
+  mob-gripper: "Chwytacz mobów"
+switches:
+  machine-guard: "Maszyny przetrwają wybuchy, tłoki i wodę"
+  hive: "Jedna pszczoła strzeże w promieniu sześciu bloków. Na poziomie drugim dwie pszczoły strzegą w promieniu dwunastu."
+  guard-survival: "Pszczoły strażnicze zachowują żądła po obronie ula."
+  guard-players: "Pszczoły strażnicze mogą atakować graczy w trybie przetrwania i przygody."
+  guard-pets: "Pszczoły strażnicze mogą atakować oswojone zwierzęta."
+  planter: "Sadź pszenicę przed dozownikiem. Poziom drugi dodaje marchew, ziemniaki i buraki. Właściciel musi być online."
+  enchanting: "Dodatkowe regały w promieniu trzech odblokowują oferty do 50. Poziom drugi sięga promienia czterech i poziomu 100."
+  overenchant: "Pozwól ulepszonym stołom przekraczać zwykłe poziomy zaklęć w ramach skonfigurowanych limitów."
+  spawner: "Sprawdzaj licznik pojawiania na poziomie pierwszym. Na poziomie drugim gracze z uprawnieniami mogą wykopać i przenosić spawner."
+  grenades: "Rzucane granaty, które wypełniają, kopią, ożywiają, sadzą lub oświetlają tam, gdzie wylądują"
+  grenades-fill: "Granaty wypełniające sypią ziemię, piasek, kamień, głębokołupek lub trawę tam, gdzie wylądują"
+  grenades-dig: "Granat kopiący wyrównuje pagórek naturalnego terenu"
+  grenades-growth: "Granat wzrostu daje mączkę kostną uprawom, sadzonkom i trawie w pobliżu"
+  grenades-seeds: "Granaty nasion sadzą uprawy na pustej ziemi uprawnej"
+  grenades-light: "Granat światła stawia pochodnie w ciemnych miejscach"
+  blocks: "Cały plugin: kombinacje, wieże, pułapki, piece, stanowiska i kowadła"
+  sorter: "Sortownik ekwipunku na złotej płycie naciskowej"
+  sort-locks: "Blokady sortowania i osobista kolejność skrzyń"
+  vacuum: "Odkurzacz przedmiotów na żelaznej płycie naciskowej"
+  launcher: "Wyrzutnia kierunkowa na bloku szlamu"
+  booster: "Przyspieszacz sprintu na lodzie"
+  float-lift: "Winda lewitacji na białej terakocie"
+  combo-upgrades: "Ulepszenia za XP dla kombinacji bloków"
+  heal: "Blok leczący"
+  harvester: "Żniwiarka, która sadzi uprawy ponownie"
+  warp-pads: "Płyty teleportacyjne"
+  warp-pads-public: "Właściciele mogą ustawić płyty teleportacyjne jako publiczne dla każdego gracza"
+  xp-collector: "Zbieracz XP"
+  towers: "Wieże ataku"
+  tower-effects: "Ślady strzałów i efekty trafień wież"
+  traps: "Pułapki na potwory"
+  furnaces: "Ulepszalne piece"
+  brewing: "Ulepszenia statywu alchemicznego"
+  campfires: "Ulepszenia ogniska"
+  anvils: "Ulepszalne kowadła"
+  blueprints: "Plany maszyn"
+  dashboard: "Panel z alertami i grupami"
+  menu: "Menu przeglądu z przewodnikami budowy"
+  web: "Strona internetowa Bloki i wieże"
+  tower-markers: "Znaczniki wież dla moda klienta"
+  portable-tooltips: "Podpowiedzi przenośnych maszyn dla moda klienta"
+  rankings: "Ranking blocks:machines dla tablic i placeholderów (wymaga Vystorm Core 0.67.0)"
+  tutorial: "Samouczek w menu głównym"
+  vacuum-auto: "Odkurzacze, których właściciel wybrał Automatyczny, same zbierają upuszczone przedmioty"
+  chunk-loader: "Ładowarka chunków na kotwicy odrodzenia"
+  chunk-loader-player-mode: "Tryb gracza ładowarki chunków (własna runda pojawiania, więcej paliwa)"
+  xp-burner: "Palnik XP na kamieniu szlifierskim"
+  mega-torch: "Mega pochodnia na kotle z lawą"
+  item-lift: "Winda łańcuchowa przenosząca przedmioty w górę kolumny łańcuchów"
+  mob-gripper: "Chwytacz mobów na piorunochronie"
+placeholder:
+  combos_owned: "Kombinacje bloków zbudowane przez gracza"
+  warp_pads_owned: "Płyty teleportacyjne należące do gracza"
+  warp_pads_max: "Limit płyt teleportacyjnych gracza, -1 oznacza brak"
+  warp_pads_shared: "Gracze, którym udostępniono płyty teleportacyjne"
+  warp_pads_public: "Publiczne płyty teleportacyjne na serwerze"
+  towers_owned: "Wieże ataku należące do gracza"
+  furnaces_owned: "Ulepszone piece należące do gracza"
+  combos_total: "Wszystkie kombinacje bloków na serwerze"
+  towers_total: "Wszystkie wieże ataku na serwerze"
+  furnaces_total: "Wszystkie ulepszone piece na serwerze"
+config-error: "<red>Nie załadowano config.yml: błąd YAML przy {problem}. Plik pozostawiono bez zmian, a ostatnie poprawne ustawienia pozostają aktywne."
+rankings:
+  machines:
+    label: "Budowniczowie maszyn"
+    description: "Kombinacje bloków, wieże ataku i ulepszone piece należące do gracza"
+harvester-storage:
+  title: "Magazyn: {name}"
+  line: "<gray>Magazyn: <white>{used}/{slots}</white> slotów zajętych"
+  button: "📦 Magazyn ({used}/{slots})"
+  button-tooltip: "Otwórz to, co zgromadziła ta żniwiarka. Można też kliknąć kompostownik prawym przyciskiem pustą ręką."
+  no-access: "<red>Magazyn tej żniwiarki mogą otworzyć tylko {owner}, admini oraz gracze, którym {owner} udostępnia wszystkie płyty teleportacyjne."
+  unavailable: "<red>Ta żniwiarka jest niekompletna lub wyłączona, więc jej magazynu nie można otworzyć."
+vacuum-auto:
+  line-on: "<gray>Automatyczny: <green>włączony</green> · zbiera co <white>{seconds}</white> s"
+  line-off: "<gray>Automatyczny: <white>wyłączony</white> (zbierałby co {seconds} s)"
+  line-disabled: "<gray>Tryb automatyczny jest wyłączony na tym serwerze; ustawienie pozostaje zapisane."
+  last: "<gray>Ostatnie automatyczne uruchomienie: <white>{ago}</white> s temu, przeniesiono <white>{moved}</white> przedmiot(ów)"
+  never: "<gray>Jeszcze nie było automatycznego uruchomienia."
+  turn-on: "⚙ Automatyczny: włącz"
+  turn-off: "⚙ Automatyczny: wyłącz"
+  tooltip: "Automatyczny: co {seconds} s zbiera pasujące upuszczone przedmioty do skrzyń, które już zawierają ten sam przedmiot, także gdy cię nie ma. Nigdy do ekwipunku. Do {max} na gracza."
+  limit: "<red>Używasz już <white>{max}</white> automatycznych odkurzaczy. <gray>Najpierw wyłącz jeden."
+  owner-only: "<gray>Tryb automatyczny może przełączyć tylko właściciel lub admin."
+  no-owner: "<red>Ten odkurzacz nie ma jeszcze właściciela. <gray>Ktoś, kto może tu budować, najpierw przejmuje go skradaniem + prawym przyciskiem."
+fuel-machines:
+  fuel-title: "Paliwo"
+  input-title: "Wejście palnika XP"
+  owner-only: "<gray>Tylko właściciel (i gracze, którym właściciel udostępnia wszystkie płyty teleportacyjne) może tego używać."
+  limit: "<red>Masz już maksymalną liczbę tych maszyn ({name}: {max}). <gray>Najpierw zniszcz jedną."
+  fuel-button: "Paliwo ({used}/{slots} slotów)"
+  fuel-tooltip: "Wrzuć przedmioty, które przyjmuje palnik XP (węgiel, drewno, rudy, sztabki ...): spalają się na XP dla ładowarki. Lej skierowany w ten blok też go napełnia."
+  fuel-line: "<gray>Paliwo: zostało <white>{time}</white> przy {chunks} chunk(ach) · pali się: {burning} · {used}/{slots} slotów"
+  nothing: "nic"
+  time-none: "brak"
+  time-hours: "{hours} godz. {minutes} min"
+  time-minutes: "{minutes} min {seconds} s"
+  status: "<gray>Maszyny paliwowe: {chunks}/{cap} chunków utrzymywanych przez ładowarki, {pending} oczekuje · {torches} mega pochodni, {blocked} pojawień zablokowanych · tryb gracza wywołał {spawned}"
+chunk-loader:
+  status:
+    idle: "<gray>Jeszcze nie uruchomiono."
+    switched-off: "<red>Ładowarki chunków są wyłączone na tym serwerze."
+    incomplete: "<red>Niekompletna: kotwica odrodzenia potrzebuje pod sobą płaczącego obsydianu."
+    no-owner: "<red>Brak właściciela: skradanie + prawy przycisk raz, aby ją przejąć."
+    paused: "<yellow>Wyłączona: nie utrzymuje żadnych chunków."
+    fuel: "<red>Brak XP: nie utrzymuje żadnych chunków."
+    capped: "<yellow>Utrzymuje {held} z {wanted} chunków: osiągnięto serwerowy limit załadowanych chunków."
+    starting: "<yellow>Uruchamianie: ładowanie {held} chunk(ów)…"
+    running: "<green>Utrzymuje {held} chunk(ów) załadowanych."
+    charged: "<red>Naładowana kotwica: najpierw ją opróżnij; nie utrzymuje chunków."
+  ticking-note: "<gray>Bloki, leje, piece i byty nadal działają w utrzymywanych chunkach. Naturalne pojawianie się mobów i spawnery wymagają prawdziwego gracza w pobliżu (lub trybu gracza)."
+  range-button: "Zasięg: {side}×{side} (następny: {next}×{next})"
+  range-tooltip: "Do {max}×{max} chunków przy twoim poziomie Zasięgu. Więcej chunków zużywa więcej paliwa (3×3 = 9 razy)."
+  turn-on: "Włącz"
+  turn-off: "Wyłącz"
+  skipped: "<yellow>Pominięto {count} chunk(ów): nie możesz tam budować (chroniony obszar lub cudza działka)."
+  player-mode:
+    line-on: "<light_purple>Tryb gracza włączony: moby pojawiają się w utrzymywanych chunkach, jakby stał tu gracz (paliwo {factor}×)."
+    line-off: "<gray>Tryb gracza wyłączony."
+    turn-on: "Tryb gracza: włącz"
+    turn-off: "Tryb gracza: wyłącz"
+    tooltip: "Wrogie moby pojawiają się w utrzymywanych chunkach w ciemnych miejscach, jakby stał tu gracz, do limitu. Zużywa {factor} razy więcej paliwa. Uprawy i spawnery nie są dotknięte. Najwyżej {max} na gracza."
+    limit: "<red>Używasz już {max} ładowarek w trybie gracza."
+    server-cap: "<red>Serwer już używa {max} ładowarek w trybie gracza."
+  charged: "<red>Kotwica odrodzenia nadal ma ładunek: może wybuchnąć. Zużyj go albo zniszcz i postaw ją ponownie, zanim stanie się ładowarką chunków."
+  no-charge: "<red>Ładowarki chunków nie można naładować świetlistym pyłem."
+  xp-line: "<gray>Zapas XP: <white>{xp}</white> / {capacity} punktów"
+  deposit-level: "Wrzuć 1 poziom"
+  deposit-all: "Wrzuć całe moje XP"
+  deposit-tooltip: "Przenosi XP z twojego paska do ładowarki. Jest tam tylko spalane; nie można go zabrać z powrotem (po zniszczeniu ładowarka wyrzuca je jako kule)."
+  deposit-none: "<red>Nie masz XP do wrzucenia."
+  deposit-full: "<yellow>Zapas XP ładowarki jest pełny."
+  deposited: "<green>Wrzucono <white>{points}</white> punktów XP. <gray>Zgromadzono: {stored}."
+xp-burner:
+  nothing-to-take: "<gray>Na razie nie ma czego zabrać: zgromadzono {fraction} XP."
+  take-owner-only: "<gray>Tylko właściciel palnika lub admin może zabrać jego XP."
+  stored: "<gray>Zgromadzono: <white>{stored}</white> / {capacity} punktów XP <dark_gray>({fraction})"
+  slots: "<gray>Sloty: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/min"
+  refused: "<yellow>Nie do spalenia: {item}"
+  full: "<yellow>Pełny: wstrzymuje pracę, dopóki nie zabierzesz XP."
+  input-button: "Wejście ({used}/{slots} slotów)"
+  input-tooltip: "Wrzuć przedmioty do spalenia. Lej skierowany w kamień szlifierski też go napełnia. Przedmioty, które nie dają XP, nie są spalane."
+mega-torch:
+  active: "<green>Aktywna: brak naturalnych wrogich pojawień w promieniu {radius} bloków."
+  inactive: "<red>Nieaktywna (zasięg {radius} bloków)."
+  note: "<gray>Spawnery, najazdy, patrole, spawnery prób, jajka przywołujące, komendy i pojawienia z innych pluginów nie są blokowane."
+  lava-protected: "<red>Ta lawa należy do mega pochodni. <gray>Zmienić ją może tylko jej właściciel lub ktoś, kto może tu budować."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Granat wypełniający ziemią"
+    fill-sand: "<!italic><#e3d28f>Granat wypełniający piaskiem"
+    fill-stone: "<!italic><#a0a0a0>Granat wypełniający kamieniem"
+    fill-deepslate: "<!italic><#6b6b78>Granat wypełniający głębokołupkiem"
+    fill-grass: "<!italic><#6fb33e>Granat wypełniający trawą"
+    dig: "<!italic><#c98a4b>Granat kopiący"
+    growth: "<!italic><#9be36f>Granat wzrostu"
+    seed-wheat: "<!italic><#e8c84a>Granat z nasionami pszenicy"
+    seed-carrot: "<!italic><#f08a24>Granat z marchwią"
+    seed-potato: "<!italic><#c9a35a>Granat z ziemniakami"
+    seed-beetroot: "<!italic><#c0304a>Granat z nasionami buraka"
+    light: "<!italic><#ffd75a>Granat światła"
+  lore:
+    fill:
+      - "<!italic><gray>Rzuć: wysypuje {blocks} bloków w promieniu {radius} bloków."
+      - "<!italic><gray>Najpierw wypełnia dziury, potem podnosi teren."
+    dig:
+      - "<!italic><gray>Rzuć: zabiera do {blocks} bloków naturalnego terenu w promieniu {radius} bloków."
+      - "<!italic><gray>Wyrównuje pagórki; bloki wypadają tam, gdzie wyląduje."
+    growth:
+      - "<!italic><gray>Rzuć: {blocks} kroków mączki kostnej w promieniu {radius} bloków."
+      - "<!italic><gray>Uprawy, sadzonki i trawa rosną."
+    seeds:
+      - "<!italic><gray>Rzuć: sadzi do {blocks} upraw na pustej ziemi uprawnej"
+      - "<!italic><gray>w promieniu {radius} bloków."
+    light:
+      - "<!italic><gray>Rzuć: do {blocks} pochodni w ciemnych miejscach"
+      - "<!italic><gray>w promieniu {radius} bloków."
+  no-permission: "<red>Nie możesz rzucać granatów."
+
+item-lift:
+  status:
+    idle: "<gray>Jeszcze nie uruchomiono."
+    switched-off: "<red>Windy łańcuchowe są wyłączone na tym serwerze."
+    incomplete: "<red>Niekompletna: najniższy łańcuch musi stać na beczce."
+    no-target: "<red>Brak pojemnika nad najwyższym łańcuchem (skrzynia, beczka, lej ...)."
+    denied: "<red>Beczka lub pojemnik na wierzchu jest w chronionym obszarze albo w miejscu, którego właściciel nie może używać."
+    waiting: "<gray>Czeka na przedmioty w beczce. Łańcuchy: {height}."
+    full: "<yellow>Pojemnik na wierzchu jest pełny: przedmioty czekają w beczce."
+    running: "<green>Działa: łańcuchów {height}, kursów w drodze {moving}, dostarczono {delivered} przedmiotów."
+  note: "<gray>Przedmioty w beczce (ręcznie lub przez lej) wędrują w górę do pojemnika nad najwyższym łańcuchem, najwyżej {max} łańcuchów. Zniszczenie łańcucha odsyła podróżujące przedmioty z powrotem do beczki."
+mob-gripper:
+  line: "<gray>Raz na sekundę przyciąga wrogie moby w promieniu <white>{radius}</white> bloków do siebie (tylko gdy gracz jest w promieniu {distance} bloków; 0 = zawsze)."
+  note: "<gray>Nigdy graczy, wieśniaków, handlarzy, zwierzaków, mobów z nazwą, bossów, mobów w pojeździe lub na smyczy i nigdy z chronionych obszarów."
+
+area-flag:
+  combos: "Kombinacje bloków"
+  combos-desc: "Gracze nie mogą ukończyć kombinacji bloków ani kupować ulepszeń kombinacji."
+  sorter: "Płyty sortownika"
+  sorter-desc: "Płyty sortownika nie ruszają ekwipunków."
+  vacuum: "Odkurzacze przedmiotów"
+  vacuum-desc: "Płyty odkurzacza i automatyczne odkurzacze zostawiają upuszczone przedmioty na ziemi."
+  launcher: "Wyrzutnie skoku"
+  launcher-desc: "Bloki wyrzutni nie wyrzucają już graczy do przodu."
+  booster: "Przyspieszacze naziemne"
+  booster-desc: "Bloki przyspieszacza nie przyspieszają już biegnących graczy."
+  float-lift: "Windy lewitacji"
+  float-lift-desc: "Windy lewitacji nie unoszą już graczy w powietrze."
+  heal-block: "Bloki leczące"
+  heal-block-desc: "Bloki leczące przestają leczyć pobliskich graczy."
+  harvester: "Żniwiarki"
+  harvester-desc: "Żniwiarki przestają zbierać i ponownie sadzić uprawy."
+  warp-pads: "Płyty teleportacyjne"
+  warp-pads-desc: "Gracze nie mogą tu rozpocząć podróży z płyty teleportacyjnej."
+  xp-collector: "Zbieracze XP"
+  xp-collector-desc: "Zbieracze przestają zbierać kule doświadczenia."
+  chunk-loader: "Ładowarki chunków"
+  chunk-loader-desc: "Ładowarki chunków zwalniają swoje chunki i przestają zużywać paliwo."
+  xp-burner: "Palniki XP"
+  xp-burner-desc: "Palniki XP przestają zamieniać przedmioty w doświadczenie."
+  mega-torch: "Mega pochodnie"
+  mega-torch-desc: "Mega pochodnie przestają blokować pobliskie pojawienia."
+  item-lift: "Windy przedmiotów"
+  item-lift-desc: "Windy przedmiotów przestają przenosić przedmioty po łańcuchach."
+  mob-gripper: "Chwytacze mobów"
+  mob-gripper-desc: "Chwytacze mobów przestają przyciągać pobliskie stworzenia."
+  towers: "Wieże"
+  towers-desc: "Nowe wieże nie mogą powstać, a istniejące przestają strzelać."
+  traps: "Pułapki"
+  traps-desc: "Pułapki przestają reagować na przyciski i pobliskie cele."
+  furnace-upgrades: "Ulepszenia pieców"
+  furnace-upgrades-desc: "Piece tracą swoje bonusy przetapiania."
+  workstations: "Bonusy stanowisk"
+  workstations-desc: "Statywy alchemiczne i ogniska tracą swoje bonusy z ulepszeń."
+  anvils: "Zasady kowadła"
+  anvils-desc: "Gracze korzystają ze standardowych zasad kowadła."
+  grenades: "Granaty"
+  grenades-desc: "Gracze nie mogą tu rzucać granatów, a uderzenia granatów nie mogą tu zmieniać bloków."
+
+qol:
+  workstation-click: "Skradanie + prawy przycisk z pustą ręką otwiera ulepszenia."
+  cancel: "Anuluj"
+  locks: "Blokady sortownika"
+  slot: "Slot {slot} · {state}"
+  held: "Trzymany typ przedmiotu · {state}"
+  locked: "Zablokowany"
+  unlocked: "Odblokowany"
+  clear-locks: "Wyczyść blokady"
+  clear-question: "Wyczyścić wszystkie blokady slotów i typów przedmiotów?"
+  clear-types: "Wyczyścić wszystkie blokady typów przedmiotów?"
+  clear-slots: "Wyczyścić wszystkie blokady slotów?"
+  delete-group: "Usunąć grupę {group} i jej listę {count} maszyn?"
+  remove-title: "Usuń wieżę"
+  remove-drop: "Usunąć wieżę gracza {owner} w {world} ({x}, {y}, {z})? Ulepszenia przepadną. Zgromadzone łupy i XP wypadną w tym miejscu."
+  remove-loss: "Usunąć wieżę gracza {owner} w {world} ({x}, {y}, {z})? Ulepszenia, zgromadzone łupy i XP przepadną."
+  owner-permission: "Filtrowanie według właściciela wymaga blockintegrations.admin."
+  overflow: "Użyj wskazanej skrzyni jako nadmiarowej"
+  my-machines: "Moje maszyny"
+  overflow-short: "Skrzynia nadmiarowa"
+
+warp-failed: "Podróż się nie powiodła. Możesz spróbować ponownie."
+upgrade-storage: "Ulepszenia są wstrzymane, dopóki administrator nie naprawi magazynu maszyn. Twoje XP zostało zachowane."
+warp-one-way: "W jedną stronę · zasięg powrotu krótszy o {blocks} bloków"
+anvil-claim: "Przejąć to kowadło?"
+trap-storage: "Poproś administratora o naprawę magazynu pułapek."
+trap-server-limit: "Pułapki serwera: {count}/2048. Poproś administratora o zwolnienie miejsca."
+trap-owner-limit: "Twoje pułapki: {count}/32. Usuń jedną, aby zarejestrować kolejną."
+break-upgraded: "Użyj Jedwabnego dotyku, aby zachować ulepszenia, albo skradaj się podczas niszczenia, aby je odrzucić."
+sort-no-items: "Brak odblokowanych przedmiotów do posortowania w twoim głównym ekwipunku."
+sort-no-space: "Pasujące skrzynie nie mają miejsca."
+markers-hide: "Ukryj moje znaczniki wież"
+markers-show: "Pokaż moje znaczniki wież"
+vacuum-result: "Przeniesiono {moved}; {left} zostało na ziemi."
+blueprint-partial: "Kupić {count} z {total} ulepszeń za {cost} XP?"
+restore-sharing: "Przywrócić zapisany dostęp? {details}"
+overflow-all: "Skrzynia nadmiarowa na wszystko: {chest}"
+transfer-furnace: "Przekaż własność pieca"
+transfer-nearby: "Wybierz odbiorcę w promieniu ośmiu bloków."
+transfer-confirm: "Oddać ten piec graczowi {name}? Otrzymujesz wszystkie jego punkty XP."
+transfer-done: "Przekazano graczowi {name}. Otrzymałeś {xp} XP."
+clear-watches: "Przestań obserwować niedostępne maszyny ({count})"
+trap-incomplete: "Usunąć tę niekompletną rejestrację pułapki?"
+blueprint-purchase: "Częściowy zakup planu"

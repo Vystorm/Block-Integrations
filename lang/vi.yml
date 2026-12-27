@@ -1,0 +1,1856 @@
+# BlockIntegrations – văn bản tiếng Việt (MiniMessage; {placeholders} do plugin điền vào).
+# Tệp này không bao giờ bị ghi đè. Các khóa thiếu sẽ dùng bản đi kèm trong jar.
+# Để thêm ngôn ngữ, hãy sao chép tệp này thành fr.yml (chẳng hạn) trong cùng thư mục, dịch rồi chạy /bi reload.
+
+general:
+  no-permission: "<red>Bạn không có quyền làm điều đó."
+  reloaded: "<green>BlockIntegrations đã được tải lại."
+  players-only: "<red>Lệnh này chỉ dành cho người chơi."
+  settings-unavailable: "<red>Các cài đặt này không khả dụng."
+
+menu:
+  title: "Khối & Nâng cấp"
+  description: "Tổ hợp khối, tháp tấn công và lò nung có thể nâng cấp"
+
+guide:
+  title: "Khối & Nâng cấp"
+  body:
+    - "Lò nung, tháp và tổ hợp khối được quản lý ngay tại công trình."
+    - "Hãy ngồi xổm và nhấp chuột phải vào khối tương ứng để mở nâng cấp."
+    - "Tổ hợp khối: ngồi xổm + nhấp chuột phải vào khối chức năng trên cùng."
+    - "Tháp tấn công: ngồi xổm + nhấp chuột phải vào đầu tháp."
+    - "Lò nung nâng cấp được: ngồi xổm + nhấp chuột phải vào lò."
+  combos:
+    label: "Tổ hợp khối"
+    tooltip: "Công trình, đường nâng cấp và khối hồi máu"
+  towers:
+    label: "Tháp tấn công"
+    tooltip: "Cách xây tháp, nâng cấp và rương chiến lợi phẩm"
+  furnaces:
+    label: "Lò nung nâng cấp được"
+    tooltip: "Quyền sở hữu, XP kỹ năng và đường nâng cấp"
+  settings:
+    label: "⚙ Cài đặt máy chủ"
+    tooltip: "Bán kính, bệ phóng, tổ hợp, tháp và lò nung (quản trị viên)"
+  pictures-note: "Hình xây dựng: khi gói tài nguyên Vystorm được tải, /bi menu hiển thị mỗi công trình bằng hình động (màn hình Vystorm). Chúng cũng có trong hướng dẫn: /vmenu → Tutorials → BlockIntegrations. Không có gói, bạn sẽ thấy hướng dẫn bằng chữ này."
+  pictures-screen:
+    label: "Hướng dẫn xây có hình"
+    tooltip: "Quay lại màn hình hướng dẫn với hình xây dựng động"
+  tutorial:
+    label: "Hướng dẫn có hình"
+    tooltip: "Mở hướng dẫn BlockIntegrations của Core (/vmenu → Tutorials): mỗi công trình là một hình động"
+    unavailable: "<red>Hướng dẫn không khả dụng với bạn."
+  screen:
+    title: "Khối & Nâng cấp · Hướng dẫn xây"
+    close: "Đóng"
+    back: "Quay lại"
+    more: "Thêm tùy chọn"
+    up: "Lên"
+    down: "Xuống"
+    picture-pinned-only: "Hình xây dựng cần gói tài nguyên Vystorm và màn hình được ghim (/screen settings)."
+    tower-parts: "Cách xây một tháp"
+    upgrade: "{name}: {from} → {to} ({max} cấp), XP mỗi cấp: {costs}"
+    group-other: "Lò nung & bàn chế tác"
+    tab-combos: "Tổ hợp"
+    tab-towers: "Tháp"
+    tab-traps: "Bẫy"
+    tab-other: "Xưởng"
+    tower-build: "{core} trên {pedestal} trên {foundation}, với 4× {ring} xếp chữ thập xung quanh"
+    picture-number: "Trong hình: số {number}"
+  legend:
+    title: "Khối"
+    title-number: "Khối của số {number}"
+    more: "+{count} nữa"
+    line: "Khối: {blocks}"
+    label:
+      any-copper: "Bất kỳ khối đồng đầy đủ"
+      copper-or-chain: "Khối đồng hoặc xích"
+      any-ice: "Bất kỳ loại băng"
+      anchor-uncharged: "Mỏ neo hồi sinh (chưa nạp)"
+      lava-cauldron: "Vạc chứa dung nham"
+      any-chain: "Bất kỳ xích nào"
+      any-container: "Bất kỳ vật chứa (rương, thùng…)"
+      any-button: "Bất kỳ nút nào"
+    note:
+      optional: "ô tùy chọn"
+      head: "đầu"
+      pedestal: "bệ"
+      foundation: "nền"
+      ring: "vòng"
+
+status:
+  line: "<green>BlockIntegrations <gray>- Tháp: <white>{towers} <gray>| Tấn công: <white>{attacks} <gray>| Chu kỳ: <white>{cycles} <gray>| Tháp tối đa: <white>{tower_max} <gray>| Lò tối đa: <white>{furnace_max} <gray>| Tổ hợp: <white>{combos} <gray>| Tổ hợp tối đa: <white>{combo_max}"
+  switches-on: "<gray>Mọi tính năng đều đang bật."
+  switches-off: "<gray>Đã tắt: <white>{features}"
+  next: "<gray>Tiếp theo: "
+  furnaces: "<gray>Lò nung đã nâng cấp trên máy chủ: <white>{furnaces}"
+  towers-button: "Tháp"
+  towers-hover: "Nhấp: liệt kê mọi tháp cùng vị trí"
+  settings-button: "Cài đặt máy chủ"
+  settings-hover: "Nhấp: mở cài đặt"
+  vacuum-auto: "<gray>Máy hút tự động: <white>{active}</white> đang bật, {runs} lần chạy, {moved} vật phẩm đã chuyển, {deferred} chờ tick sau, {skipped} bị bỏ qua (chưa tải hoặc không có ai ở gần), {average} µs mỗi lần chạy (tối đa {max} µs)"
+  harvester-storage: "<gray>Kho máy thu hoạch: <white>{moves}</white> vật phẩm đã bị phễu lấy đi"
+
+chat:
+  upgrades: "Nâng cấp"
+  upgrades-hover: "Nhấp: mở nâng cấp"
+  location: " <gray>Vị trí: "
+  too-far:
+    combo: "<yellow>Bạn ở quá xa tổ hợp khối này."
+    tower: "<yellow>Bạn ở quá xa tháp này."
+    furnace: "<yellow>Bạn ở quá xa lò nung này."
+
+sorter:
+  success: "<green>Đã phân loại {moved} vật phẩm vào {chests} rương."
+  nothing: "<gray>Không tìm thấy rương đã phân loại sẵn phù hợp ở gần."
+
+sort-locks:
+  hold-item: "<gray>Hãy cầm một vật phẩm ở tay chính trước."
+  item-locked: "<gray>Máy phân loại giờ giữ lại mọi vật phẩm loại này: "
+  item-unlocked: "<gray>Máy phân loại lại có thể chuyển loại vật phẩm này: "
+  items-empty: "<gray>Bạn không khóa loại vật phẩm nào khỏi việc phân loại."
+  items-title: "<gray>Các loại vật phẩm máy phân loại giữ lại (mọi biến thể, ở mọi ô):"
+  items-cleared: "<gray>Đã xóa mọi khóa loại vật phẩm của máy phân loại."
+  usage: "<yellow>Cách dùng: /bi sortlock list|clear|slot|item|items|clearitems (số ô là ô nội bộ 9–35 của túi đồ chính)."
+  invalid: "<red>Chọn một ô nội bộ của túi đồ chính từ 9 đến 35, hoặc dùng list/clear."
+  list-empty: "<gray>Không có ô túi đồ chính nào bị khóa. Số ô dùng cách đánh số nội bộ 9–35 của Minecraft."
+  list: "<gray>Các ô túi đồ chính bị khóa (đánh số nội bộ Minecraft 9–35): <white>{slots}"
+  locked: "<green>Ô {slot} của túi đồ chính giờ bị khóa khỏi việc phân loại."
+  unlocked: "<green>Ô {slot} của túi đồ chính không còn bị khóa khỏi việc phân loại."
+  cleared: "<green>Đã xóa mọi khóa ô cá nhân của máy phân loại."
+
+chest-priority:
+  menu:
+    title: "Ưu tiên rương"
+    button: "Thứ tự rương"
+    tooltip: "Rương nào được máy phân loại và máy hút của bạn lấp đầy trước"
+    intro: "Rương ưu tiên được lấp trước. Hãy ngồi xổm khi đặt rương tràn để nó nhận hết phần còn lại."
+    row: "{number}. {chest}"
+    row-overflow: "Tràn: {chest}"
+    empty: "Chưa có ưu tiên rương nào."
+    count: "{count} trên {max} rương ưu tiên"
+    add: "Thêm rương"
+    remove: "Xóa"
+    remove-confirm: "Xóa rương này khỏi danh sách ưu tiên?"
+    clear: "Xóa tất cả"
+    clear-confirm: "Xóa mọi ưu tiên rương của bạn?"
+    confirm-button: "Có"
+    chest-remove: "Nhấp: xóa"
+    pick-hint: "Thêm rương: nhấp, rồi chĩa vào một rương và nhấp chuột trái."
+    look-hint: "Thêm rương: nhìn vào một rương trong 6 khối, rồi nhấp nút."
+    look-again: "<red>Hãy nhìn vào một rương đã tải trong 6 khối rồi nhấp nút lần nữa."
+    select-first: "<red>Hãy chọn một rương trong danh sách trước."
+    pick-title: "Thêm rương vào ưu tiên của bạn"
+    pick-subtitle: "Chĩa vào một rương và nhấp chuột trái"
+  usage: "<yellow>Cách dùng: /bi chestpriority add|overflow|remove|list|clear. Với add/overflow/remove, hãy nhìn vào một rương đã tải trong 6 khối. Ngồi xổm khi đặt overflow để nhận hết phần còn lại."
+  look-at-chest: "<red>Hãy nhìn vào một rương đã tải trong 6 khối trước."
+  limit: "<red>Bạn chỉ có thể lưu tối đa 8 vị trí rương ưu tiên và 1 vị trí rương tràn."
+  add: "<green>Đã thêm rương ưu tiên: {chest}"
+  overflow: "<green>Đã đặt rương tràn: {chest}"
+  remove: "<green>Đã xóa ưu tiên rương: {chest}"
+  cleared: "<green>Đã xóa ưu tiên rương cá nhân của bạn."
+  list-empty: "<gray>Bạn chưa có ưu tiên rương cá nhân nào."
+  list: "<gray>Rương ưu tiên (theo thứ tự): <white>{chests}<gray> | Tràn (cuối cùng, chỉ vật phẩm phù hợp): <white>{overflow}"
+
+vacuum:
+  chests: "<green>Đã hút {moved} vật phẩm rơi vào {chests} rương."
+  inventory: "<green>Đã hút {moved} vật phẩm rơi vào túi đồ của bạn."
+  nothing: "<gray>Không hút được vật phẩm rơi phù hợp nào."
+
+upgrade:
+  maxed: "<yellow>Đường nâng cấp này đã đạt tối đa."
+  offer-changed: "<yellow>Đề nghị nâng cấp đã thay đổi."
+  need-xp: "<red>Bạn cần {cost} điểm XP cho lần nâng cấp này."
+  done: "<green>{upgrade} đã nâng lên cấp {level}. <gray>Chi phí: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray> báo cáo xây dựng:"
+  unloaded: "<yellow>{machine}: các bộ phận trong chunk chưa tải chưa thể kiểm tra."
+  finding: "<gray>• {part}: cần <white>{expected}<gray>, thấy <white>{actual}<gray> tại <white>{x}, {y}, {z}<gray>."
+  part:
+    control: "khối điều khiển"
+    base: "đế"
+    lower-base: "đế dưới"
+    pedestal: "bệ"
+    foundation: "nền"
+    ring: "vòng"
+
+combo:
+  mine:
+    header: "<gold>Tổ hợp khối của bạn <gray>({count}):"
+    empty: "<gray>Bạn chưa xây tổ hợp khối nào. /bi combos chỉ cách làm."
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | cách {blocks} m"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… và {count} nữa."
+    hint: "<dark_gray>Tổ hợp xây trước 2.20.0 sẽ hiện ở đây sau khi bạn dùng chúng."
+  sorter:
+    name: "Máy Phân Loại Túi Đồ"
+    structure: "tấm áp lực nhẹ (vàng) trên bất kỳ khối xây dựng đồng đầy đủ"
+  vacuum:
+    name: "Máy Hút Vật Phẩm"
+    structure: "tấm áp lực nặng (sắt) trên bất kỳ khối xây dựng đồng đầy đủ"
+  launcher:
+    name: "Bệ Phóng Định Hướng"
+    structure: "khối slime trên khối đá đỏ; tùy chọn thêm vùng slime 3×3 quanh tâm"
+  booster:
+    name: "Bệ Tăng Tốc Chạy"
+    structure: "băng, băng đá hoặc băng xanh trên khối đá đỏ"
+  float-launcher:
+    name: "Thang Nâng Lơ Lửng"
+    structure: "đất sét nung trắng trên khối đồng đầy đủ hoặc xích, trên khối đá đỏ"
+  heal:
+    name: "Khối Hồi Máu"
+    structure: "khối mật ong trên khối đá đỏ"
+  harvester:
+    name: "Máy Thu Hoạch"
+    structure: "thùng ủ phân trên bó cỏ khô"
+  warp-pad:
+    name: "Bệ Dịch Chuyển"
+    structure: "đá nam châm trên hắc diện thạch khóc"
+    unnamed: "Bệ {x} {y} {z}"
+    limit: "<red>Bạn đã sở hữu tối đa <white>{max}</white> bệ dịch chuyển. <gray>Hãy phá một bệ của bạn trước."
+    disabled: "<red>Bệ dịch chuyển đã bị tắt trên máy chủ này."
+    no-access: "<red>Bạn không được dùng bệ dịch chuyển này. <gray>Chủ sở hữu có thể chia sẻ cho bạn."
+    no-destinations: "<yellow>Không có bệ dịch chuyển nào khác bạn được dùng trong <white>{blocks}</white> khối ở thế giới này. <gray>Hãy xây bệ thứ hai hoặc nhờ bạn bè chia sẻ bệ của họ."
+    gone: "<red>Bệ dịch chuyển đó đã biến mất hoặc chưa hoàn chỉnh."
+    stand-on-pad: "<yellow>Hãy đứng trên bệ dịch chuyển để di chuyển."
+    too-far: "<red>Bệ đó nằm ngoài tầm với (<white>{blocks}</white> khối). <gray>Hãy nâng cấp khoảng cách của bệ này."
+    cooldown: "<yellow>Dịch chuyển của bạn đang nạp lại: <white>{seconds}</white> giây."
+    blocked: "<red>{name} bị chặn: <gray>hai khối phía trên phải trống."
+    arrived: "<light_purple>Đã dịch chuyển tới <white>{name}</white>."
+    not-yours: "<red>Chỉ chủ sở hữu của bệ dịch chuyển này mới làm được điều đó."
+    usage: "<yellow>Cách dùng: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>Tên: <white>{name}"
+      use: "<gray>Đứng trên bệ và ngồi xổm để di chuyển. Đã chia sẻ cho <white>{guests}</white> người chơi cho mọi bệ, <white>{pad_guests}</white> chỉ cho bệ này."
+      rename: "Đổi tên"
+      rename-tooltip: "Đặt tên cho bệ này trong menu di chuyển (chỉ chủ sở hữu)"
+      public-yes: "<gray>Công khai: <green>có</green>. Ai được dùng bệ dịch chuyển đều có thể di chuyển tới đây."
+      public-no: "<gray>Công khai: <white>không</white>"
+      public-off: "<gray>Công khai: <yellow>đã tắt trên máy chủ này</yellow>. Bệ được coi là riêng tư cho đến khi công tắc được bật lại."
+      owner-upgrades: "<gray>Chỉ chủ sở hữu hoặc quản trị viên mới nâng cấp được bệ này."
+      make-public: "Đặt công khai"
+      make-public-tooltip: "Mọi người đều có thể di chuyển tới bệ này. Tối đa {max} bệ công khai mỗi người chơi."
+      make-private: "Đặt riêng tư"
+      make-private-tooltip: "Chỉ bạn và những người bạn chia sẻ mới lại di chuyển tới đây được."
+      share: "Chia sẻ"
+      share-tooltip: "Chọn người chơi được di chuyển chỉ tới bệ này hoặc tới mọi bệ của bạn"
+      distance-tooltip: "Tầm {from} → {to} khối (cấp cao nhất: {max}). Bệ bạn đứng quyết định bạn đi được bao xa."
+    rename:
+      title: "Đổi tên bệ dịch chuyển"
+      question: "Tên mới (chữ cái, chữ số, dấu cách):"
+      invalid: "<red>Tên đó trống hoặc không hợp lệ. <gray>Dùng tối đa {max} chữ cái, chữ số và dấu cách."
+      done: "<green>Đã đổi tên bệ dịch chuyển thành <white>{name}</white>."
+    travel:
+      title: "Bệ Dịch Chuyển"
+      body: "<gray>Từ <white>{name}</white> <gray>| tầm <white>{blocks}</white> khối. Chọn điểm đến:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "Bệ của bạn"
+      shared: "{owner} chia sẻ"
+      page: "<gray>Trang {page}/{pages} ({count})"
+      button-public: "[Công khai] {name} ({distance} m)"
+      shared-pad: "{owner} chia sẻ (bệ này)"
+      public: "Bệ công khai của {owner}"
+      reach-note: "Tầm của bệ bạn đang đứng: {blocks} khối"
+    state:
+      active: "đang hoạt động"
+      incomplete: "chưa hoàn chỉnh"
+      unloaded: "chưa tải"
+    list:
+      header: "<light_purple>Bệ dịch chuyển của bạn <gray>({count}/{max}):"
+      empty: "<gray>Chưa có. Hãy xây một bệ: đá nam châm trên hắc diện thạch khóc."
+      entry: "<gray>• <white>{name}</white> <gray>| tầm {blocks} khối | {state}"
+      guests: "<gray>Đã chia sẻ cho: <white>{players}"
+      no-guests: "<gray>Chưa chia sẻ cho ai."
+      hint: "<gray>Chia sẻ cho một người chơi: ngồi xổm + nhấp chuột phải vào họ → Bệ dịch chuyển, hoặc /bi warppads share NAME."
+      public: "<gray>  công khai: ai cũng có thể di chuyển tới đây"
+      pad-guests: "<gray>  chỉ bệ này: <white>{players}"
+    share:
+      added: "<green>{player} giờ có thể dùng mọi bệ dịch chuyển của bạn."
+      removed: "<yellow>{player} không còn dùng được bệ dịch chuyển của bạn."
+      unchanged: "<gray>Không có gì thay đổi với {player}."
+      full: "<red>Bạn đã chia sẻ bệ cho {max} người chơi."
+      self: "<red>Bệ của bạn luôn là của bạn."
+      unknown: "<red>Không có người chơi tên {player} từng chơi ở đây."
+      pad-added: "<green>{player} giờ có thể di chuyển tới {name}."
+      pad-removed: "<yellow>{player} không còn di chuyển tới {name} được."
+      pad-full: "<red>Bệ này đã được chia sẻ cho {max} người chơi."
+    menu:
+      shared: "<light_purple>Bệ dịch chuyển: đã chia sẻ"
+      not-shared: "<gray>Bệ dịch chuyển: chưa chia sẻ"
+      lore-shared: "<gray>{player} được di chuyển trên {pads} bệ dịch chuyển của bạn.\n<yellow>Nhấp: thu hồi quyền truy cập"
+      lore-not-shared: "<gray>Cho {player} di chuyển trên {pads} bệ dịch chuyển của bạn.\n<yellow>Nhấp: chia sẻ"
+    public:
+      confirm-public-title: "Đặt bệ dịch chuyển công khai?"
+      confirm-public: "<white>{name}</white> <gray>sẽ thành công khai: ai được dùng bệ dịch chuyển đều có thể di chuyển tới đây từ một bệ trong tầm. Chỉ bạn hoặc quản trị viên mới đổi tên, nâng cấp, phá và đặt lại riêng tư được."
+      confirm-public-button: "Đặt công khai"
+      confirm-private-title: "Đặt bệ dịch chuyển riêng tư?"
+      confirm-private: "<white>{name}</white> <gray>sẽ thành riêng tư: chỉ bạn và những người bạn chia sẻ mới di chuyển tới đây được."
+      confirm-private-button: "Đặt riêng tư"
+      now-public: "<green>{name} giờ đã công khai."
+      now-private: "<yellow>{name} lại riêng tư."
+      switched-off: "<red>Bệ dịch chuyển công khai đã bị tắt trên máy chủ này."
+      cap: "<red>Bạn đã có {max} bệ dịch chuyển công khai. <gray>Hãy đặt một bệ về riêng tư trước."
+      no-owner: "<red>Bệ dịch chuyển này chưa có chủ sở hữu. <gray>Ngồi xổm + nhấp chuột phải một lần để tiếp quản."
+      protected: "<red>Bệ dịch chuyển công khai này thuộc về {owner}. <gray>Chỉ chủ sở hữu hoặc quản trị viên mới phá được."
+    share-page:
+      title: "Chia sẻ {name}"
+      body: "<gray>Trái: chỉ được di chuyển tới <white>{name}</white>. Phải: mọi bệ dịch chuyển của {owner} (giống /bi warppads share). Nhấp để chuyển đổi."
+      empty: "<gray>Không có ai khác trực tuyến và chưa ai có quyền truy cập."
+      offline: "{player} (ngoại tuyến)"
+      pad-on: "<green>{player} | bệ này: có"
+      pad-off: "<gray>{player} | bệ này: không"
+      pad-on-tooltip: "{player} được di chuyển tới {name}. Nhấp: thu hồi"
+      pad-off-tooltip: "Nhấp: {player} chỉ được di chuyển tới {name}"
+      all-on: "<green>{player} | mọi bệ: có"
+      all-off: "<gray>{player} | mọi bệ: không"
+      all-on-tooltip: "{player} được di chuyển tới mọi bệ của {owner}. Nhấp: thu hồi"
+      all-off-tooltip: "Nhấp: {player} được di chuyển tới mọi bệ của {owner}"
+  xp-collector:
+    name: "Máy Thu XP"
+    structure: "bàn phù phép trên khối ngọc lưu ly"
+    owner-only: "<red>Chỉ chủ sở hữu máy thu XP này mới lấy được XP."
+    empty: "<gray>Máy thu XP đang trống."
+    taken: "<green>Bạn đã lấy <white>{points}</white> điểm XP. <gray>Còn lại trong máy thu: {left}."
+    dialog:
+      stored: "<gray>Đã lưu: <white>{stored}</white> / {capacity} điểm XP"
+      take-level: "Lấy 1 cấp"
+      take-all: "Lấy tất cả ({stored} XP)"
+      owner-only: "<gray>Chỉ chủ sở hữu mới lấy được XP đã lưu."
+  slime-field:
+    name: "Vùng Slime 3×3"
+    info: "Nâng cấp dùng chung cho cả chín khối slime. Khối ở giữa giữ nâng cấp khi bị phá."
+  guide:
+    header: "<gold><bold>Tổ hợp khối</bold></gold> <gray>- Nâng cấp"
+    open: "<gray>Ngồi xổm + nhấp chuột phải vào khối chức năng trên cùng để mở menu nâng cấp."
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>Tùy công trình, tầm, sức mạnh, thời gian hiệu ứng và thời gian hồi có thể nâng cấp tới cấp <white>{max}<gray>."
+    float: "<gray>Thang lơ lửng đã cho Levitation I trong năm giây ở cấp 0."
+    heal: "<gray>Khối hồi máu chậm rãi hồi máu người chơi trong vùng hào quang. Sau khi chịu sát thương, nó chờ {seconds} giây; khoảng cách tối thiểu: <white>{distance} khối<gray>."
+    warp: "<gray>Bệ dịch chuyển: đứng trên đá nam châm và ngồi xổm để chọn điểm đến. Chia sẻ bệ với bạn bè qua menu người chơi hoặc /bi warppads."
+    xp: "<gray>Máy thu XP: thu các quả cầu không có người chơi đứng cạnh; lấy XP trong menu của nó. Phá nó sẽ làm đổ XP đã lưu."
+    harvester-storage: "<gray>Máy thu hoạch: rương tiếp giáp được lấp trước, rồi tới kho riêng <white>{slots}</white> ô (nhấp chuột phải vào thùng ủ phân bằng tay không, hoặc nút Kho trong menu). Phễu chạm vào thùng ủ phân hoặc bó cỏ khô sẽ làm trống nó. Nó chỉ chờ khi cả hai đầy; phá nó sẽ làm rơi kho."
+    vacuum-automatic: "<gray>Máy hút vật phẩm: chủ sở hữu có thể chuyển nó sang Tự động trong menu; khi đó cứ mỗi <white>{seconds}</white> giây nó thu vật phẩm rơi phù hợp vào rương, không bao giờ vào túi đồ (tối đa {max} mỗi người chơi)."
+    chunk-loader: "<gray>Máy tải chunk: đốt XP (vật phẩm trong ô nhiên liệu, giá trị bằng lượng máy đốt XP cho, hoặc XP từ thanh của bạn) và giữ từ 1×1 tới {side}×{side} chunk được tải khi còn XP, kể cả khi không ai trực tuyến. Một than giữ một chunk trong một phút. Tối đa {max} mỗi người chơi."
+    xp-burner: "<gray>Máy đốt XP: vật phẩm bạn bỏ vào cháy thành XP đã lưu, nhanh với khối số lượng lớn và cây trồng; lấy XP trong menu của nó."
+    mega-torch: "<gray>Đuốc khổng lồ: không có quái thù địch sinh ra tự nhiên trong {radius} khối (tối đa {max} khi nâng cấp). Lồng sinh quái, cuộc đột kích và trứng sinh vẫn hoạt động."
+    mega-torch-fuel: "<gray>Đuốc khổng lồ: khi còn nhiên liệu, không có quái thù địch sinh ra tự nhiên trong {radius} khối (tối đa {max} khi nâng cấp). Lồng sinh quái, cuộc đột kích và trứng sinh vẫn hoạt động."
+    item-lift: "<gray>Thang xích (vật phẩm): dựng xích trên một thùng và đặt rương, thùng hoặc phễu lên trên; vật phẩm trong thùng đi lên theo xích vào đó (tối đa {max} xích). Không phải thang lơ lửng cho người chơi."
+    mob-gripper: "<gray>Máy kẹp quái: từ từ kéo quái thù địch trong {radius} khối (tối đa {max} khi nâng cấp) về phía nó. Không bao giờ kéo người chơi, dân làng, thú cưng, quái có tên hay trùm."
+  heal-too-close: "<red>Khối hồi máu tiếp theo quá gần. <gray>Khoảng cách tối thiểu: <white>{distance} khối<gray>."
+  claimed: "<gray>Tổ hợp khối này chưa có chủ và giờ thuộc về bạn (nó được liệt kê trên trang web của bạn)."
+  claim-denied: "<gray>Tổ hợp khối này chưa có chủ. Chỉ người được xây ở đây mới tiếp quản được; cho đến lúc đó chỉ quản trị viên mới lấy XP hoặc đổi tên được."
+  recognized: "<green>Đã nhận diện {name}. <gray>Ngồi xổm + nhấp chuột phải vào khối trên cùng để mở nâng cấp. "
+  no-use: "<red>Bạn không được dùng tổ hợp khối."
+  no-upgrade: "<red>Bạn không được nâng cấp tổ hợp khối."
+  incomplete: "<red>Tổ hợp khối không còn đầy đủ."
+  dialog:
+    title: "Nâng cấp {name}"
+    header: "{name} | cấp tối đa {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "hào quang {blocks} khối"
+    hearts: "{hearts} trái tim mỗi xung"
+    heal-cooldown: "xung {pulse} giây / {damage} giây sau sát thương"
+    blocks: "{blocks} khối"
+    velocity: "tốc độ {value}"
+    seconds: "{value} giây"
+    xp: "{points} điểm XP"
+    chunks: "{side}×{side} chunk"
+    fuel-percent: "{percent} % lượng nhiên liệu"
+    unlocked: "đã mở khóa"
+    locked: "đã khóa"
+    items: "{items} vật phẩm mỗi chu kỳ"
+    items-trip: "{items} vật phẩm mỗi chuyến"
+    lift-speed: "một chuyến mỗi {seconds} giây, {block} giây mỗi xích"
+    pull: "lực kéo {value} mỗi giây"
+  chunk-loader:
+    name: "Máy Tải Chunk"
+    structure: "mỏ neo hồi sinh trên hắc diện thạch khóc"
+  xp-burner:
+    name: "Máy Đốt XP"
+    structure: "đá mài trên khối ngọc lưu ly"
+  mega-torch:
+    name: "Đuốc Khổng Lồ"
+    structure: "một vạc đầy dung nham trên hai khối kim cương"
+  item-lift:
+    name: "Thang Xích (vật phẩm)"
+    structure: "xích dựng trên một thùng, một vật chứa ở trên cùng"
+  mob-gripper:
+    name: "Máy Kẹp Quái"
+    structure: "cột thu lôi trên đá nam châm"
+
+combo-upgrade:
+  range: "Tầm"
+  power: "Sức mạnh"
+  duration: "Thời gian hiệu ứng"
+  cooldown: "Thời gian hồi"
+  distance: "Khoảng cách"
+  capacity: "Sức chứa"
+  efficiency: "Hiệu suất"
+  player-mode: "Chế độ người chơi"
+  throughput: "Thông lượng"
+  inventory: "Sức chứa túi đồ"
+  speed: "Tốc độ"
+  items-per-trip: "Vật phẩm mỗi chuyến"
+  strength: "Độ bền"
+
+tower:
+  zombie-starter:
+    name: "Tháp Canh Zombie"
+  player-starter:
+    name: "Tháp Tân Binh"
+  archer:
+    name: "Tháp Cung Thủ"
+  cannon:
+    name: "Tháp Đại Bác"
+  flame:
+    name: "Tháp Lửa"
+  piglin:
+    name: "Tháp Vàng Piglin"
+  dragon:
+    name: "Tháp Rồng"
+  any-copper: "bất kỳ khối đồng đầy đủ"
+  guide:
+    header: "<gold><bold>Tháp BlockIntegrations"
+    intro: "<gray>Xây một trong các công trình này và đặt đầu sau cùng. Ngồi xổm + nhấp chuột phải vào đầu để mở nâng cấp."
+    structure: "{name}<gray>: {core} trên {pedestal} trên {foundation}, với 4× {ring} xếp chữ thập xung quanh{upgrades}"
+    upgradeable: "<dark_gray> [chiến đấu tới 10, cướp bóc tới 3]"
+    starter: "<green> [tháp khởi đầu rẻ, không nâng cấp]"
+    levels: "<gray>Năm tháp thường có thể nâng cấp sát thương, tầm và tốc độ tấn công tới cấp <white>{max} <gray>và cướp bóc tới cấp <white>{looting}<gray>. Hai tháp khởi đầu rẻ không nâng cấp được."
+    loot: "<gray>Menu tháp có rương chiến lợi phẩm cho vật phẩm quái rơi và nút rút XP hạ gục đã thu. Vật phẩm rơi dư sẽ mất."
+    ring: "<gray>Vòng gồm bốn khối ở độ cao của nền: bắc, nam, đông và tây."
+  built: "<green>Tháp tấn công đã được xây và giao cho bạn. <gray>Ngồi xổm + nhấp chuột phải vào đầu để mở. "
+  open-hover: "Nhấp: mở tháp"
+  incomplete-structure: "<red>Không nhận diện được công trình tháp hoàn chỉnh."
+  no-use: "<red>Bạn không được dùng tháp tấn công."
+  no-build: "<red>Bạn không được xây tháp tấn công."
+  no-upgrade-permission: "<red>Bạn không được nâng cấp tháp."
+  not-complete: "<red>Tháp không còn đầy đủ."
+  starter-no-upgrades: "<yellow>Tháp khởi đầu rẻ này không có nâng cấp."
+  owned-by: "<red>Tháp này thuộc về {owner}."
+  nobody: "không ai"
+  claimed: "<gray>Tháp này chưa có chủ và giờ thuộc về bạn."
+  limit: "<red>Bạn đã sở hữu {owned} tháp (tối đa {max}). "
+  my-towers: "Tháp của tôi"
+  my-towers-hover: "Nhấp: liệt kê tháp của bạn cùng vị trí"
+  loot-full: "<yellow>Rương chiến lợi phẩm của {name} không còn chỗ cho vật phẩm rơi. Các đợt tấn công mới sẽ tạm dừng nếu được bật; đạn đang bay vẫn có thể làm nó tràn. "
+  loot-button: "Rương chiến lợi phẩm"
+  loot-hover: "Nhấp: mở rương chiến lợi phẩm"
+  loot-title: "{name}<dark_gray> | Chiến lợi phẩm"
+  no-xp: "<yellow>Tháp này chưa thu được XP hạ gục nào."
+  withdrawn: "<green>Bạn đã rút <yellow>{xp} điểm XP <green>từ tháp."
+  list:
+    header: "<gold>Tháp: <white>{count}"
+    unknown-player: "<red>Không có người chơi tên {player} từng chơi ở đây."
+    near-header: "Tháp trong 48 khối: {count} ({shown} ở trang này)"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>chưa tải"
+    active: "<green>đang hoạt động"
+    incomplete: "<red>chưa hoàn chỉnh"
+  remove:
+    look: "<yellow>Hãy nhìn vào đầu của một tháp."
+    done: "<green>Đã gỡ tháp; chiến lợi phẩm và XP của nó đã rơi ở chỗ đầu tháp."
+  dialog:
+    title: "Nâng cấp {name}"
+    header: "{name} | Chủ sở hữu: {owner} | XP hạ gục: {xp}"
+    stats: "Sát thương {damage} | Tầm {range} khối | Tấn công mỗi {ticks} tick{xp_rule}"
+    xp-rule: " | XP chỉ khi có người chơi trong {radius} khối"
+    starter: "Tháp khởi đầu rẻ, không nâng cấp."
+    loot: "Mở rương chiến lợi phẩm"
+    withdraw: "Rút XP hạ gục"
+  value:
+    damage: "sát thương {value}"
+    range: "{value} khối"
+    speed: "{ticks} tick"
+    looting-none: "Không có chiến lợi phẩm thêm"
+    looting: "thêm 0-{level} vật phẩm mỗi chồng rơi"
+
+tower-upgrade:
+  damage: "Sát thương"
+  range: "Tầm"
+  speed: "Tốc độ tấn công"
+  looting: "Cướp bóc"
+
+furnace:
+  name:
+    furnace: "Lò nung"
+    blast-furnace: "Lò cao"
+    smoker: "Lò hun khói"
+  guide:
+    intro:
+      - "<gold><bold>Lò nung nâng cấp được"
+      - "<gray>Hỗ trợ: <white>lò nung, lò cao và lò hun khói<gray>."
+      - "<gray>Người chơi đặt lò sẽ trở thành chủ sở hữu cố định. Lò có sẵn được nhận bằng ngồi xổm + nhấp chuột phải."
+      - "<gray>Khi cài Vystorm Skills, việc nung tự động qua phễu cho chủ sở hữu XP kỹ năng nung/nấu và dùng các khả năng nung của chủ sở hữu."
+      - "<gray>XP vanilla thu được khi lò chạy có thể rút trong menu lò bằng \"Rút XP đã lưu\"."
+    paths: "<gray>Đường nâng cấp tới cấp {max}: <white>tốc độ nung, hiệu suất nhiên liệu, sản lượng thưởng và nung nhiều<gray>."
+    outro:
+      - "<gray>Tăng XP có tối đa <white>5 cấp <gray>và tăng cả XP vanilla đã lưu lẫn XP kỹ năng nung/nấu (Vystorm Skills)."
+      - "<gray>Mỗi cấp nung nhiều xử lý thêm một vật phẩm trong cùng chu kỳ nung và cho XP lò và kỹ năng cho nó."
+  placed: "<green>{name} này giờ thuộc về bạn vĩnh viễn. <gray>Ngồi xổm + nhấp chuột phải để mở nâng cấp. "
+  no-use: "<red>Bạn không được dùng lò nung nâng cấp được."
+  claimed: "<green>Đã nhận lò và liên kết vĩnh viễn với hồ sơ kỹ năng của bạn."
+  owned-by: "<red>Lò này vĩnh viễn thuộc về <white>{owner}<red>."
+  unknown-owner: "Không rõ"
+  gone: "<red>Lò nung không còn tồn tại."
+  no-upgrade-permission: "<red>Bạn không được nâng cấp lò nung."
+  maxed: "<yellow>Đường nâng cấp lò này đã đạt tối đa."
+  no-owner: "<red>Lò này không có chủ sở hữu cố định."
+  only-owner: "<red>Chỉ chủ sở hữu cố định mới rút được XP đã lưu."
+  no-xp: "<yellow>Lò này chưa lưu đủ một điểm XP."
+  withdraw-failed: "<red>Không rút được XP của lò."
+  withdrawn: "<green>Bạn đã rút <yellow>{xp} điểm XP <green>từ {name}."
+  dialog:
+    title: "Nâng cấp {name}"
+    header: "{name} | Chủ sở hữu: {owner}"
+    withdraw: "Rút XP đã lưu ({xp})"
+  metrics:
+    pending-skill: "<gray>XP kỹ năng lò đang chờ của chủ sở hữu này (mọi lò): <white>{xp}<gray>. Tách biệt với XP có thể rút của lò."
+    observed: "<gray>Quan sát trong khoảng {seconds}s gần nhất: <white>{smelts} lần nung hoàn tất, {fuel} vật phẩm nhiên liệu đã dùng, {outputs} vật phẩm đầu ra đã xử lý; {yield} vật phẩm sản lượng thưởng đã kích hoạt."
+    speed-preview: "<gray>Hệ số tốc độ dự kiến với nâng cấp này: <white>{current}× → {next}×<gray>."
+    yield-preview: "<gray>Tỉ lệ sản lượng thưởng dự kiến với nâng cấp này: <white>{current} → {next}<gray>."
+  value:
+    speed: "tốc độ {value}×"
+    fuel: "thời gian cháy {value}×"
+    yield: "{value} tỉ lệ vật phẩm thưởng"
+    multismelt: "{items} vật phẩm mỗi chu kỳ nung"
+    xp-boost: "XP lò & kỹ năng {value}×"
+
+furnace-upgrade:
+  speed: "Tốc độ nung"
+  fuel: "Hiệu suất nhiên liệu"
+  yield: "Sản lượng thưởng"
+  multismelt: "Nung nhiều"
+  xp-boost: "Tăng XP"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>Chủ sở hữu cố định: <white>{owner}"
+  experience: "<gray>XP thưởng đã lưu: <white>{xp}"
+  footer: "<dark_gray>Nâng cấp được áp dụng khi đặt."
+
+settings:
+  dialog:
+    title: "BlockIntegrations – Máy chủ"
+    body: "Thay đổi được lưu vào config.yml và tải lại ngay."
+  section:
+    blocks:
+      title: "Khối cơ bản"
+      header: "BlockIntegrations: Khối cơ bản"
+      description: "Máy phân loại, máy hút, bệ phóng, bệ tăng tốc chạy và thang lơ lửng"
+    combos:
+      title: "Tổ hợp khối"
+      header: "BlockIntegrations: Tổ hợp khối"
+      description: "Nâng cấp tổ hợp, khối hồi máu, bệ dịch chuyển và máy thu XP"
+    towers:
+      title: "Tháp tấn công"
+      header: "BlockIntegrations: Tháp tấn công"
+      description: "Tháp, XP hạ gục và nhắm mục tiêu"
+    furnaces:
+      title: "Lò nung nâng cấp được"
+      header: "BlockIntegrations: Lò nung nâng cấp được"
+      description: "Nâng cấp lò và thưởng theo cấp"
+    anvils:
+      header: "BlockIntegrations: Đe"
+      title: "Đe"
+      description: "Nâng cấp đe và giá"
+    traps:
+      title: "Bẫy"
+      header: "BlockIntegrations: Bẫy"
+      description: "Bật bẫy, mặc định, lực ném và sát thương"
+    fuel-machines:
+      title: "Máy dùng nhiên liệu"
+      header: "BlockIntegrations: Máy dùng nhiên liệu"
+      description: "Máy tải chunk, máy đốt XP và đuốc khổng lồ"
+  option:
+    grenades-max-per-tick:
+      label: "Lựu đạn mỗi tick"
+      description: "Số lựu đạn đã chạm đất tối đa được xử lý trong mỗi tick máy chủ; phần còn lại chờ tick sau."
+    grenades-fill-blocks:
+      label: "Khối của lựu đạn lấp đầy"
+      description: "Số khối một lựu đạn lấp đầy đặt ra."
+    grenades-fill-radius:
+      label: "Bán kính lựu đạn lấp đầy"
+      description: "Lựu đạn lấp đầy đổ khối ra xa bao nhiêu."
+    grenades-fill-max-rise:
+      label: "Độ cao lựu đạn lấp đầy"
+      description: "Độ cao tối đa của đống khối so với mặt đất xung quanh."
+    grenades-dig-blocks:
+      label: "Khối của lựu đạn đào"
+      description: "Số khối một lựu đạn đào lấy đi."
+    grenades-dig-radius:
+      label: "Bán kính lựu đạn đào"
+      description: "Lựu đạn đào lấy khối ở xa bao nhiêu."
+    grenades-growth-applications:
+      label: "Bước của lựu đạn sinh trưởng"
+      description: "Số bước bột xương và thay đổi đất một lựu đạn sinh trưởng tạo ra."
+    grenades-seeds-plants:
+      label: "Cây của lựu đạn hạt giống"
+      description: "Số cây một lựu đạn hạt giống trồng."
+    grenades-light-torches:
+      label: "Đuốc của lựu đạn ánh sáng"
+      description: "Số đuốc một lựu đạn ánh sáng đặt ra."
+    grenades-light-light-below:
+      label: "Độ tối của lựu đạn ánh sáng"
+      description: "Chỉ chỗ có ánh sáng khối thấp hơn mức này mới được đặt đuốc."
+    workstations-extra-base-xp-cost:
+      label: "Giá gốc nâng cấp thuốc: phụ"
+      description: "Điểm XP nhân với bình phương hạng mới."
+    workstations-strength-base-xp-cost:
+      label: "Giá gốc nâng cấp thuốc: sức mạnh"
+      description: "Điểm XP nhân với bình phương hạng mới."
+    workstations-duration-base-xp-cost:
+      label: "Giá gốc nâng cấp thuốc: thời lượng"
+      description: "Điểm XP nhân với bình phương hạng mới."
+    traps-sling-power:
+      label: "Lực ná"
+      description: "Vận tốc ngang của bẫy ná từ 0,5 đến 3,0."
+    traps-sling-lift:
+      label: "Lực nâng của ná"
+      description: "Xung lượng dọc từ 0,2 đến 2,0; hướng xuống với bẫy trần."
+    anvils-enabled:
+      label: "Bật nâng cấp đe"
+      description: "Bật menu và các phần thưởng."
+    anvils-base-xp-cost:
+      label: "Chi phí điểm XP gốc"
+      description: "Giá nhân với bình phương hạng mới."
+    anvils-unbreakable-xp-cost:
+      label: "Giá bất khả phá hủy"
+      description: "Giá một lần bằng điểm XP."
+    traps-enabled:
+      label: "Bật bẫy"
+      description: "Bật bẫy quái tự động và thủ công."
+    traps-default-automatic:
+      label: "Bẫy mới tự động"
+      description: "Chế độ ban đầu của bẫy mới; cài đặt hiện có được giữ nguyên."
+    traps-default-cooldown-seconds:
+      label: "Thời gian hồi mặc định"
+      description: "10 hoặc 15 giây cho bẫy mới. Bẫy hiện có giữ cài đặt của chúng."
+    traps-throw-power:
+      label: "Lực ném"
+      description: "Vận tốc của bẫy ném, từ 0,5 đến 3,0."
+    traps-spike-damage:
+      label: "Sát thương gai"
+      description: "Điểm sát thương mỗi quái; 2 điểm bằng một trái tim."
+    radius:
+      label: "Bán kính máy phân loại"
+      description: "Bán kính tìm kiếm quanh khối đồng, tính bằng khối"
+    cooldown-ticks:
+      label: "Thời gian hồi máy phân loại"
+      description: "Số tick giữa hai lần kích hoạt (20 = 1 giây)"
+    include-trapped-chests:
+      label: "Rương bẫy"
+      description: "Phân loại cả vào rương bẫy"
+    messages-show-when-nothing-moved:
+      label: "Máy phân loại: dòng chat khi không phân loại được gì"
+      description: "Thông báo khi không có gì được phân loại"
+    vacuum-radius:
+      label: "Bán kính máy hút"
+      description: "Bán kính nhặt, tính bằng khối"
+    vacuum-cooldown-ticks:
+      label: "Thời gian hồi máy hút"
+      description: "Số tick giữa hai lần kích hoạt"
+    vacuum-messages-show-when-nothing-moved:
+      label: "Máy hút: dòng chat khi không nhặt được gì"
+      description: "Thông báo khi không có gì được nhặt"
+    launcher-velocity:
+      label: "Lực bệ phóng"
+      description: "Vận tốc phóng của khối slime"
+    launcher-minimum-upward-velocity:
+      label: "Bệ phóng: lực nâng tối thiểu"
+      description: "Vận tốc hướng lên tối thiểu"
+    launcher-cooldown-ticks:
+      label: "Thời gian hồi bệ phóng"
+      description: "Số tick giữa hai lần phóng"
+    towers-play-sound:
+      label: "Âm thanh bắn của tháp"
+      description: "Phát âm thanh ở gần nhiều nhất một lần mỗi giây cho mỗi người nghe."
+    combos-harvester-play-sound:
+      label: "Âm thanh thu hoạch"
+      description: "Phát âm thanh ở gần nhiều nhất một lần mỗi giây cho mỗi người nghe."
+    combos-xp-collector-play-sound:
+      label: "Âm thanh máy thu XP"
+      description: "Phát âm thanh ở gần nhiều nhất một lần mỗi giây cho mỗi người nghe."
+    launcher-play-sound:
+      label: "Âm thanh bệ phóng"
+      description: "Âm thanh tên lửa khi phóng"
+    booster-velocity:
+      label: "Lực bệ tăng tốc"
+      description: "Lực đẩy ngang trên băng"
+    booster-cooldown-ticks:
+      label: "Thời gian hồi bệ tăng tốc"
+      description: "Số tick giữa hai lần tăng tốc"
+    booster-play-sound:
+      label: "Âm thanh bệ tăng tốc"
+      description: "Âm thanh khi tăng tốc"
+    booster-prevent-ice-melting:
+      label: "Bảo vệ băng của bệ tăng tốc"
+      description: "Băng trên đá đỏ không tan chảy"
+    float-launcher-velocity:
+      label: "Lực thang lơ lửng"
+      description: "Vận tốc phóng theo phương dọc"
+    float-launcher-levitation-duration-ticks:
+      label: "Thang lơ lửng: thời gian lơ lửng"
+      description: "Số tick Levitation (20 = 1 giây)"
+    float-launcher-levitation-amplifier:
+      label: "Thang lơ lửng: độ khuếch đại"
+      description: "0 = Levitation I"
+    float-launcher-cooldown-ticks:
+      label: "Thời gian hồi thang lơ lửng"
+      description: "Số tick giữa hai lần phóng"
+    float-launcher-play-sound:
+      label: "Âm thanh thang lơ lửng"
+      description: "Âm thanh khi phóng"
+    combos-enabled:
+      label: "Nâng cấp tổ hợp"
+      description: "Menu nâng cấp bằng XP của các tổ hợp khối; khối hồi máu, máy thu hoạch, bệ dịch chuyển và máy thu XP có công tắc riêng"
+    combos-upgrades-maximum-level:
+      label: "Cấp tối đa"
+      description: "Cấp nâng cấp cao nhất mỗi đường"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "Thời gian hồi mỗi cấp"
+      description: "Mức giảm tương đối mỗi cấp (0.05 = 5 %)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "Thời gian hồi tối thiểu"
+      description: "Giới hạn dưới, tính bằng tick"
+    combos-heal-amount:
+      label: "Hồi máu mỗi xung"
+      description: "Điểm máu (2 = một trái tim)"
+    combos-heal-aura-radius:
+      label: "Hào quang hồi máu"
+      description: "Bán kính, tính bằng khối"
+    combos-heal-pulse-cooldown-ticks:
+      label: "Khoảng cách hồi máu"
+      description: "Số tick giữa hai xung hồi máu"
+    combos-heal-damage-cooldown-ticks:
+      label: "Tạm dừng sau sát thương"
+      description: "Số tick không hồi máu sau khi chịu sát thương"
+    combos-heal-minimum-distance:
+      label: "Khoảng cách khối hồi máu"
+      description: "Khoảng cách tối thiểu giữa các khối hồi máu"
+    combos-heal-play-particles:
+      label: "Hạt hồi máu"
+      description: "Hạt khi hồi máu"
+    combos-heal-play-sound:
+      label: "Âm thanh hồi máu"
+      description: "Âm thanh khi hồi máu"
+    combos-warp-pad-enabled:
+      label: "Bệ dịch chuyển"
+      description: "Đá nam châm trên hắc diện thạch khóc dịch chuyển giữa các bệ"
+    combos-warp-pad-base-distance:
+      label: "Tầm dịch chuyển"
+      description: "Số khối một bệ với tới ở cấp 0"
+    combos-warp-pad-distance-per-level:
+      label: "Tầm dịch chuyển mỗi cấp"
+      description: "Số khối thêm cho mỗi nâng cấp khoảng cách"
+    combos-warp-pad-cooldown-ticks:
+      label: "Thời gian hồi dịch chuyển"
+      description: "Số tick giữa hai lần dịch chuyển của một người chơi"
+    combos-warp-pad-max-per-player:
+      label: "Bệ dịch chuyển mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    combos-warp-pad-public-enabled:
+      label: "Bệ dịch chuyển công khai"
+      description: "Chủ sở hữu có thể đặt bệ công khai; tắt: bệ công khai được tính là riêng tư"
+    combos-warp-pad-public-max-per-player:
+      label: "Bệ công khai mỗi người chơi"
+      description: "-1 = không giới hạn, 0 = không có; quản trị viên được miễn"
+    combos-warp-pad-play-particles:
+      label: "Hạt dịch chuyển"
+      description: "Hạt cổng khi dịch chuyển"
+    combos-xp-collector-enabled:
+      label: "Máy thu XP"
+      description: "Bàn phù phép trên ngọc lưu ly thu các quả cầu XP"
+    combos-xp-collector-radius:
+      label: "Bán kính máy thu XP"
+      description: "Số khối ở cấp 0"
+    combos-xp-collector-capacity:
+      label: "Sức chứa máy thu XP"
+      description: "Điểm XP lưu trữ ở cấp 0"
+    combos-xp-collector-capacity-per-level:
+      label: "Sức chứa mỗi cấp"
+      description: "Điểm XP thêm cho mỗi nâng cấp sức chứa"
+    combos-xp-collector-player-safe-radius:
+      label: "Chừa quả cầu cho người chơi"
+      description: "Quả cầu ở gần người chơi trong khoảng này sẽ để lại cho người đó"
+    combos-xp-collector-play-particles:
+      label: "Hạt máy thu XP"
+      description: "Hạt khi các quả cầu bị hút vào"
+    towers-enabled:
+      label: "Bật tháp"
+      description: "Nhận diện tháp tấn công và cho chúng tấn công"
+    towers-upgrades-maximum-level:
+      label: "Cấp tối đa"
+      description: "Cấp cao nhất cho sát thương, tầm và tốc độ"
+    towers-max-per-player:
+      label: "Tháp mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    towers-attack-task-period-ticks:
+      label: "Khoảng cách tấn công"
+      description: "Số tick giữa hai lần kiểm tra mục tiêu"
+    towers-pause-when-loot-full:
+      label: "Tạm dừng tấn công khi rương chiến lợi phẩm đầy"
+      description: "Không bắt đầu đợt tấn công mới khi mọi ô chiến lợi phẩm đã đạt giới hạn chồng; đạn đang bay vẫn có thể tạo ra vật phẩm rơi"
+    towers-experience-require-nearby-player:
+      label: "XP hạ gục chỉ khi có người chơi"
+      description: "Chỉ có XP khi chủ sở hữu hoặc thành viên thị trấn ở gần"
+    towers-experience-player-radius:
+      label: "Bán kính người chơi cho XP"
+      description: "Khối"
+    towers-experience-spawner-mobs:
+      label: "XP từ quái của lồng sinh quái"
+      description: "Quái từ lồng sinh quái cho tháp XP"
+    towers-targeting-line-of-sight:
+      label: "Cần đường ngắm"
+      description: "Không bắn xuyên tường"
+    towers-targeting-ignore-named-mobs:
+      label: "Bỏ qua quái có tên"
+      description: "Tha thú cưng và quái sự kiện"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "Bắt vật phẩm rơi của plugin"
+      description: "Thu cả vật phẩm rơi do plugin quái tạo ra"
+    towers-loot-drop-contents-when-broken:
+      label: "Làm rơi chiến lợi phẩm khi bị phá"
+      description: "Vật phẩm và XP đã lưu không bị mất"
+    furnaces-enabled:
+      label: "Bật nâng cấp lò"
+      description: "Quyền sở hữu, nâng cấp và XP kỹ năng của lò nung"
+    furnaces-upgrades-maximum-level:
+      label: "Cấp tối đa"
+      description: "Cấp cao nhất của các đường chính"
+    furnaces-speed-multiplier-per-level:
+      label: "Tốc độ mỗi cấp"
+      description: "Tốc độ nung thêm (0.12 = +12 %)"
+    furnaces-fuel-efficiency-per-level:
+      label: "Thời gian cháy mỗi cấp"
+      description: "Thời gian cháy thêm (0.10 = +10 %)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "Sản lượng thưởng mỗi cấp"
+      description: "Tỉ lệ có thêm kết quả (0.025 = 2,5 %)"
+    furnaces-xp-boost-per-level:
+      label: "Tăng XP mỗi cấp"
+      description: "Thêm XP lò và kỹ năng (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "Máy hút tự động: khoảng cách"
+      description: "Số tick giữa hai lần chạy của một máy hút tự động (20 = 1 giây, mức tối thiểu)"
+    vacuum-automatic-max-per-player:
+      label: "Máy hút tự động mỗi người chơi"
+      description: "Số máy hút một người chơi được chuyển sang tự động; quản trị viên được miễn; 0 = không giới hạn"
+    vacuum-automatic-player-distance:
+      label: "Máy hút tự động: khoảng cách người chơi"
+      description: "0 = chạy bất cứ khi nào chunk được tải; nếu không thì chỉ khi có người chơi trong ngần này khối"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Máy hút tự động: thời gian mỗi tick"
+      description: "Số mili giây mà tất cả máy hút tự động cùng được dùng mỗi tick; phần còn lại chờ tick sau"
+    combos-harvester-storage-slots:
+      label: "Ô kho của máy thu hoạch"
+      description: "Kích thước kho riêng của mỗi máy thu hoạch (0 = không có, 9 đến 54); giảm xuống không bao giờ xóa vật phẩm"
+    fuel-slots:
+      label: "Ô nhiên liệu"
+      description: "Số ô của túi nhiên liệu của máy (0 = không có)"
+    chunk-loader-enabled:
+      label: "Máy tải chunk"
+      description: "Mỏ neo hồi sinh trên hắc diện thạch khóc giữ chunk được tải khi nhiên liệu còn cháy"
+    chunk-loader-max-per-player:
+      label: "Máy tải chunk mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    chunk-loader-max-range:
+      label: "Tầm lớn nhất"
+      description: "Cạnh hình vuông tính bằng chunk (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunk trên máy chủ"
+      description: "Số chunk mà tất cả máy tải cùng được giữ"
+    chunk-loader-tickets-per-tick:
+      label: "Chunk mới mỗi tick"
+      description: "Số vé chunk thêm vào mỗi tick trò chơi (mỗi vé tải chunk của nó)"
+    chunk-loader-efficiency-per-level:
+      label: "Hiệu suất mỗi cấp"
+      description: "Dùng ít nhiên liệu hơn cho mỗi cấp Hiệu suất"
+    chunk-loader-efficiency-floor:
+      label: "Mức dùng nhiên liệu thấp nhất"
+      description: "Hiệu suất không bao giờ giảm mức dùng xuống dưới tỉ lệ này"
+    chunk-loader-play-particles:
+      label: "Hạt máy tải chunk"
+      description: "Hạt cổng phía trên các máy tải đang chạy"
+    chunk-loader-player-mode-enabled:
+      label: "Chế độ người chơi"
+      description: "Máy tải có thể sinh quái thù địch trong chunk của chúng như thể có người chơi đứng đó"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Hệ số nhiên liệu chế độ người chơi"
+      description: "Hệ số nhân mức dùng nhiên liệu khi bật chế độ người chơi"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Giá chế độ người chơi"
+      description: "Điểm XP để mở khóa một lần"
+    chunk-loader-player-mode-max-per-player:
+      label: "Máy tải chế độ người chơi mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    chunk-loader-player-mode-server-cap:
+      label: "Máy tải chế độ người chơi trên máy chủ"
+      description: "0 = không giới hạn"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Quái mỗi chunk được giữ"
+      description: "Số quái thù địch mà vùng được giữ chứa được mỗi chunk"
+    chunk-loader-player-mode-max-mobs:
+      label: "Quái mỗi máy tải"
+      description: "Giới hạn cứng số quái thù địch trong vùng của một máy tải"
+    xp-burner-enabled:
+      label: "Máy đốt XP"
+      description: "Đá mài trên khối ngọc lưu ly đốt vật phẩm thành XP"
+    xp-burner-input-slots:
+      label: "Ô đầu vào của máy đốt"
+      description: "Số ô của túi đầu vào (0 = không có)"
+    xp-burner-input-slots-per-level:
+      label: "Ô đầu vào mỗi cấp"
+      description: "Ô đầu vào thêm cho mỗi cấp Sức chứa túi đồ"
+    xp-burner-xp-per-cycle:
+      label: "XP mỗi chu kỳ"
+      description: "Giá trị XP của vật phẩm được xử lý mỗi chu kỳ ở cấp không"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP mỗi cấp Thông lượng"
+      description: "XP thêm được xử lý mỗi chu kỳ cho mỗi cấp Thông lượng"
+    xp-burner-cycle-ticks:
+      label: "Chu kỳ đốt"
+      description: "Số tick giữa hai chu kỳ ở cấp 0"
+    xp-burner-capacity:
+      label: "Sức chứa máy đốt"
+      description: "Điểm XP lưu trữ ở cấp 0"
+    xp-burner-capacity-per-level:
+      label: "Sức chứa mỗi cấp"
+      description: "Điểm XP thêm cho mỗi cấp Sức chứa"
+    xp-burner-default-value:
+      label: "XP cho vật phẩm không có trong danh sách"
+      description: "0 = vật phẩm không có trong bảng sẽ bị từ chối"
+    xp-burner-play-particles:
+      label: "Hạt máy đốt"
+      description: "Hạt và âm thanh khi đang đốt"
+    mega-torch-enabled:
+      label: "Đuốc khổng lồ"
+      description: "Vạc dung nham trên khối kim cương giữ quái thù địch sinh ra tự nhiên tránh xa"
+    mega-torch-radius:
+      label: "Bán kính đuốc"
+      description: "Số khối ở cấp 0"
+    mega-torch-radius-per-level:
+      label: "Bán kính mỗi cấp"
+      description: "Số khối thêm cho mỗi cấp Tầm"
+    mega-torch-max-radius:
+      label: "Bán kính đuốc lớn nhất"
+      description: "Nâng cấp tầm dừng ở đây"
+    mega-torch-max-per-player:
+      label: "Đuốc khổng lồ mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    mega-torch-needs-fuel:
+      label: "Đuốc cần nhiên liệu"
+      description: "Bật: đuốc đốt nhiên liệu và chỉ hoạt động khi còn nhiên liệu"
+    mega-torch-block-animals:
+      label: "Đuốc chặn động vật"
+      description: "Cũng ngăn động vật sinh ra tự nhiên"
+    chunk-loader-fuel-slots:
+      label: "Ô nhiên liệu của máy tải"
+      description: "Các ô cho vật phẩm để đốt (0 = không có)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP mỗi chunk mỗi phút"
+      description: "XP một chunk được giữ dùng mỗi phút (0.1 = một than)"
+    chunk-loader-capacity:
+      label: "Kho XP của máy tải"
+      description: "Điểm XP một máy tải chứa được ở cấp 0"
+    chunk-loader-capacity-per-level:
+      label: "Kho mỗi cấp"
+      description: "Điểm XP thêm cho mỗi cấp Sức chứa"
+    mega-torch-xp-per-minute:
+      label: "XP đuốc mỗi phút"
+      description: "XP mà một đuốc có needs-fuel dùng mỗi phút"
+    float-launcher-chain-variant:
+      label: "Thang lơ lửng bằng xích"
+      description: "Một xích có thể thay khối đồng của thang lơ lửng"
+    item-lift-enabled:
+      label: "Thang xích (vật phẩm)"
+      description: "Thùng, cột xích và vật chứa phía trên đưa vật phẩm lên cao"
+    item-lift-max-height:
+      label: "Chiều cao thang xích"
+      description: "Số xích nhiều nhất một thang dùng"
+    item-lift-items-per-trip:
+      label: "Vật phẩm mỗi chuyến"
+      description: "Số vật phẩm một chuyến chở ở cấp 0"
+    item-lift-items-per-level:
+      label: "Vật phẩm mỗi cấp"
+      description: "Vật phẩm thêm mỗi chuyến và mỗi cấp (tối đa 64)"
+    item-lift-trip-ticks:
+      label: "Khoảng cách chuyến"
+      description: "Số tick giữa hai chuyến ở cấp 0"
+    item-lift-ticks-per-block:
+      label: "Thời gian leo"
+      description: "Số tick mỗi xích ở cấp 0"
+    item-lift-max-per-player:
+      label: "Thang xích mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    item-lift-play-particles:
+      label: "Hạt thang xích"
+      description: "Các hạt nhỏ leo dọc xích"
+    mob-gripper-enabled:
+      label: "Máy kẹp quái"
+      description: "Cột thu lôi trên đá nam châm kéo quái thù địch"
+    mob-gripper-radius:
+      label: "Bán kính máy kẹp"
+      description: "Số khối ở cấp 0"
+    mob-gripper-radius-per-level:
+      label: "Bán kính mỗi cấp"
+      description: "Số khối thêm cho mỗi cấp Tầm"
+    mob-gripper-max-radius:
+      label: "Bán kính máy kẹp lớn nhất"
+      description: "Nâng cấp tầm dừng ở đây"
+    mob-gripper-strength:
+      label: "Lực kéo"
+      description: "Lực đẩy mỗi giây ở cấp 0"
+    mob-gripper-strength-per-level:
+      label: "Lực mỗi cấp"
+      description: "Lực đẩy thêm cho mỗi cấp Độ bền"
+    mob-gripper-max-upward:
+      label: "Lực kéo lên"
+      description: "Lực đẩy lên lớn nhất, để quái không bị nhấc bổng"
+    mob-gripper-pull-animals:
+      label: "Máy kẹp kéo động vật"
+      description: "Cũng kéo cả động vật hiền"
+    mob-gripper-max-per-player:
+      label: "Máy kẹp mỗi người chơi"
+      description: "0 = không giới hạn; quản trị viên được miễn"
+    mob-gripper-player-distance:
+      label: "Khoảng cách người chơi tới máy kẹp"
+      description: "Chỉ hoạt động khi có người chơi ở gần đến mức này (0 = luôn luôn)"
+
+web:
+  module:
+    title: "Khối & Tháp"
+    description: "Tháp, lò nung và tổ hợp khối của bạn: nâng cấp, chiến lợi phẩm và hướng dẫn xây"
+  button:
+    label: "🌐 Mở trên web"
+    tooltip: "Mở trang Khối & Tháp trong trình duyệt hoặc lớp phủ trong game"
+  unavailable: "<yellow>Trang web hiện không khả dụng trên máy chủ này."
+  error:
+    unknown: "Công trình này không còn tồn tại."
+    not-yours: "Công trình này không thuộc về bạn."
+    offline: "Hãy vào game để làm điều này."
+    not-loaded: "Khu vực của công trình này hiện chưa được tải. Hãy lại gần rồi thử lại."
+    in-game-only: "Trên máy chủ này, nâng cấp và chiến lợi phẩm của tháp chỉ được xử lý trong game."
+    bad-request: "Yêu cầu không hợp lệ."
+    loot-changed: "Rương chiến lợi phẩm đã thay đổi trong lúc đó. Danh sách đã được tải lại."
+    inventory-full: "Túi đồ của bạn đã đầy."
+    loot-empty: "Không có gì để lấy."
+  loot:
+    offline: "Hãy vào game để lấy vật phẩm. Bạn vẫn xem được chiến lợi phẩm."
+    not-loaded: "Tháp chưa được tải hoặc chưa hoàn chỉnh, nên bạn chỉ xem được chiến lợi phẩm."
+    too-far: "Lấy vật phẩm được trong phạm vi {range} khối quanh tháp (như nút chiến lợi phẩm trong chat). Bạn vẫn xem được chiến lợi phẩm."
+    taken: "Đã chuyển {moved} vật phẩm vào túi đồ của bạn."
+    taken-partly: "Đã chuyển {moved} vật phẩm vào túi đồ của bạn, giờ đã đầy."
+  guide:
+    view:
+      side: "Nhìn ngang (từ trên xuống)"
+      foundation: "Lớp nền nhìn từ trên"
+      slime-field: "Vùng slime 3×3 tùy chọn nhìn từ trên"
+    any-ice: "băng, băng đá hoặc băng xanh"
+    tower:
+      style:
+        precision: "Mục tiêu đơn: bắn quái thù địch gần nhất."
+        area: "Đạn nổ: cũng trúng quái thù địch quanh mục tiêu (65 % sát thương)."
+        fire: "Đạn lửa: cũng đốt cháy mục tiêu."
+      xp-rule: "XP hạ gục chỉ được thu khi chủ sở hữu hoặc thành viên thị trấn ở trong {radius} khối."
+      limit: "Mỗi người chơi sở hữu tối đa {max} tháp."
+    combo:
+      sorter: "Nhảy lên tấm: vật phẩm từ túi đồ chính của bạn vào các rương gần đó đã chứa cùng loại vật phẩm."
+      vacuum: "Nhảy lên tấm: vật phẩm rơi ở gần vào rương phù hợp, hoặc vào túi đồ của bạn nếu không có rương nào gần. Khi chủ sở hữu chuyển sang Tự động, nó tự thu vào các rương phù hợp."
+      launcher: "Nhảy lên khối slime để bị phóng theo hướng bạn đang nhìn."
+      booster: "Chạy nước rút trên băng để tăng tốc vọt."
+      float-launcher: "Đáp xuống đất sét nung để lơ lửng bay lên nhờ Levitation."
+      heal: "Từ từ hồi máu cho người chơi trong hào quang sau khi họ không chịu sát thương một lúc."
+      harvester: "Thu hoạch lúa mì, cà rốt, khoai tây, củ cải đường, nether wart, ca cao, dưa hấu, bí ngô, mía và tre đã chín xung quanh rồi trồng lại. Sản phẩm lấp rương tiếp giáp trước, rồi tới kho riêng của máy thu hoạch; nó chỉ chờ khi cả hai đầy."
+      warp-pad: "Đứng lên và ngồi xổm: chọn một bệ khác của bạn (hoặc bệ bạn bè chia sẻ) trong cùng thế giới rồi dịch chuyển tới đó."
+      xp-collector: "Hút các quả cầu kinh nghiệm xung quanh vào khối cho đến khi đầy. Chủ sở hữu lấy XP trong menu của nó."
+      chunk-loader: "Đốt XP để giữ một hình vuông chunk được tải (1×1, 3×3 hoặc 5×5), cả khi chủ sở hữu ngoại tuyến: vật phẩm trong các ô của nó có giá trị XP bằng ở máy đốt XP, và chủ sở hữu có thể bỏ XP từ thanh của mình vào. Một than giữ một chunk trong một phút. Khối, phễu, lò nung và thực thể vẫn hoạt động ở đó; việc quái sinh ra tự nhiên và lồng sinh quái vẫn cần người chơi thật ở gần trừ khi bật chế độ người chơi đắt đỏ."
+      xp-burner: "Đốt vật phẩm bỏ vào thành điểm XP đã lưu, mỗi vật phẩm một ít: khối số lượng lớn và cây trồng cho rất ít, đồ quý cho nhiều hơn. Chủ sở hữu lấy XP trong menu của nó."
+      mega-torch: "Vạc dung nham trên hai khối kim cương giữ quái thù địch sinh ra tự nhiên tránh xa trong bán kính lớn, miễn là dung nham còn đó. Lồng sinh quái, cuộc đột kích, đội tuần tra, trứng sinh và động vật không bị ảnh hưởng."
+      item-lift: "Chuyển vật phẩm từ một thùng lên theo cột xích vào vật chứa trên cùng, mỗi lần vài cái, không dùng thực thể vật phẩm. Chỉ phần vừa ở trên cùng mới rời thùng."
+      mob-gripper: "Nhẹ nhàng kéo quái thù địch trong bán kính về phía nó, ví dụ vào điểm hạ gục của một farm. Người chơi, dân làng, thú cưng, quái có tên và trùm không bao giờ bị kéo."
+    furnace:
+      speed: "Thời gian nung ngắn hơn."
+      fuel: "Mỗi vật phẩm nhiên liệu cháy lâu hơn."
+      yield: "Tỉ lệ có thêm một vật phẩm kết quả."
+      multismelt: "Xử lý thêm vật phẩm trong cùng chu kỳ nung."
+      xp-boost: "Nhiều XP vanilla đã lưu hơn và nhiều XP kỹ năng nung/nấu hơn."
+  ui:
+    tab-mine: "Công trình của tôi"
+    tab-guide: "Hướng dẫn xây"
+    tab-admin: "Mọi công trình"
+    loading: "Đang tải…"
+    refresh: "Làm mới"
+    error: "Không thể tải: {message}"
+    offline-note: "Bạn không ở trong game. Nâng cấp và lấy chiến lợi phẩm cần bạn trực tuyến."
+    unloaded-note: "Công trình ở khu vực chưa tải hiển thị giá trị đã biết gần nhất và không nâng cấp được cho đến khi khu vực được tải lại."
+    empty: "Bạn chưa sở hữu tháp, lò nung hay tổ hợp khối nào. Hướng dẫn xây chỉ cách xây chúng."
+    towers: "Tháp tấn công"
+    furnaces: "Lò nung"
+    combos: "Tổ hợp khối"
+    state-active: "Đang hoạt động"
+    state-incomplete: "Chưa hoàn chỉnh"
+    state-unloaded: "Chưa tải"
+    location: "{world} · {x} {y} {z}"
+    owner: "Chủ sở hữu: {owner}"
+    no-owner: "không có chủ"
+    tower-xp: "XP hạ gục đã lưu: {xp}"
+    furnace-xp: "XP đã lưu: {xp}"
+    tower-stats: "Sát thương {damage} · Tầm {range} khối · tấn công mỗi {ticks} tick"
+    level: "Cấp {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "Nâng cấp ({cost} XP)"
+    upgrading: "Đang nâng cấp…"
+    maxed: "Tối đa"
+    blocked-offline: "Hãy vào game để nâng cấp."
+    blocked-state: "Chỉ khả dụng khi công trình hoàn chỉnh và khu vực của nó được tải."
+    starter: "Tháp khởi đầu: không nâng cấp."
+    tower-limit: "Tháp: {owned}/{max}"
+    loot-show: "Rương chiến lợi phẩm ({stacks} chồng)"
+    loot-hide: "Ẩn rương chiến lợi phẩm"
+    loot-empty: "Rương chiến lợi phẩm đang trống."
+    loot-take: "Lấy"
+    loot-take-all: "Lấy tất cả"
+    loot-view-only: "Chỉ xem: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "Chỉ liệt kê {limit} mục đầu tiên."
+    in-game-hint: "Ngồi xổm + nhấp chuột phải vào công trình trong game để xem mọi tùy chọn (rút XP, rương chiến lợi phẩm)."
+    focus: "Mở từ game"
+    guide-intro: "Cách xây từng công trình, tác dụng và chi phí nâng cấp. Mọi giá trị theo cài đặt của máy chủ này. Hình xây dựng động: trong game bằng /bi menu (gói tài nguyên Vystorm) và trong /vmenu → Tutorials → BlockIntegrations."
+    guide-base: "Giá trị gốc: {damage} sát thương · {range} khối · mỗi {ticks} tick"
+    guide-no-upgrades: "Không có nâng cấp (tháp khởi đầu rẻ)."
+    guide-blocks: "Khối"
+    guide-upgrades: "Bảng nâng cấp"
+    guide-level: "Cấp"
+    guide-value: "Hiệu ứng"
+    guide-cost: "Chi phí cấp tiếp theo"
+    guide-build: "Xây: {structure}"
+    guide-furnace-build: "Đặt một lò nung, lò cao hoặc lò hun khói. Bạn trở thành chủ sở hữu cố định; ngồi xổm + nhấp chuột phải để mở nâng cấp."
+    guide-empty-cell: "bất kỳ khối nào hoặc không khí"
+    admin-filter: "Lọc theo chủ sở hữu, tên, loại hoặc thế giới"
+    admin-kind-all: "Mọi loại"
+    admin-search: "Tìm kiếm"
+    admin-totals: "{shown} trên {total}"
+    admin-hint: "Quản trị viên có thể nâng cấp mọi công trình ở đây; chi phí được trả bằng XP của chính bạn, đúng như trong game."
+    settings-link: "Cài đặt máy chủ của BlockIntegrations"
+admin:
+  title: "BlockIntegrations"
+  status: "Trạng thái"
+  towers-all: "Mọi tháp"
+  towers-of: "Tháp của một người chơi"
+  towers-near: "Tháp gần tôi"
+  tower-remove: "Gỡ tháp tôi đang nhìn"
+  reload: "Tải lại"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "Rương chiến lợi phẩm của tháp đã đầy"
+  loot-full-text: "{name}: tạm dừng tấn công; đạn đang bay vẫn có thể làm nó tràn"
+  loot-open: "Mở chiến lợi phẩm"
+  tooltip-title: "Mang theo được: {name}"
+  tooltip-tower: "Đặt lên công trình phù hợp – nâng cấp được giữ lại"
+  tooltip-combo: "Đặt vào cách bố trí phù hợp – nâng cấp được giữ lại"
+  tooltip-furnace: "Đặt xuống – nâng cấp lò được giữ lại"
+diagnostics:
+  storage-readonly: "Không đọc được kho lưu trữ; việc lưu bị tắt để giữ nguyên tệp gốc."
+  storage-failed: "Lần lưu gần nhất thất bại; các thay đổi hiện tại có thể chỉ tồn tại trong bộ nhớ."
+  storage-active: "Đọc được kho lưu trữ; không ghi nhận lỗi lưu nào."
+
+tower-controls:
+  status: "Mục tiêu: {profile}; điều khiển: {mode}. Đầu vào đá đỏ riêng: {x}, {y}, {z} (3 khối phía đông của đầu)."
+  change-profile: "Hồ sơ mục tiêu tiếp theo"
+  change-redstone: "Chế độ đá đỏ tiếp theo"
+  share: "Quản lý quyền truy cập cá nhân"
+  share-help: "Chọn một người chơi, rồi bật/tắt quyền của họ. Cấp Dùng để mở menu tháp. Bạn có thể chia sẻ với tối đa 32 người chơi. Quyền truy cập của thành phố và quản trị viên vẫn áp dụng. Quyền cá nhân không cho phép phá dỡ hay chuyển quyền sở hữu."
+  member: "Tên hoặc UUID của người chơi trực tuyến"
+  toggle-right: "Bật/tắt: {right}"
+  revoke: "Gỡ mọi quyền cá nhân"
+  invalid-member: "Bạn có thể chia sẻ với tối đa 32 người chơi."
+  right:
+    use: "Dùng / mở menu"
+    loot: "Thu chiến lợi phẩm và XP đã lưu"
+    upgrade: "Mua nâng cấp"
+  profile:
+    all: "Mọi quái thù địch được phép"
+    undead: "Chỉ xác sống"
+    arthropods: "Chỉ động vật chân đốt"
+    raiders: "Chỉ quái đột kích"
+    none: "Không mục tiêu"
+  redstone:
+    always: "Luôn bật"
+    powered: "Bật khi có tín hiệu"
+    unpowered: "Bật khi không có tín hiệu"
+    disabled: "Tắt"
+
+workstation:
+  potion-description: "Hiệu ứng thêm: 5 hạng, mỗi hạng +1% cơ hội có một hiệu ứng tích cực ngẫu nhiên (I, 30 giây). Sức mạnh: 10 hạng, mỗi hạng +10% cơ hội +1 cấp hiệu ứng. Thời lượng: 10 hạng, mỗi hạng +25 giây, không áp dụng cho hiệu ứng tức thì. Mỗi chai quay một lần; pha chế tiếp không thể quay lại."
+  brew-use: "Dùng bàn pha thuốc"
+  brew-upgrade: "Nâng cấp bàn pha thuốc"
+  name:
+    brewing_stand: "Bàn pha thuốc"
+    campfire: "Lửa trại"
+    soul_campfire: "Lửa trại linh hồn"
+  upgrade:
+    extra: "Hiệu ứng thêm ngẫu nhiên"
+    strength: "Sức mạnh thuốc"
+    duration: "Thời gian hiệu ứng"
+    speed: "Tốc độ xử lý"
+    fuel: "Hiệu suất nhiên liệu pha chế"
+    yield: "Thêm một món nấu"
+  description: "Mỗi cấp: +12% tốc độ; nhiên liệu pha chế +10%; cơ hội thưởng của lửa trại +2,5%. Nguyên liệu và công thức thông thường vẫn áp dụng."
+  level: "{upgrade}: cấp {level}/{max}"
+  guide-title: "Bàn pha thuốc & lửa trại"
+  guide:
+    - "Ngồi xổm + nhấp chuột phải vào bàn pha thuốc hoặc một trong hai loại lửa trại để mở nâng cấp. Khối có sẵn chưa có chủ sẽ được nhận khi dùng lần đầu."
+    - "Bàn pha thuốc: pha nhanh hơn và nhiều lượt pha hơn cho mỗi bột blaze. Lửa trại: nấu nhanh hơn và có cơ hội thêm một kết quả."
+    - "Tối đa 10 cấp: tốc độ 2,2x, nhiên liệu pha chế 2x và thêm 25% sản lượng lửa trại. Mỗi cấp mặc định tốn 100 × bình phương cấp mới điểm XP."
+    - "Chỉ chủ sở hữu hoặc quản trị viên được phép mới nâng cấp được, trong 8 khối. Người chơi khác vẫn dùng bình thường."
+    - "Quyền sở hữu và nâng cấp ở lại trên vật phẩm trạm làm việc khi rơi ra. Lửa trại cần Độ mềm mại; than/than củi rơi thông thường không mang được nâng cấp."
+    - "Nâng cấp áp dụng cho các thao tác mới bắt đầu. Không hoàn nguyên liệu và không đổi công thức thuốc."
+  unavailable: "Trạm làm việc không khả dụng, bị tắt, quá xa hoặc không lưu được."
+  not-owner: "Trạm làm việc này thuộc về người chơi khác."
+  denied: "Bạn không thể nâng cấp trạm làm việc này."
+  changed: "Đề nghị nâng cấp này đã thay đổi. Hãy mở lại menu trạm làm việc."
+  need-xp: "Bạn không đủ điểm XP cho lần nâng cấp này."
+  upgraded: "Đã nâng cấp trạm làm việc."
+trap:
+  wait-remove: "Hãy đợi hết thời gian hồi hiện tại trước khi hủy đăng ký."
+  title: "Bẫy"
+  status: "{type} · {mode} · Thời gian hồi {seconds} giây"
+  auto: "Tự động"
+  manual: "Chỉ nút"
+  toggle: "Bật/tắt kích hoạt tự động"
+  change-cooldown: "Chuyển 10 / 15 giây"
+  remove: "Hủy đăng ký bẫy"
+  limit: "Tối đa 32 bẫy mỗi người chơi, 2048 mỗi máy chủ; đăng ký mới bị tắt sau lỗi đọc kho lưu trữ."
+  denied: "Bẫy này thuộc về người khác hoặc nằm trong vùng được bảo vệ."
+  registered: "Đã đăng ký bẫy: {mode}, thời gian hồi {seconds} giây. Ngồi xổm + nhấp chuột phải vào nút để mở cài đặt."
+  cooldown: "Bẫy sẵn sàng sau {seconds} giây."
+  no-target: "Không có quái phù hợp trong tầm."
+  guide:
+    - "Xây khung hắc diện thạch 3×3 (tám khối) quanh một piston (ném), khối sắt (gai) hoặc khối mật ong (làm chậm)."
+    - "Bẫy ná: khối slime trong khung hắc diện thạch với đúng một nút ở phía trước. Sàn/trần hất ra xa nút; tường hất về phía trước và lên cao."
+    - "Hướng piston theo hướng phóng. Gắn lên sàn, tường hoặc trần."
+    - "Gắn một nút vào mặt trước của một khối khung hắc diện thạch. Lần nhấp chuột phải đầu tiên đăng ký bẫy với kích hoạt tự động đã bật."
+    - "Nút: bắn thủ công. Ngồi xổm + nhấp chuột phải nút: chọn chế độ tự động và thời gian hồi 10/15 giây. Cả hai chế độ dùng chung thời gian hồi."
+    - "Vùng: rộng 3×3, kéo dài 3 khối về phía trước, có đường ngắm. Chỉ quái thù địch; không phải người chơi hay thú cưng."
+    - "Gai gây 6 sát thương theo mặc định; hắc ín làm chậm 5 giây. Cả hai chế độ đều cần mục tiêu phù hợp."
+    - "Thiếu khung/nút sẽ làm bẫy tạm dừng. Gỡ lõi sẽ hủy đăng ký sau thời gian hồi. Chunk chưa tải vẫn không được tải."
+  type:
+    sling: "Bẫy ná"
+    throw: "Bẫy ném"
+    spikes: "Bẫy gai"
+    tar: "Bẫy hắc ín"
+
+anvil:
+  title: "Đe"
+  use: "Dùng đe"
+  upgrade: "Nâng cấp đe"
+  description: "Hiệu suất: giảm 5% cấp XP mỗi hạng (tối đa 50%). Phù phép: +1 vào giới hạn thông thường mỗi hạng (tối đa +5), loại bỏ Quá đắt. Độ bền: không hao mòn khi dùng. Nâng cấp tốn điểm XP."
+  denied: "Bạn không thể nâng cấp chiếc đe này."
+  unavailable: "Đe không khả dụng hoặc không lưu được nâng cấp."
+  changed: "Đề nghị đã thay đổi. Vui lòng mở lại."
+  need-xp: "Bạn cần thêm điểm XP."
+  upgraded: "Đã nâng cấp đe."
+  path:
+    efficiency: "Giảm chi phí XP"
+    enchantments: "Giới hạn phù phép"
+    durability: "Độ bền vô hạn"
+
+# /blockintegrations (/bi) qua Vystorm Core: mô tả, trợ giúp và gợi ý Tab theo từng người chơi. "aliases" dưới
+# commands.blockintegrations là các lệnh gốc bổ sung (toàn máy chủ, quản trị viên chọn ngôn ngữ: cấu hình Core
+# commands.localized-aliases); "name" và "aliases" của một lệnh con được chấp nhận ở mọi ngôn ngữ, tiếng Anh luôn dùng được.
+commands:
+  blockintegrations:
+    description: "Tổ hợp khối, tháp, lò nung và trạm làm việc: hướng dẫn, menu, bệ dịch chuyển, phân loại rương và trạng thái"
+    aliases: []
+    values:
+      guide: hướng_dẫn
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Mở menu hướng dẫn khối"
+      web:
+        name: web
+        aliases: []
+        description: "Mở trang web BlockIntegrations (hướng_dẫn: hướng dẫn xây)"
+        args:
+          page: "hướng_dẫn"
+      status:
+        name: status
+        aliases: []
+        description: "Tháp, đợt tấn công, tổ hợp và giới hạn nâng cấp của máy chủ này"
+      combos:
+        name: combos
+        aliases: []
+        description: "Cách xây các tổ hợp khối"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "Các tổ hợp khối của bạn kèm vị trí và khoảng cách, gần nhất trước"
+            args:
+              page: PAGE
+      traps:
+        name: traps
+        aliases: []
+        description: "Cách xây và dùng bẫy quái"
+      towers:
+        name: towers
+        aliases: []
+        description: "Cách xây tháp tấn công"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Liệt kê tháp của bạn (quản trị viên: tất cả, hoặc của một người chơi)"
+            args:
+              player: PLAYER
+              page: PAGE
+          near:
+            name: near
+            aliases: []
+            description: "Tháp trong 48 khối, gần nhất trước"
+            args:
+              page: PAGE
+          remove:
+            name: remove
+            aliases: []
+            description: "Gỡ tháp bạn đang nhìn"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "Cách lò nung nâng cấp được hoạt động"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "Nâng cấp bàn pha thuốc và lửa trại"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "Bệ dịch chuyển của bạn và những người chơi bạn chia sẻ"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Liệt kê bệ dịch chuyển và khách của bạn"
+          share:
+            name: share
+            aliases: []
+            description: "Cho một người chơi dùng mọi bệ dịch chuyển của bạn"
+            args:
+              player: PLAYER
+          unshare:
+            name: unshare
+            aliases: []
+            description: "Thu hồi quyền dùng bệ dịch chuyển của một người chơi"
+            args:
+              player: PLAYER
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "Bảo vệ ô túi đồ (9–35) hoặc loại vật phẩm khỏi máy phân loại"
+        args:
+          slot: SLOT
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Hiện các ô bạn đã khóa"
+          clear:
+            name: clear
+            aliases: []
+            description: "Mở khóa mọi ô"
+          item:
+            name: item
+            aliases: []
+            description: "Giữ hoặc thả loại vật phẩm đang cầm ở mọi ô"
+          items:
+            name: items
+            aliases: []
+            description: "Liệt kê các loại vật phẩm bạn đã khóa"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "Mở khóa mọi loại vật phẩm"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "Các rương máy phân loại lấp trước, và một rương tràn"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "Lấp rương bạn đang nhìn trước"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "Dùng rương bạn đang nhìn cho phần còn lại"
+          remove:
+            name: remove
+            aliases: []
+            description: "Xóa rương bạn đang nhìn khỏi danh sách"
+          list:
+            name: list
+            aliases: []
+            description: "Hiện các rương ưu tiên và rương tràn của bạn"
+          clear:
+            name: clear
+            aliases: []
+            description: "Quên mọi ưu tiên rương"
+      reload:
+        name: reload
+        aliases: []
+        description: "Tải lại tệp cấu hình và ngôn ngữ"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "Bảng điều khiển máy"
+harvest-profile:
+  title: "Hồ sơ máy thu hoạch"
+  open: "Chọn hồ sơ thu hoạch"
+  current: "Hồ sơ hiện tại: {profile}"
+  help: "Chủ sở hữu hoặc quản trị viên chọn cây trồng cho lượt tiếp theo. Thùng ủ phân giữ hồ sơ đó khi bị di chuyển."
+  unavailable: "Bạn không thể thay đổi máy thu hoạch này lúc này. Nó phải hoàn chỉnh, được bật và thuộc về bạn (hoặc bạn phải là quản trị viên)."
+  changed: "Hồ sơ thu hoạch: {profile}"
+  names:
+    all: "Mọi loại cây"
+    replanted: "Cây trồng lại"
+    fruit: "Dưa hấu và bí ngô"
+    stalks: "Mía và tre"
+    paused: "Tạm dừng"
+  details:
+    all: "Thu hoạch mọi loại cây được hỗ trợ."
+    replanted: "Lúa mì, cà rốt, khoai tây, củ cải đường, nether wart và ca cao; trồng lại như thường lệ."
+    fruit: "Chỉ dưa hấu và bí ngô mọc từ thân."
+    stalks: "Chỉ các đốt trên của mía và tre; giữ lại phần gốc."
+    paused: "Không đụng tới cây nào cho đến khi bạn chọn hồ sơ khác."
+
+groups:
+  button: "⚙ Nhóm ({count})"
+  title: "Nhóm máy"
+  intro: "Các nhóm máy của bạn (tối đa {max}). Chọn một nhóm để xem mọi máy của nó cùng lúc, tạm dừng máy thu hoạch hoặc bật/tắt cảnh báo."
+  intro-empty: "Gom các máy đi cùng nhau – một farm, một xưởng nung, hệ phòng thủ căn cứ – và xem trạng thái trong nháy mắt. Tạo một nhóm rồi thêm máy từ trang chi tiết của chúng."
+  row: "{group} ({count})"
+  empty-group: "chưa có máy nào"
+  count: "{count}× {state}"
+  new: "＋ Nhóm mới"
+  new-title: "Nhóm máy mới"
+  rename-title: "Đổi tên nhóm"
+  name-hint: "Một tên ngắn, tối đa {max} ký tự."
+  name: "Tên"
+  save: "Lưu"
+  detail: "{group}: {count} máy"
+  how-to-add: "Mở một máy trong bảng điều khiển và dùng \"Thêm vào …\"."
+  pause: "⏸ Tạm dừng máy thu hoạch"
+  resume: "▶ Tiếp tục máy thu hoạch"
+  paused: "Đã tạm dừng {count} máy thu hoạch."
+  resumed: "Đã tiếp tục {count} máy thu hoạch với hồ sơ trước đó."
+  watch-all: "🔔 Cảnh báo cho tất cả"
+  unwatch-all: "🔕 Không cảnh báo"
+  watched: "Đã bật cảnh báo cho {count} máy."
+  unwatched: "Đã tắt cảnh báo cho {count} máy."
+  rename: "✎ Đổi tên"
+  delete: "🗑 Xóa nhóm"
+  deleted: "Đã xóa nhóm {group} (các máy vẫn giữ nguyên)."
+  add-to: "Thêm vào {group}"
+  remove-from: "Xóa khỏi {group}"
+  error-name: "Hãy nhập một tên."
+  error-exists: "Bạn đã có một nhóm với tên đó."
+  error-limit: "Bạn chỉ có thể có tối đa {max} nhóm."
+  error-unknown: "Nhóm đó không còn tồn tại."
+  error-full: "Một nhóm chứa tối đa {max} máy."
+dashboard:
+  title: "Bảng điều khiển máy"
+  intro: "Sở hữu {count} máy. Trang {page}. Chọn một máy để xem nút thắt cổ chai và cảnh báo tùy chọn."
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{name} ở {world} ({x}, {y}, {z}): {state}"
+  alert: "Cập nhật máy: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "Lò nung"
+  previous: "Trước"
+  next: "Sau"
+  refresh: "Làm mới"
+  back: "Quay lại"
+  watch: "Bật cảnh báo cho máy này"
+  unwatch: "Tắt cảnh báo cho máy này"
+  limit: "Bạn chỉ theo dõi được tối đa {count} máy."
+  state-unloaded: "Chunk chưa tải"
+  state-incomplete: "Công trình chưa hoàn chỉnh"
+  state-paused: "Tạm dừng"
+  state-output: "Đầu ra đầy"
+  state-ready: "Sẵn sàng"
+  state-idle: "Không có đầu vào"
+  state-running: "Đang chạy"
+  state-fuel: "Hết nhiên liệu"
+  state-waiting: "Chờ tiến triển"
+  hint-unloaded: "Hãy tới khu vực đó; bảng điều khiển không bao giờ tải chunk."
+  hint-incomplete: "Sửa lại công trình máy gốc."
+  hint-paused: "Kiểm tra hồ sơ thu hoạch hoặc điều khiển đá đỏ/mục tiêu của tháp."
+  hint-output: "Dọn trống rương chiến lợi phẩm của tháp, đầu ra của máy thu hoạch hoặc ô kết quả của lò."
+  hint-ready: "Công trình đã sẵn sàng; có thể vẫn cần kích hoạt hoặc một mục tiêu phù hợp."
+  hint-idle: "Thêm một vật phẩm đầu vào tương thích."
+  hint-running: "Việc xử lý đang tiến triển."
+  hint-fuel: "Thêm nhiên liệu phù hợp."
+  hint-waiting: "Kiểm tra công thức, độ tương thích nhiên liệu và chỗ trống ở đầu ra."
+
+blueprint:
+  save: "📋 Lưu thành bản thiết kế"
+  save-hover: "Ghi nhớ các cấp nâng cấp này để sao chép sang các máy khác cùng loại"
+  saved: "<green>📋 Đã lưu bản thiết kế. Mở một máy khác cùng loại và chọn \"Áp dụng bản thiết kế\"."
+  apply: "📋 Áp dụng bản thiết kế ({steps} nâng cấp, {cost} XP)"
+  apply-hover: "Mua các nâng cấp còn thiếu của bản thiết kế với giá thường; không có gì bị hạ xuống"
+  applied: "<green>📋 Đã áp dụng bản thiết kế: {steps} nâng cấp với {cost} XP."
+  partial: "<yellow>📋 Bản thiết kế dừng sau {steps} nâng cấp ({cost} XP): nâng cấp tiếp theo cần {need} XP."
+  stopped: "<yellow>📋 Bản thiết kế dừng sau {steps} nâng cấp ({cost} XP)."
+feature-off: "<red>Tính năng này đã bị tắt trên máy chủ này."
+feature-needs: "<red>Việc này cần “{name}” ({switch}), đang bị tắt trên máy chủ này."
+spawner-delay: "Độ trễ sinh quái (tick): {ticks}"
+switch-names:
+  machine-guard: "Bảo vệ máy"
+  hive: "Ong canh gác"
+  guard-survival: "Chịu được vết chích của ong"
+  guard-players: "Nhắm vào người chơi"
+  guard-pets: "Nhắm vào thú cưng"
+  planter: "Máy trồng cây bằng bộ phóng"
+  enchanting: "Bàn phù phép"
+  overenchant: "Phù phép cao hơn"
+  spawner: "Lồng sinh quái di động"
+  grenades: "Lựu đạn"
+  grenades-fill: "Lựu đạn lấp đầy"
+  grenades-dig: "Lựu đạn đào"
+  grenades-growth: "Lựu đạn sinh trưởng"
+  grenades-seeds: "Lựu đạn hạt giống"
+  grenades-light: "Lựu đạn ánh sáng"
+  blocks: "BlockIntegrations"
+  sorter: "Máy phân loại túi đồ"
+  sort-locks: "Khóa phân loại và thứ tự rương"
+  vacuum: "Máy hút vật phẩm"
+  launcher: "Bệ phóng định hướng"
+  booster: "Bệ tăng tốc chạy"
+  float-lift: "Thang lơ lửng"
+  combo-upgrades: "Nâng cấp tổ hợp"
+  heal: "Khối hồi máu"
+  harvester: "Máy thu hoạch"
+  warp-pads: "Bệ dịch chuyển"
+  warp-pads-public: "Bệ dịch chuyển công khai"
+  xp-collector: "Máy thu XP"
+  towers: "Tháp tấn công"
+  tower-effects: "Hiệu ứng tháp"
+  traps: "Bẫy quái"
+  furnaces: "Lò nung nâng cấp được"
+  brewing: "Nâng cấp bàn pha thuốc"
+  campfires: "Nâng cấp lửa trại"
+  anvils: "Đe nâng cấp được"
+  blueprints: "Bản thiết kế máy"
+  dashboard: "Bảng điều khiển"
+  menu: "Menu tổng quan"
+  web: "Trang web"
+  tower-markers: "Dấu hiệu tháp"
+  portable-tooltips: "Chú giải máy mang theo"
+  rankings: "Bảng xếp hạng"
+  tutorial: "Hướng dẫn"
+  vacuum-auto: "Máy hút tự động"
+  chunk-loader: "Máy tải chunk"
+  chunk-loader-player-mode: "Chế độ người chơi của máy tải chunk"
+  xp-burner: "Máy đốt XP"
+  mega-torch: "Đuốc khổng lồ"
+  item-lift: "Thang xích (vật phẩm)"
+  mob-gripper: "Máy kẹp quái"
+switches:
+  machine-guard: "Máy móc chịu được vụ nổ, piston và nước"
+  hive: "Một con ong canh gác trong sáu khối. Ở bậc hai, hai con ong canh gác trong mười hai khối."
+  guard-survival: "Ong canh gác giữ lại ngòi sau khi bảo vệ tổ."
+  guard-players: "Ong canh gác có thể tấn công người chơi ở chế độ sinh tồn và phiêu lưu."
+  guard-pets: "Ong canh gác có thể tấn công động vật đã thuần hóa."
+  planter: "Trồng lúa mì trước bộ phóng. Bậc hai thêm cà rốt, khoai tây và củ cải đường. Chủ sở hữu phải trực tuyến."
+  enchanting: "Giá sách thêm ở bán kính ba mở các đề nghị tới 50. Bậc hai đạt bán kính bốn và cấp 100."
+  overenchant: "Cho phép bàn đã nâng cấp vượt quá cấp phù phép vanilla trong giới hạn đã cấu hình."
+  spawner: "Xem bộ đếm sinh quái ở bậc một. Ở bậc hai, người chơi có quyền có thể đào và mang lồng sinh quái đi."
+  grenades: "Lựu đạn ném lấp đầy, đào, làm lớn, trồng hoặc thắp sáng nơi chúng rơi xuống"
+  grenades-fill: "Lựu đạn lấp đầy đổ đất, cát, đá, đá phiến sâu hoặc cỏ nơi chúng rơi xuống"
+  grenades-dig: "Lựu đạn đào san phẳng một gò đất tự nhiên"
+  grenades-growth: "Lựu đạn sinh trưởng rắc bột xương cho cây trồng, cây con và cỏ ở gần"
+  grenades-seeds: "Lựu đạn hạt giống trồng cây trên đất canh tác trống"
+  grenades-light: "Lựu đạn ánh sáng đặt đuốc ở chỗ tối"
+  blocks: "Toàn bộ plugin: tổ hợp, tháp, bẫy, lò nung, trạm làm việc và đe"
+  sorter: "Máy phân loại túi đồ trên tấm áp lực vàng"
+  sort-locks: "Khóa phân loại và thứ tự rương cá nhân"
+  vacuum: "Máy hút vật phẩm trên tấm áp lực sắt"
+  launcher: "Bệ phóng định hướng trên khối slime"
+  booster: "Bệ tăng tốc chạy trên băng"
+  float-lift: "Thang lơ lửng trên đất sét nung trắng"
+  combo-upgrades: "Nâng cấp XP cho các tổ hợp khối"
+  heal: "Khối hồi máu"
+  harvester: "Máy thu hoạch tự trồng lại cây"
+  warp-pads: "Bệ dịch chuyển"
+  warp-pads-public: "Chủ sở hữu có thể đặt bệ dịch chuyển công khai cho mọi người chơi"
+  xp-collector: "Máy thu XP"
+  towers: "Tháp tấn công"
+  tower-effects: "Vệt đạn và hiệu ứng trúng đích của tháp"
+  traps: "Bẫy quái"
+  furnaces: "Lò nung nâng cấp được"
+  brewing: "Nâng cấp bàn pha thuốc"
+  campfires: "Nâng cấp lửa trại"
+  anvils: "Đe nâng cấp được"
+  blueprints: "Bản thiết kế máy"
+  dashboard: "Bảng điều khiển có cảnh báo và nhóm"
+  menu: "Menu tổng quan có hướng dẫn xây"
+  web: "Trang web Khối và Tháp"
+  tower-markers: "Dấu hiệu tháp cho mod máy khách"
+  portable-tooltips: "Chú giải máy mang theo cho mod máy khách"
+  rankings: "Bảng xếp hạng blocks:machines cho bảng và placeholder (cần Vystorm Core 0.67.0)"
+  tutorial: "Hướng dẫn trong menu chính"
+  vacuum-auto: "Máy hút mà chủ sở hữu chọn Tự động sẽ tự thu vật phẩm rơi"
+  chunk-loader: "Máy tải chunk trên mỏ neo hồi sinh"
+  chunk-loader-player-mode: "Chế độ người chơi của máy tải chunk (lượt sinh quái riêng, tốn thêm nhiên liệu)"
+  xp-burner: "Máy đốt XP trên đá mài"
+  mega-torch: "Đuốc khổng lồ trên vạc dung nham"
+  item-lift: "Thang xích đưa vật phẩm lên theo cột xích"
+  mob-gripper: "Máy kẹp quái trên cột thu lôi"
+placeholder:
+  combos_owned: "Tổ hợp khối người chơi đã xây"
+  warp_pads_owned: "Bệ dịch chuyển người chơi sở hữu"
+  warp_pads_max: "Giới hạn bệ dịch chuyển của người chơi, -1 là không giới hạn"
+  warp_pads_shared: "Người chơi được chia sẻ bệ dịch chuyển"
+  warp_pads_public: "Bệ dịch chuyển công khai trên máy chủ"
+  towers_owned: "Tháp tấn công người chơi sở hữu"
+  furnaces_owned: "Lò nung đã nâng cấp người chơi sở hữu"
+  combos_total: "Mọi tổ hợp khối trên máy chủ"
+  towers_total: "Mọi tháp tấn công trên máy chủ"
+  furnaces_total: "Mọi lò nung đã nâng cấp trên máy chủ"
+config-error: "<red>config.yml không được tải: lỗi YAML tại {problem}. Tệp được giữ nguyên và các cài đặt tốt gần nhất vẫn đang hoạt động."
+rankings:
+  machines:
+    label: "Người xây máy"
+    description: "Tổ hợp khối, tháp tấn công và lò nung đã nâng cấp mà người chơi sở hữu"
+harvester-storage:
+  title: "Kho của {name}"
+  line: "<gray>Kho: <white>{used}/{slots}</white> ô đã dùng"
+  button: "📦 Kho ({used}/{slots})"
+  button-tooltip: "Mở những gì máy thu hoạch này đã lưu. Cũng được: nhấp chuột phải vào thùng ủ phân bằng tay không."
+  no-access: "<red>Chỉ {owner}, quản trị viên và người chơi mà {owner} chia sẻ mọi bệ dịch chuyển mới mở được kho của máy thu hoạch này."
+  unavailable: "<red>Máy thu hoạch này chưa hoàn chỉnh hoặc bị tắt, nên không mở được kho của nó."
+vacuum-auto:
+  line-on: "<gray>Tự động: <green>bật</green> · thu mỗi <white>{seconds}</white> giây"
+  line-off: "<gray>Tự động: <white>tắt</white> (sẽ thu mỗi {seconds} giây)"
+  line-disabled: "<gray>Chế độ tự động đang bị tắt trên máy chủ này; cài đặt vẫn được lưu."
+  last: "<gray>Lần chạy tự động gần nhất: <white>{ago}</white> giây trước, đã chuyển <white>{moved}</white> vật phẩm"
+  never: "<gray>Chưa có lần chạy tự động nào."
+  turn-on: "⚙ Tự động: bật"
+  turn-off: "⚙ Tự động: tắt"
+  tooltip: "Tự động: thu vật phẩm rơi phù hợp mỗi {seconds} giây vào các rương đã chứa cùng loại vật phẩm, cả khi bạn vắng mặt. Không bao giờ vào túi đồ. Tối đa {max} mỗi người chơi."
+  limit: "<red>Bạn đã chạy <white>{max}</white> máy hút tự động. <gray>Hãy tắt một cái trước."
+  owner-only: "<gray>Chỉ chủ sở hữu hoặc quản trị viên mới chuyển được chế độ tự động."
+  no-owner: "<red>Máy hút này chưa có chủ sở hữu. <gray>Người được phép xây ở đây nhận nó trước bằng ngồi xổm + nhấp chuột phải."
+fuel-machines:
+  fuel-title: "Nhiên liệu"
+  input-title: "Đầu vào máy đốt XP"
+  owner-only: "<gray>Chỉ chủ sở hữu (và người chơi mà chủ sở hữu chia sẻ mọi bệ dịch chuyển) mới dùng được."
+  limit: "<red>Bạn đã có số lượng tối đa các loại này ({name}: {max}). <gray>Hãy phá một cái trước."
+  fuel-button: "Nhiên liệu ({used}/{slots} ô)"
+  fuel-tooltip: "Bỏ vào các vật phẩm máy đốt XP chấp nhận (than, gỗ, quặng, thỏi ...): chúng cháy thành XP cho máy tải. Phễu hướng vào khối cũng nạp được."
+  fuel-line: "<gray>Nhiên liệu: còn <white>{time}</white> cho {chunks} chunk · đang cháy: {burning} · {used}/{slots} ô"
+  nothing: "không có gì"
+  time-none: "không có"
+  time-hours: "{hours} giờ {minutes} phút"
+  time-minutes: "{minutes} phút {seconds} giây"
+  status: "<gray>Máy dùng nhiên liệu: máy tải giữ {chunks}/{cap} chunk, {pending} đang chờ · {torches} đuốc khổng lồ, {blocked} lượt sinh quái bị chặn · chế độ người chơi đã sinh {spawned}"
+chunk-loader:
+  status:
+    idle: "<gray>Chưa bắt đầu."
+    switched-off: "<red>Máy tải chunk bị tắt trên máy chủ này."
+    incomplete: "<red>Chưa hoàn chỉnh: mỏ neo hồi sinh cần hắc diện thạch khóc bên dưới."
+    no-owner: "<red>Chưa có chủ sở hữu: ngồi xổm + nhấp chuột phải một lần để tiếp quản."
+    paused: "<yellow>Đã tắt: không giữ chunk nào."
+    fuel: "<red>Hết XP: không giữ chunk nào."
+    capped: "<yellow>Giữ {held} trên {wanted} chunk: đã đạt giới hạn chunk được tải của máy chủ."
+    starting: "<yellow>Đang khởi động: đang tải {held} chunk…"
+    running: "<green>Đang giữ {held} chunk được tải."
+    charged: "<red>Mỏ neo đã nạp: hãy làm trống nó trước; không giữ chunk nào."
+  ticking-note: "<gray>Khối, phễu, lò nung và thực thể vẫn hoạt động trong các chunk được giữ. Quái sinh ra tự nhiên và lồng sinh quái cần người chơi thật ở gần (hoặc chế độ người chơi)."
+  range-button: "Tầm: {side}×{side} (tiếp theo: {next}×{next})"
+  range-tooltip: "Tối đa {max}×{max} chunk với cấp Tầm của bạn. Nhiều chunk hơn tốn nhiều nhiên liệu hơn (3×3 = gấp 9 lần)."
+  turn-on: "Bật"
+  turn-off: "Tắt"
+  skipped: "<yellow>Bỏ qua {count} chunk: bạn không được xây ở đó (khu vực được bảo vệ hoặc đất của người khác)."
+  player-mode:
+    line-on: "<light_purple>Chế độ người chơi đang bật: quái sinh ra trong các chunk được giữ như thể có người chơi đứng đây (nhiên liệu {factor}×)."
+    line-off: "<gray>Chế độ người chơi đang tắt."
+    turn-on: "Chế độ người chơi: bật"
+    turn-off: "Chế độ người chơi: tắt"
+    tooltip: "Quái thù địch sinh ra trong các chunk được giữ ở chỗ tối như thể có người chơi đứng đây, tới một mức tối đa. Tốn gấp {factor} lần nhiên liệu. Cây trồng và lồng sinh quái không bị ảnh hưởng. Tối đa {max} mỗi người chơi."
+    limit: "<red>Bạn đã chạy {max} máy tải ở chế độ người chơi."
+    server-cap: "<red>Máy chủ đã chạy {max} máy tải ở chế độ người chơi."
+  charged: "<red>Mỏ neo hồi sinh vẫn còn điện tích: nó có thể phát nổ. Hãy dùng hết hoặc phá và đặt lại trước khi nó thành máy tải chunk."
+  no-charge: "<red>Không thể nạp máy tải chunk bằng đá phát sáng."
+  xp-line: "<gray>Kho XP: <white>{xp}</white> / {capacity} điểm"
+  deposit-level: "Bỏ vào 1 cấp"
+  deposit-all: "Bỏ vào toàn bộ XP của tôi"
+  deposit-tooltip: "Chuyển XP từ thanh của bạn vào máy tải. Nó chỉ cháy ở đó; không thể lấy lại (nếu bị phá, máy tải thả nó ra thành các quả cầu)."
+  deposit-none: "<red>Bạn không có XP để bỏ vào."
+  deposit-full: "<yellow>Kho XP của máy tải đã đầy."
+  deposited: "<green>Bạn đã bỏ vào <white>{points}</white> điểm XP. <gray>Đã lưu: {stored}."
+xp-burner:
+  nothing-to-take: "<gray>Chưa có gì để lấy: đã lưu {fraction} XP."
+  take-owner-only: "<gray>Chỉ chủ sở hữu máy đốt hoặc quản trị viên mới lấy được XP của nó."
+  stored: "<gray>Đã lưu: <white>{stored}</white> / {capacity} điểm XP <dark_gray>({fraction})"
+  slots: "<gray>Ô: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/phút"
+  refused: "<yellow>Không đốt được: {item}"
+  full: "<yellow>Đầy: tạm dừng cho đến khi bạn lấy XP ra."
+  input-button: "Đầu vào ({used}/{slots} ô)"
+  input-tooltip: "Bỏ vật phẩm cần đốt vào. Phễu hướng vào đá mài cũng nạp được. Vật phẩm không cho XP sẽ không bị đốt."
+mega-torch:
+  active: "<green>Đang hoạt động: không có quái thù địch sinh ra tự nhiên trong {radius} khối."
+  inactive: "<red>Không hoạt động (bán kính {radius} khối)."
+  note: "<gray>Lồng sinh quái, cuộc đột kích, đội tuần tra, lồng sinh thử thách, trứng sinh, lệnh và quái sinh ra từ plugin khác không bị chặn."
+  lava-protected: "<red>Dung nham này thuộc về một đuốc khổng lồ. <gray>Chỉ chủ sở hữu hoặc người được phép xây ở đây mới thay đổi được."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Lựu Đạn Lấp Đất"
+    fill-sand: "<!italic><#e3d28f>Lựu Đạn Lấp Cát"
+    fill-stone: "<!italic><#a0a0a0>Lựu Đạn Lấp Đá"
+    fill-deepslate: "<!italic><#6b6b78>Lựu Đạn Lấp Đá Phiến Sâu"
+    fill-grass: "<!italic><#6fb33e>Lựu Đạn Lấp Cỏ"
+    dig: "<!italic><#c98a4b>Lựu Đạn Đào"
+    growth: "<!italic><#9be36f>Lựu Đạn Sinh Trưởng"
+    seed-wheat: "<!italic><#e8c84a>Lựu Đạn Hạt Lúa Mì"
+    seed-carrot: "<!italic><#f08a24>Lựu Đạn Hạt Cà Rốt"
+    seed-potato: "<!italic><#c9a35a>Lựu Đạn Khoai Tây"
+    seed-beetroot: "<!italic><#c0304a>Lựu Đạn Hạt Củ Cải Đường"
+    light: "<!italic><#ffd75a>Lựu Đạn Ánh Sáng"
+  lore:
+    fill:
+      - "<!italic><gray>Ném: đổ {blocks} khối trong {radius} khối."
+      - "<!italic><gray>Lấp hố trước, rồi nâng mặt đất lên."
+    dig:
+      - "<!italic><gray>Ném: lấy tới {blocks} khối đất tự nhiên trong {radius} khối."
+      - "<!italic><gray>San phẳng gò đất; các khối đang rơi ở nơi nó chạm đất."
+    growth:
+      - "<!italic><gray>Ném: {blocks} lần rắc bột xương trong {radius} khối."
+      - "<!italic><gray>Cây trồng, cây con và cỏ lớn lên."
+    seeds:
+      - "<!italic><gray>Ném: trồng tới {blocks} cây trên đất canh tác trống"
+      - "<!italic><gray>trong {radius} khối."
+    light:
+      - "<!italic><gray>Ném: tới {blocks} đuốc ở chỗ tối"
+      - "<!italic><gray>trong {radius} khối."
+  no-permission: "<red>Bạn không được ném lựu đạn."
+
+item-lift:
+  status:
+    idle: "<gray>Chưa bắt đầu."
+    switched-off: "<red>Thang xích bị tắt trên máy chủ này."
+    incomplete: "<red>Chưa hoàn chỉnh: sợi xích thấp nhất phải đứng trên một thùng."
+    no-target: "<red>Không có vật chứa phía trên sợi xích cao nhất (rương, thùng, phễu ...)."
+    denied: "<red>Thùng hoặc vật chứa phía trên nằm trong khu vực được bảo vệ hoặc nơi chủ sở hữu không được dùng."
+    waiting: "<gray>Đang chờ vật phẩm trong thùng. Xích: {height}."
+    full: "<yellow>Vật chứa phía trên đã đầy: vật phẩm chờ trong thùng."
+    running: "<green>Đang chạy: {height} xích, {moving} chuyến đang đi, đã giao {delivered} vật phẩm."
+  note: "<gray>Vật phẩm trong thùng (bằng tay hoặc phễu) đi lên vật chứa phía trên sợi xích cao nhất, tối đa {max} xích. Phá một sợi xích sẽ đưa vật phẩm đang di chuyển trở lại thùng."
+mob-gripper:
+  line: "<gray>Kéo quái thù địch trong <white>{radius}</white> khối về phía nó mỗi giây một lần (chỉ khi có người chơi trong {distance} khối; 0 = luôn luôn)."
+  note: "<gray>Không bao giờ kéo người chơi, dân làng, thương nhân, thú cưng, quái có tên, trùm, quái trên phương tiện hoặc bị buộc dây, và không bao giờ kéo từ khu vực được bảo vệ."
+
+area-flag:
+  combos: "Tổ hợp khối"
+  combos-desc: "Người chơi không thể hoàn thành tổ hợp khối hay mua nâng cấp tổ hợp."
+  sorter: "Tấm phân loại"
+  sorter-desc: "Tấm phân loại không đụng vào túi đồ."
+  vacuum: "Máy hút vật phẩm"
+  vacuum-desc: "Tấm hút và máy hút tự động để vật phẩm rơi nằm trên mặt đất."
+  launcher: "Bệ phóng nhảy"
+  launcher-desc: "Khối bệ phóng không còn đẩy người chơi về phía trước."
+  booster: "Bệ tăng tốc mặt đất"
+  booster-desc: "Khối tăng tốc không còn tăng tốc người chơi đang chạy."
+  float-lift: "Thang lơ lửng"
+  float-lift-desc: "Thang lơ lửng không còn nâng người chơi lên không trung."
+  heal-block: "Khối hồi máu"
+  heal-block-desc: "Khối hồi máu ngừng hồi máu cho người chơi ở gần."
+  harvester: "Máy thu hoạch"
+  harvester-desc: "Máy thu hoạch ngừng thu hoạch và trồng lại cây."
+  warp-pads: "Bệ dịch chuyển"
+  warp-pads-desc: "Người chơi không thể bắt đầu chuyến đi từ bệ dịch chuyển ở đây."
+  xp-collector: "Máy thu XP"
+  xp-collector-desc: "Máy thu ngừng gom các quả cầu kinh nghiệm."
+  chunk-loader: "Máy tải chunk"
+  chunk-loader-desc: "Máy tải chunk nhả chunk của chúng và ngừng tốn nhiên liệu."
+  xp-burner: "Máy đốt XP"
+  xp-burner-desc: "Máy đốt XP ngừng biến vật phẩm thành kinh nghiệm."
+  mega-torch: "Đuốc khổng lồ"
+  mega-torch-desc: "Đuốc khổng lồ ngừng chặn quái sinh ra ở gần."
+  item-lift: "Thang vật phẩm"
+  item-lift-desc: "Thang vật phẩm ngừng đưa vật phẩm lên theo xích."
+  mob-gripper: "Máy kẹp quái"
+  mob-gripper-desc: "Máy kẹp quái ngừng kéo sinh vật ở gần."
+  towers: "Tháp"
+  towers-desc: "Không thể tạo tháp mới và các tháp hiện có ngừng bắn."
+  traps: "Bẫy"
+  traps-desc: "Bẫy ngừng phản ứng với nút và mục tiêu ở gần."
+  furnace-upgrades: "Nâng cấp lò nung"
+  furnace-upgrades-desc: "Lò nung mất các phần thưởng nung."
+  workstations: "Phần thưởng trạm làm việc"
+  workstations-desc: "Bàn pha thuốc và lửa trại mất các phần thưởng nâng cấp."
+  anvils: "Luật đe"
+  anvils-desc: "Người chơi dùng luật đe tiêu chuẩn."
+  grenades: "Lựu đạn"
+  grenades-desc: "Người chơi không thể ném lựu đạn ở đây và lựu đạn nổ không thể thay đổi khối ở đây."
+
+qol:
+  workstation-click: "Ngồi xổm + nhấp chuột phải bằng tay không để mở nâng cấp."
+  cancel: "Hủy"
+  locks: "Khóa phân loại"
+  slot: "Ô {slot} · {state}"
+  held: "Loại vật phẩm đang cầm · {state}"
+  locked: "Đã khóa"
+  unlocked: "Đã mở khóa"
+  clear-locks: "Xóa khóa"
+  clear-question: "Xóa mọi khóa ô và loại vật phẩm?"
+  clear-types: "Xóa mọi khóa loại vật phẩm?"
+  clear-slots: "Xóa mọi khóa ô?"
+  delete-group: "Xóa {group} cùng danh sách {count} máy của nó?"
+  remove-title: "Gỡ tháp"
+  remove-drop: "Gỡ tháp của {owner} tại {world} ({x}, {y}, {z})? Nâng cấp sẽ mất. Chiến lợi phẩm và XP đã lưu sẽ rơi ở đó."
+  remove-loss: "Gỡ tháp của {owner} tại {world} ({x}, {y}, {z})? Nâng cấp, chiến lợi phẩm và XP đã lưu sẽ mất."
+  owner-permission: "Lọc theo chủ sở hữu cần blockintegrations.admin."
+  overflow: "Dùng rương đang nhắm làm rương tràn"
+  my-machines: "Máy của tôi"
+  overflow-short: "Rương tràn"
+
+warp-failed: "Chuyến đi thất bại. Bạn có thể thử lại ngay bây giờ."
+upgrade-storage: "Nâng cấp bị tạm hoãn cho đến khi quản trị viên sửa kho lưu trữ máy. XP của bạn đã được giữ lại."
+warp-one-way: "Một chiều · tầm quay về thiếu {blocks} khối"
+anvil-claim: "Nhận chiếc đe này?"
+trap-storage: "Hãy nhờ quản trị viên sửa kho lưu trữ bẫy."
+trap-server-limit: "Bẫy của máy chủ: {count}/2048. Hãy nhờ quản trị viên giải phóng một chỗ."
+trap-owner-limit: "Bẫy của bạn: {count}/32. Hãy gỡ một cái để đăng ký cái khác."
+break-upgraded: "Dùng Độ mềm mại để giữ nâng cấp, hoặc ngồi xổm khi phá để bỏ chúng."
+sort-no-items: "Không có vật phẩm chưa khóa để phân loại trong túi đồ chính của bạn."
+sort-no-space: "Các rương phù hợp không còn chỗ."
+markers-hide: "Ẩn dấu hiệu tháp của tôi"
+markers-show: "Hiện dấu hiệu tháp của tôi"
+vacuum-result: "Đã chuyển {moved}; {left} còn lại trên mặt đất."
+blueprint-partial: "Mua {count} trên {total} nâng cấp với {cost} XP?"
+restore-sharing: "Khôi phục quyền truy cập đã lưu? {details}"
+overflow-all: "Rương tràn nhận tất cả: {chest}"
+transfer-furnace: "Chuyển quyền sở hữu lò nung"
+transfer-nearby: "Chọn người nhận trong tám khối."
+transfer-confirm: "Đưa lò nung này cho {name}? Bạn nhận toàn bộ điểm XP của nó."
+transfer-done: "Đã chuyển cho {name}. Bạn nhận được {xp} XP."
+clear-watches: "Ngừng theo dõi các máy không khả dụng ({count})"
+trap-incomplete: "Xóa đăng ký bẫy chưa hoàn chỉnh này?"
+blueprint-purchase: "Mua một phần bản thiết kế"

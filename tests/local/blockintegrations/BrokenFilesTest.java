@@ -87,7 +87,7 @@ class BrokenFilesTest {
         verify(yaml).safeSave(plugin.host());
         verify(yaml, times(2)).safeReload(plugin.host());
         assertArrayEquals(before, Files.readAllBytes(file));
-        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn"))
+        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn", "nl", "pl", "id", "ja", "ko", "tr", "vi", "el"))
             assertTrue(YamlConfiguration.loadConfiguration(new File("lang/" + code + ".yml")).getString("config-error", "").contains("{problem}"), code);
     }
 

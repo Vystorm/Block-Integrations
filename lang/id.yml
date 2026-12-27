@@ -1,0 +1,1856 @@
+# BlockIntegrations – teks bahasa Indonesia (MiniMessage; {placeholders} diisi oleh plugin).
+# File ini tidak pernah ditimpa. Kunci yang hilang kembali ke versi yang dibundel di dalam jar.
+# Untuk menambah bahasa, salin file ini ke mis. fr.yml di folder yang sama, terjemahkan, lalu jalankan /bi reload.
+
+general:
+  no-permission: "<red>Kamu tidak punya izin untuk melakukan itu."
+  reloaded: "<green>BlockIntegrations telah dimuat ulang."
+  players-only: "<red>Perintah ini hanya bisa dipakai oleh pemain."
+  settings-unavailable: "<red>Pengaturan ini tidak tersedia."
+
+menu:
+  title: "Blok & Upgrade"
+  description: "Kombinasi blok, menara serang, dan tungku yang bisa di-upgrade"
+
+guide:
+  title: "Blok & Upgrade"
+  body:
+    - "Tungku, menara, dan kombinasi blok dikelola langsung di bangunannya."
+    - "Menyelinaplah dan klik kanan blok yang sesuai untuk membuka upgrade-nya."
+    - "Kombinasi blok: menyelinap + klik kanan blok fungsi paling atas."
+    - "Menara serang: menyelinap + klik kanan kepala menara."
+    - "Tungku yang bisa di-upgrade: menyelinap + klik kanan tungku."
+  combos:
+    label: "Kombinasi blok"
+    tooltip: "Bangunan, jalur upgrade, dan blok penyembuh"
+  towers:
+    label: "Menara serang"
+    tooltip: "Cara membangun, upgrade, dan peti jarahan"
+  furnaces:
+    label: "Tungku yang bisa di-upgrade"
+    tooltip: "Kepemilikan, XP skill, dan jalur upgrade"
+  settings:
+    label: "⚙ Pengaturan server"
+    tooltip: "Radius, peluncur, kombinasi, menara, dan tungku (admin)"
+  pictures-note: "Gambar bangunan: /bi menu menampilkan setiap bangunan sebagai gambar animasi selama resource pack Vystorm dimuat (layar Vystorm). Gambarnya juga ada di tutorial: /vmenu → Tutorials → BlockIntegrations. Tanpa pack kamu mendapat panduan teks ini."
+  pictures-screen:
+    label: "Panduan membangun dengan gambar"
+    tooltip: "Kembali ke layar panduan dengan gambar bangunan animasi"
+  tutorial:
+    label: "Tutorial dengan gambar"
+    tooltip: "Membuka tutorial BlockIntegrations dari Core (/vmenu → Tutorials): setiap bangunan sebagai gambar animasi"
+    unavailable: "<red>Tutorial tidak tersedia untukmu."
+  screen:
+    title: "Blok & Upgrade · Panduan membangun"
+    close: "Tutup"
+    back: "Kembali"
+    more: "Opsi lainnya"
+    up: "Naik"
+    down: "Turun"
+    picture-pinned-only: "Gambar bangunan memerlukan resource pack Vystorm dan layar yang disematkan (/screen settings)."
+    tower-parts: "Cara menara dibangun"
+    upgrade: "{name}: {from} → {to} ({max} level), XP per level: {costs}"
+    group-other: "Tungku & stasiun kerja"
+    tab-combos: "Kombinasi"
+    tab-towers: "Menara"
+    tab-traps: "Jebakan"
+    tab-other: "Bengkel"
+    tower-build: "{core} di atas {pedestal} di atas {foundation}, dengan 4× {ring} membentuk salib di sekelilingnya"
+    picture-number: "Di gambar: nomor {number}"
+  legend:
+    title: "Blok"
+    title-number: "Blok nomor {number}"
+    more: "+{count} lagi"
+    line: "Blok: {blocks}"
+    label:
+      any-copper: "Blok tembaga penuh apa pun"
+      copper-or-chain: "Blok tembaga atau rantai"
+      any-ice: "Es apa pun"
+      anchor-uncharged: "Jangkar Pembangkit (belum terisi)"
+      lava-cauldron: "Kuali berisi lava"
+      any-chain: "Rantai apa pun"
+      any-container: "Wadah apa pun (peti, tong…)"
+      any-button: "Tombol apa pun"
+    note:
+      optional: "petak opsional"
+      head: "kepala"
+      pedestal: "alas"
+      foundation: "fondasi"
+      ring: "cincin"
+
+status:
+  line: "<green>BlockIntegrations <gray>- Menara: <white>{towers} <gray>| Serangan: <white>{attacks} <gray>| Siklus: <white>{cycles} <gray>| Maks. menara: <white>{tower_max} <gray>| Maks. tungku: <white>{furnace_max} <gray>| Kombinasi: <white>{combos} <gray>| Maks. kombinasi: <white>{combo_max}"
+  switches-on: "<gray>Semua fitur aktif."
+  switches-off: "<gray>Dimatikan: <white>{features}"
+  next: "<gray>Berikutnya: "
+  furnaces: "<gray>Tungku yang di-upgrade di server: <white>{furnaces}"
+  towers-button: "Menara"
+  towers-hover: "Klik: daftar semua menara beserta lokasinya"
+  settings-button: "Pengaturan server"
+  settings-hover: "Klik: buka pengaturan"
+  vacuum-auto: "<gray>Penyedot otomatis: <white>{active}</white> aktif, {runs} putaran, {moved} item dipindahkan, {deferred} menunggu tick berikutnya, {skipped} dilewati (tidak dimuat atau tidak ada orang di dekat), {average} µs per putaran (maks. {max} µs)"
+  harvester-storage: "<gray>Penyimpanan pemanen: <white>{moves}</white> item diambil oleh hopper"
+
+chat:
+  upgrades: "Upgrade"
+  upgrades-hover: "Klik: buka upgrade"
+  location: " <gray>Lokasi: "
+  too-far:
+    combo: "<yellow>Kamu terlalu jauh dari kombinasi blok ini."
+    tower: "<yellow>Kamu terlalu jauh dari menara ini."
+    furnace: "<yellow>Kamu terlalu jauh dari tungku ini."
+
+sorter:
+  success: "<green>{moved} item disortir ke {chests} peti."
+  nothing: "<gray>Tidak ada peti pra-sortir yang cocok di dekat sini."
+
+sort-locks:
+  hold-item: "<gray>Pegang item di tangan utama dulu."
+  item-locked: "<gray>Penyortir sekarang menyimpan setiap item jenis ini: "
+  item-unlocked: "<gray>Penyortir bisa memindahkan jenis item ini lagi: "
+  items-empty: "<gray>Kamu tidak punya jenis item yang dikunci dari penyortiran."
+  items-title: "<gray>Jenis item yang disimpan penyortir (semua varian, di setiap slot):"
+  items-cleared: "<gray>Semua kunci jenis item penyortirmu telah dihapus."
+  usage: "<yellow>Penggunaan: /bi sortlock list|clear|slot|item|items|clearitems (nomor slot adalah slot internal inventaris utama 9–35)."
+  invalid: "<red>Pilih slot internal inventaris utama dari 9 sampai 35, atau gunakan list/clear."
+  list-empty: "<gray>Tidak ada slot inventaris utama yang dikunci. Nomor slot memakai penomoran internal Minecraft 9–35."
+  list: "<gray>Slot inventaris utama yang dikunci (penomoran internal Minecraft 9–35): <white>{slots}"
+  locked: "<green>Slot {slot} inventaris utama sekarang dikunci dari penyortiran."
+  unlocked: "<green>Slot {slot} inventaris utama tidak lagi dikunci dari penyortiran."
+  cleared: "<green>Semua kunci slot penyortir pribadimu telah dihapus."
+
+chest-priority:
+  menu:
+    title: "Prioritas peti"
+    button: "Urutan peti"
+    tooltip: "Peti mana yang diisi lebih dulu oleh penyortir dan penyedotmu"
+    intro: "Peti pilihan diisi lebih dulu. Menyelinaplah saat mengatur peti limpahan agar menerima semua sisanya."
+    row: "{number}. {chest}"
+    row-overflow: "Limpahan: {chest}"
+    empty: "Belum ada prioritas peti."
+    count: "{count} dari {max} peti pilihan"
+    add: "Tambah peti"
+    remove: "Hapus"
+    remove-confirm: "Hapus peti ini dari prioritasmu?"
+    clear: "Hapus semua"
+    clear-confirm: "Hapus semua prioritas petimu?"
+    confirm-button: "Ya"
+    chest-remove: "Klik: hapus"
+    pick-hint: "Tambah peti: klik, lalu arahkan ke peti dan klik kiri."
+    look-hint: "Tambah peti: lihat peti dalam jarak 6 blok, lalu klik tombolnya."
+    look-again: "<red>Lihat peti yang termuat dalam jarak 6 blok dan klik tombolnya lagi."
+    select-first: "<red>Pilih peti dari daftar dulu."
+    pick-title: "Tambah peti ke prioritasmu"
+    pick-subtitle: "Arahkan ke peti dan klik kiri"
+  usage: "<yellow>Penggunaan: /bi chestpriority add|overflow|remove|list|clear. Untuk add/overflow/remove, lihat peti yang termuat dalam jarak 6 blok. Menyelinaplah saat mengatur overflow agar menerima semua sisa."
+  look-at-chest: "<red>Lihat peti yang termuat dalam jarak 6 blok dulu."
+  limit: "<red>Kamu hanya bisa menyimpan maksimal 8 posisi peti pilihan dan 1 posisi limpahan."
+  add: "<green>Peti pilihan ditambahkan: {chest}"
+  overflow: "<green>Peti limpahan diatur: {chest}"
+  remove: "<green>Preferensi peti dihapus: {chest}"
+  cleared: "<green>Prioritas peti pribadimu telah dihapus."
+  list-empty: "<gray>Kamu tidak punya prioritas peti pribadi."
+  list: "<gray>Peti pilihan (berurutan): <white>{chests}<gray> | Limpahan (terakhir, hanya item yang cocok): <white>{overflow}"
+
+vacuum:
+  chests: "<green>{moved} item jatuh disedot ke {chests} peti."
+  inventory: "<green>{moved} item jatuh disedot ke inventarismu."
+  nothing: "<gray>Tidak ada item jatuh yang cocok untuk disedot."
+
+upgrade:
+  maxed: "<yellow>Jalur upgrade ini sudah maksimal."
+  offer-changed: "<yellow>Tawaran upgrade telah berubah."
+  need-xp: "<red>Kamu butuh {cost} poin XP untuk upgrade ini."
+  done: "<green>{upgrade} di-upgrade ke level {level}. <gray>Biaya: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray> laporan konstruksi:"
+  unloaded: "<yellow>{machine}: bagian di chunk yang belum dimuat belum bisa diperiksa."
+  finding: "<gray>• {part}: seharusnya <white>{expected}<gray>, ditemukan <white>{actual}<gray> di <white>{x}, {y}, {z}<gray>."
+  part:
+    control: "blok kontrol"
+    base: "dasar"
+    lower-base: "dasar bawah"
+    pedestal: "alas"
+    foundation: "fondasi"
+    ring: "cincin"
+
+combo:
+  mine:
+    header: "<gold>Kombinasi blokmu <gray>({count}):"
+    empty: "<gray>Kamu belum membangun kombinasi blok apa pun. /bi combos menunjukkan caranya."
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | {blocks} m dari sini"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… dan {count} lagi."
+    hint: "<dark_gray>Kombinasi yang dibangun sebelum 2.20.0 muncul di sini setelah kamu memakainya."
+  sorter:
+    name: "Penyortir Inventaris"
+    structure: "pelat tekan ringan (emas) di atas blok bangunan tembaga penuh apa pun"
+  vacuum:
+    name: "Penyedot Item"
+    structure: "pelat tekan berat (besi) di atas blok bangunan tembaga penuh apa pun"
+  launcher:
+    name: "Peluncur Arah"
+    structure: "blok slime di atas blok redstone; opsional bidang slime 3×3 di sekeliling tengah"
+  booster:
+    name: "Penguat Lari"
+    structure: "es, es padat, atau es biru di atas blok redstone"
+  float-launcher:
+    name: "Lift Melayang"
+    structure: "terakota putih di atas blok tembaga penuh atau rantai, di atas blok redstone"
+  heal:
+    name: "Blok Penyembuh"
+    structure: "blok madu di atas blok redstone"
+  harvester:
+    name: "Pemanen"
+    structure: "komposter di atas jerami"
+  warp-pad:
+    name: "Pad Warp"
+    structure: "lodestone di atas obsidian menangis"
+    unnamed: "Pad {x} {y} {z}"
+    limit: "<red>Kamu sudah memiliki maksimum <white>{max}</white> pad warp. <gray>Hancurkan salah satunya dulu."
+    disabled: "<red>Pad warp dimatikan di server ini."
+    no-access: "<red>Kamu tidak boleh memakai pad warp ini. <gray>Pemiliknya bisa membagikannya kepadamu."
+    no-destinations: "<yellow>Tidak ada pad warp lain yang boleh kamu pakai dalam jarak <white>{blocks}</white> blok di dunia ini. <gray>Bangun pad kedua atau minta temanmu membagikan miliknya."
+    gone: "<red>Pad warp itu hilang atau tidak lengkap."
+    stand-on-pad: "<yellow>Berdirilah di atas pad warp untuk bepergian."
+    too-far: "<red>Pad itu di luar jangkauan (<white>{blocks}</white> blok). <gray>Tingkatkan jarak pad ini."
+    cooldown: "<yellow>Warp-mu sedang mengisi ulang: <white>{seconds}</white> d."
+    blocked: "<red>{name} terhalang: <gray>dua blok di atasnya harus kosong."
+    arrived: "<light_purple>Warp ke <white>{name}</white>."
+    not-yours: "<red>Hanya pemilik pad warp ini yang bisa melakukannya."
+    usage: "<yellow>Penggunaan: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>Nama: <white>{name}"
+      use: "<gray>Berdiri di pad dan menyelinap untuk bepergian. Dibagikan ke <white>{guests}</white> pemain untuk semua pad, <white>{pad_guests}</white> hanya untuk pad ini."
+      rename: "Ganti nama"
+      rename-tooltip: "Beri pad ini nama untuk menu perjalanan (hanya pemilik)"
+      public-yes: "<gray>Publik: <green>ya</green>. Siapa saja yang boleh memakai pad warp bisa bepergian ke sini."
+      public-no: "<gray>Publik: <white>tidak</white>"
+      public-off: "<gray>Publik: <yellow>dimatikan di server ini</yellow>. Pad dianggap pribadi sampai sakelarnya dinyalakan lagi."
+      owner-upgrades: "<gray>Hanya pemilik atau admin yang bisa meng-upgrade pad ini."
+      make-public: "Jadikan publik"
+      make-public-tooltip: "Siapa saja boleh bepergian ke pad ini. Hingga {max} pad publik per pemain."
+      make-private: "Jadikan pribadi"
+      make-private-tooltip: "Hanya kamu dan pemain yang kamu bagikan yang boleh bepergian ke sini lagi."
+      share: "Bagikan"
+      share-tooltip: "Pilih pemain yang boleh bepergian hanya ke pad ini atau ke semua padmu"
+      distance-tooltip: "Jangkauan {from} → {to} blok (level tertinggi: {max}). Pad tempatmu berdiri menentukan seberapa jauh kamu bisa bepergian."
+    rename:
+      title: "Ganti nama pad warp"
+      question: "Nama baru (huruf, angka, spasi):"
+      invalid: "<red>Nama itu kosong atau tidak valid. <gray>Gunakan hingga {max} huruf, angka, dan spasi."
+      done: "<green>Pad warp diganti namanya menjadi <white>{name}</white>."
+    travel:
+      title: "Pad Warp"
+      body: "<gray>Dari <white>{name}</white> <gray>| jangkauan <white>{blocks}</white> blok. Pilih tujuanmu:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "Padmu"
+      shared: "Dibagikan oleh {owner}"
+      page: "<gray>Halaman {page}/{pages} ({count})"
+      button-public: "[Publik] {name} ({distance} m)"
+      shared-pad: "Dibagikan oleh {owner} (pad ini)"
+      public: "Pad publik milik {owner}"
+      reach-note: "Jangkauan pad tempatmu berdiri: {blocks} blok"
+    state:
+      active: "aktif"
+      incomplete: "tidak lengkap"
+      unloaded: "tidak dimuat"
+    list:
+      header: "<light_purple>Pad warpmu <gray>({count}/{max}):"
+      empty: "<gray>Belum ada. Bangun satu: lodestone di atas obsidian menangis."
+      entry: "<gray>• <white>{name}</white> <gray>| jangkauan {blocks} blok | {state}"
+      guests: "<gray>Dibagikan ke: <white>{players}"
+      no-guests: "<gray>Tidak dibagikan ke siapa pun."
+      hint: "<gray>Bagikan ke pemain: menyelinap + klik kanan pemainnya → Pad warp, atau /bi warppads share NAME."
+      public: "<gray>  publik: siapa saja boleh bepergian ke sini"
+      pad-guests: "<gray>  hanya pad ini: <white>{players}"
+    share:
+      added: "<green>{player} sekarang boleh memakai semua pad warpmu."
+      removed: "<yellow>{player} tidak bisa lagi memakai pad warpmu."
+      unchanged: "<gray>Tidak ada yang berubah untuk {player}."
+      full: "<red>Kamu sudah membagikan padmu ke {max} pemain."
+      self: "<red>Padmu sendiri selalu milikmu."
+      unknown: "<red>Tidak ada pemain bernama {player} yang pernah bermain di sini."
+      pad-added: "<green>{player} sekarang boleh bepergian ke {name}."
+      pad-removed: "<yellow>{player} tidak bisa lagi bepergian ke {name}."
+      pad-full: "<red>Pad ini sudah dibagikan ke {max} pemain."
+    menu:
+      shared: "<light_purple>Pad warp: dibagikan"
+      not-shared: "<gray>Pad warp: tidak dibagikan"
+      lore-shared: "<gray>{player} boleh bepergian lewat {pads} pad warpmu.\n<yellow>Klik: cabut akses"
+      lore-not-shared: "<gray>Izinkan {player} bepergian lewat {pads} pad warpmu.\n<yellow>Klik: bagikan"
+    public:
+      confirm-public-title: "Jadikan pad warp publik?"
+      confirm-public: "<white>{name}</white> <gray>menjadi publik: siapa saja yang boleh memakai pad warp bisa bepergian ke sini dari pad dalam jangkauan. Hanya kamu atau admin yang bisa mengganti nama, meng-upgrade, menghancurkannya, dan menjadikannya pribadi lagi."
+      confirm-public-button: "Jadikan publik"
+      confirm-private-title: "Jadikan pad warp pribadi?"
+      confirm-private: "<white>{name}</white> <gray>menjadi pribadi: hanya kamu dan pemain yang kamu bagikan yang boleh bepergian ke sini."
+      confirm-private-button: "Jadikan pribadi"
+      now-public: "<green>{name} sekarang publik."
+      now-private: "<yellow>{name} kembali pribadi."
+      switched-off: "<red>Pad warp publik dimatikan di server ini."
+      cap: "<red>Kamu sudah punya {max} pad warp publik. <gray>Jadikan salah satunya pribadi dulu."
+      no-owner: "<red>Pad warp ini belum punya pemilik. <gray>Menyelinap + klik kanan sekali untuk mengambil alih."
+      protected: "<red>Pad warp publik ini milik {owner}. <gray>Hanya pemilik atau admin yang bisa menghancurkannya."
+    share-page:
+      title: "Bagikan {name}"
+      body: "<gray>Kiri: boleh bepergian hanya ke <white>{name}</white>. Kanan: semua pad warp milik {owner} (sama seperti /bi warppads share). Klik untuk beralih."
+      empty: "<gray>Tidak ada pemain lain yang online dan belum ada yang punya akses."
+      offline: "{player} (offline)"
+      pad-on: "<green>{player} | pad ini: ya"
+      pad-off: "<gray>{player} | pad ini: tidak"
+      pad-on-tooltip: "{player} boleh bepergian ke {name}. Klik: cabut akses"
+      pad-off-tooltip: "Klik: {player} boleh bepergian hanya ke {name}"
+      all-on: "<green>{player} | semua pad: ya"
+      all-off: "<gray>{player} | semua pad: tidak"
+      all-on-tooltip: "{player} boleh bepergian ke semua pad milik {owner}. Klik: cabut akses"
+      all-off-tooltip: "Klik: {player} boleh bepergian ke semua pad milik {owner}"
+  xp-collector:
+    name: "Pengumpul XP"
+    structure: "meja pesona di atas blok lapis lazuli"
+    owner-only: "<red>Hanya pemilik pengumpul XP ini yang bisa mengambil XP-nya."
+    empty: "<gray>Pengumpul XP kosong."
+    taken: "<green>Kamu mengambil <white>{points}</white> poin XP. <gray>Tersisa di pengumpul: {left}."
+    dialog:
+      stored: "<gray>Tersimpan: <white>{stored}</white> / {capacity} poin XP"
+      take-level: "Ambil 1 level"
+      take-all: "Ambil semua ({stored} XP)"
+      owner-only: "<gray>Hanya pemilik yang bisa mengambil XP yang tersimpan."
+  slime-field:
+    name: "Bidang Slime 3×3"
+    info: "Upgrade bersama untuk kesembilan blok slime. Blok tengah mempertahankan upgrade saat dihancurkan."
+  guide:
+    header: "<gold><bold>Kombinasi blok</bold></gold> <gray>- Upgrade"
+    open: "<gray>Menyelinap + klik kanan blok fungsi paling atas untuk membuka menu upgrade."
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>Tergantung bangunannya, jangkauan, kekuatan, durasi efek, dan cooldown bisa di-upgrade hingga level <white>{max}<gray>."
+    float: "<gray>Lift melayang sudah memberi Levitation I selama lima detik di level 0."
+    heal: "<gray>Blok penyembuh menyembuhkan pemain dalam auranya secara perlahan. Setelah terkena damage, ia menunggu {seconds} detik; jarak minimum: <white>{distance} blok<gray>."
+    warp: "<gray>Pad warp: berdiri di atas lodestone dan menyelinap untuk memilih tujuan. Bagikan padmu ke teman lewat menu pemain atau /bi warppads."
+    xp: "<gray>Pengumpul XP: mengumpulkan orb yang tidak ada pemain berdiri di dekatnya; ambil XP di menunya. Menghancurkannya menumpahkan XP yang tersimpan."
+    harvester-storage: "<gray>Pemanen: peti yang menempel diisi lebih dulu, lalu penyimpanannya sendiri sebanyak <white>{slots}</white> slot (klik kanan komposter dengan tangan kosong, atau tombol Penyimpanan di menunya). Hopper yang menempel pada komposter atau jerami mengosongkannya. Ia hanya menunggu saat keduanya penuh; menghancurkannya menjatuhkan isi penyimpanan."
+    vacuum-automatic: "<gray>Penyedot item: pemiliknya bisa mengubahnya ke Otomatis di menunya; lalu ia mengumpulkan item jatuh yang cocok setiap <white>{seconds}</white> d ke peti, tidak pernah ke inventaris (hingga {max} per pemain)."
+    chunk-loader: "<gray>Pemuat chunk: membakar XP (item di slot bahan bakarnya, bernilai sama dengan yang diberikan pembakar XP, atau XP dari bar-mu) dan menjaga 1×1 hingga {side}×{side} chunk tetap termuat selama XP masih ada, juga saat tidak ada yang online. Satu batu bara menahan satu chunk selama semenit. Maksimal {max} per pemain."
+    xp-burner: "<gray>Pembakar XP: item yang kamu masukkan terbakar menjadi XP tersimpan, cepat untuk blok massal dan tanaman; ambil XP di menunya."
+    mega-torch: "<gray>Mega obor: tidak ada mob musuh alami yang muncul dalam {radius} blok (hingga {max} dengan upgrade). Spawner, raid, dan spawn egg tetap berfungsi."
+    mega-torch-fuel: "<gray>Mega obor: selama masih punya bahan bakar, tidak ada mob musuh alami yang muncul dalam {radius} blok (hingga {max} dengan upgrade). Spawner, raid, dan spawn egg tetap berfungsi."
+    item-lift: "<gray>Lift rantai (item): pasang rantai di atas tong dan taruh peti, tong, atau hopper di atasnya; item di dalam tong naik lewat rantai ke sana (hingga {max} rantai). Bukan lift melayang untuk pemain."
+    mob-gripper: "<gray>Pencengkeram mob: menarik mob musuh dalam {radius} blok (hingga {max} dengan upgrade) perlahan ke arahnya. Tidak pernah pemain, penduduk desa, hewan peliharaan, mob bernama, atau boss."
+  heal-too-close: "<red>Blok penyembuh berikutnya terlalu dekat. <gray>Jarak minimum: <white>{distance} blok<gray>."
+  claimed: "<gray>Kombinasi blok ini belum punya pemilik dan sekarang menjadi milikmu (tercantum di halaman webmu)."
+  claim-denied: "<gray>Kombinasi blok ini belum punya pemilik. Hanya orang yang boleh membangun di sini yang bisa mengambil alih; sampai saat itu hanya admin yang bisa mengambil XP atau mengganti namanya."
+  recognized: "<green>{name} dikenali. <gray>Menyelinap + klik kanan blok teratas untuk membuka upgrade. "
+  no-use: "<red>Kamu tidak boleh memakai kombinasi blok."
+  no-upgrade: "<red>Kamu tidak boleh meng-upgrade kombinasi blok."
+  incomplete: "<red>Kombinasi blok tidak lengkap lagi."
+  dialog:
+    title: "Upgrade {name}"
+    header: "{name} | level maksimum {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "aura {blocks} blok"
+    hearts: "{hearts} hati per denyut"
+    heal-cooldown: "denyut {pulse} d / {damage} d setelah damage"
+    blocks: "{blocks} blok"
+    velocity: "kecepatan {value}"
+    seconds: "{value} detik"
+    xp: "{points} poin XP"
+    chunks: "{side}×{side} chunk"
+    fuel-percent: "{percent} % pemakaian bahan bakar"
+    unlocked: "terbuka"
+    locked: "terkunci"
+    items: "{items} item per siklus"
+    items-trip: "{items} item per perjalanan"
+    lift-speed: "satu perjalanan tiap {seconds} d, {block} d per rantai"
+    pull: "tarikan {value} per detik"
+  chunk-loader:
+    name: "Pemuat Chunk"
+    structure: "jangkar pembangkit di atas obsidian menangis"
+  xp-burner:
+    name: "Pembakar XP"
+    structure: "batu asah di atas blok lapis lazuli"
+  mega-torch:
+    name: "Mega Obor"
+    structure: "kuali berisi lava di atas dua blok berlian"
+  item-lift:
+    name: "Lift Rantai (item)"
+    structure: "rantai berdiri di atas tong, wadah di atasnya"
+  mob-gripper:
+    name: "Pencengkeram Mob"
+    structure: "penangkal petir di atas lodestone"
+
+combo-upgrade:
+  range: "Jangkauan"
+  power: "Kekuatan"
+  duration: "Durasi efek"
+  cooldown: "Cooldown"
+  distance: "Jarak"
+  capacity: "Kapasitas"
+  efficiency: "Efisiensi"
+  player-mode: "Mode pemain"
+  throughput: "Laju"
+  inventory: "Kapasitas inventaris"
+  speed: "Kecepatan"
+  items-per-trip: "Item per perjalanan"
+  strength: "Daya"
+
+tower:
+  zombie-starter:
+    name: "Menara Pengawas Zombie"
+  player-starter:
+    name: "Menara Rekrut"
+  archer:
+    name: "Menara Pemanah"
+  cannon:
+    name: "Menara Meriam"
+  flame:
+    name: "Menara Api"
+  piglin:
+    name: "Menara Emas Piglin"
+  dragon:
+    name: "Menara Naga"
+  any-copper: "blok tembaga penuh apa pun"
+  guide:
+    header: "<gold><bold>Menara BlockIntegrations"
+    intro: "<gray>Bangun salah satu bangunan ini dan pasang kepalanya paling akhir. Menyelinap + klik kanan kepala untuk membuka upgrade."
+    structure: "{name}<gray>: {core} di atas {pedestal} di atas {foundation}, dengan 4× {ring} membentuk salib di sekelilingnya{upgrades}"
+    upgradeable: "<dark_gray> [tempur hingga 10, looting hingga 3]"
+    starter: "<green> [menara pemula murah, tanpa upgrade]"
+    levels: "<gray>Kelima menara biasa bisa meng-upgrade damage, jangkauan, dan kecepatan serang hingga level <white>{max} <gray>serta looting hingga level <white>{looting}<gray>. Dua menara pemula murah tidak bisa di-upgrade."
+    loot: "<gray>Menu menara punya peti jarahan untuk drop mob dan tombol untuk mengambil XP kill yang terkumpul. Drop berlebih hilang."
+    ring: "<gray>Cincin terdiri dari empat blok setinggi fondasi: utara, selatan, timur, dan barat."
+  built: "<green>Menara serang dibangun dan diberikan kepadamu. <gray>Menyelinap + klik kanan kepalanya untuk membukanya. "
+  open-hover: "Klik: buka menara"
+  incomplete-structure: "<red>Tidak ada bangunan menara lengkap yang dikenali."
+  no-use: "<red>Kamu tidak boleh memakai menara serang."
+  no-build: "<red>Kamu tidak boleh membangun menara serang."
+  no-upgrade-permission: "<red>Kamu tidak boleh meng-upgrade menara."
+  not-complete: "<red>Menara tidak lengkap lagi."
+  starter-no-upgrades: "<yellow>Menara pemula murah ini tidak punya upgrade."
+  owned-by: "<red>Menara ini milik {owner}."
+  nobody: "tidak ada"
+  claimed: "<gray>Menara ini belum punya pemilik dan sekarang menjadi milikmu."
+  limit: "<red>Kamu sudah memiliki {owned} menara (maksimum {max}). "
+  my-towers: "Menaraku"
+  my-towers-hover: "Klik: daftar menaramu beserta lokasinya"
+  loot-full: "<yellow>Peti jarahan {name} milikmu tidak punya ruang untuk drop. Serangan baru berhenti jika diaktifkan; proyektil yang sudah melayang masih bisa membuatnya meluap. "
+  loot-button: "Peti jarahan"
+  loot-hover: "Klik: buka peti jarahan"
+  loot-title: "{name}<dark_gray> | Jarahan"
+  no-xp: "<yellow>Menara ini belum mengumpulkan XP kill."
+  withdrawn: "<green>Kamu mengambil <yellow>{xp} poin XP <green>dari menara."
+  list:
+    header: "<gold>Menara: <white>{count}"
+    unknown-player: "<red>Tidak ada pemain bernama {player} yang pernah bermain di sini."
+    near-header: "Menara dalam 48 blok: {count} ({shown} di halaman ini)"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>tidak dimuat"
+    active: "<green>aktif"
+    incomplete: "<red>tidak lengkap"
+  remove:
+    look: "<yellow>Lihat kepala sebuah menara."
+    done: "<green>Menara dihapus; jarahan dan XP-nya dijatuhkan di kepalanya."
+  dialog:
+    title: "Upgrade {name}"
+    header: "{name} | Pemilik: {owner} | XP kill: {xp}"
+    stats: "Damage {damage} | Jangkauan {range} blok | Menyerang tiap {ticks} tick{xp_rule}"
+    xp-rule: " | XP hanya jika ada pemain dalam {radius} blok"
+    starter: "Menara pemula murah tanpa upgrade."
+    loot: "Buka peti jarahan"
+    withdraw: "Ambil XP kill"
+  value:
+    damage: "damage {value}"
+    range: "{value} blok"
+    speed: "{ticks} tick"
+    looting-none: "Tanpa jarahan bonus"
+    looting: "0-{level} item bonus per tumpukan drop"
+
+tower-upgrade:
+  damage: "Damage"
+  range: "Jangkauan"
+  speed: "Kecepatan serang"
+  looting: "Looting"
+
+furnace:
+  name:
+    furnace: "Tungku"
+    blast-furnace: "Tungku Ledak"
+    smoker: "Pengasap"
+  guide:
+    intro:
+      - "<gold><bold>Tungku yang bisa di-upgrade"
+      - "<gray>Didukung: <white>tungku, tungku ledak, dan pengasap<gray>."
+      - "<gray>Pemain yang menempatkannya menjadi pemilik tetapnya. Tungku yang sudah ada diambil alih dengan menyelinap + klik kanan."
+      - "<gray>Dengan Vystorm Skills terpasang, peleburan otomatis lewat hopper memberi pemilik XP skill peleburan/memasak dan memakai kemampuan peleburan pemilik."
+      - "<gray>XP vanilla yang terkumpul saat tungku bekerja bisa diambil di menu tungku dengan \"Ambil XP tersimpan\"."
+    paths: "<gray>Jalur upgrade hingga level {max}: <white>kecepatan peleburan, efisiensi bahan bakar, hasil bonus, dan multi-lebur<gray>."
+    outro:
+      - "<gray>Peningkatan XP paling banyak <white>5 level <gray>dan menaikkan XP vanilla tersimpan serta XP skill peleburan/memasak (Vystorm Skills)."
+      - "<gray>Setiap level multi-lebur memproses satu item tambahan dalam siklus peleburan yang sama dan memberi XP tungku dan skill untuknya."
+  placed: "<green>{name} ini sekarang menjadi milikmu selamanya. <gray>Menyelinap + klik kanan untuk membuka upgrade. "
+  no-use: "<red>Kamu tidak boleh memakai tungku yang bisa di-upgrade."
+  claimed: "<green>Tungku diambil alih dan ditautkan selamanya ke profil skill-mu."
+  owned-by: "<red>Tungku ini selamanya milik <white>{owner}<red>."
+  unknown-owner: "Tidak diketahui"
+  gone: "<red>Tungku itu sudah tidak ada."
+  no-upgrade-permission: "<red>Kamu tidak boleh meng-upgrade tungku."
+  maxed: "<yellow>Jalur upgrade tungku ini sudah maksimal."
+  no-owner: "<red>Tungku ini tidak punya pemilik tetap."
+  only-owner: "<red>Hanya pemilik tetap yang bisa mengambil XP tersimpan."
+  no-xp: "<yellow>Tungku ini belum menyimpan satu poin XP penuh."
+  withdraw-failed: "<red>XP tungku tidak bisa diambil."
+  withdrawn: "<green>Kamu mengambil <yellow>{xp} poin XP <green>dari {name}."
+  dialog:
+    title: "Upgrade {name}"
+    header: "{name} | Pemilik: {owner}"
+    withdraw: "Ambil XP tersimpan ({xp})"
+  metrics:
+    pending-skill: "<gray>XP skill tungku yang mengantre untuk pemilik ini (semua tungku): <white>{xp}<gray>. Terpisah dari XP tungku yang bisa diambil."
+    observed: "<gray>Teramati selama sekitar {seconds}d terakhir: <white>{smelts} peleburan selesai, {fuel} item bahan bakar terpakai, {outputs} item keluaran diproses; {yield} item hasil bonus terpicu."
+    speed-preview: "<gray>Pengali kecepatan yang diharapkan dengan upgrade ini: <white>{current}× → {next}×<gray>."
+    yield-preview: "<gray>Peluang hasil bonus yang diharapkan dengan upgrade ini: <white>{current} → {next}<gray>."
+  value:
+    speed: "kecepatan {value}×"
+    fuel: "waktu bakar {value}×"
+    yield: "peluang item bonus {value}"
+    multismelt: "{items} item per siklus peleburan"
+    xp-boost: "XP tungku & skill {value}×"
+
+furnace-upgrade:
+  speed: "Kecepatan peleburan"
+  fuel: "Efisiensi bahan bakar"
+  yield: "Hasil bonus"
+  multismelt: "Multi-lebur"
+  xp-boost: "Peningkatan XP"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>Pemilik tetap: <white>{owner}"
+  experience: "<gray>XP bonus tersimpan: <white>{xp}"
+  footer: "<dark_gray>Upgrade diterapkan saat ditempatkan."
+
+settings:
+  dialog:
+    title: "BlockIntegrations – Server"
+    body: "Perubahan disimpan ke config.yml dan langsung dimuat ulang."
+  section:
+    blocks:
+      title: "Blok dasar"
+      header: "BlockIntegrations: Blok dasar"
+      description: "Penyortir, penyedot, peluncur, penguat lari, dan lift melayang"
+    combos:
+      title: "Kombinasi blok"
+      header: "BlockIntegrations: Kombinasi blok"
+      description: "Upgrade kombinasi, blok penyembuh, pad warp, dan pengumpul XP"
+    towers:
+      title: "Menara serang"
+      header: "BlockIntegrations: Menara serang"
+      description: "Menara, XP kill, dan penargetan"
+    furnaces:
+      title: "Tungku yang bisa di-upgrade"
+      header: "BlockIntegrations: Tungku yang bisa di-upgrade"
+      description: "Upgrade tungku dan bonus per level"
+    anvils:
+      header: "BlockIntegrations: Landasan"
+      title: "Landasan"
+      description: "Upgrade landasan dan harga"
+    traps:
+      title: "Jebakan"
+      header: "BlockIntegrations: Jebakan"
+      description: "Aktifkan jebakan, nilai default, kekuatan lemparan, dan damage"
+    fuel-machines:
+      title: "Mesin bahan bakar"
+      header: "BlockIntegrations: Mesin bahan bakar"
+      description: "Pemuat chunk, pembakar XP, dan mega obor"
+  option:
+    grenades-max-per-tick:
+      label: "Granat per tick"
+      description: "Maksimal granat yang sudah mendarat yang diproses per tick server; sisanya menunggu tick berikutnya."
+    grenades-fill-blocks:
+      label: "Blok granat pengisi"
+      description: "Blok yang dipasang satu granat pengisi."
+    grenades-fill-radius:
+      label: "Radius granat pengisi"
+      description: "Seberapa jauh granat pengisi menumpahkan bloknya."
+    grenades-fill-max-rise:
+      label: "Tinggi granat pengisi"
+      description: "Ketinggian tertinggi tumpukan di atas tanah sekitarnya."
+    grenades-dig-blocks:
+      label: "Blok granat penggali"
+      description: "Blok yang diambil satu granat penggali."
+    grenades-dig-radius:
+      label: "Radius granat penggali"
+      description: "Seberapa jauh granat penggali mengambil blok."
+    grenades-growth-applications:
+      label: "Langkah granat pertumbuhan"
+      description: "Langkah tepung tulang dan perubahan tanah yang diberikan satu granat pertumbuhan."
+    grenades-seeds-plants:
+      label: "Tanaman granat benih"
+      description: "Tanaman yang ditanam satu granat benih."
+    grenades-light-torches:
+      label: "Obor granat cahaya"
+      description: "Obor yang dipasang satu granat cahaya."
+    grenades-light-light-below:
+      label: "Kegelapan granat cahaya"
+      description: "Hanya tempat dengan cahaya blok di bawah nilai ini yang mendapat obor."
+    workstations-extra-base-xp-cost:
+      label: "Harga dasar upgrade ramuan: ekstra"
+      description: "Poin XP dikalikan kuadrat peringkat baru."
+    workstations-strength-base-xp-cost:
+      label: "Harga dasar upgrade ramuan: kekuatan"
+      description: "Poin XP dikalikan kuadrat peringkat baru."
+    workstations-duration-base-xp-cost:
+      label: "Harga dasar upgrade ramuan: durasi"
+      description: "Poin XP dikalikan kuadrat peringkat baru."
+    traps-sling-power:
+      label: "Kekuatan ketapel"
+      description: "Kecepatan horizontal jebakan ketapel dari 0,5 sampai 3,0."
+    traps-sling-lift:
+      label: "Dorongan ketapel"
+      description: "Impuls vertikal dari 0,2 sampai 2,0; ke bawah untuk jebakan langit-langit."
+    anvils-enabled:
+      label: "Aktifkan upgrade landasan"
+      description: "Aktifkan menu dan bonusnya."
+    anvils-base-xp-cost:
+      label: "Biaya dasar poin XP"
+      description: "Harga dikalikan kuadrat peringkat baru."
+    anvils-unbreakable-xp-cost:
+      label: "Harga tak terpecahkan"
+      description: "Harga sekali bayar dalam poin XP."
+    traps-enabled:
+      label: "Aktifkan jebakan"
+      description: "Mengaktifkan jebakan monster otomatis dan manual."
+    traps-default-automatic:
+      label: "Jebakan baru otomatis"
+      description: "Mode awal untuk jebakan baru; pengaturan yang ada tetap dipertahankan."
+    traps-default-cooldown-seconds:
+      label: "Cooldown default"
+      description: "10 atau 15 detik untuk jebakan baru. Jebakan yang ada tetap memakai pengaturannya."
+    traps-throw-power:
+      label: "Kekuatan lemparan"
+      description: "Kecepatan jebakan lempar, dari 0,5 sampai 3,0."
+    traps-spike-damage:
+      label: "Damage paku"
+      description: "Poin damage per monster; 2 poin sama dengan satu hati."
+    radius:
+      label: "Radius penyortir"
+      description: "Radius pencarian di sekitar blok tembaga, dalam blok"
+    cooldown-ticks:
+      label: "Cooldown penyortir"
+      description: "Tick di antara dua aktivasi (20 = 1 d)"
+    include-trapped-chests:
+      label: "Peti jebakan"
+      description: "Sortir juga ke peti jebakan"
+    messages-show-when-nothing-moved:
+      label: "Penyortir: pesan chat saat tidak ada yang disortir"
+      description: "Pesan saat tidak ada yang disortir"
+    vacuum-radius:
+      label: "Radius penyedot"
+      description: "Radius pengambilan dalam blok"
+    vacuum-cooldown-ticks:
+      label: "Cooldown penyedot"
+      description: "Tick di antara dua aktivasi"
+    vacuum-messages-show-when-nothing-moved:
+      label: "Penyedot: pesan chat saat tidak ada yang diambil"
+      description: "Pesan saat tidak ada yang diambil"
+    launcher-velocity:
+      label: "Kekuatan peluncur"
+      description: "Kecepatan peluncuran blok slime"
+    launcher-minimum-upward-velocity:
+      label: "Peluncur: dorongan minimum"
+      description: "Kecepatan ke atas minimum"
+    launcher-cooldown-ticks:
+      label: "Cooldown peluncur"
+      description: "Tick di antara dua peluncuran"
+    towers-play-sound:
+      label: "Suara tembakan menara"
+      description: "Putar suara di sekitar paling banyak sekali per detik per pendengar."
+    combos-harvester-play-sound:
+      label: "Suara panen"
+      description: "Putar suara di sekitar paling banyak sekali per detik per pendengar."
+    combos-xp-collector-play-sound:
+      label: "Suara pengumpul XP"
+      description: "Putar suara di sekitar paling banyak sekali per detik per pendengar."
+    launcher-play-sound:
+      label: "Suara peluncur"
+      description: "Suara roket saat peluncuran"
+    booster-velocity:
+      label: "Kekuatan penguat"
+      description: "Dorongan horizontal di atas es"
+    booster-cooldown-ticks:
+      label: "Cooldown penguat"
+      description: "Tick di antara dua dorongan"
+    booster-play-sound:
+      label: "Suara penguat"
+      description: "Suara saat dorongan"
+    booster-prevent-ice-melting:
+      label: "Lindungi es penguat"
+      description: "Es di atas redstone tidak mencair"
+    float-launcher-velocity:
+      label: "Kekuatan lift melayang"
+      description: "Kecepatan peluncuran vertikal"
+    float-launcher-levitation-duration-ticks:
+      label: "Lift melayang: waktu melayang"
+      description: "Tick Levitation (20 = 1 d)"
+    float-launcher-levitation-amplifier:
+      label: "Lift melayang: penguat"
+      description: "0 = Levitation I"
+    float-launcher-cooldown-ticks:
+      label: "Cooldown lift melayang"
+      description: "Tick di antara dua peluncuran"
+    float-launcher-play-sound:
+      label: "Suara lift melayang"
+      description: "Suara saat peluncuran"
+    combos-enabled:
+      label: "Upgrade kombinasi"
+      description: "Menu upgrade XP untuk kombinasi blok; blok penyembuh, pemanen, pad warp, dan pengumpul XP punya sakelar sendiri"
+    combos-upgrades-maximum-level:
+      label: "Level maksimum"
+      description: "Level upgrade tertinggi per jalur"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "Cooldown per level"
+      description: "Pengurangan relatif per level (0.05 = 5 %)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "Cooldown minimum"
+      description: "Batas bawah dalam tick"
+    combos-heal-amount:
+      label: "Penyembuhan per denyut"
+      description: "Poin kesehatan (2 = satu hati)"
+    combos-heal-aura-radius:
+      label: "Aura penyembuh"
+      description: "Radius dalam blok"
+    combos-heal-pulse-cooldown-ticks:
+      label: "Interval penyembuhan"
+      description: "Tick di antara dua denyut penyembuhan"
+    combos-heal-damage-cooldown-ticks:
+      label: "Jeda setelah damage"
+      description: "Tick tanpa penyembuhan setelah terkena damage"
+    combos-heal-minimum-distance:
+      label: "Jarak blok penyembuh"
+      description: "Jarak minimum antar blok penyembuh"
+    combos-heal-play-particles:
+      label: "Partikel penyembuhan"
+      description: "Partikel saat menyembuhkan"
+    combos-heal-play-sound:
+      label: "Suara penyembuhan"
+      description: "Suara saat menyembuhkan"
+    combos-warp-pad-enabled:
+      label: "Pad warp"
+      description: "Lodestone di atas obsidian menangis berteleportasi antar pad"
+    combos-warp-pad-base-distance:
+      label: "Jangkauan warp"
+      description: "Blok yang dijangkau pad di level 0"
+    combos-warp-pad-distance-per-level:
+      label: "Jangkauan warp per level"
+      description: "Blok tambahan per upgrade jarak"
+    combos-warp-pad-cooldown-ticks:
+      label: "Cooldown warp"
+      description: "Tick di antara dua warp seorang pemain"
+    combos-warp-pad-max-per-player:
+      label: "Pad warp per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    combos-warp-pad-public-enabled:
+      label: "Pad warp publik"
+      description: "Pemilik bisa menjadikan pad publik; mati: pad publik dihitung sebagai pribadi"
+    combos-warp-pad-public-max-per-player:
+      label: "Pad publik per pemain"
+      description: "-1 = tanpa batas, 0 = tidak ada; admin dikecualikan"
+    combos-warp-pad-play-particles:
+      label: "Partikel warp"
+      description: "Partikel portal saat warp"
+    combos-xp-collector-enabled:
+      label: "Pengumpul XP"
+      description: "Meja pesona di atas lapis mengumpulkan orb XP"
+    combos-xp-collector-radius:
+      label: "Radius pengumpul XP"
+      description: "Blok di level 0"
+    combos-xp-collector-capacity:
+      label: "Kapasitas pengumpul XP"
+      description: "Poin XP tersimpan di level 0"
+    combos-xp-collector-capacity-per-level:
+      label: "Kapasitas per level"
+      description: "Poin XP tambahan per upgrade kapasitas"
+    combos-xp-collector-player-safe-radius:
+      label: "Sisakan orb untuk pemain"
+      description: "Orb sedekat ini dengan pemain tetap untuk pemain itu"
+    combos-xp-collector-play-particles:
+      label: "Partikel pengumpul XP"
+      description: "Partikel saat orb ditarik masuk"
+    towers-enabled:
+      label: "Menara aktif"
+      description: "Kenali menara serang dan biarkan mereka menyerang"
+    towers-upgrades-maximum-level:
+      label: "Level maksimum"
+      description: "Level tertinggi untuk damage, jangkauan, dan kecepatan"
+    towers-max-per-player:
+      label: "Menara per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    towers-attack-task-period-ticks:
+      label: "Interval serangan"
+      description: "Tick di antara dua pemeriksaan target"
+    towers-pause-when-loot-full:
+      label: "Jeda serangan saat peti jarahan penuh"
+      description: "Jangan mulai serangan baru saat setiap slot jarahan sudah di batas tumpukan; proyektil yang sudah melayang masih bisa menghasilkan drop"
+    towers-experience-require-nearby-player:
+      label: "XP kill hanya dengan pemain"
+      description: "XP hanya saat pemilik atau anggota kota ada di dekat"
+    towers-experience-player-radius:
+      label: "Radius pemain untuk XP"
+      description: "Blok"
+    towers-experience-spawner-mobs:
+      label: "XP dari mob spawner"
+      description: "Mob dari spawner memberi XP ke menara"
+    towers-targeting-line-of-sight:
+      label: "Perlu garis pandang"
+      description: "Jangan menembak menembus dinding"
+    towers-targeting-ignore-named-mobs:
+      label: "Abaikan mob bernama"
+      description: "Lindungi hewan peliharaan dan mob event"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "Tangkap drop plugin"
+      description: "Kumpulkan juga drop yang dibuat oleh plugin mob"
+    towers-loot-drop-contents-when-broken:
+      label: "Jatuhkan jarahan saat dihancurkan"
+      description: "Item dan XP tersimpan tidak hilang"
+    furnaces-enabled:
+      label: "Upgrade tungku aktif"
+      description: "Kepemilikan, upgrade, dan XP skill tungku"
+    furnaces-upgrades-maximum-level:
+      label: "Level maksimum"
+      description: "Level tertinggi jalur utama"
+    furnaces-speed-multiplier-per-level:
+      label: "Kecepatan per level"
+      description: "Tambahan kecepatan peleburan (0.12 = +12 %)"
+    furnaces-fuel-efficiency-per-level:
+      label: "Waktu bakar per level"
+      description: "Tambahan waktu bakar (0.10 = +10 %)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "Hasil bonus per level"
+      description: "Peluang hasil tambahan (0.025 = 2,5 %)"
+    furnaces-xp-boost-per-level:
+      label: "Peningkatan XP per level"
+      description: "Lebih banyak XP tungku dan skill (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "Penyedot otomatis: interval"
+      description: "Tick di antara dua putaran satu penyedot otomatis (20 = 1 detik, minimum)"
+    vacuum-automatic-max-per-player:
+      label: "Penyedot otomatis per pemain"
+      description: "Berapa penyedot yang boleh diubah seorang pemain ke otomatis; admin dikecualikan; 0 = tanpa batas"
+    vacuum-automatic-player-distance:
+      label: "Penyedot otomatis: jarak pemain"
+      description: "0 = berjalan selama chunk termuat; selain itu hanya saat ada pemain dalam sekian blok"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Penyedot otomatis: waktu per tick"
+      description: "Milidetik yang boleh dipakai semua penyedot otomatis bersama per tick; sisanya menunggu tick berikutnya"
+    combos-harvester-storage-slots:
+      label: "Slot penyimpanan pemanen"
+      description: "Ukuran penyimpanan sendiri tiap pemanen (0 = tidak ada, 9 sampai 54); menurunkannya tidak pernah menghapus item"
+    fuel-slots:
+      label: "Slot bahan bakar"
+      description: "Slot inventaris bahan bakar mesin (0 = tidak ada)"
+    chunk-loader-enabled:
+      label: "Pemuat chunk"
+      description: "Jangkar pembangkit di atas obsidian menangis menjaga chunk tetap termuat selama bahan bakar terbakar"
+    chunk-loader-max-per-player:
+      label: "Pemuat chunk per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    chunk-loader-max-range:
+      label: "Jangkauan terbesar"
+      description: "Sisi persegi dalam chunk (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunk di server"
+      description: "Chunk yang boleh ditahan semua pemuat bersama"
+    chunk-loader-tickets-per-tick:
+      label: "Chunk baru per tick"
+      description: "Tiket chunk yang ditambahkan per tick game (masing-masing memuat chunk-nya)"
+    chunk-loader-efficiency-per-level:
+      label: "Efisiensi per level"
+      description: "Pemakaian bahan bakar lebih sedikit per level Efisiensi"
+    chunk-loader-efficiency-floor:
+      label: "Pemakaian bahan bakar terendah"
+      description: "Efisiensi tidak pernah menurunkan pemakaian di bawah bagian ini"
+    chunk-loader-play-particles:
+      label: "Partikel pemuat chunk"
+      description: "Partikel portal di atas pemuat yang berjalan"
+    chunk-loader-player-mode-enabled:
+      label: "Mode pemain"
+      description: "Pemuat boleh memunculkan mob musuh di chunk-nya seolah ada pemain di sana"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Faktor bahan bakar mode pemain"
+      description: "Pengali pemakaian bahan bakar saat mode pemain aktif"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Harga mode pemain"
+      description: "Poin XP untuk pembukaan sekali bayar"
+    chunk-loader-player-mode-max-per-player:
+      label: "Pemuat mode pemain per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    chunk-loader-player-mode-server-cap:
+      label: "Pemuat mode pemain di server"
+      description: "0 = tanpa batas"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Mob per chunk yang ditahan"
+      description: "Mob musuh yang boleh ditampung area yang ditahan per chunk"
+    chunk-loader-player-mode-max-mobs:
+      label: "Mob per pemuat"
+      description: "Batas keras mob musuh di area sebuah pemuat"
+    xp-burner-enabled:
+      label: "Pembakar XP"
+      description: "Batu asah di atas blok lapis lazuli membakar item menjadi XP"
+    xp-burner-input-slots:
+      label: "Slot masukan pembakar"
+      description: "Slot inventaris masukan (0 = tidak ada)"
+    xp-burner-input-slots-per-level:
+      label: "Slot masukan per level"
+      description: "Slot masukan tambahan untuk setiap level Kapasitas inventaris"
+    xp-burner-xp-per-cycle:
+      label: "XP per siklus"
+      description: "Nilai XP item yang diproses per siklus di level nol"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP per level Laju"
+      description: "XP tambahan yang diproses per siklus untuk setiap level Laju"
+    xp-burner-cycle-ticks:
+      label: "Siklus pembakaran"
+      description: "Tick di antara dua siklus di level 0"
+    xp-burner-capacity:
+      label: "Kapasitas pembakar"
+      description: "Poin XP tersimpan di level 0"
+    xp-burner-capacity-per-level:
+      label: "Kapasitas per level"
+      description: "Poin XP tambahan per level Kapasitas"
+    xp-burner-default-value:
+      label: "XP untuk item yang tidak terdaftar"
+      description: "0 = item yang tidak ada di tabel ditolak"
+    xp-burner-play-particles:
+      label: "Partikel pembakar"
+      description: "Partikel dan suara saat membakar"
+    mega-torch-enabled:
+      label: "Mega obor"
+      description: "Kuali lava di atas blok berlian mencegah spawn musuh alami"
+    mega-torch-radius:
+      label: "Radius obor"
+      description: "Blok di level 0"
+    mega-torch-radius-per-level:
+      label: "Radius per level"
+      description: "Blok tambahan per level Jangkauan"
+    mega-torch-max-radius:
+      label: "Radius obor terbesar"
+      description: "Upgrade jangkauan berhenti di sini"
+    mega-torch-max-per-player:
+      label: "Mega obor per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    mega-torch-needs-fuel:
+      label: "Obor butuh bahan bakar"
+      description: "Aktif: obor membakar bahan bakar dan hanya bekerja selama masih punya"
+    mega-torch-block-animals:
+      label: "Obor memblokir hewan"
+      description: "Cegah juga spawn hewan alami"
+    chunk-loader-fuel-slots:
+      label: "Slot bahan bakar pemuat"
+      description: "Slot untuk item yang dibakar (0 = tidak ada)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP per chunk per menit"
+      description: "XP yang dipakai satu chunk yang ditahan per menit (0.1 = satu batu bara)"
+    chunk-loader-capacity:
+      label: "Simpanan XP pemuat"
+      description: "Poin XP yang ditampung pemuat di level 0"
+    chunk-loader-capacity-per-level:
+      label: "Simpanan per level"
+      description: "Poin XP tambahan per level Kapasitas"
+    mega-torch-xp-per-minute:
+      label: "XP obor per menit"
+      description: "XP yang dipakai obor dengan needs-fuel per menit"
+    float-launcher-chain-variant:
+      label: "Lift melayang dengan rantai"
+      description: "Rantai boleh menggantikan blok tembaga pada lift melayang"
+    item-lift-enabled:
+      label: "Lift rantai (item)"
+      description: "Tong, kolom rantai, dan wadah di atas membawa item naik"
+    item-lift-max-height:
+      label: "Tinggi lift rantai"
+      description: "Rantai terbanyak yang dipakai sebuah lift"
+    item-lift-items-per-trip:
+      label: "Item per perjalanan"
+      description: "Item yang dibawa satu perjalanan di level 0"
+    item-lift-items-per-level:
+      label: "Item per level"
+      description: "Item tambahan per perjalanan dan level (maksimal 64)"
+    item-lift-trip-ticks:
+      label: "Interval perjalanan"
+      description: "Tick di antara dua perjalanan di level 0"
+    item-lift-ticks-per-block:
+      label: "Waktu memanjat"
+      description: "Tick per rantai di level 0"
+    item-lift-max-per-player:
+      label: "Lift rantai per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    item-lift-play-particles:
+      label: "Partikel lift rantai"
+      description: "Partikel kecil memanjat rantai"
+    mob-gripper-enabled:
+      label: "Pencengkeram mob"
+      description: "Penangkal petir di atas lodestone menarik mob musuh"
+    mob-gripper-radius:
+      label: "Radius pencengkeram"
+      description: "Blok di level 0"
+    mob-gripper-radius-per-level:
+      label: "Radius per level"
+      description: "Blok tambahan per level Jangkauan"
+    mob-gripper-max-radius:
+      label: "Radius pencengkeram terbesar"
+      description: "Upgrade jangkauan berhenti di sini"
+    mob-gripper-strength:
+      label: "Kekuatan tarikan"
+      description: "Dorongan per detik di level 0"
+    mob-gripper-strength-per-level:
+      label: "Kekuatan per level"
+      description: "Dorongan tambahan per level Daya"
+    mob-gripper-max-upward:
+      label: "Tarikan ke atas"
+      description: "Dorongan ke atas terbesar, agar mob tidak terangkat"
+    mob-gripper-pull-animals:
+      label: "Pencengkeram menarik hewan"
+      description: "Tarik juga hewan pasif"
+    mob-gripper-max-per-player:
+      label: "Pencengkeram per pemain"
+      description: "0 = tanpa batas; admin dikecualikan"
+    mob-gripper-player-distance:
+      label: "Jarak pemain ke pencengkeram"
+      description: "Hanya bekerja dengan pemain sedekat ini (0 = selalu)"
+
+web:
+  module:
+    title: "Blok & Menara"
+    description: "Menara, tungku, dan kombinasi blokmu: upgrade, jarahan, dan panduan membangun"
+  button:
+    label: "🌐 Buka di web"
+    tooltip: "Buka halaman Blok & Menara di browser atau overlay dalam game"
+  unavailable: "<yellow>Halaman web sedang tidak tersedia di server ini."
+  error:
+    unknown: "Bangunan ini sudah tidak ada."
+    not-yours: "Bangunan ini bukan milikmu."
+    offline: "Masuk ke game untuk melakukan ini."
+    not-loaded: "Area bangunan ini sedang tidak dimuat. Dekati dan coba lagi."
+    in-game-only: "Di server ini, upgrade dan jarahan menara hanya ditangani di dalam game."
+    bad-request: "Permintaan tidak valid."
+    loot-changed: "Peti jarahan telah berubah. Daftar dimuat ulang."
+    inventory-full: "Inventarismu penuh."
+    loot-empty: "Tidak ada yang bisa diambil."
+  loot:
+    offline: "Masuk ke game untuk mengambil item. Kamu tetap bisa melihat jarahan."
+    not-loaded: "Menara tidak dimuat atau tidak lengkap, jadi kamu hanya bisa melihat jarahan."
+    too-far: "Mengambil item bisa dilakukan dalam {range} blok dari menara (seperti tombol jarahan di chat). Kamu tetap bisa melihat jarahan."
+    taken: "{moved} item dipindahkan ke inventarismu."
+    taken-partly: "{moved} item dipindahkan ke inventarismu, yang sekarang penuh."
+  guide:
+    view:
+      side: "Tampak samping (atas ke bawah)"
+      foundation: "Lapisan fondasi dari atas"
+      slime-field: "Bidang slime 3×3 opsional dari atas"
+    any-ice: "es, es padat, atau es biru"
+    tower:
+      style:
+        precision: "Target tunggal: menembak mob musuh terdekat."
+        area: "Tembakan ledakan: juga mengenai mob musuh di sekitar target (65 % damage)."
+        fire: "Tembakan api: juga membakar target."
+      xp-rule: "XP kill hanya terkumpul saat pemilik atau anggota kota ada dalam {radius} blok."
+      limit: "Setiap pemain bisa memiliki paling banyak {max} menara."
+    combo:
+      sorter: "Lompat ke pelat: item dari inventaris utamamu masuk ke peti terdekat yang sudah berisi item yang sama."
+      vacuum: "Lompat ke pelat: item jatuh di sekitar masuk ke peti yang cocok, atau ke inventarismu bila tidak ada peti di dekat. Jika diubah pemiliknya ke Otomatis, ia mengumpulkan sendiri ke peti yang cocok."
+      launcher: "Lompat ke blok slime untuk terlempar ke arah yang kamu lihat."
+      booster: "Berlarilah di atas es untuk lonjakan kecepatan."
+      float-launcher: "Mendaratlah di terakota untuk melayang ke atas dengan Levitation."
+      heal: "Perlahan menyembuhkan pemain di dalam auranya setelah mereka tidak terkena damage beberapa saat."
+      harvester: "Memanen gandum, wortel, kentang, bit, nether wart, kakao, semangka, labu, tebu, dan bambu yang matang di sekitarnya lalu menanam ulang. Hasilnya mengisi peti yang menempel lebih dulu, lalu penyimpanan pemanen sendiri; ia hanya menunggu saat keduanya penuh."
+      warp-pad: "Berdiri di atasnya dan menyelinap: pilih salah satu padmu yang lain (atau pad yang dibagikan temanmu) di dunia yang sama lalu berteleportasi ke sana."
+      xp-collector: "Menarik orb pengalaman di sekitarnya ke dalam blok sampai penuh. Pemilik mengambil XP di menunya."
+      chunk-loader: "Membakar XP agar sebuah persegi chunk tetap termuat (1×1, 3×3, atau 5×5), juga saat pemilik offline: item di slot-nya bernilai XP sama seperti di pembakar XP, dan pemilik bisa memasukkan XP dari bar-nya. Satu batu bara menahan satu chunk selama semenit. Blok, hopper, tungku, dan entitas tetap bekerja di sana; spawn mob alami dan spawner tetap butuh pemain sungguhan di dekat kecuali mode pemain yang mahal dinyalakan."
+      xp-burner: "Membakar item yang dimasukkan menjadi poin XP tersimpan, sedikit per item: blok massal dan tanaman memberi sangat sedikit, barang berharga lebih banyak. Pemilik mengambil XP di menunya."
+      mega-torch: "Kuali lava di atas dua blok berlian menjauhkan spawn mob musuh alami dalam radius besar, selama lavanya ada. Spawner, raid, patroli, spawn egg, dan hewan tidak terpengaruh."
+      item-lift: "Membawa item dari tong naik lewat kolom rantai ke wadah di atas, beberapa sekaligus, tanpa entitas item. Hanya yang muat di atas yang keluar dari tong."
+      mob-gripper: "Menarik mob musuh dalam radiusnya perlahan ke arahnya, misalnya ke tempat pembantaian farm. Pemain, penduduk desa, hewan peliharaan, mob bernama, dan boss tidak pernah ditarik."
+    furnace:
+      speed: "Waktu peleburan lebih singkat."
+      fuel: "Setiap item bahan bakar terbakar lebih lama."
+      yield: "Peluang untuk satu item hasil tambahan."
+      multismelt: "Memproses item tambahan dalam siklus peleburan yang sama."
+      xp-boost: "Lebih banyak XP vanilla tersimpan dan lebih banyak XP skill peleburan/memasak."
+  ui:
+    tab-mine: "Bangunanku"
+    tab-guide: "Panduan membangun"
+    tab-admin: "Semua bangunan"
+    loading: "Memuat…"
+    refresh: "Segarkan"
+    error: "Tidak bisa memuat: {message}"
+    offline-note: "Kamu tidak di dalam game. Upgrade dan mengambil jarahan memerlukan kamu online."
+    unloaded-note: "Bangunan di area yang tidak dimuat menampilkan nilai terakhir yang diketahui dan tidak bisa di-upgrade sampai area dimuat lagi."
+    empty: "Kamu belum memiliki menara, tungku, atau kombinasi blok. Panduan membangun menunjukkan cara membuatnya."
+    towers: "Menara serang"
+    furnaces: "Tungku"
+    combos: "Kombinasi blok"
+    state-active: "Aktif"
+    state-incomplete: "Tidak lengkap"
+    state-unloaded: "Tidak dimuat"
+    location: "{world} · {x} {y} {z}"
+    owner: "Pemilik: {owner}"
+    no-owner: "tanpa pemilik"
+    tower-xp: "XP kill tersimpan: {xp}"
+    furnace-xp: "XP tersimpan: {xp}"
+    tower-stats: "Damage {damage} · Jangkauan {range} blok · menyerang tiap {ticks} tick"
+    level: "Level {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "Upgrade ({cost} XP)"
+    upgrading: "Meng-upgrade…"
+    maxed: "Maksimum"
+    blocked-offline: "Masuk ke game untuk meng-upgrade."
+    blocked-state: "Hanya bisa saat bangunan lengkap dan areanya termuat."
+    starter: "Menara pemula: tanpa upgrade."
+    tower-limit: "Menara: {owned} dari {max}"
+    loot-show: "Peti jarahan ({stacks} tumpukan)"
+    loot-hide: "Sembunyikan peti jarahan"
+    loot-empty: "Peti jarahan kosong."
+    loot-take: "Ambil"
+    loot-take-all: "Ambil semua"
+    loot-view-only: "Hanya lihat: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "Hanya {limit} pertama yang ditampilkan."
+    in-game-hint: "Menyelinap + klik kanan bangunan di game untuk semua opsi (ambil XP, peti jarahan)."
+    focus: "Dibuka dari game"
+    guide-intro: "Cara membangun setiap bangunan, fungsinya, dan biaya upgrade-nya. Semua nilai mengikuti pengaturan server ini. Gambar bangunan animasi: di game dengan /bi menu (resource pack Vystorm) dan di /vmenu → Tutorials → BlockIntegrations."
+    guide-base: "Nilai dasar: {damage} damage · {range} blok · tiap {ticks} tick"
+    guide-no-upgrades: "Tanpa upgrade (menara pemula murah)."
+    guide-blocks: "Blok"
+    guide-upgrades: "Tabel upgrade"
+    guide-level: "Level"
+    guide-value: "Efek"
+    guide-cost: "Biaya level berikutnya"
+    guide-build: "Bangun: {structure}"
+    guide-furnace-build: "Tempatkan tungku, tungku ledak, atau pengasap. Kamu menjadi pemilik tetapnya; menyelinap + klik kanan untuk membuka upgrade."
+    guide-empty-cell: "blok apa pun atau udara"
+    admin-filter: "Saring berdasarkan pemilik, nama, tipe, atau dunia"
+    admin-kind-all: "Semua jenis"
+    admin-search: "Cari"
+    admin-totals: "{shown} dari {total}"
+    admin-hint: "Admin bisa meng-upgrade bangunan apa pun di sini; biayanya dibayar dengan XP-mu sendiri, persis seperti di game."
+    settings-link: "Pengaturan server BlockIntegrations"
+admin:
+  title: "BlockIntegrations"
+  status: "Status"
+  towers-all: "Semua menara"
+  towers-of: "Menara milik seorang pemain"
+  towers-near: "Menara di dekatku"
+  tower-remove: "Hapus menara yang kulihat"
+  reload: "Muat ulang"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "Peti jarahan menara penuh"
+  loot-full-text: "{name}: serangan berhenti; proyektil yang sedang melayang masih bisa membuatnya meluap"
+  loot-open: "Buka jarahan"
+  tooltip-title: "Portabel: {name}"
+  tooltip-tower: "Tempatkan di bangunan yang cocok – upgrade ikut terbawa"
+  tooltip-combo: "Tempatkan di susunan yang cocok – upgrade ikut terbawa"
+  tooltip-furnace: "Tempatkan – upgrade tungku ikut terbawa"
+diagnostics:
+  storage-readonly: "Penyimpanan tidak bisa dibaca; penyimpanan dinonaktifkan untuk menjaga file asli."
+  storage-failed: "Penyimpanan terakhir gagal; perubahan saat ini mungkin hanya ada di memori."
+  storage-active: "Penyimpanan bisa dibaca; tidak ada kegagalan penyimpanan yang tercatat."
+
+tower-controls:
+  status: "Target: {profile}; kontrol: {mode}. Input redstone terpisah: {x}, {y}, {z} (3 blok di timur kepala)."
+  change-profile: "Profil target berikutnya"
+  change-redstone: "Mode redstone berikutnya"
+  share: "Kelola akses pribadi"
+  share-help: "Pilih pemain, lalu ubah haknya. Beri Pakai agar bisa membuka menu menara. Kamu bisa berbagi dengan hingga 32 pemain. Akses kota dan admin tetap berlaku. Hak pribadi tidak memberi hak membongkar atau memindahkan kepemilikan."
+  member: "Nama atau UUID pemain online"
+  toggle-right: "Ubah: {right}"
+  revoke: "Hapus semua hak pribadi"
+  invalid-member: "Kamu bisa berbagi dengan hingga 32 pemain."
+  right:
+    use: "Pakai / buka menu"
+    loot: "Ambil jarahan dan XP tersimpan"
+    upgrade: "Beli upgrade"
+  profile:
+    all: "Semua mob musuh yang diizinkan"
+    undead: "Hanya undead"
+    arthropods: "Hanya arthropoda"
+    raiders: "Hanya mob raid"
+    none: "Tanpa target"
+  redstone:
+    always: "Selalu nyala"
+    powered: "Nyala dengan sinyal"
+    unpowered: "Nyala tanpa sinyal"
+    disabled: "Mati"
+
+workstation:
+  potion-description: "Efek ekstra: 5 peringkat, masing-masing +1% peluang efek positif acak (I, 30d). Kekuatan: 10 peringkat, masing-masing +10% peluang +1 level efek. Durasi: 10 peringkat, masing-masing +25d, tidak termasuk efek instan. Satu kali acak per botol; peracikan lanjutan tidak bisa mengacak ulang."
+  brew-use: "Pakai alat peracik"
+  brew-upgrade: "Upgrade alat peracik"
+  name:
+    brewing_stand: "Alat peracik"
+    campfire: "Api unggun"
+    soul_campfire: "Api unggun jiwa"
+  upgrade:
+    extra: "Efek ekstra acak"
+    strength: "Kekuatan ramuan"
+    duration: "Durasi efek"
+    speed: "Kecepatan pemrosesan"
+    fuel: "Efisiensi bahan bakar peracikan"
+    yield: "Hasil masakan ekstra"
+  description: "Setiap level: +12% kecepatan; bahan bakar peracikan +10%; peluang bonus api unggun +2,5%. Bahan dan resep normal tetap berlaku."
+  level: "{upgrade}: level {level}/{max}"
+  guide-title: "Alat peracik & api unggun"
+  guide:
+    - "Menyelinap + klik kanan alat peracik atau salah satu api unggun untuk membuka upgrade-nya. Blok yang sudah ada tanpa pemilik diambil alih saat pertama dipakai."
+    - "Alat peracik: peracikan lebih cepat dan lebih banyak operasi per blaze powder. Api unggun: memasak lebih cepat dan peluang satu hasil tambahan."
+    - "Hingga 10 level: kecepatan 2,2x, bahan bakar peracikan 2x, dan hasil api unggun ekstra 25%. Setiap level default-nya berbiaya 100 × kuadrat level baru poin XP."
+    - "Hanya pemilik atau admin yang diizinkan yang bisa meng-upgrade, dalam 8 blok. Pemakaian normal tetap tersedia bagi pemain lain."
+    - "Kepemilikan dan upgrade tetap ada pada item stasiun kerja yang dijatuhkan. Api unggun memerlukan Sentuhan Sutra; drop batu bara/arang biasa tidak bisa membawa upgrade."
+    - "Upgrade berlaku untuk operasi yang baru dimulai. Tidak ada pengembalian bahan dan resep ramuan tidak berubah."
+  unavailable: "Stasiun kerja tidak tersedia, dinonaktifkan, terlalu jauh, atau tidak bisa disimpan."
+  not-owner: "Stasiun kerja ini milik pemain lain."
+  denied: "Kamu tidak bisa meng-upgrade stasiun kerja ini."
+  changed: "Tawaran upgrade ini berubah. Buka lagi menu stasiun kerja."
+  need-xp: "Kamu tidak punya cukup poin XP untuk upgrade ini."
+  upgraded: "Stasiun kerja di-upgrade."
+trap:
+  wait-remove: "Tunggu cooldown saat ini selesai sebelum membatalkan pendaftaran."
+  title: "Jebakan"
+  status: "{type} · {mode} · Cooldown {seconds} detik"
+  auto: "Otomatis"
+  manual: "Hanya tombol"
+  toggle: "Ubah pemicu otomatis"
+  change-cooldown: "Ganti 10 / 15 detik"
+  remove: "Batalkan pendaftaran jebakan"
+  limit: "Maksimal 32 jebakan per pemain, 2048 per server; pendaftaran baru dinonaktifkan setelah kegagalan membaca penyimpanan."
+  denied: "Jebakan ini milik orang lain atau berada di wilayah terlindungi."
+  registered: "Jebakan terdaftar: {mode}, cooldown {seconds} detik. Menyelinap + klik kanan tombol untuk pengaturan."
+  cooldown: "Jebakan siap dalam {seconds} detik."
+  no-target: "Tidak ada monster yang memenuhi syarat dalam jangkauan."
+  guide:
+    - "Bangun bingkai obsidian 3×3 (delapan blok) di sekeliling piston (lempar), blok besi (paku), atau blok madu (perlambat)."
+    - "Jebakan ketapel: blok slime di dalam bingkai obsidian dengan tepat satu tombol di depan. Lantai/langit-langit melempar menjauhi tombol; dinding melempar ke depan dan ke atas."
+    - "Arahkan piston ke arah peluncuran. Pasang di lantai, dinding, atau langit-langit."
+    - "Pasang tombol di depan salah satu blok bingkai obsidian. Klik kanan pertama mendaftarkan jebakan dengan pemicu otomatis aktif."
+    - "Tombol: tembakkan manual. Menyelinap + klik kanan tombol: pilih mode otomatis dan cooldown 10/15 detik. Kedua mode berbagi cooldown yang sama."
+    - "Area: lebar 3×3, memanjang 3 blok ke depan, dengan garis pandang. Hanya monster musuh; tidak untuk pemain atau hewan peliharaan."
+    - "Paku memberi 6 damage secara default; tar memperlambat selama 5 detik. Kedua mode memerlukan target yang memenuhi syarat."
+    - "Bingkai/tombol yang hilang menjeda jebakan. Mencopot inti membatalkan pendaftarannya setelah cooldown. Chunk yang tidak dimuat tetap tidak dimuat."
+  type:
+    sling: "Jebakan ketapel"
+    throw: "Jebakan lempar"
+    spikes: "Jebakan paku"
+    tar: "Jebakan tar"
+
+anvil:
+  title: "Landasan"
+  use: "Pakai landasan"
+  upgrade: "Upgrade landasan"
+  description: "Efisiensi: 5% lebih sedikit level XP per peringkat (maks. 50%). Enchantment: +1 pada batas normal per peringkat (maks. +5), menghapus Terlalu Mahal. Daya tahan: tidak aus saat dipakai. Upgrade memakai poin XP."
+  denied: "Kamu tidak bisa meng-upgrade landasan ini."
+  unavailable: "Landasan tidak tersedia atau upgrade tidak bisa disimpan."
+  changed: "Penawaran berubah. Silakan buka lagi."
+  need-xp: "Kamu butuh lebih banyak poin XP."
+  upgraded: "Landasan di-upgrade."
+  path:
+    efficiency: "Pengurangan biaya XP"
+    enchantments: "Batas enchantment"
+    durability: "Daya tahan tak terbatas"
+
+# /blockintegrations (/bi) lewat Vystorm Core: deskripsi, bantuan, dan pelengkapan tab per pemain. "aliases" di bawah
+# commands.blockintegrations adalah perintah root tambahan (seluruh server, admin memilih bahasanya: konfigurasi Core
+# commands.localized-aliases); "name" dan "aliases" sebuah subperintah diterima di semua bahasa, bahasa Inggris selalu berfungsi.
+commands:
+  blockintegrations:
+    description: "Kombinasi blok, menara, tungku, dan stasiun kerja: panduan, menu, pad warp, penyortiran peti, dan status"
+    aliases: []
+    values:
+      guide: panduan
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Buka menu panduan blok"
+      web:
+        name: web
+        aliases: []
+        description: "Buka halaman web BlockIntegrations (panduan: panduan membangun)"
+        args:
+          page: "panduan"
+      status:
+        name: status
+        aliases: []
+        description: "Menara, serangan, kombinasi, dan batas upgrade server ini"
+      combos:
+        name: combos
+        aliases: []
+        description: "Cara membangun kombinasi blok"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "Kombinasi blokmu sendiri dengan posisi dan jarak, terdekat dulu"
+            args:
+              page: PAGE
+      traps:
+        name: traps
+        aliases: []
+        description: "Cara membangun dan memakai jebakan monster"
+      towers:
+        name: towers
+        aliases: []
+        description: "Cara membangun menara serang"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Daftar menaramu (admin: semua, atau milik satu pemain)"
+            args:
+              player: PLAYER
+              page: PAGE
+          near:
+            name: near
+            aliases: []
+            description: "Menara dalam 48 blok, terdekat dulu"
+            args:
+              page: PAGE
+          remove:
+            name: remove
+            aliases: []
+            description: "Hapus menara yang kamu lihat"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "Cara kerja tungku yang bisa di-upgrade"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "Upgrade alat peracik dan api unggun"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "Pad warpmu dan pemain yang kamu bagikan"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Daftar pad warp dan tamumu"
+          share:
+            name: share
+            aliases: []
+            description: "Izinkan pemain memakai semua pad warpmu"
+            args:
+              player: PLAYER
+          unshare:
+            name: unshare
+            aliases: []
+            description: "Cabut akses pemain ke pad warpmu"
+            args:
+              player: PLAYER
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "Lindungi slot inventaris (9–35) atau jenis item dari penyortir"
+        args:
+          slot: SLOT
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Tampilkan slot yang kamu kunci"
+          clear:
+            name: clear
+            aliases: []
+            description: "Buka kunci semua slot"
+          item:
+            name: item
+            aliases: []
+            description: "Simpan atau lepaskan jenis item yang dipegang di setiap slot"
+          items:
+            name: items
+            aliases: []
+            description: "Daftar jenis item yang kamu kunci"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "Buka kunci semua jenis item"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "Peti yang diisi penyortir lebih dulu, dan peti limpahan"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "Isi peti yang kamu lihat lebih dulu"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "Pakai peti yang kamu lihat untuk sisa"
+          remove:
+            name: remove
+            aliases: []
+            description: "Hapus peti yang kamu lihat dari daftarmu"
+          list:
+            name: list
+            aliases: []
+            description: "Tampilkan peti pilihan dan limpahanmu"
+          clear:
+            name: clear
+            aliases: []
+            description: "Lupakan semua preferensi peti"
+      reload:
+        name: reload
+        aliases: []
+        description: "Muat ulang file konfigurasi dan bahasa"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "Dasbor mesin"
+harvest-profile:
+  title: "Profil pemanen"
+  open: "Pilih profil panen"
+  current: "Profil saat ini: {profile}"
+  help: "Pemilik atau admin memilih tanaman untuk putaran berikutnya. Komposter mempertahankan profil itu saat dipindahkan."
+  unavailable: "Kamu tidak bisa mengubah pemanen ini sekarang. Ia harus lengkap, aktif, dan milikmu (atau kamu harus admin)."
+  changed: "Profil panen: {profile}"
+  names:
+    all: "Semua tanaman"
+    replanted: "Tanaman yang ditanam ulang"
+    fruit: "Semangka dan labu"
+    stalks: "Tebu dan bambu"
+    paused: "Dijeda"
+  details:
+    all: "Panen semua tanaman yang didukung."
+    replanted: "Gandum, wortel, kentang, bit, nether wart, dan kakao; tanam ulang seperti biasa."
+    fruit: "Hanya semangka dan labu yang tumbuh dari batang."
+    stalks: "Hanya ruas atas tebu dan bambu; sisakan pangkalnya."
+    paused: "Biarkan semua tanaman sampai kamu memilih profil lain."
+
+groups:
+  button: "⚙ Grup ({count})"
+  title: "Grup mesin"
+  intro: "Grup mesinmu (hingga {max}). Pilih satu untuk melihat semua mesinnya sekaligus, menjeda pemanen, atau mengubah peringatan."
+  intro-empty: "Kelompokkan mesin yang saling terkait – sebuah farm, tempat peleburan, pertahanan markas – dan lihat statusnya sekilas. Buat grup, lalu tambahkan mesin dari halaman detailnya."
+  row: "{group} ({count})"
+  empty-group: "belum ada mesin"
+  count: "{count}× {state}"
+  new: "＋ Grup baru"
+  new-title: "Grup mesin baru"
+  rename-title: "Ganti nama grup"
+  name-hint: "Nama singkat, paling banyak {max} karakter."
+  name: "Nama"
+  save: "Simpan"
+  detail: "{group}: {count} mesin"
+  how-to-add: "Buka sebuah mesin di dasbor dan pakai \"Tambahkan ke …\"."
+  pause: "⏸ Jeda pemanen"
+  resume: "▶ Lanjutkan pemanen"
+  paused: "{count} pemanen dijeda."
+  resumed: "{count} pemanen dilanjutkan dengan profil sebelumnya."
+  watch-all: "🔔 Peringatan untuk semua"
+  unwatch-all: "🔕 Tanpa peringatan"
+  watched: "Peringatan aktif untuk {count} mesin."
+  unwatched: "Peringatan mati untuk {count} mesin."
+  rename: "✎ Ganti nama"
+  delete: "🗑 Hapus grup"
+  deleted: "Grup {group} dihapus (mesinnya tetap seperti semula)."
+  add-to: "Tambahkan ke {group}"
+  remove-from: "Hapus dari {group}"
+  error-name: "Masukkan nama."
+  error-exists: "Kamu sudah punya grup dengan nama itu."
+  error-limit: "Kamu bisa punya paling banyak {max} grup."
+  error-unknown: "Grup itu sudah tidak ada."
+  error-full: "Sebuah grup berisi paling banyak {max} mesin."
+dashboard:
+  title: "Dasbor mesin"
+  intro: "{count} mesin dimiliki. Halaman {page}. Pilih mesin untuk melihat hambatannya dan peringatan opsional."
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{name} di {world} ({x}, {y}, {z}): {state}"
+  alert: "Pembaruan mesin: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "Tungku"
+  previous: "Sebelumnya"
+  next: "Berikutnya"
+  refresh: "Segarkan"
+  back: "Kembali"
+  watch: "Aktifkan peringatan untuk mesin ini"
+  unwatch: "Nonaktifkan peringatan untuk mesin ini"
+  limit: "Kamu bisa memantau paling banyak {count} mesin."
+  state-unloaded: "Chunk tidak dimuat"
+  state-incomplete: "Bangunan tidak lengkap"
+  state-paused: "Dijeda"
+  state-output: "Keluaran penuh"
+  state-ready: "Siap"
+  state-idle: "Tanpa masukan"
+  state-running: "Berjalan"
+  state-fuel: "Tanpa bahan bakar"
+  state-waiting: "Menunggu kemajuan"
+  hint-unloaded: "Kunjungi areanya; dasbor tidak pernah memuat chunk."
+  hint-incomplete: "Perbaiki bangunan mesin yang asli."
+  hint-paused: "Periksa profil panen atau kontrol redstone/target menara."
+  hint-output: "Kosongkan peti jarahan menara, keluaran pemanen, atau slot hasil tungku."
+  hint-ready: "Bangunan siap; aktivasi atau target yang cocok mungkin masih diperlukan."
+  hint-idle: "Tambahkan item masukan yang kompatibel."
+  hint-running: "Pemrosesan sedang berjalan."
+  hint-fuel: "Tambahkan bahan bakar yang sesuai."
+  hint-waiting: "Periksa resep, kompatibilitas bahan bakar, dan ruang keluaran yang tersedia."
+
+blueprint:
+  save: "📋 Simpan sebagai cetak biru"
+  save-hover: "Ingat level upgrade ini untuk disalin ke mesin lain bertipe sama"
+  saved: "<green>📋 Cetak biru disimpan. Buka mesin lain bertipe sama dan pilih \"Terapkan cetak biru\"."
+  apply: "📋 Terapkan cetak biru ({steps} upgrade, {cost} XP)"
+  apply-hover: "Beli upgrade cetak birumu yang belum ada dengan harga normal; tidak ada yang diturunkan"
+  applied: "<green>📋 Cetak biru diterapkan: {steps} upgrade seharga {cost} XP."
+  partial: "<yellow>📋 Cetak biru berhenti setelah {steps} upgrade ({cost} XP): berikutnya butuh {need} XP."
+  stopped: "<yellow>📋 Cetak biru berhenti setelah {steps} upgrade ({cost} XP)."
+feature-off: "<red>Fitur ini dimatikan di server ini."
+feature-needs: "<red>Ini membutuhkan “{name}” ({switch}), yang dimatikan di server ini."
+spawner-delay: "Jeda spawn dalam tick: {ticks}"
+switch-names:
+  machine-guard: "Penjaga mesin"
+  hive: "Lebah penjaga"
+  guard-survival: "Bertahan dari sengatan penjaga"
+  guard-players: "Targetkan pemain"
+  guard-pets: "Targetkan hewan peliharaan"
+  planter: "Penanam dispenser"
+  enchanting: "Meja pesona"
+  overenchant: "Enchantment lebih tinggi"
+  spawner: "Spawner portabel"
+  grenades: "Granat"
+  grenades-fill: "Granat pengisi"
+  grenades-dig: "Granat penggali"
+  grenades-growth: "Granat pertumbuhan"
+  grenades-seeds: "Granat benih"
+  grenades-light: "Granat cahaya"
+  blocks: "BlockIntegrations"
+  sorter: "Penyortir inventaris"
+  sort-locks: "Kunci penyortiran dan urutan peti"
+  vacuum: "Penyedot item"
+  launcher: "Peluncur arah"
+  booster: "Penguat lari"
+  float-lift: "Lift melayang"
+  combo-upgrades: "Upgrade kombinasi"
+  heal: "Blok penyembuh"
+  harvester: "Pemanen"
+  warp-pads: "Pad warp"
+  warp-pads-public: "Pad warp publik"
+  xp-collector: "Pengumpul XP"
+  towers: "Menara serang"
+  tower-effects: "Efek menara"
+  traps: "Jebakan monster"
+  furnaces: "Tungku yang bisa di-upgrade"
+  brewing: "Upgrade alat peracik"
+  campfires: "Upgrade api unggun"
+  anvils: "Landasan yang bisa di-upgrade"
+  blueprints: "Cetak biru mesin"
+  dashboard: "Dasbor"
+  menu: "Menu ikhtisar"
+  web: "Halaman web"
+  tower-markers: "Penanda menara"
+  portable-tooltips: "Tooltip mesin portabel"
+  rankings: "Peringkat"
+  tutorial: "Tutorial"
+  vacuum-auto: "Penyedot otomatis"
+  chunk-loader: "Pemuat chunk"
+  chunk-loader-player-mode: "Mode pemain pemuat chunk"
+  xp-burner: "Pembakar XP"
+  mega-torch: "Mega obor"
+  item-lift: "Lift rantai (item)"
+  mob-gripper: "Pencengkeram mob"
+switches:
+  machine-guard: "Mesin bertahan dari ledakan, piston, dan air"
+  hive: "Satu lebah menjaga dalam enam blok. Di tingkat dua, dua lebah menjaga dalam dua belas blok."
+  guard-survival: "Lebah penjaga tetap punya sengatnya setelah membela sarang."
+  guard-players: "Lebah penjaga boleh menyerang pemain survival dan adventure."
+  guard-pets: "Lebah penjaga boleh menyerang hewan jinak."
+  planter: "Menanam gandum di depan dispenser. Tingkat dua menambah wortel, kentang, dan bit. Pemilik harus online."
+  enchanting: "Rak buku tambahan pada radius tiga membuka tawaran hingga 50. Tingkat dua mencapai radius empat dan level 100."
+  overenchant: "Izinkan meja yang di-upgrade melampaui level enchantment vanilla dalam batas yang dikonfigurasi."
+  spawner: "Periksa timer spawn di tingkat satu. Di tingkat dua, pemain yang punya izin bisa menambang dan membawa spawner."
+  grenades: "Granat lempar yang mengisi, menggali, menumbuhkan, menanam, atau menerangi di tempat mendarat"
+  grenades-fill: "Granat pengisi menuangkan tanah, pasir, batu, deepslate, atau rumput di tempat mendarat"
+  grenades-dig: "Granat penggali meratakan gundukan tanah alami"
+  grenades-growth: "Granat pertumbuhan memberi tepung tulang ke tanaman, bibit pohon, dan rumput di sekitar"
+  grenades-seeds: "Granat benih menanam tanaman di tanah garapan kosong"
+  grenades-light: "Granat cahaya memasang obor di tempat gelap"
+  blocks: "Seluruh plugin: kombinasi, menara, jebakan, tungku, stasiun kerja, dan landasan"
+  sorter: "Penyortir inventaris di pelat tekan emas"
+  sort-locks: "Kunci penyortiran dan urutan peti pribadi"
+  vacuum: "Penyedot item di pelat tekan besi"
+  launcher: "Peluncur arah di blok slime"
+  booster: "Penguat lari di atas es"
+  float-lift: "Lift melayang di terakota putih"
+  combo-upgrades: "Upgrade XP untuk kombinasi blok"
+  heal: "Blok penyembuh"
+  harvester: "Pemanen yang menanam ulang tanaman"
+  warp-pads: "Pad warp"
+  warp-pads-public: "Pemilik bisa menjadikan pad warp publik untuk semua pemain"
+  xp-collector: "Pengumpul XP"
+  towers: "Menara serang"
+  tower-effects: "Jejak tembakan dan efek tembakan menara"
+  traps: "Jebakan monster"
+  furnaces: "Tungku yang bisa di-upgrade"
+  brewing: "Upgrade alat peracik"
+  campfires: "Upgrade api unggun"
+  anvils: "Landasan yang bisa di-upgrade"
+  blueprints: "Cetak biru mesin"
+  dashboard: "Dasbor dengan peringatan dan grup"
+  menu: "Menu ikhtisar dengan panduan membangun"
+  web: "Halaman web Blok dan Menara"
+  tower-markers: "Penanda menara untuk mod klien"
+  portable-tooltips: "Tooltip mesin portabel untuk mod klien"
+  rankings: "Peringkat blocks:machines untuk papan dan placeholder (memerlukan Vystorm Core 0.67.0)"
+  tutorial: "Tutorial di menu utama"
+  vacuum-auto: "Penyedot yang pemiliknya memilih Otomatis mengumpulkan item jatuh sendiri"
+  chunk-loader: "Pemuat chunk di jangkar pembangkit"
+  chunk-loader-player-mode: "Mode pemain pemuat chunk (putaran spawn sendiri, lebih banyak bahan bakar)"
+  xp-burner: "Pembakar XP di batu asah"
+  mega-torch: "Mega obor di kuali lava"
+  item-lift: "Lift rantai yang membawa item naik lewat kolom rantai"
+  mob-gripper: "Pencengkeram mob di penangkal petir"
+placeholder:
+  combos_owned: "Kombinasi blok yang dibangun pemain"
+  warp_pads_owned: "Pad warp yang dimiliki pemain"
+  warp_pads_max: "Batas pad warp pemain, -1 berarti tanpa batas"
+  warp_pads_shared: "Pemain yang diberi akses ke pad warp"
+  warp_pads_public: "Pad warp publik di server"
+  towers_owned: "Menara serang yang dimiliki pemain"
+  furnaces_owned: "Tungku yang di-upgrade milik pemain"
+  combos_total: "Semua kombinasi blok di server"
+  towers_total: "Semua menara serang di server"
+  furnaces_total: "Semua tungku yang di-upgrade di server"
+config-error: "<red>config.yml tidak dimuat: kesalahan YAML di {problem}. File dibiarkan tidak berubah dan pengaturan baik terakhir tetap aktif."
+rankings:
+  machines:
+    label: "Pembangun mesin"
+    description: "Kombinasi blok, menara serang, dan tungku ter-upgrade yang dimiliki pemain"
+harvester-storage:
+  title: "Penyimpanan {name}"
+  line: "<gray>Penyimpanan: <white>{used}/{slots}</white> slot terpakai"
+  button: "📦 Penyimpanan ({used}/{slots})"
+  button-tooltip: "Buka isi simpanan pemanen ini. Bisa juga: klik kanan komposter dengan tangan kosong."
+  no-access: "<red>Hanya {owner}, admin, dan pemain yang diberi {owner} akses ke semua pad warp yang bisa membuka penyimpanan pemanen ini."
+  unavailable: "<red>Pemanen ini tidak lengkap atau dimatikan, jadi penyimpanannya tidak bisa dibuka."
+vacuum-auto:
+  line-on: "<gray>Otomatis: <green>aktif</green> · mengumpulkan tiap <white>{seconds}</white> d"
+  line-off: "<gray>Otomatis: <white>mati</white> (akan mengumpulkan tiap {seconds} d)"
+  line-disabled: "<gray>Mode otomatis dimatikan di server ini; pengaturan tetap tersimpan."
+  last: "<gray>Putaran otomatis terakhir: <white>{ago}</white> d lalu, <white>{moved}</white> item dipindahkan"
+  never: "<gray>Belum ada putaran otomatis."
+  turn-on: "⚙ Otomatis: nyalakan"
+  turn-off: "⚙ Otomatis: matikan"
+  tooltip: "Otomatis: mengumpulkan item jatuh yang cocok tiap {seconds} d ke peti yang sudah berisi item yang sama, juga saat kamu pergi. Tidak pernah ke inventarismu. Hingga {max} per pemain."
+  limit: "<red>Kamu sudah menjalankan <white>{max}</white> penyedot otomatis. <gray>Matikan satu dulu."
+  owner-only: "<gray>Hanya pemilik atau admin yang bisa mengubah mode otomatis."
+  no-owner: "<red>Penyedot ini belum punya pemilik. <gray>Seseorang yang boleh membangun di sini mengambilnya dulu dengan menyelinap + klik kanan."
+fuel-machines:
+  fuel-title: "Bahan bakar"
+  input-title: "Masukan pembakar XP"
+  owner-only: "<gray>Hanya pemilik (dan pemain yang diberi pemilik akses ke semua pad warp) yang bisa memakai ini."
+  limit: "<red>Kamu sudah punya jumlah maksimum ini ({name}: {max}). <gray>Hancurkan satu dulu."
+  fuel-button: "Bahan bakar ({used}/{slots} slot)"
+  fuel-tooltip: "Masukkan item yang diterima pembakar XP (batu bara, kayu, bijih, batangan ...): item terbakar menjadi XP untuk pemuat. Hopper yang menunjuk ke blok juga mengisinya."
+  fuel-line: "<gray>Bahan bakar: sisa <white>{time}</white> untuk {chunks} chunk · terbakar: {burning} · {used}/{slots} slot"
+  nothing: "tidak ada"
+  time-none: "tidak ada"
+  time-hours: "{hours} j {minutes} mnt"
+  time-minutes: "{minutes} mnt {seconds} d"
+  status: "<gray>Mesin bahan bakar: {chunks}/{cap} chunk ditahan pemuat, {pending} menunggu · {torches} mega obor, {blocked} spawn dicegah · mode pemain memunculkan {spawned}"
+chunk-loader:
+  status:
+    idle: "<gray>Belum dimulai."
+    switched-off: "<red>Pemuat chunk dimatikan di server ini."
+    incomplete: "<red>Tidak lengkap: jangkar pembangkit butuh obsidian menangis di bawahnya."
+    no-owner: "<red>Belum ada pemilik: menyelinap + klik kanan sekali untuk mengambil alih."
+    paused: "<yellow>Dimatikan: tidak menahan chunk."
+    fuel: "<red>XP habis: tidak menahan chunk."
+    capped: "<yellow>Menahan {held} dari {wanted} chunk: batas server untuk chunk termuat tercapai."
+    starting: "<yellow>Memulai: memuat {held} chunk…"
+    running: "<green>Menahan {held} chunk tetap termuat."
+    charged: "<red>Jangkar terisi: kosongkan dulu; tidak menahan chunk."
+  ticking-note: "<gray>Blok, hopper, tungku, dan entitas tetap bekerja di chunk yang ditahan. Spawn mob alami dan spawner butuh pemain sungguhan di dekat (atau mode pemain)."
+  range-button: "Jangkauan: {side}×{side} (berikutnya: {next}×{next})"
+  range-tooltip: "Hingga {max}×{max} chunk dengan level Jangkauanmu. Lebih banyak chunk memakai lebih banyak bahan bakar (3×3 = 9 kali)."
+  turn-on: "Nyalakan"
+  turn-off: "Matikan"
+  skipped: "<yellow>{count} chunk dilewati: kamu tidak boleh membangun di sana (area terlindungi atau klaim orang lain)."
+  player-mode:
+    line-on: "<light_purple>Mode pemain aktif: mob muncul di chunk yang ditahan seolah ada pemain di sini (bahan bakar {factor}×)."
+    line-off: "<gray>Mode pemain mati."
+    turn-on: "Mode pemain: nyalakan"
+    turn-off: "Mode pemain: matikan"
+    tooltip: "Mob musuh muncul di chunk yang ditahan pada tempat gelap seolah ada pemain di sini, hingga batas tertentu. Memakai bahan bakar {factor} kali lipat. Tanaman dan spawner tidak terpengaruh. Paling banyak {max} per pemain."
+    limit: "<red>Kamu sudah menjalankan {max} pemuat dalam mode pemain."
+    server-cap: "<red>Server sudah menjalankan {max} pemuat dalam mode pemain."
+  charged: "<red>Jangkar pembangkit masih menyimpan muatan: bisa meledak. Habiskan atau hancurkan dan ganti sebelum menjadi pemuat chunk."
+  no-charge: "<red>Pemuat chunk tidak bisa diisi dengan glowstone."
+  xp-line: "<gray>Simpanan XP: <white>{xp}</white> / {capacity} poin"
+  deposit-level: "Masukkan 1 level"
+  deposit-all: "Masukkan semua XP-ku"
+  deposit-tooltip: "Memindahkan XP dari bar-mu ke pemuat. XP hanya terbakar di sana; tidak bisa diambil kembali (jika dihancurkan, pemuat menjatuhkannya sebagai orb)."
+  deposit-none: "<red>Kamu tidak punya XP untuk dimasukkan."
+  deposit-full: "<yellow>Simpanan XP pemuat penuh."
+  deposited: "<green>Kamu memasukkan <white>{points}</white> poin XP. <gray>Tersimpan: {stored}."
+xp-burner:
+  nothing-to-take: "<gray>Belum ada yang bisa diambil: {fraction} XP tersimpan."
+  take-owner-only: "<gray>Hanya pemilik pembakar atau admin yang bisa mengambil XP-nya."
+  stored: "<gray>Tersimpan: <white>{stored}</white> / {capacity} poin XP <dark_gray>({fraction})"
+  slots: "<gray>Slot: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/mnt"
+  refused: "<yellow>Tidak bisa dibakar: {item}"
+  full: "<yellow>Penuh: berhenti sampai kamu mengambil XP."
+  input-button: "Masukan ({used}/{slots} slot)"
+  input-tooltip: "Masukkan item untuk dibakar. Hopper yang menunjuk ke batu asah juga mengisinya. Item yang tidak memberi XP tidak dibakar."
+mega-torch:
+  active: "<green>Aktif: tidak ada spawn musuh alami dalam {radius} blok."
+  inactive: "<red>Tidak aktif (radius {radius} blok)."
+  note: "<gray>Spawner, raid, patroli, trial spawner, spawn egg, perintah, dan spawn dari plugin lain tidak diblokir."
+  lava-protected: "<red>Lava ini milik mega obor. <gray>Hanya pemiliknya atau orang yang boleh membangun di sini yang bisa mengubahnya."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Granat Pengisi Tanah"
+    fill-sand: "<!italic><#e3d28f>Granat Pengisi Pasir"
+    fill-stone: "<!italic><#a0a0a0>Granat Pengisi Batu"
+    fill-deepslate: "<!italic><#6b6b78>Granat Pengisi Deepslate"
+    fill-grass: "<!italic><#6fb33e>Granat Pengisi Rumput"
+    dig: "<!italic><#c98a4b>Granat Penggali"
+    growth: "<!italic><#9be36f>Granat Pertumbuhan"
+    seed-wheat: "<!italic><#e8c84a>Granat Benih Gandum"
+    seed-carrot: "<!italic><#f08a24>Granat Benih Wortel"
+    seed-potato: "<!italic><#c9a35a>Granat Benih Kentang"
+    seed-beetroot: "<!italic><#c0304a>Granat Benih Bit"
+    light: "<!italic><#ffd75a>Granat Cahaya"
+  lore:
+    fill:
+      - "<!italic><gray>Lempar: menuangkan {blocks} blok dalam {radius} blok."
+      - "<!italic><gray>Mengisi lubang dulu, lalu meninggikan tanah."
+    dig:
+      - "<!italic><gray>Lempar: mengambil hingga {blocks} blok tanah alami dalam {radius} blok."
+      - "<!italic><gray>Meratakan gundukan; balok jatuh di tempat mendarat."
+    growth:
+      - "<!italic><gray>Lempar: {blocks} langkah tepung tulang dalam {radius} blok."
+      - "<!italic><gray>Tanaman, bibit pohon, dan rumput tumbuh."
+    seeds:
+      - "<!italic><gray>Lempar: menanam hingga {blocks} tanaman di tanah garapan kosong"
+      - "<!italic><gray>dalam {radius} blok."
+    light:
+      - "<!italic><gray>Lempar: hingga {blocks} obor di tempat gelap"
+      - "<!italic><gray>dalam {radius} blok."
+  no-permission: "<red>Kamu tidak boleh melempar granat."
+
+item-lift:
+  status:
+    idle: "<gray>Belum dimulai."
+    switched-off: "<red>Lift rantai dimatikan di server ini."
+    incomplete: "<red>Tidak lengkap: rantai paling bawah harus berdiri di atas tong."
+    no-target: "<red>Tidak ada wadah di atas rantai teratas (peti, tong, hopper ...)."
+    denied: "<red>Tong atau wadah di atasnya berada di area terlindungi atau tempat yang tidak boleh dipakai pemilik."
+    waiting: "<gray>Menunggu item di dalam tong. Rantai: {height}."
+    full: "<yellow>Wadah di atas penuh: item menunggu di dalam tong."
+    running: "<green>Berjalan: {height} rantai, {moving} perjalanan sedang berlangsung, {delivered} item terkirim."
+  note: "<gray>Item di dalam tong (dengan tangan atau hopper) naik ke wadah di atas rantai teratas, paling banyak {max} rantai. Menghancurkan rantai mengirim item yang sedang bergerak kembali ke tong."
+mob-gripper:
+  line: "<gray>Menarik mob musuh dalam <white>{radius}</white> blok ke arahnya sekali per detik (hanya saat ada pemain dalam {distance} blok; 0 = selalu)."
+  note: "<gray>Tidak pernah pemain, penduduk desa, pedagang, hewan peliharaan, mob bernama, boss, mob di kendaraan atau yang diikat tali, dan tidak pernah dari area terlindungi."
+
+area-flag:
+  combos: "Kombinasi blok"
+  combos-desc: "Pemain tidak bisa menyelesaikan kombinasi blok atau membeli upgrade kombinasi."
+  sorter: "Pelat penyortir"
+  sorter-desc: "Pelat penyortir tidak menyentuh inventaris."
+  vacuum: "Penyedot item"
+  vacuum-desc: "Pelat penyedot dan penyedot otomatis membiarkan item jatuh di tanah."
+  launcher: "Peluncur lompat"
+  launcher-desc: "Blok peluncur tidak lagi mendorong pemain ke depan."
+  booster: "Penguat darat"
+  booster-desc: "Blok penguat tidak lagi mempercepat pemain yang berlari."
+  float-lift: "Lift melayang"
+  float-lift-desc: "Lift melayang tidak lagi mengangkat pemain ke udara."
+  heal-block: "Blok penyembuh"
+  heal-block-desc: "Blok penyembuh berhenti menyembuhkan pemain di dekatnya."
+  harvester: "Pemanen"
+  harvester-desc: "Pemanen berhenti memanen dan menanam ulang tanaman."
+  warp-pads: "Pad warp"
+  warp-pads-desc: "Pemain tidak bisa memulai perjalanan dari pad warp di sini."
+  xp-collector: "Pengumpul XP"
+  xp-collector-desc: "Pengumpul berhenti mengumpulkan orb pengalaman."
+  chunk-loader: "Pemuat chunk"
+  chunk-loader-desc: "Pemuat chunk melepas chunk-nya dan berhenti memakai bahan bakar."
+  xp-burner: "Pembakar XP"
+  xp-burner-desc: "Pembakar XP berhenti mengubah item menjadi pengalaman."
+  mega-torch: "Mega obor"
+  mega-torch-desc: "Mega obor berhenti mencegah spawn di dekatnya."
+  item-lift: "Lift item"
+  item-lift-desc: "Lift item berhenti memindahkan item naik lewat rantai."
+  mob-gripper: "Pencengkeram mob"
+  mob-gripper-desc: "Pencengkeram mob berhenti menarik makhluk di dekatnya."
+  towers: "Menara"
+  towers-desc: "Menara baru tidak bisa terbentuk dan menara yang ada berhenti menembak."
+  traps: "Jebakan"
+  traps-desc: "Jebakan berhenti bereaksi terhadap tombol dan target di dekatnya."
+  furnace-upgrades: "Upgrade tungku"
+  furnace-upgrades-desc: "Tungku kehilangan bonus peleburannya."
+  workstations: "Bonus stasiun kerja"
+  workstations-desc: "Alat peracik dan api unggun kehilangan bonus upgrade-nya."
+  anvils: "Aturan landasan"
+  anvils-desc: "Pemain memakai aturan landasan standar."
+  grenades: "Granat"
+  grenades-desc: "Pemain tidak bisa melempar granat di sini dan ledakan granat tidak bisa mengubah blok di sini."
+
+qol:
+  workstation-click: "Menyelinap + klik kanan dengan tangan kosong untuk membuka upgrade."
+  cancel: "Batal"
+  locks: "Kunci Penyortir"
+  slot: "Slot {slot} · {state}"
+  held: "Jenis item yang dipegang · {state}"
+  locked: "Terkunci"
+  unlocked: "Terbuka"
+  clear-locks: "Hapus kunci"
+  clear-question: "Hapus semua kunci slot dan jenis item?"
+  clear-types: "Hapus semua kunci jenis item?"
+  clear-slots: "Hapus semua kunci slot?"
+  delete-group: "Hapus {group} beserta daftar {count} mesinnya?"
+  remove-title: "Hapus menara"
+  remove-drop: "Hapus menara milik {owner} di {world} ({x}, {y}, {z})? Upgrade hilang. Jarahan dan XP tersimpan akan jatuh di sana."
+  remove-loss: "Hapus menara milik {owner} di {world} ({x}, {y}, {z})? Upgrade, jarahan, dan XP tersimpan akan hilang."
+  owner-permission: "Menyaring berdasarkan pemilik memerlukan blockintegrations.admin."
+  overflow: "Pakai peti yang dituju untuk limpahan"
+  my-machines: "Mesinku"
+  overflow-short: "Peti limpahan"
+
+warp-failed: "Perjalanan gagal. Kamu bisa mencoba lagi sekarang."
+upgrade-storage: "Upgrade ditangguhkan sampai administrator memperbaiki penyimpanan mesin. XP-mu tetap aman."
+warp-one-way: "Sekali jalan · jangkauan kembali kurang {blocks} blok"
+anvil-claim: "Ambil alih landasan ini?"
+trap-storage: "Minta administrator memperbaiki penyimpanan jebakan."
+trap-server-limit: "Jebakan server: {count}/2048. Minta administrator mengosongkan satu slot."
+trap-owner-limit: "Jebakanmu: {count}/32. Hapus satu untuk mendaftarkan yang lain."
+break-upgraded: "Pakai Sentuhan Sutra untuk menyimpan upgrade, atau menyelinaplah saat menghancurkan untuk membuangnya."
+sort-no-items: "Tidak ada item terbuka untuk disortir di inventaris utamamu."
+sort-no-space: "Peti yang cocok tidak punya ruang."
+markers-hide: "Sembunyikan penanda menaraku"
+markers-show: "Tampilkan penanda menaraku"
+vacuum-result: "{moved} dipindahkan; {left} tertinggal di tanah."
+blueprint-partial: "Beli {count} dari {total} upgrade seharga {cost} XP?"
+restore-sharing: "Pulihkan akses tersimpan? {details}"
+overflow-all: "Peti limpahan serba guna: {chest}"
+transfer-furnace: "Pindahkan kepemilikan tungku"
+transfer-nearby: "Pilih penerima dalam delapan blok."
+transfer-confirm: "Berikan tungku ini kepada {name}? Kamu menerima seluruh poin XP-nya."
+transfer-done: "Dipindahkan ke {name}. Kamu menerima {xp} XP."
+clear-watches: "Berhenti memantau mesin yang tidak tersedia ({count})"
+trap-incomplete: "Hapus pendaftaran jebakan yang tidak lengkap ini?"
+blueprint-purchase: "Pembelian cetak biru sebagian"

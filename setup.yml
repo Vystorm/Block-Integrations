@@ -8,7 +8,15 @@
     "it": "Alcune scelte rapide per BlockIntegrations. Il resto resta predefinito.",
     "pt_br": "Algumas escolhas rápidas para BlockIntegrations. O resto fica no padrão.",
     "ru": "Несколько быстрых решений для BlockIntegrations. Остальное останется по умолчанию.",
-    "zh_cn": "BlockIntegrations 的几个快速选项，其余保持默认。"
+    "zh_cn": "BlockIntegrations 的几个快速选项，其余保持默认。",
+    "nl": "Een paar snelle keuzes voor BlockIntegrations. Al het andere blijft op standaard.",
+    "pl": "Kilka szybkich wyborów dla BlockIntegrations. Cała reszta zostaje na wartościach domyślnych.",
+    "id": "Beberapa pilihan cepat untuk BlockIntegrations. Selebihnya tetap pada default.",
+    "ja": "BlockIntegrations のいくつかの簡単な選択です。それ以外は標準のままです。",
+    "ko": "BlockIntegrations의 간단한 선택 몇 가지입니다. 나머지는 기본값을 유지합니다.",
+    "tr": "BlockIntegrations için birkaç hızlı seçim. Geri kalan her şey varsayılan kalır.",
+    "vi": "Vài lựa chọn nhanh cho BlockIntegrations. Mọi thứ khác giữ mặc định.",
+    "el": "Μερικές γρήγορες επιλογές για το BlockIntegrations. Όλα τα άλλα μένουν στις προεπιλογές."
   },
   "questions": [
     {
@@ -21,7 +29,15 @@
         "it": "Raggio di smistamento in blocchi?",
         "pt_br": "Raio de organização em blocos?",
         "ru": "Радиус сортировки в блоках?",
-        "zh_cn": "整理半径（格）？"
+        "zh_cn": "整理半径（格）？",
+        "nl": "Sorteerstraal in blokken?",
+        "pl": "Promień sortowania w blokach?",
+        "id": "Radius penyortiran dalam blok?",
+        "ja": "仕分けの範囲 (ブロック)？",
+        "ko": "정리 반경 (블록)?",
+        "tr": "Ayırma yarıçapı (blok)?",
+        "vi": "Bán kính phân loại (khối)?",
+        "el": "Ακτίνα ταξινόμησης σε μπλοκ;"
       },
       "type": "number",
       "target": "config.yml:radius",
@@ -38,7 +54,15 @@
         "it": "Raggio di aspirazione in blocchi?",
         "pt_br": "Raio de aspiração em blocos?",
         "ru": "Радиус пылесоса в блоках?",
-        "zh_cn": "吸取半径（格）？"
+        "zh_cn": "吸取半径（格）？",
+        "nl": "Stofzuigerstraal in blokken?",
+        "pl": "Promień odkurzacza w blokach?",
+        "id": "Radius penyedot dalam blok?",
+        "ja": "吸引の範囲 (ブロック)？",
+        "ko": "진공 반경 (블록)?",
+        "tr": "Vakum yarıçapı (blok)?",
+        "vi": "Bán kính máy hút (khối)?",
+        "el": "Ακτίνα σκούπας σε μπλοκ;"
       },
       "type": "number",
       "target": "config.yml:vacuum.radius",
@@ -55,7 +79,15 @@
         "it": "Attivare i potenziamenti delle combo? Le macchine funzionano anche senza potenziamenti.",
         "pt_br": "Ativar melhorias de combos? As máquinas também funcionam sem melhorias.",
         "ru": "Включить улучшения комбинаций? Машины работают и без улучшений.",
-        "zh_cn": "启用组合升级？关闭升级后机器仍可运行。"
+        "zh_cn": "启用组合升级？关闭升级后机器仍可运行。",
+        "nl": "Combo-upgrades inschakelen? Machines werken ook zonder upgrades.",
+        "pl": "Włączyć ulepszenia kombinacji? Maszyny działają także bez ulepszeń.",
+        "id": "Aktifkan upgrade kombinasi? Mesin tetap berfungsi tanpa upgrade.",
+        "ja": "コンボ強化を有効にしますか？強化がオフでもマシンは動作します。",
+        "ko": "콤보 업그레이드를 켤까요? 업그레이드가 꺼져도 기계는 작동합니다.",
+        "tr": "Kombinasyon yükseltmeleri etkinleştirilsin mi? Makineler yükseltmeler kapalıyken de çalışır.",
+        "vi": "Bật nâng cấp tổ hợp? Máy vẫn hoạt động khi tắt nâng cấp.",
+        "el": "Ενεργοποίηση αναβαθμίσεων συνδυασμών; Οι μηχανές λειτουργούν και χωρίς αναβαθμίσεις."
       },
       "type": "choice",
       "recommended": "on",
@@ -70,7 +102,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:combos.enabled": true
@@ -86,7 +126,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:combos.enabled": false
@@ -104,7 +152,15 @@
         "it": "Attivare le piattaforme di teletrasporto?",
         "pt_br": "Ativar plataformas de teleporte?",
         "ru": "Включить телепорт-платформы?",
-        "zh_cn": "启用传送垫？"
+        "zh_cn": "启用传送垫？",
+        "nl": "Warppads inschakelen?",
+        "pl": "Włączyć płyty teleportacyjne?",
+        "id": "Aktifkan pad warp?",
+        "ja": "ワープパッドを有効にしますか？",
+        "ko": "워프 패드를 켤까요?",
+        "tr": "Işınlanma plakaları etkinleştirilsin mi?",
+        "vi": "Bật bệ dịch chuyển?",
+        "el": "Ενεργοποίηση πλακών μεταφοράς;"
       },
       "type": "choice",
       "recommended": "on",
@@ -119,7 +175,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:combos.warp-pad.enabled": true
@@ -135,7 +199,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:combos.warp-pad.enabled": false
@@ -153,7 +225,15 @@
         "it": "Consentire i progetti delle macchine (copiare i livelli tra macchine)?",
         "pt_br": "Permitir projetos de máquinas (copiar níveis entre máquinas)?",
         "ru": "Разрешить чертежи машин (копирование уровней между машинами)?",
-        "zh_cn": "允许机器蓝图（在机器之间复制升级等级）？"
+        "zh_cn": "允许机器蓝图（在机器之间复制升级等级）？",
+        "nl": "Machineblauwdrukken toestaan (upgradeniveaus tussen machines kopiëren)?",
+        "pl": "Zezwolić na plany maszyn (kopiowanie poziomów ulepszeń między maszynami)?",
+        "id": "Izinkan cetak biru mesin (menyalin level upgrade antar mesin)?",
+        "ja": "マシン設計図 (マシン間で強化レベルをコピー) を許可しますか？",
+        "ko": "기계 설계도 (기계 간 업그레이드 레벨 복사)를 허용할까요?",
+        "tr": "Makine planlarına izin verilsin mi (makineler arasında yükseltme seviyelerini kopyalama)?",
+        "vi": "Cho phép bản thiết kế máy (sao chép cấp nâng cấp giữa các máy)?",
+        "el": "Να επιτρέπονται τα σχέδια μηχανών (αντιγραφή επιπέδων αναβάθμισης μεταξύ μηχανών);"
       },
       "type": "choice",
       "recommended": "on",
@@ -168,7 +248,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:machine-blueprints.enabled": true
@@ -184,7 +272,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:machine-blueprints.enabled": false
@@ -205,7 +301,15 @@
           "it": "Trasporto",
           "pt_br": "Transporte",
           "ru": "Транспорт",
-          "zh_cn": "运输"
+          "zh_cn": "运输",
+          "nl": "Transport",
+          "pl": "Transport",
+          "id": "Transportasi",
+          "ja": "移動",
+          "ko": "운송",
+          "tr": "Taşıma",
+          "vi": "Vận chuyển",
+          "el": "Μεταφορά"
         },
         "description": {
           "en": "Launchers, sprint boosters, float lifts, warp pads and chain item lifts move players and items.",
@@ -215,7 +319,15 @@
           "it": "Lanciatori, booster di corsa, ascensori fluttuanti, piattaforme di teletrasporto e montacarichi a catena spostano giocatori e oggetti.",
           "pt_br": "Lançadores, impulsionadores de corrida, elevadores flutuantes, plataformas de teleporte e elevadores de itens com correntes movem jogadores e itens.",
           "ru": "Пусковые блоки, ускорители бега, парящие лифты, телепорт-платформы и цепные лифты для предметов перемещают игроков и предметы.",
-          "zh_cn": "弹射器、冲刺加速器、漂浮升降梯、传送垫和锁链物品升降机可移动玩家和物品。"
+          "zh_cn": "弹射器、冲刺加速器、漂浮升降梯、传送垫和锁链物品升降机可移动玩家和物品。",
+          "nl": "Lanceerders, sprintversnellers, zweeflifts, warppads en kettingliften verplaatsen spelers en items.",
+          "pl": "Wyrzutnie, przyspieszacze sprintu, windy lewitacji, płyty teleportacyjne i windy łańcuchowe przenoszą graczy i przedmioty.",
+          "id": "Peluncur, penguat lari, lift melayang, pad warp, dan lift rantai item memindahkan pemain dan item.",
+          "ja": "ランチャー、ダッシュブースター、浮遊リフト、ワープパッド、チェーンリフトがプレイヤーやアイテムを運びます。",
+          "ko": "발사기, 달리기 부스터, 부유 승강기, 워프 패드, 쇠사슬 승강기가 플레이어와 아이템을 옮깁니다.",
+          "tr": "Fırlatıcılar, koşu hızlandırıcılar, süzülme asansörleri, ışınlanma plakaları ve zincir eşya asansörleri oyuncuları ve eşyaları taşır.",
+          "vi": "Bệ phóng, bệ tăng tốc chạy, thang lơ lửng, bệ dịch chuyển và thang xích vật phẩm di chuyển người chơi và vật phẩm.",
+          "el": "Εκτοξευτές, ενισχυτές τρεξίματος, ανελκυστήρες αιώρησης, πλάκες μεταφοράς και ανελκυστήρες αλυσίδας μετακινούν παίκτες και αντικείμενα."
         },
         "recommended": true,
         "switches": [
@@ -237,7 +349,15 @@
           "it": "Smistamento e aspiratore",
           "pt_br": "Organizador e aspirador",
           "ru": "Сортировка и пылесос",
-          "zh_cn": "整理与吸取"
+          "zh_cn": "整理与吸取",
+          "nl": "Sorteren en stofzuigen",
+          "pl": "Sortowanie i odkurzanie",
+          "id": "Penyortiran dan penyedotan",
+          "ja": "仕分けと吸引",
+          "ko": "정리와 진공",
+          "tr": "Ayırma ve vakum",
+          "vi": "Phân loại và hút",
+          "el": "Ταξινόμηση και σκούπα"
         },
         "description": {
           "en": "Pressure plates on copper sort nearby chests and pull in dropped items, also automatically.",
@@ -247,7 +367,15 @@
           "it": "Piastre a pressione sul rame ordinano le casse vicine e aspirano gli oggetti a terra, anche in automatico.",
           "pt_br": "Placas de pressão sobre cobre organizam baús próximos e puxam itens no chão, também automaticamente.",
           "ru": "Нажимные плиты на меди сортируют ближайшие сундуки и собирают выпавшие предметы, в том числе автоматически.",
-          "zh_cn": "铜块上的压力板会整理附近的箱子并吸取掉落物，也可自动运行。"
+          "zh_cn": "铜块上的压力板会整理附近的箱子并吸取掉落物，也可自动运行。",
+          "nl": "Drukplaten op koper sorteren nabije kisten en zuigen gevallen items op, ook automatisch.",
+          "pl": "Płyty naciskowe na miedzi sortują pobliskie skrzynie i zasysają upuszczone przedmioty, także automatycznie.",
+          "id": "Pelat tekan di atas tembaga menyortir peti terdekat dan menyedot item jatuh, juga secara otomatis.",
+          "ja": "銅の上の感圧板が近くのチェストに仕分けし、落下アイテムを自動でも吸い込みます。",
+          "ko": "구리 위의 압력판이 근처 상자를 정리하고 떨어진 아이템을 자동으로도 빨아들입니다.",
+          "tr": "Bakır üstündeki basınç plakaları yakındaki sandıkları ayırır ve düşmüş eşyaları çeker, otomatik olarak da.",
+          "vi": "Tấm áp lực trên đồng phân loại các rương gần đó và hút vật phẩm rơi, cả tự động.",
+          "el": "Πλάκες πίεσης πάνω σε χαλκό ταξινομούν κοντινά σεντούκια και τραβούν πεσμένα αντικείμενα, και αυτόματα."
         },
         "recommended": true,
         "switches": [
@@ -267,7 +395,15 @@
           "it": "Agricoltura",
           "pt_br": "Agricultura",
           "ru": "Фермерство",
-          "zh_cn": "农业"
+          "zh_cn": "农业",
+          "nl": "Landbouw",
+          "pl": "Rolnictwo",
+          "id": "Pertanian",
+          "ja": "農業",
+          "ko": "농업",
+          "tr": "Çiftçilik",
+          "vi": "Nông nghiệp",
+          "el": "Γεωργία"
         },
         "description": {
           "en": "Harvesters, crop planters, XP collectors and burners, mob grippers and portable spawners.",
@@ -277,7 +413,15 @@
           "it": "Mietitrici, piantatrici, raccoglitori e bruciatori di XP, pinze per mob e generatori portatili.",
           "pt_br": "Colheitadeiras, plantadeiras, coletores e queimadores de XP, garras de mobs e geradores portáteis.",
           "ru": "Комбайны, сеялки, сборщики и сжигатели опыта, захваты для мобов и переносные спавнеры.",
-          "zh_cn": "收割机、播种器、经验收集器与焚化器、生物抓取器和便携刷怪笼。"
+          "zh_cn": "收割机、播种器、经验收集器与焚化器、生物抓取器和便携刷怪笼。",
+          "nl": "Oogsters, gewasplanters, XP-verzamelaars en -branders, mobgrijpers en draagbare spawners.",
+          "pl": "Żniwiarki, sadzarki upraw, zbieracze i palniki XP, chwytacze mobów i przenośne spawnery.",
+          "id": "Pemanen, penanam tanaman, pengumpul dan pembakar XP, pencengkeram mob, dan spawner portabel.",
+          "ja": "収穫機、作物植栽機、XPコレクターとバーナー、モブグリッパー、携帯スポナー。",
+          "ko": "수확기, 작물 심기 장치, XP 수집기와 소각기, 몹 그리퍼, 휴대용 스포너.",
+          "tr": "Hasatçılar, ürün ekiciler, XP toplayıcılar ve yakıcılar, mob tutucular ve taşınabilir spawner'lar.",
+          "vi": "Máy thu hoạch, máy trồng cây, máy thu và máy đốt XP, máy kẹp quái và lồng sinh quái di động.",
+          "el": "Θεριστές, φυτευτές καλλιεργειών, συλλέκτες και καυστήρες XP, αρπάκτες mob και φορητά spawner."
         },
         "recommended": true,
         "switches": [
@@ -299,7 +443,15 @@
           "it": "Difesa",
           "pt_br": "Defesa",
           "ru": "Оборона",
-          "zh_cn": "防御"
+          "zh_cn": "防御",
+          "nl": "Verdediging",
+          "pl": "Obrona",
+          "id": "Pertahanan",
+          "ja": "防衛",
+          "ko": "방어",
+          "tr": "Savunma",
+          "vi": "Phòng thủ",
+          "el": "Άμυνα"
         },
         "description": {
           "en": "Attack towers, monster traps, guard hives, heal blocks and mega torches that keep hostile mobs away.",
@@ -309,7 +461,15 @@
           "it": "Torri d’attacco, trappole per mostri, alveari guardiani, blocchi di cura e mega torce che tengono lontani i mob ostili.",
           "pt_br": "Torres de ataque, armadilhas de monstros, colmeias guardiãs, blocos de cura e megatochas que afastam mobs hostis.",
           "ru": "Боевые башни, ловушки для монстров, ульи-стражи, лечебные блоки и мегафакелы, отгоняющие враждебных мобов.",
-          "zh_cn": "攻击塔、怪物陷阱、守卫蜂巢、治疗方块以及驱赶敌对生物的巨型火把。"
+          "zh_cn": "攻击塔、怪物陷阱、守卫蜂巢、治疗方块以及驱赶敌对生物的巨型火把。",
+          "nl": "Aanvalstorens, monstervallen, bewakerskasten, genezingsblokken en megafakkels die vijandige mobs weghouden.",
+          "pl": "Wieże ataku, pułapki na potwory, ule strażnicze, bloki leczące i mega pochodnie odstraszające wrogie moby.",
+          "id": "Menara serang, jebakan monster, sarang penjaga, blok penyembuh, dan mega obor yang menjauhkan mob musuh.",
+          "ja": "攻撃タワー、モンストラップ、ガード巣箱、回復ブロック、敵モブを遠ざけるメガトーチ。",
+          "ko": "공격 타워, 몬스터 함정, 경비 벌집, 치유 블록, 적대적 몹을 막는 메가 횃불.",
+          "tr": "Saldırı kuleleri, canavar tuzakları, bekçi kovanları, iyileştirme blokları ve düşman mob'ları uzak tutan mega meşaleler.",
+          "vi": "Tháp tấn công, bẫy quái, tổ ong canh gác, khối hồi máu và đuốc khổng lồ giữ quái thù địch tránh xa.",
+          "el": "Πύργοι επίθεσης, παγίδες τεράτων, κυψέλες φρουροί, μπλοκ θεραπείας και μεγάλοι πυρσοί που κρατούν μακριά τα εχθρικά mob."
         },
         "recommended": true,
         "switches": [
@@ -331,7 +491,15 @@
           "it": "Postazioni di lavoro",
           "pt_br": "Estações de trabalho",
           "ru": "Рабочие блоки",
-          "zh_cn": "工作方块"
+          "zh_cn": "工作方块",
+          "nl": "Werkstations",
+          "pl": "Stanowiska",
+          "id": "Stasiun kerja",
+          "ja": "作業台",
+          "ko": "작업대",
+          "tr": "İstasyonlar",
+          "vi": "Trạm làm việc",
+          "el": "Σταθμοί εργασίας"
         },
         "description": {
           "en": "Upgradable furnaces, anvils, enchanting tables, brewing stands and campfires. Off: they work as in vanilla.",
@@ -341,7 +509,15 @@
           "it": "Fornaci, incudini, tavoli per incantesimi, alambicchi e falò potenziabili. Disattivo: funzionano come in vanilla.",
           "pt_br": "Fornalhas, bigornas, mesas de encantamento, suportes de poções e fogueiras melhoráveis. Desligado: funcionam como no vanilla.",
           "ru": "Улучшаемые печи, наковальни, столы зачарований, варочные стойки и костры. Выкл.: работают как в ванильной игре.",
-          "zh_cn": "可升级的熔炉、铁砧、附魔台、酿造台和营火。关闭时按原版方式工作。"
+          "zh_cn": "可升级的熔炉、铁砧、附魔台、酿造台和营火。关闭时按原版方式工作。",
+          "nl": "Upgradebare ovens, aambeelden, betoveringstafels, brouwstandaarden en kampvuren. Uit: ze werken zoals in vanilla.",
+          "pl": "Ulepszalne piece, kowadła, stoły do zaklinania, statywy alchemiczne i ogniska. Wyłączone: działają jak w vanilla.",
+          "id": "Tungku yang bisa di-upgrade, landasan, meja pesona, alat peracik, dan api unggun. Mati: berfungsi seperti vanilla.",
+          "ja": "強化できるかまど、金床、エンチャントテーブル、醸造台、焚き火。オフ: バニラと同じ動作。",
+          "ko": "업그레이드 가능한 화로, 모루, 마법 부여대, 양조대, 모닥불. 꺼짐: 바닐라처럼 작동.",
+          "tr": "Yükseltilebilir fırınlar, örsler, büyü masaları, simya sehpaları ve kamp ateşleri. Kapalı: vanilla'daki gibi çalışırlar.",
+          "vi": "Lò nung nâng cấp được, đe, bàn phù phép, bàn pha thuốc và lửa trại. Tắt: hoạt động như vanilla.",
+          "el": "Αναβαθμίσιμοι φούρνοι, άκμονες, τραπέζια μαγέματος, βάσεις παρασκευής και φωτιές κατασκήνωσης. Ανενεργό: λειτουργούν όπως στο vanilla."
         },
         "recommended": true,
         "switches": [
@@ -363,7 +539,15 @@
           "it": "Potenziamenti delle macchine",
           "pt_br": "Melhorias de máquinas",
           "ru": "Улучшения машин",
-          "zh_cn": "机器升级"
+          "zh_cn": "机器升级",
+          "nl": "Machine-upgrades",
+          "pl": "Ulepszenia maszyn",
+          "id": "Upgrade mesin",
+          "ja": "マシン強化",
+          "ko": "기계 업그레이드",
+          "tr": "Makine yükseltmeleri",
+          "vi": "Nâng cấp máy",
+          "el": "Αναβαθμίσεις μηχανών"
         },
         "description": {
           "en": "Players buy permanent upgrade levels for block combos with XP and copy them with blueprints. Off: machines run at their base level.",
@@ -373,7 +557,15 @@
           "it": "I giocatori comprano con XP livelli di potenziamento permanenti per le combo e li copiano con i progetti. Disattivo: le macchine funzionano al livello base.",
           "pt_br": "Os jogadores compram com XP níveis de melhoria permanentes para combos e os copiam com projetos. Desligado: as máquinas funcionam no nível básico.",
           "ru": "Игроки покупают за опыт постоянные уровни улучшений для комбинаций блоков и копируют их чертежами. Выкл.: машины работают на базовом уровне.",
-          "zh_cn": "玩家用经验为方块组合购买永久升级等级，并可用蓝图复制。关闭时机器以基础等级运行。"
+          "zh_cn": "玩家用经验为方块组合购买永久升级等级，并可用蓝图复制。关闭时机器以基础等级运行。",
+          "nl": "Spelers kopen met XP blijvende upgradeniveaus voor blokcombo's en kopiëren ze met blauwdrukken. Uit: machines draaien op hun basisniveau.",
+          "pl": "Gracze kupują za XP stałe poziomy ulepszeń kombinacji bloków i kopiują je planami. Wyłączone: maszyny działają na poziomie bazowym.",
+          "id": "Pemain membeli level upgrade permanen untuk kombinasi blok dengan XP dan menyalinnya dengan cetak biru. Mati: mesin berjalan pada level dasar.",
+          "ja": "プレイヤーはXPでブロックコンボの永続強化を購入し、設計図でコピーできます。オフ: マシンは基本レベルで動作。",
+          "ko": "플레이어가 XP로 블록 콤보의 영구 업그레이드 레벨을 구매하고 설계도로 복사합니다. 꺼짐: 기계는 기본 레벨로 작동.",
+          "tr": "Oyuncular XP ile blok kombinasyonları için kalıcı yükseltme seviyeleri satın alır ve planlarla kopyalar. Kapalı: makineler temel seviyede çalışır.",
+          "vi": "Người chơi mua cấp nâng cấp vĩnh viễn cho tổ hợp khối bằng XP và sao chép bằng bản thiết kế. Tắt: máy chạy ở cấp cơ bản.",
+          "el": "Οι παίκτες αγοράζουν με XP μόνιμα επίπεδα αναβάθμισης για συνδυασμούς μπλοκ και τα αντιγράφουν με σχέδια. Ανενεργό: οι μηχανές λειτουργούν στο βασικό επίπεδο."
         },
         "recommended": true,
         "switches": [
@@ -391,7 +583,15 @@
           "it": "Caricatori di chunk",
           "pt_br": "Carregadores de chunks",
           "ru": "Загрузчики чанков",
-          "zh_cn": "区块加载器"
+          "zh_cn": "区块加载器",
+          "nl": "Chunkloaders",
+          "pl": "Ładowarki chunków",
+          "id": "Pemuat chunk",
+          "ja": "チャンクローダー",
+          "ko": "청크 로더",
+          "tr": "Chunk yükleyiciler",
+          "vi": "Máy tải chunk",
+          "el": "Φορτωτές chunk"
         },
         "description": {
           "en": "Player-built loaders keep chunks loaded for XP fuel; player mode also spawns hostile mobs there. Adds server load.",
@@ -401,7 +601,15 @@
           "it": "Caricatori costruiti dai giocatori tengono caricati i chunk in cambio di carburante XP; la modalità giocatore vi genera anche mob ostili. Aumenta il carico del server.",
           "pt_br": "Carregadores construídos por jogadores mantêm chunks carregados com combustível de XP; o modo jogador também gera mobs hostis lá. Aumenta a carga do servidor.",
           "ru": "Построенные игроками загрузчики держат чанки загруженными за топливо-опыт; режим игрока также порождает там враждебных мобов. Повышает нагрузку на сервер.",
-          "zh_cn": "玩家建造的加载器消耗经验燃料保持区块加载；玩家模式还会在那里生成敌对生物。会增加服务器负载。"
+          "zh_cn": "玩家建造的加载器消耗经验燃料保持区块加载；玩家模式还会在那里生成敌对生物。会增加服务器负载。",
+          "nl": "Door spelers gebouwde loaders houden chunks geladen voor XP-brandstof; de spelermodus laat daar ook vijandige mobs spawnen. Verhoogt de serverbelasting.",
+          "pl": "Ładowarki zbudowane przez graczy utrzymują chunki załadowane za paliwo XP; tryb gracza wywołuje tam też wrogie moby. Zwiększa obciążenie serwera.",
+          "id": "Pemuat buatan pemain menjaga chunk tetap termuat dengan bahan bakar XP; mode pemain juga memunculkan mob musuh di sana. Menambah beban server.",
+          "ja": "プレイヤーが建てたローダーはXP燃料でチャンクを保持し、プレイヤーモードでは敵モブもスポーンします。サーバー負荷が増えます。",
+          "ko": "플레이어가 지은 로더가 XP 연료로 청크를 유지하며, 플레이어 모드에서는 적대적 몹도 생성됩니다. 서버 부하가 늘어납니다.",
+          "tr": "Oyuncuların kurduğu yükleyiciler XP yakıtıyla chunk'ları yüklü tutar; oyuncu modu orada düşman mob'ları da doğurur. Sunucu yükünü artırır.",
+          "vi": "Máy tải do người chơi xây giữ chunk được tải bằng nhiên liệu XP; chế độ người chơi còn sinh quái thù địch ở đó. Tăng tải máy chủ.",
+          "el": "Οι φορτωτές που χτίζουν οι παίκτες κρατούν chunk φορτωμένα με καύσιμο XP· η λειτουργία παίκτη δημιουργεί εκεί και εχθρικά mob. Αυξάνει το φορτίο του διακομιστή."
         },
         "recommended": false,
         "switches": [
@@ -419,7 +627,15 @@
           "it": "Granate",
           "pt_br": "Granadas",
           "ru": "Гранаты",
-          "zh_cn": "手榴弹"
+          "zh_cn": "手榴弹",
+          "nl": "Granaten",
+          "pl": "Granaty",
+          "id": "Granat",
+          "ja": "グレネード",
+          "ko": "수류탄",
+          "tr": "Bombalar",
+          "vi": "Lựu đạn",
+          "el": "Χειροβομβίδες"
         },
         "description": {
           "en": "Craftable throwing grenades that fill holes, dig, grow plants, plant seeds or place torches where they land.",
@@ -429,7 +645,15 @@
           "it": "Granate da lancio fabbricabili che riempiono buche, scavano, fanno crescere piante, seminano o piazzano torce dove atterrano.",
           "pt_br": "Granadas de arremesso fabricáveis que enchem buracos, cavam, fazem plantas crescer, plantam sementes ou colocam tochas onde caem.",
           "ru": "Создаваемые гранаты, которые там, куда упали, засыпают ямы, копают, ускоряют рост растений, сажают семена или ставят факелы.",
-          "zh_cn": "可合成的投掷手榴弹，落地处会填坑、挖掘、催生植物、播种或放置火把。"
+          "zh_cn": "可合成的投掷手榴弹，落地处会填坑、挖掘、催生植物、播种或放置火把。",
+          "nl": "Te craften werpgranaten die gaten vullen, graven, planten laten groeien, zaden planten of fakkels plaatsen waar ze landen.",
+          "pl": "Rzemieślnicze granaty do rzucania, które wypełniają dziury, kopią, ożywiają rośliny, sadzą nasiona lub stawiają pochodnie tam, gdzie wylądują.",
+          "id": "Granat lempar yang bisa dibuat, mengisi lubang, menggali, menumbuhkan tanaman, menanam benih, atau memasang obor di tempat mendarat.",
+          "ja": "クラフトできる投擲グレネード。着地点で穴を埋め、掘り、植物を育て、種を植え、松明を置きます。",
+          "ko": "제작 가능한 투척 수류탄. 떨어진 곳의 구멍을 메우고, 파고, 식물을 키우고, 씨앗을 심거나 횃불을 놓습니다.",
+          "tr": "Üretilebilir fırlatma bombaları; düştükleri yerde çukurları doldurur, kazar, bitkileri büyütür, tohum eker veya meşale koyar.",
+          "vi": "Lựu đạn ném chế tạo được, lấp hố, đào, làm cây lớn, trồng hạt hoặc đặt đuốc nơi chúng rơi xuống.",
+          "el": "Χειροβομβίδες ρίψης που κατασκευάζονται και γεμίζουν τρύπες, σκάβουν, μεγαλώνουν φυτά, φυτεύουν σπόρους ή βάζουν πυρσούς εκεί που προσγειώνονται."
         },
         "recommended": false,
         "switches": [
@@ -456,7 +680,15 @@
           "it": "Solo postazioni di lavoro migliori",
           "pt_br": "Apenas estações de trabalho melhores",
           "ru": "Только улучшенные рабочие блоки",
-          "zh_cn": "仅增强工作方块"
+          "zh_cn": "仅增强工作方块",
+          "nl": "Alleen betere werkstations",
+          "pl": "Tylko lepsze stanowiska",
+          "id": "Hanya stasiun kerja yang lebih baik",
+          "ja": "作業台のみ強化",
+          "ko": "더 나은 작업대만",
+          "tr": "Yalnızca daha iyi istasyonlar",
+          "vi": "Chỉ trạm làm việc tốt hơn",
+          "el": "Μόνο καλύτεροι σταθμοί εργασίας"
         },
         "groups": [
           "workstations"
@@ -472,7 +704,15 @@
           "it": "Macchine senza difesa (niente torri, trappole, caricatori di chunk o granate)",
           "pt_br": "Máquinas sem defesa (sem torres, armadilhas, carregadores de chunks ou granadas)",
           "ru": "Машины без обороны (без башен, ловушек, загрузчиков чанков и гранат)",
-          "zh_cn": "无防御的机器（无攻击塔、陷阱、区块加载器或手榴弹）"
+          "zh_cn": "无防御的机器（无攻击塔、陷阱、区块加载器或手榴弹）",
+          "nl": "Machines zonder verdediging (geen torens, vallen, chunkloaders of granaten)",
+          "pl": "Maszyny bez obrony (bez wież, pułapek, ładowarek chunków i granatów)",
+          "id": "Mesin tanpa pertahanan (tanpa menara, jebakan, pemuat chunk, atau granat)",
+          "ja": "防衛なしのマシン (タワー、トラップ、チャンクローダー、グレネードなし)",
+          "ko": "방어 없는 기계 (타워, 함정, 청크 로더, 수류탄 없음)",
+          "tr": "Savunmasız makineler (kule, tuzak, chunk yükleyici veya bomba yok)",
+          "vi": "Máy không có phòng thủ (không tháp, bẫy, máy tải chunk hay lựu đạn)",
+          "el": "Μηχανές χωρίς άμυνα (χωρίς πύργους, παγίδες, φορτωτές chunk ή χειροβομβίδες)"
         },
         "groups": [
           "transport",

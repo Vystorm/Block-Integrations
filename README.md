@@ -141,7 +141,7 @@ Since 2.56.0 every block of a finished combo (the top block and the blocks under
 
 - With the Vystorm client mod you get waypoints over your towers, a toast when a loot chest is full, and tooltips on carried upgrade blocks.
 - With Vystorm Core's web platform there is a "Blocks & Towers" page (`/bi web`) listing your structures, with upgrades, tower loot and a building guide.
-- Seven languages (English, German, French, Italian, Brazilian Portuguese, Russian, Simplified Chinese), per player.
+- 16 languages (English, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Simplified Chinese, Dutch, Polish, Indonesian, Japanese, Korean, Turkish, Vietnamese and Greek), per player.
 
 ## Area flags
 

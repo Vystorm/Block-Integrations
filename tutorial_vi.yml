@@ -1,0 +1,276 @@
+title: 'BlockIntegrations'
+permission: blockintegrations.use
+pages:
+  - title: 'Bắt đầu'
+    text: |
+      BlockIntegrations tạo chức năng trực tiếp từ các khối trong thế giới. Mười hai tổ hợp khối, các tháp và lò nung nâng cấp được hoạt động độc lập với nhau.
+
+      1. Xây trọn vẹn công trình được mô tả bên dưới.
+      2. Dùng khối chức năng trên cùng hoặc thực hiện thao tác được mô tả.
+      3. Với công trình nâng cấp được, ngồi xổm + nhấp chuột phải để mở menu và trả tiền nâng cấp bằng điểm XP thật.
+
+      Tổng quan trong game: /vmenu → Building & Tech → Blocks & Upgrades (hoặc /bi). Ở đó có hướng dẫn cho tổ hợp, tháp và lò nung; trong chat bạn cũng có thể dùng /bi combos, /bi towers và /bi furnaces. Mỗi hướng dẫn cần quyền tương ứng.
+
+      Mọi menu nâng cấp đều có nút "← Quay lại" (về tổng quan) và "⌂ Menu chính".
+
+      Nếu một tổ hợp hoặc tháp chưa hoàn chỉnh, hãy ngồi xổm + nhấp chuột phải vào khối điều khiển có khả năng nhất (với quyền tương ứng) để xem các khối thiếu hoặc sai cùng tọa độ. Việc kiểm tra chỉ đọc các chunk đã tải và không bao giờ sửa gì.
+  - title: 'Máy phân loại túi đồ'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/sorter.gif"
+    text: |
+      Máy phân loại chuyển vật phẩm từ túi đồ chính của bạn vào các rương gần đó đã chứa cùng loại vật phẩm.
+
+      1. Đặt tấm áp lực nhẹ (vàng) lên bất kỳ khối xây dựng đồng đầy đủ.
+      2. Đặt các rương ở gần và bỏ vào mỗi rương một vật phẩm mẫu của từng loại.
+      3. Nhảy lên tấm: các ô 9–35 được phân loại; thanh nhanh, giáp và tay phụ không bị đụng tới.
+      4. Ngồi xổm + nhấp chuột phải vào tấm để nâng cấp tầm hoặc thời gian hồi. Tầm mặc định là 10 khối.
+  - title: 'Máy hút vật phẩm'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/vacuum.gif"
+    text: |
+      Máy hút kéo vật phẩm rơi vào và ưu tiên phân loại chúng vào rương.
+
+      1. Đặt tấm áp lực nặng (sắt) lên bất kỳ khối xây dựng đồng đầy đủ.
+      2. Đặt các rương đã phân loại sẵn ở gần nếu muốn vật phẩm vào đó.
+      3. Nhảy lên tấm. Chỉ khi hoàn toàn không có rương nào trong vùng tìm kiếm, vật phẩm mới vào túi đồ chính của bạn.
+      4. Ngồi xổm + nhấp chuột phải vào tấm để nâng cấp tầm hoặc thời gian hồi. Mặc định: bán kính 20 khối và thời gian hồi 20 tick.
+      5. Chủ sở hữu: ngồi xổm + nhấp chuột phải vào tấm và chọn "Tự động: bật". Khi đó máy hút tự thu vật phẩm rơi phù hợp vào các rương (mặc định mỗi 5 giây), không bao giờ vào túi đồ.
+  - title: 'Bệ phóng và vùng slime'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/launcher.gif"
+    text: |
+      Bệ phóng định hướng phóng bạn theo hướng bạn đang nhìn.
+
+      1. Đặt khối slime lên khối đá đỏ rồi nhảy lên.
+      2. Để tạo vùng, xếp chín khối slime thành hình 3×3 phẳng cùng độ cao; đá đỏ chỉ đặt dưới khối giữa.
+      3. Cả chín khối dùng sức mạnh và thời gian hồi của khối giữa. Ngồi xổm + nhấp chuột phải vào khối bất kỳ của vùng để mở menu nâng cấp chung.
+      4. Sức mạnh và thời gian hồi có thể nâng cấp. Sức mạnh mặc định 1,70 cho khoảng 15 khối khi nhìn ngang; thời gian hồi là 20 tick.
+  - title: 'Bệ tăng tốc chạy'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/booster.gif"
+    text: |
+      Bệ tăng tốc làm người chơi đang chạy nước rút nhanh hơn theo hướng họ thật sự chạy.
+
+      1. Đặt băng, băng đá hoặc băng xanh trực tiếp lên khối đá đỏ.
+      2. Chạy nước rút trên khối băng.
+      3. Ngồi xổm + nhấp chuột phải vào khối băng để nâng cấp sức mạnh hoặc thời gian hồi.
+
+      Mặc định là sức mạnh 1,15 và thời gian hồi 10 tick. Theo mặc định, băng của bệ tăng tốc không tan chảy.
+  - title: 'Thang lơ lửng và khối hồi máu'
+    permission: blockintegrations.combos
+    gif: "tutorial/key/float-lift-heal.gif"
+    text: |
+      Thang lơ lửng và khối hồi máu là các công trình hỗ trợ đứng yên.
+
+      1. Thang lơ lửng: đặt đất sét nung trắng lên khối đồng đầy đủ (hoặc xích) trên đá đỏ, nhảy và chạm vào đất sét nung. Nó phóng bạn thẳng lên và cho Levitation.
+      2. Nâng cấp sức mạnh, thời gian lơ lửng hoặc thời gian hồi bằng ngồi xổm + nhấp chuột phải. Cơ bản: 5 giây Levitation, thời gian hồi 60 tick.
+      3. Khối hồi máu: đặt khối mật ong trực tiếp lên đá đỏ.
+      4. Nó hồi máu cho người chơi trong hào quang mỗi 3 giây. Sau khi chịu sát thương, việc hồi máu dừng ít nhất 5 giây. Tầm, lượng hồi máu và thời gian hồi có thể nâng cấp.
+  - title: "Máy thu hoạch"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/harvester.gif"
+    text: |
+      Máy thu hoạch hái cây chín xung quanh, trồng lại chúng và lấp đầy rương tiếp giáp.
+
+      1. Đặt thùng ủ phân lên bó cỏ khô.
+      2. Tùy chọn: đặt rương sát vào thùng ủ phân hoặc bó cỏ khô. Nó được lấp trước; nếu không có rương, hoặc khi nó đầy, kho riêng của máy thu hoạch nhận sản phẩm (mặc định 27 ô).
+      3. Cứ 10 giây nó thu hoạch lúa mì, cà rốt, khoai tây, củ cải đường, nether wart, ca cao, dưa hấu, bí ngô, mía và tre đã chín trong 4 khối rồi trồng lại. Nó chỉ chờ khi cả rương lẫn kho đều đầy.
+      4. Ngồi xổm + nhấp chuột phải vào thùng ủ phân để nâng cấp (tầm, thời gian hồi) và chọn hồ sơ thu hoạch.
+      5. Nhấp chuột phải vào thùng ủ phân bằng tay không (hoặc Kho trong menu) để mở kho. Phễu chạm vào thùng ủ phân hoặc bó cỏ khô sẽ làm trống nó; phá thùng ủ phân sẽ làm rơi những gì nó chứa.
+  - title: "Bệ dịch chuyển"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/warp-pad.gif"
+    text: |
+      Bệ dịch chuyển đưa bạn tới các bệ khác của mình trong cùng thế giới.
+
+      1. Đặt đá nam châm lên hắc diện thạch khóc. Xây bệ thứ hai ở nơi khác.
+      2. Đứng trên đá nam châm và ngồi xổm: menu liệt kê các bệ khác của bạn, bệ bạn bè chia sẻ và bệ công khai trong tầm. Nhấp vào một bệ để đi.
+      3. Hai khối phía trên bệ đích phải trống. Tầm mặc định: 1500 khối; thời gian hồi: 5 giây.
+      4. Ngồi xổm + nhấp chuột phải vào đá nam châm để đổi tên, chia sẻ hoặc đặt công khai, hoặc nâng cấp khoảng cách và thời gian hồi. Chia sẻ mọi bệ của bạn bằng /bi warppads share NAME.
+  - title: "Máy thu XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-collector.gif"
+    text: |
+      Máy thu XP lưu trữ các quả cầu kinh nghiệm, ví dụ dưới một farm quái.
+
+      1. Đặt bàn phù phép lên khối ngọc lưu ly.
+      2. Nó hút các quả cầu trong 6 khối vào khối, tối đa 1500 điểm XP. Quả cầu trong 3 khối quanh một người chơi sẽ để lại cho người đó.
+      3. Ngồi xổm + nhấp chuột phải vào bàn để lấy 1 cấp hoặc tất cả (chủ sở hữu và quản trị viên). Nhấp chuột phải thường vẫn mở bàn phù phép.
+      4. Nâng cấp: tầm và sức chứa (+1500 mỗi cấp). Phá bàn sẽ làm đổ XP đã lưu thành các quả cầu.
+  - title: "Máy tải chunk"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/chunk-loader.gif"
+    text: |
+      Máy tải chunk đốt XP để giữ chunk được tải, cả khi bạn ngoại tuyến và sau khi khởi động lại.
+
+      1. Đặt mỏ neo hồi sinh lên hắc diện thạch khóc (mỏ neo đã nạp không được chấp nhận, và máy tải không bao giờ nạp được). Ngồi xổm + nhấp chuột phải vào mỏ neo bằng tay không để mở menu.
+      2. Nhiên liệu là XP: bỏ vào các vật phẩm máy đốt XP chấp nhận (than, than củi, gỗ, quặng, thỏi, ngọc ...) hoặc cho phễu hướng vào mỏ neo; chúng có giá trị XP đúng bằng ở máy đốt. Bạn cũng có thể bỏ XP từ thanh của mình vào. Không có gì lấy lại được.
+      3. Một than giữ một chunk trong một phút. Tầm: ban đầu 1×1; nâng cấp Tầm mở 3×3 và 5×5, tốn gấp 9 và 25 lần. Hiệu suất giảm mức dùng, Sức chứa tăng kho XP. Tắt nó để tiết kiệm XP.
+      4. Trong các chunk được giữ, khối, phễu, lò nung và thực thể vẫn hoạt động. Quái sinh ra tự nhiên và lồng sinh quái vẫn cần người chơi thật ở gần; ở một số máy chủ, cây trồng cũng chỉ lớn khi có người chơi ở gần.
+      5. Chế độ người chơi (mở khóa đắt, gấp 10 lần XP): quái thù địch sinh ra ở chỗ tối trong các chunk được giữ như thể có người chơi đứng đó, tới một mức tối đa. Không bao giờ bên trong đuốc khổng lồ hay khu vực được bảo vệ.
+      6. Hết XP, nó nhả các chunk và bảng điều khiển cảnh báo bạn nếu bạn theo dõi nó. Phá mỏ neo làm rơi vật phẩm và XP đã lưu. Tối đa 2 mỗi người chơi.
+  - title: "Máy đốt XP"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/xp-burner.gif"
+    text: |
+      Máy đốt XP biến vật phẩm thành kinh nghiệm đã lưu.
+
+      1. Đặt đá mài lên khối ngọc lưu ly. Nhấp chuột phải thường vẫn mở đá mài.
+      2. Ngồi xổm + nhấp chuột phải bằng tay không, nhấp Đầu vào và bỏ vật phẩm vào, hoặc cho phễu hướng vào nó.
+      3. Mỗi chu kỳ xử lý một chồng. Khối số lượng lớn và cây trồng cho rất ít (một chồng cobblestone khoảng 1 điểm), quặng, thỏi và ngọc nhiều hơn; vật phẩm phù phép thêm một chút. Hộp shulker đầy và túi bundle bị từ chối.
+      4. Lấy 1 cấp hoặc tất cả trong menu (chủ sở hữu và quản trị viên). Khi kho đầy, nó tạm dừng.
+      5. Thông lượng tăng XP mỗi chu kỳ và Tốc độ rút ngắn chu kỳ. Nâng cấp kho XP và ô đầu vào riêng. Phá nó làm rơi vật phẩm và đổ XP.
+  - title: "Đuốc khổng lồ"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mega-torch.gif"
+    text: |
+      Đuốc khổng lồ giữ quái thù địch sinh ra tự nhiên tránh xa căn cứ của bạn.
+
+      1. Xếp chồng hai khối kim cương, đặt vạc lên trên và đổ đầy một xô dung nham.
+      2. Không có quái thù địch nào sinh ra tự nhiên trong 32 khối quanh nó (và 32 khối lên xuống). Nâng cấp Tầm thêm 4 khối mỗi cấp, tối đa 64.
+      3. Nó chỉ hoạt động khi vạc còn dung nham. Làm trống nó hoặc phá một khối kim cương và nó dừng ngay; khi dung nham trở lại nó hoạt động tiếp cùng các nâng cấp. Chỉ bạn, quản trị viên và người chơi được phép xây ở đó mới lấy hoặc đổi được dung nham.
+      4. Lồng sinh quái, cuộc đột kích, đội tuần tra, lồng sinh thử thách, trứng sinh, lệnh và động vật hiền không bị ảnh hưởng, và quái đi vào vẫn ở lại.
+      5. Ngồi xổm + nhấp chuột phải vào vạc bằng tay không để xem bán kính và các nâng cấp. Tối đa 3 mỗi người chơi.
+  - title: "Thang xích (vật phẩm)"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/item-lift.gif"
+    text: |
+      Thang xích đưa vật phẩm thẳng lên, ví dụ từ một farm lên kho chứa phía trên.
+
+      1. Đặt một thùng và dựng một cột xích trên đó (tối đa 64). Đặt rương, thùng hoặc phễu ngay trên sợi xích cao nhất.
+      2. Vật phẩm trong thùng (bỏ vào bằng tay hoặc phễu) đi lên theo xích vào vật chứa trên cùng, ban đầu 8 vật phẩm mỗi chuyến. Cột cao hơn mất lâu hơn một chút.
+      3. Chỉ phần vừa ở trên cùng mới rời thùng; phần còn lại chờ. Phá một sợi xích và vật phẩm đang đi sẽ quay lại thùng.
+      4. Nâng cấp: vật phẩm mỗi chuyến và tốc độ. Ngồi xổm + nhấp chuột phải vào sợi xích thấp nhất bằng tay không để mở menu.
+      5. Đây không phải thang lơ lửng cho người chơi: cái đó là đất sét nung trắng trên đồng (hoặc xích) trên đá đỏ.
+  - title: "Máy kẹp quái"
+    permission: blockintegrations.combos
+    gif: "tutorial/key/mob-gripper.gif"
+    text: |
+      Máy kẹp quái từ từ kéo quái thù địch về phía nó, ví dụ vào điểm hạ gục của một farm.
+
+      1. Đặt cột thu lôi lên đá nam châm. Cột thu lôi vẫn giữ nhiệm vụ vanilla của nó.
+      2. Mỗi giây một lần, nó nhẹ nhàng đẩy quái thù địch trong 12 khối về phía nó (Tầm tối đa 24, nâng cấp Độ bền). Nó không dịch chuyển và hầu như không nhấc quái lên, nên tường và sàn vẫn giữ được chúng.
+      3. Không bao giờ kéo người chơi, dân làng, thương nhân, thú cưng, quái có tên, trùm, quái trên phương tiện hoặc bị buộc dây, và không bao giờ kéo quái trong khu vực được bảo vệ.
+      4. Nó chỉ hoạt động khi có người chơi trong 64 khối. Tối đa 2 mỗi người chơi.
+  - title: 'Nâng cấp tổ hợp và di chuyển'
+    permission: blockintegrations.combos.upgrade
+    text: |
+      Mỗi tổ hợp chỉ có các đường nâng cấp phù hợp: máy phân loại/máy hút tầm và thời gian hồi; bệ phóng/bệ tăng tốc sức mạnh và thời gian hồi; thang lơ lửng sức mạnh, thời lượng và thời gian hồi; khối hồi máu tầm, lượng hồi máu và thời gian hồi.
+
+      1. Ngồi xổm + nhấp chuột phải vào khối chức năng.
+      2. Chọn đường trong menu; giá XP hiện trên nút.
+      3. Có tối đa 10 cấp. Tầm tăng 1 khối mỗi cấp, thời gian lơ lửng 0,5 giây, và thời gian hồi giảm 5 % mỗi cấp, nhưng không bao giờ dưới 5 tick.
+      4. Phá khối chức năng: vật phẩm rơi ra giữ các nâng cấp và áp dụng chúng khi đặt lại.
+  - title: 'Tháp: cách xây'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/tower-parts.gif"
+    text: |
+      Từ trên xuống dưới, mỗi tháp gồm một đầu, một khối làm việc và một nền. Ở độ cao của nền, bốn khối vòng đứng thành hình chữ thập về phía bắc, nam, đông và tây. Đầu là điểm tấn công, menu nâng cấp và lối vào chiến lợi phẩm.
+
+      1. Xây một trong các loại chính xác bên dưới.
+      2. Ngồi xổm + nhấp chuột phải vào đầu để mở chiến lợi phẩm hoặc nâng cấp.
+      3. Tháp chỉ tấn công quái thù địch trong các chunk đã tải.
+      4. Vật phẩm quái rơi và XP hạ gục của tháp đánh trúng sau cùng vào rương chiến lợi phẩm ảo của nó.
+  - title: 'Tháp: loại khởi đầu'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-starter.gif"
+    text: |
+      Các tháp rẻ này không có nâng cấp.
+
+      1. Tháp Canh Zombie: đầu zombie → bàn chế tạo → cobblestone; bốn tấm ván sồi xếp chữ thập ở độ cao của nền. Tấn công chính xác: 2 sát thương, tầm 8 khối, 30 tick.
+      2. Tháp Tân Binh: đầu người chơi → thùng → đá; bốn khối cobblestone xếp chữ thập ở độ cao của nền. Tấn công chính xác: 3 sát thương, tầm 9 khối, 26 tick.
+      3. Ngồi xổm + nhấp chuột phải vào đầu để làm trống rương chiến lợi phẩm.
+  - title: 'Tháp: cung thủ và đại bác'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-archer-cannon.gif"
+    text: |
+      1. Tháp Cung Thủ: đầu lâu skeleton → bàn làm cung tên → bất kỳ khối xây dựng đồng đầy đủ; bốn gạch đá xếp chữ thập ở độ cao của nền. Tấn công chính xác, cơ bản 4 sát thương, tầm 14, 20 tick.
+      2. Tháp Đại Bác: đầu creeper → bộ phóng → lò cao; bốn khối hắc diện thạch xếp chữ thập ở độ cao của nền. Sát thương diện rộng không phá khối, cơ bản 8 sát thương, tầm 11, 40 tick.
+      3. Ngồi xổm + nhấp chuột phải vào đầu để mở chiến lợi phẩm và nâng cấp sát thương, tầm, tốc độ và cướp bóc.
+  - title: 'Tháp: lửa, piglin, rồng'
+    permission: blockintegrations.towers
+    gif: "tutorial/key/towers-flame-piglin-dragon.gif"
+    text: |
+      1. Tháp Lửa: đầu lâu wither skeleton → khối magma → gạch nether; bốn gạch blackstone đánh bóng xếp chữ thập. Cơ bản 5 sát thương, tầm 10, 24 tick; đốt cháy mục tiêu trong 3 giây.
+      2. Tháp Vàng Piglin: đầu piglin → bàn rèn → khối vàng; bốn gạch blackstone đánh bóng. Cơ bản 6 sát thương, tầm 12, 16 tick; tháp chính xác nhanh.
+      3. Tháp Rồng: đầu rồng → mỏ neo hồi sinh → khối purpur; bốn gạch end stone. Cơ bản 12 sát thương, tầm 16, 50 tick; sát thương diện rộng lớn.
+  - title: 'Nâng cấp tháp và chiến lợi phẩm'
+    permission: blockintegrations.towers.upgrade
+    text: |
+      1. Ngồi xổm + nhấp chuột phải vào đầu tháp.
+      2. Mua sát thương, tầm hoặc tốc độ tới cấp 10. Cướp bóc có tối đa 3 cấp và có thể thêm vật phẩm phụ vào các vật phẩm rơi phù hợp xếp chồng được.
+      3. "Mở rương chiến lợi phẩm" hiện vật phẩm; "Rút XP hạ gục" chi trả XP đã thu.
+      4. Khi bạn phá đầu tháp, đầu rơi ra giữ các nâng cấp; nội dung rương chiến lợi phẩm cũng được thả ra để vật phẩm và XP không bị mất.
+  - title: 'Lò nung nâng cấp được'
+    permission: blockintegrations.furnaces
+    text: |
+      Hỗ trợ lò nung, lò cao và lò hun khói. Khi bạn đặt một cái, bạn trở thành chủ sở hữu cố định của nó. Ngồi xổm + nhấp chuột phải nhận một lò cũ chưa có chủ cho bạn.
+
+      1. Đặt một lò được hỗ trợ và dùng bình thường để nung.
+      2. Ngồi xổm + nhấp chuột phải để mở menu nâng cấp.
+      3. Khi cài Vystorm Skills, ngay cả việc nung qua phễu cũng cho chủ sở hữu cố định XP nung/nấu; XP kiếm được khi ngoại tuyến được lưu và giao khi đăng nhập.
+      4. Chỉ chủ sở hữu mới quản lý được; lò của người chơi khác cần blockintegrations.furnaces.manage-others.
+  - title: 'Nâng cấp lò nung và di chuyển'
+    permission: blockintegrations.furnaces.upgrade
+    text: |
+      1. Ngồi xổm + nhấp chuột phải để mở menu lò và trả bằng điểm XP thật.
+      2. Tới cấp 10: tốc độ nung, hiệu suất nhiên liệu, sản lượng thưởng và nung nhiều. Mỗi cấp nung nhiều xử lý thêm một vật phẩm đầu vào trong mỗi chu kỳ nung, bị giới hạn bởi đầu vào và ô đầu ra.
+      3. Tăng XP lên tới cấp 5 và tăng XP lò vanilla đã lưu cùng XP kỹ năng nung/nấu (Vystorm Skills) thêm 20 % mỗi cấp.
+      4. Lấy XP vanilla đã thu trong menu bằng "Rút XP đã lưu". Khi bị phá, vật phẩm lò giữ nâng cấp, chủ sở hữu cố định và XP thưởng đã lưu.
+
+  - title: 'Bàn pha thuốc và lửa trại'
+    permission: blockintegrations.workstations
+    text: |
+      Ngồi xổm + nhấp chuột phải vào bàn pha thuốc, lửa trại hoặc lửa trại linh hồn để mở menu nâng cấp. Người chơi đặt nó là chủ sở hữu; khối cũ chưa có chủ được nhận khi lần đầu dùng menu nâng cấp.
+      Bàn pha thuốc: +12% tốc độ pha chế và +10% sức nhiên liệu mỗi cấp. Lửa trại: +12% tốc độ nấu và +2,5 điểm phần trăm cơ hội có thêm một món nấu mỗi cấp.
+      Mặc định: tới cấp 10; cấp tiếp theo tốn 100 lần bình phương cấp của nó tính bằng điểm XP. Ở trong tám khối. Chỉ chủ sở hữu hoặc quản trị viên mới mua được nâng cấp. Mọi người vẫn dùng bình thường.
+      Phần thưởng áp dụng cho các thao tác mới bắt đầu. Vật phẩm rơi từ khối phù hợp giữ quyền sở hữu và nâng cấp; lửa trại cần Độ mềm mại. Hướng dẫn trong chat: /bi workstations.
+  - title: 'Hoạt ảnh của tháp'
+    permission: blockintegrations.towers
+    text: |
+      Mỗi tháp có hiệu ứng nòng riêng và một vệt hoạt ảnh ngắn. Đại bác bắn theo hình vòng cung. Phát bắn trúng hiện các hạt; phát trúng của đại bác và lửa còn lan thành các vòng.
+      Thời gian tấn công và sát thương không đổi. Quản trị viên có thể tắt phần hiệu ứng bằng towers.visual-effects trong config.yml.
+
+  - title: "Bẫy quái"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/traps.gif"
+    text: |
+      Xây khung hắc diện thạch 3×3 (tám khối). Lõi: piston để ném, khối sắt cho gai, khối mật ong để làm chậm.
+      Gắn một nút vào mặt trước của một khối khung. Piston và nút hướng theo hướng hiệu ứng. Sàn, tường và trần đều dùng được.
+      Lần nhấp chuột phải đầu tiên đăng ký bẫy. Ngồi xổm + nhấp chuột phải để chọn chế độ tự động và thời gian hồi 10/15 giây. Mặc định của máy chủ chỉ áp dụng cho bẫy mới.
+      Nút và kích hoạt tự động dùng chung một thời gian hồi được lưu. Vùng: 3×3, kéo dài ba khối về phía trước, có đường ngắm. Chỉ quái thù địch; không phải người chơi hay thú cưng.
+      Cài đặt máy chủ: /vsettings server → BlockIntegrations → Bẫy. Hướng dẫn đầy đủ: /bi traps.
+
+  - title: "Bẫy ná"
+    permission: blockintegrations.traps
+    gif: "tutorial/key/sling-trap.gif"
+    text: |
+      Bẫy ná: khối slime trong khung hắc diện thạch với đúng một nút ở phía trước. Sàn/trần hất ra xa nút; tường hất về phía trước và lên cao.
+      Nhấn nút để bắn; ngồi xổm + nhấp chuột phải để chọn chế độ tự động và thời gian hồi 10/15 giây. Quản trị viên cấu hình lực ná và lực nâng trong cài đặt Bẫy.
+
+  - title: "Nâng cấp đe"
+    permission: blockintegrations.anvils
+    text: |
+      Nhấp chuột phải vào đe để mở menu. Dưới trái: nâng cấp đe. Giữa: dùng đe.
+      Hiệu suất: giảm 5% cấp XP mỗi hạng (tối đa 50%). Phù phép: +1 vào giới hạn thông thường mỗi hạng (tối đa +5), loại bỏ Quá đắt. Độ bền: không hao mòn khi dùng. Nâng cấp tốn điểm XP.
+      Giá mặc định: 100 lần bình phương hạng mới. Độ bền tốn 2500 điểm XP một lần. Quyền sở hữu và nâng cấp được giữ khi đào lên và khi rơi.
+
+  - title: "Menu bàn pha thuốc"
+    permission: blockintegrations.workstations
+    text: |
+      Nhấp chuột phải mở menu bàn pha thuốc. Dưới trái: nâng cấp bàn pha thuốc; giữa: dùng bàn pha thuốc. Shift + nhấp chuột phải vẫn mở thẳng nâng cấp. Tốc độ và hiệu suất nhiên liệu có tối đa 10 hạng; giá mặc định là 100 lần bình phương hạng mới tính bằng điểm XP.
+
+  - title: "Phần thưởng thuốc"
+    permission: blockintegrations.workstations
+    text: |
+      Hiệu ứng thêm: 5 hạng mỗi hạng 1%, tối đa 5%. Sức mạnh: 10 hạng mỗi hạng 10% cơ hội +1 cấp hiệu ứng, tối đa 100%. Thời lượng: 10 hạng mỗi hạng 25 giây, tối đa +250 giây; hiệu ứng tức thì vẫn tức thì.
+      Giá gốc nhân bình phương hạng mới: thêm 5000, sức mạnh 10000, thời lượng 1000 điểm XP. Một lần quay cho mỗi chai hoàn thành, kể cả lần quay trượt. Thêm: hiệu ứng tích cực ngẫu nhiên cấp I trong 30 giây cộng thưởng thời lượng.
+
+  - title: 'Lựu đạn'
+    permission: blockintegrations.grenade.use
+    text: |
+      Đặt một TNT vào giữa lưới chế tạo và tám vật phẩm giống nhau xung quanh: bạn được một lựu đạn. Ném bằng nhấp chuột phải như quả cầu tuyết; bộ phóng cũng bắn được. Lựu đạn không làm ai bị thương.
+      Lựu đạn lấp đầy (khối đất, cát, đá, đá phiến sâu hoặc cỏ): đổ 32 khối như đất rời. Hố được lấp đến mép, đất bằng nhô lên thành gò thấp, ở chân dốc vật liệu dựa vào dốc. Lựu đạn cỏ đặt cỏ lên trên.
+      Lựu đạn đào (đá lửa): lấy tới 32 khối đất tự nhiên, từ chỗ cao nhất, nên một gò đất được san phẳng. Các khối đang rơi ở nơi nó chạm đất.
+      Lựu đạn sinh trưởng (bột xương): cây trồng, cây con và cỏ trong 5 khối lớn lên. Lựu đạn hạt giống (hạt lúa mì, cà rốt, khoai tây hoặc hạt củ cải đường): trồng trên tối đa 16 khối đất canh tác trống. Lựu đạn ánh sáng (đuốc): đặt tối đa 8 đuốc rải rác ở chỗ tối.
+      Lựu đạn chỉ thay đổi những gì chính bạn được phép xây ở đó, và không bao giờ đổi khu vực spawn được bảo vệ.

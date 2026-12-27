@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 
 /** The ranking blocks:machines in Core's placeholders (Core 0.67.0). */
 class BlocksRankingsTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn", "nl", "pl", "id", "ja", "ko", "tr", "vi", "el");
     private static final Plugin BLOCKS = PlaceholderTesting.plugin("BlockIntegrations");
     private static final UUID ALEX = UUID.nameUUIDFromBytes("alex".getBytes()), SAM = UUID.nameUUIDFromBytes("sam".getBytes()),
             KIM = UUID.nameUUIDFromBytes("kim".getBytes()), GONE = UUID.nameUUIDFromBytes("gone".getBytes());

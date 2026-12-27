@@ -1,0 +1,1856 @@
+# BlockIntegrations – Nederlandse teksten (MiniMessage; {placeholders} worden door de plugin ingevuld).
+# Dit bestand wordt nooit overschreven. Ontbrekende sleutels vallen terug op de versie in de jar.
+# Om een taal toe te voegen kopieer je dit bestand naar bijv. fr.yml in dezelfde map, vertaal je het en voer je /bi reload uit.
+
+general:
+  no-permission: "<red>Je hebt hier geen toestemming voor."
+  reloaded: "<green>BlockIntegrations is opnieuw geladen."
+  players-only: "<red>Dit commando kan alleen door spelers worden gebruikt."
+  settings-unavailable: "<red>Deze instellingen zijn niet beschikbaar."
+
+menu:
+  title: "Blokken & upgrades"
+  description: "Blokcombo's, aanvalstorens en upgradebare ovens"
+
+guide:
+  title: "Blokken & upgrades"
+  body:
+    - "Ovens, torens en blokcombo's beheer je direct bij de constructie zelf."
+    - "Sluip en klik met rechts op het bijbehorende blok om de upgrades te openen."
+    - "Blokcombo's: sluip + rechtsklik op het bovenste functieblok."
+    - "Aanvalstorens: sluip + rechtsklik op de torenkop."
+    - "Upgradebare ovens: sluip + rechtsklik op de oven."
+  combos:
+    label: "Blokcombo's"
+    tooltip: "Constructies, upgradepaden en genezingsblok"
+  towers:
+    label: "Aanvalstorens"
+    tooltip: "Torenbouw, upgrades en buitkist"
+  furnaces:
+    label: "Upgradebare ovens"
+    tooltip: "Eigenaarschap, skill-XP en upgradepaden"
+  settings:
+    label: "⚙ Serverinstellingen"
+    tooltip: "Stralen, lanceerders, combo's, torens en ovens (admin)"
+  pictures-note: "Bouwplaatjes: /bi menu toont elke constructie als geanimeerd plaatje zolang het Vystorm-resourcepack geladen is (Vystorm-schermen). Ze staan ook in de tutorial: /vmenu → Tutorials → BlockIntegrations. Zonder het pack krijg je deze tekstgids."
+  pictures-screen:
+    label: "Bouwgids met plaatjes"
+    tooltip: "Terug naar het gidsscherm met de geanimeerde bouwplaatjes"
+  tutorial:
+    label: "Tutorial met plaatjes"
+    tooltip: "Opent de BlockIntegrations-tutorial van Core (/vmenu → Tutorials): elke constructie als geanimeerd plaatje"
+    unavailable: "<red>De tutorial is niet beschikbaar voor jou."
+  screen:
+    title: "Blokken & upgrades · Bouwgids"
+    close: "Sluiten"
+    back: "Terug"
+    more: "Meer opties"
+    up: "Omhoog"
+    down: "Omlaag"
+    picture-pinned-only: "Bouwplaatjes hebben het Vystorm-resourcepack en vastgezette schermen nodig (/screen settings)."
+    tower-parts: "Hoe een toren wordt gebouwd"
+    upgrade: "{name}: {from} → {to} ({max} niveaus), XP per niveau: {costs}"
+    group-other: "Ovens & werkstations"
+    tab-combos: "Combo's"
+    tab-towers: "Torens"
+    tab-traps: "Vallen"
+    tab-other: "Werkplaats"
+    tower-build: "{core} op {pedestal} op {foundation}, met 4× {ring} in een kruis eromheen"
+    picture-number: "In het plaatje: nummer {number}"
+  legend:
+    title: "Blokken"
+    title-number: "Blokken van nummer {number}"
+    more: "+{count} meer"
+    line: "Blokken: {blocks}"
+    label:
+      any-copper: "Elk vol koperen blok"
+      copper-or-chain: "Koperen blok of ketting"
+      any-ice: "Elk ijs"
+      anchor-uncharged: "Respawn-anker (niet opgeladen)"
+      lava-cauldron: "Ketel met lava"
+      any-chain: "Elke ketting"
+      any-container: "Elke container (kist, vat…)"
+      any-button: "Elke knop"
+    note:
+      optional: "optioneel veld"
+      head: "kop"
+      pedestal: "voetstuk"
+      foundation: "fundering"
+      ring: "ring"
+
+status:
+  line: "<green>BlockIntegrations <gray>- Torens: <white>{towers} <gray>| Aanvallen: <white>{attacks} <gray>| Cycli: <white>{cycles} <gray>| Toren max: <white>{tower_max} <gray>| Oven max: <white>{furnace_max} <gray>| Combo's: <white>{combos} <gray>| Combo max: <white>{combo_max}"
+  switches-on: "<gray>Alle functies zijn ingeschakeld."
+  switches-off: "<gray>Uitgeschakeld: <white>{features}"
+  next: "<gray>Volgende: "
+  furnaces: "<gray>Geüpgradede ovens op de server: <white>{furnaces}"
+  towers-button: "Torens"
+  towers-hover: "Klik: toon alle torens met hun locatie"
+  settings-button: "Serverinstellingen"
+  settings-hover: "Klik: open de instellingen"
+  vacuum-auto: "<gray>Automatische stofzuigers: <white>{active}</white> aan, {runs} runs, {moved} items verplaatst, {deferred} wachtten op de volgende tick, {skipped} overgeslagen (niet geladen of niemand in de buurt), {average} µs per run (max {max} µs)"
+  harvester-storage: "<gray>Opslag van oogstmachines: <white>{moves}</white> items door trechters weggehaald"
+
+chat:
+  upgrades: "Upgrades"
+  upgrades-hover: "Klik: open de upgrades"
+  location: " <gray>Locatie: "
+  too-far:
+    combo: "<yellow>Je bent te ver van deze blokcombo."
+    tower: "<yellow>Je bent te ver van deze toren."
+    furnace: "<yellow>Je bent te ver van deze oven."
+
+sorter:
+  success: "<green>{moved} items gesorteerd in {chests} kist(en)."
+  nothing: "<gray>Geen passende voorgesorteerde kist in de buurt gevonden."
+
+sort-locks:
+  hold-item: "<gray>Houd eerst een item in je hoofdhand."
+  item-locked: "<gray>De sorteerder houdt nu elk item van dit type vast: "
+  item-unlocked: "<gray>De sorteerder mag dit itemtype weer verplaatsen: "
+  items-empty: "<gray>Je hebt geen itemtypes die voor het sorteren zijn vergrendeld."
+  items-title: "<gray>Itemtypes die de sorteerder laat liggen (alle varianten, in elk slot):"
+  items-cleared: "<gray>Al je itemtype-vergrendelingen voor de sorteerder zijn gewist."
+  usage: "<yellow>Gebruik: /bi sortlock list|clear|slot|item|items|clearitems (slotnummers zijn de interne slots 9–35 van de hoofdinventaris)."
+  invalid: "<red>Kies een intern slot van de hoofdinventaris van 9 tot 35, of gebruik list/clear."
+  list-empty: "<gray>Geen slots van de hoofdinventaris vergrendeld. Slotnummers gebruiken de interne nummering 9–35 van Minecraft."
+  list: "<gray>Vergrendelde slots van de hoofdinventaris (interne Minecraft-nummering 9–35): <white>{slots}"
+  locked: "<green>Slot {slot} van de hoofdinventaris is nu voor het sorteren vergrendeld."
+  unlocked: "<green>Slot {slot} van de hoofdinventaris is niet meer voor het sorteren vergrendeld."
+  cleared: "<green>Al je persoonlijke slotvergrendelingen voor de sorteerder zijn gewist."
+
+chest-priority:
+  menu:
+    title: "Kistprioriteiten"
+    button: "Kistvolgorde"
+    tooltip: "Welke kisten je sorteerder en stofzuiger als eerste vullen"
+    intro: "Voorkeurskisten worden eerst gevuld. Sluip bij het instellen van de overloopkist om hem alle restanten te laten nemen."
+    row: "{number}. {chest}"
+    row-overflow: "Overloop: {chest}"
+    empty: "Nog geen kistprioriteiten."
+    count: "{count} van {max} voorkeurskisten"
+    add: "Kist toevoegen"
+    remove: "Verwijderen"
+    remove-confirm: "Deze kist uit je prioriteiten verwijderen?"
+    clear: "Alles wissen"
+    clear-confirm: "Al je kistprioriteiten verwijderen?"
+    confirm-button: "Ja"
+    chest-remove: "Klik: verwijderen"
+    pick-hint: "Kist toevoegen: klik erop, wijs dan een kist aan en klik met links."
+    look-hint: "Kist toevoegen: kijk naar een kist binnen 6 blokken en klik dan op de knop."
+    look-again: "<red>Kijk naar een geladen kist binnen 6 blokken en klik nogmaals op de knop."
+    select-first: "<red>Kies eerst een kist in de lijst."
+    pick-title: "Kist aan je prioriteiten toevoegen"
+    pick-subtitle: "Wijs een kist aan en klik met links"
+  usage: "<yellow>Gebruik: /bi chestpriority add|overflow|remove|list|clear. Kijk bij add/overflow/remove naar een geladen kist binnen 6 blokken. Sluip bij overflow om alle restanten te accepteren."
+  look-at-chest: "<red>Kijk eerst naar een geladen kist binnen 6 blokken."
+  limit: "<red>Je kunt maximaal 8 voorkeurskisten en 1 overloopkist opslaan."
+  add: "<green>Voorkeurskist toegevoegd: {chest}"
+  overflow: "<green>Overloopkist ingesteld: {chest}"
+  remove: "<green>Kistvoorkeur verwijderd: {chest}"
+  cleared: "<green>Je persoonlijke kistprioriteiten zijn gewist."
+  list-empty: "<gray>Je hebt geen persoonlijke kistprioriteiten."
+  list: "<gray>Voorkeurskisten (op volgorde): <white>{chests}<gray> | Overloop (laatste, alleen passende items): <white>{overflow}"
+
+vacuum:
+  chests: "<green>{moved} gevallen items in {chests} kist(en) opgezogen."
+  inventory: "<green>{moved} gevallen items in je inventaris opgezogen."
+  nothing: "<gray>Geen passende gevallen items opgezogen."
+
+upgrade:
+  maxed: "<yellow>Dit upgradepad is al maximaal."
+  offer-changed: "<yellow>Het upgradeaanbod is veranderd."
+  need-xp: "<red>Je hebt {cost} XP-punten nodig voor deze upgrade."
+  done: "<green>{upgrade} geüpgraded naar niveau {level}. <gray>Kosten: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray> bouwrapport:"
+  unloaded: "<yellow>{machine}: onderdelen in een niet-geladen chunk kunnen nog niet worden gecontroleerd."
+  finding: "<gray>• {part}: verwacht <white>{expected}<gray>, gevonden <white>{actual}<gray> op <white>{x}, {y}, {z}<gray>."
+  part:
+    control: "bedieningsblok"
+    base: "basis"
+    lower-base: "onderste basis"
+    pedestal: "voetstuk"
+    foundation: "fundering"
+    ring: "ring"
+
+combo:
+  mine:
+    header: "<gold>Je blokcombo's <gray>({count}):"
+    empty: "<gray>Je hebt nog geen blokcombo's gebouwd. /bi combos laat zien hoe."
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | {blocks} m weg"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… en nog {count}."
+    hint: "<dark_gray>Combo's die vóór 2.20.0 zijn gebouwd, verschijnen hier zodra je ze hebt gebruikt."
+  sorter:
+    name: "Inventarissorteerder"
+    structure: "licht gewogen (gouden) drukplaat op een vol koperen bouwblok"
+  vacuum:
+    name: "Itemstofzuiger"
+    structure: "zwaar gewogen (ijzeren) drukplaat op een vol koperen bouwblok"
+  launcher:
+    name: "Richtingslanceerder"
+    structure: "slijmblok op een redstoneblok; optioneel een 3×3 slijmveld rond het midden"
+  booster:
+    name: "Sprintversneller"
+    structure: "ijs, samengeperst ijs of blauw ijs op een redstoneblok"
+  float-launcher:
+    name: "Zweeflift"
+    structure: "witte terracotta op een vol koperen blok of een ketting, op een redstoneblok"
+  heal:
+    name: "Genezingsblok"
+    structure: "honingblok op een redstoneblok"
+  harvester:
+    name: "Oogster"
+    structure: "composteerbak op een hooibaal"
+  warp-pad:
+    name: "Warppad"
+    structure: "magneetsteen op huilend obsidiaan"
+    unnamed: "Pad {x} {y} {z}"
+    limit: "<red>Je bezit al het maximum van <white>{max}</white> warppads. <gray>Breek eerst een van je eigen pads."
+    disabled: "<red>Warppads zijn op deze server uitgeschakeld."
+    no-access: "<red>Je mag dit warppad niet gebruiken. <gray>De eigenaar kan het met je delen."
+    no-destinations: "<yellow>Binnen <white>{blocks}</white> blokken in deze wereld ligt geen ander warppad dat je mag gebruiken. <gray>Bouw een tweede pad of vraag een vriend het zijne te delen."
+    gone: "<red>Dat warppad is weg of onvolledig."
+    stand-on-pad: "<yellow>Ga op het warppad staan om te reizen."
+    too-far: "<red>Dat pad is buiten bereik (<white>{blocks}</white> blokken). <gray>Upgrade de afstand van dit pad."
+    cooldown: "<yellow>Je warp laadt op: <white>{seconds}</white> s."
+    blocked: "<red>{name} is geblokkeerd: <gray>de twee blokken erboven moeten vrij zijn."
+    arrived: "<light_purple>Gewarpt naar <white>{name}</white>."
+    not-yours: "<red>Alleen de eigenaar van dit warppad kan dat doen."
+    usage: "<yellow>Gebruik: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>Naam: <white>{name}"
+      use: "<gray>Ga op het pad staan en sluip om te reizen. Gedeeld met <white>{guests}</white> speler(s) voor alle pads, <white>{pad_guests}</white> alleen voor dit pad."
+      rename: "Hernoemen"
+      rename-tooltip: "Geef dit pad een naam voor het reismenu (alleen eigenaar)"
+      public-yes: "<gray>Openbaar: <green>ja</green>. Iedereen die warppads mag gebruiken, kan hierheen reizen."
+      public-no: "<gray>Openbaar: <white>nee</white>"
+      public-off: "<gray>Openbaar: <yellow>op deze server uitgeschakeld</yellow>. Het pad geldt als privé totdat de schakelaar weer aan staat."
+      owner-upgrades: "<gray>Alleen de eigenaar of een admin kan dit pad upgraden."
+      make-public: "Openbaar maken"
+      make-public-tooltip: "Iedereen mag naar dit pad reizen. Maximaal {max} openbare pads per speler."
+      make-private: "Privé maken"
+      make-private-tooltip: "Alleen jij en de spelers met wie je deelt, mogen hier weer naartoe reizen."
+      share: "Delen"
+      share-tooltip: "Kies spelers die alleen naar dit pad of naar al je pads mogen reizen"
+      distance-tooltip: "Bereik {from} → {to} blokken (hoogste niveau: {max}). Het pad waarop je staat bepaalt hoe ver je kunt reizen."
+    rename:
+      title: "Warppad hernoemen"
+      question: "Nieuwe naam (letters, cijfers, spaties):"
+      invalid: "<red>Die naam is leeg of ongeldig. <gray>Gebruik maximaal {max} letters, cijfers en spaties."
+      done: "<green>Warppad hernoemd naar <white>{name}</white>."
+    travel:
+      title: "Warppad"
+      body: "<gray>Vanaf <white>{name}</white> <gray>| bereik <white>{blocks}</white> blokken. Kies je bestemming:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "Jouw pad"
+      shared: "Gedeeld door {owner}"
+      page: "<gray>Pagina {page}/{pages} ({count})"
+      button-public: "[Openbaar] {name} ({distance} m)"
+      shared-pad: "Gedeeld door {owner} (dit pad)"
+      public: "Openbaar pad van {owner}"
+      reach-note: "Bereik van het pad waarop je staat: {blocks} blokken"
+    state:
+      active: "actief"
+      incomplete: "onvolledig"
+      unloaded: "niet geladen"
+    list:
+      header: "<light_purple>Je warppads <gray>({count}/{max}):"
+      empty: "<gray>Nog geen. Bouw er een: magneetsteen op huilend obsidiaan."
+      entry: "<gray>• <white>{name}</white> <gray>| bereik {blocks} blokken | {state}"
+      guests: "<gray>Gedeeld met: <white>{players}"
+      no-guests: "<gray>Met niemand gedeeld."
+      hint: "<gray>Met een speler delen: sluip + rechtsklik op hem → Warppads, of /bi warppads share NAME."
+      public: "<gray>  openbaar: iedereen mag hierheen reizen"
+      pad-guests: "<gray>  alleen dit pad: <white>{players}"
+    share:
+      added: "<green>{player} mag nu al je warppads gebruiken."
+      removed: "<yellow>{player} kan je warppads niet meer gebruiken."
+      unchanged: "<gray>Er is niets veranderd voor {player}."
+      full: "<red>Je deelt je pads al met {max} spelers."
+      self: "<red>Je eigen pads zijn altijd van jou."
+      unknown: "<red>Er heeft hier geen speler met de naam {player} gespeeld."
+      pad-added: "<green>{player} mag nu naar {name} reizen."
+      pad-removed: "<yellow>{player} kan niet meer naar {name} reizen."
+      pad-full: "<red>Dit pad is al met {max} spelers gedeeld."
+    menu:
+      shared: "<light_purple>Warppads: gedeeld"
+      not-shared: "<gray>Warppads: niet gedeeld"
+      lore-shared: "<gray>{player} mag reizen met je {pads} warppad(s).\n<yellow>Klik: toegang intrekken"
+      lore-not-shared: "<gray>Laat {player} reizen met je {pads} warppad(s).\n<yellow>Klik: delen"
+    public:
+      confirm-public-title: "Warppad openbaar maken?"
+      confirm-public: "<white>{name}</white> <gray>wordt openbaar: iedereen die warppads mag gebruiken, kan hierheen reizen vanaf een pad binnen bereik. Alleen jij of een admin kan het hernoemen, upgraden, breken en weer privé maken."
+      confirm-public-button: "Openbaar maken"
+      confirm-private-title: "Warppad privé maken?"
+      confirm-private: "<white>{name}</white> <gray>wordt privé: alleen jij en de spelers met wie je deelt, mogen hierheen reizen."
+      confirm-private-button: "Privé maken"
+      now-public: "<green>{name} is nu openbaar."
+      now-private: "<yellow>{name} is weer privé."
+      switched-off: "<red>Openbare warppads zijn op deze server uitgeschakeld."
+      cap: "<red>Je hebt al {max} openbare warppads. <gray>Maak eerst een ervan privé."
+      no-owner: "<red>Dit warppad heeft nog geen eigenaar. <gray>Sluip + rechtsklik er één keer op om het over te nemen."
+      protected: "<red>Dit openbare warppad is van {owner}. <gray>Alleen de eigenaar of een admin kan het breken."
+    share-page:
+      title: "{name} delen"
+      body: "<gray>Links: mag alleen naar <white>{name}</white> reizen. Rechts: alle warppads van {owner} (hetzelfde als /bi warppads share). Klik om te wisselen."
+      empty: "<gray>Er is niemand anders online en niemand heeft al toegang."
+      offline: "{player} (offline)"
+      pad-on: "<green>{player} | dit pad: ja"
+      pad-off: "<gray>{player} | dit pad: nee"
+      pad-on-tooltip: "{player} mag naar {name} reizen. Klik: intrekken"
+      pad-off-tooltip: "Klik: {player} mag alleen naar {name} reizen"
+      all-on: "<green>{player} | alle pads: ja"
+      all-off: "<gray>{player} | alle pads: nee"
+      all-on-tooltip: "{player} mag naar alle pads van {owner} reizen. Klik: intrekken"
+      all-off-tooltip: "Klik: {player} mag naar alle pads van {owner} reizen"
+  xp-collector:
+    name: "XP-verzamelaar"
+    structure: "betoveringstafel op een lapis lazuliblok"
+    owner-only: "<red>Alleen de eigenaar van deze XP-verzamelaar kan de XP eruit halen."
+    empty: "<gray>De XP-verzamelaar is leeg."
+    taken: "<green>Je hebt <white>{points}</white> XP-punten genomen. <gray>Nog in de verzamelaar: {left}."
+    dialog:
+      stored: "<gray>Opgeslagen: <white>{stored}</white> / {capacity} XP-punten"
+      take-level: "1 niveau nemen"
+      take-all: "Alles nemen ({stored} XP)"
+      owner-only: "<gray>Alleen de eigenaar kan de opgeslagen XP nemen."
+  slime-field:
+    name: "Slijmveld 3×3"
+    info: "Gedeelde upgrades voor alle negen slijmblokken. Het middelste blok behoudt de upgrades als het wordt gebroken."
+  guide:
+    header: "<gold><bold>Blokcombo's</bold></gold> <gray>- Upgrades"
+    open: "<gray>Sluip + rechtsklik op het bovenste functieblok om het upgrademenu te openen."
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>Afhankelijk van de constructie kunnen bereik, kracht, effectduur en afkoeltijd tot niveau <white>{max}<gray> worden geüpgraded."
+    float: "<gray>De zweeflift geeft op niveau 0 al vijf seconden Zweven I."
+    heal: "<gray>Het genezingsblok geneest spelers in zijn aura langzaam. Na schade wacht het {seconds} seconden; minimale afstand: <white>{distance} blokken<gray>."
+    warp: "<gray>Warppad: sta op de magneetsteen en sluip om een bestemming te kiezen. Deel je pads met vrienden via het spelersmenu of /bi warppads."
+    xp: "<gray>XP-verzamelaar: verzamelt orbs waar geen speler naast staat; haal de XP uit zijn menu. Als je hem breekt, valt de opgeslagen XP eruit."
+    harvester-storage: "<gray>Oogster: een aangrenzende kist wordt eerst gevuld, daarna zijn eigen opslag van <white>{slots}</white> slots (rechtsklik met een lege hand op de composteerbak, of de knop Opslag in zijn menu). Een trechter die de composteerbak of hooibaal raakt, leegt hem. Hij wacht alleen als beide vol zijn; als je hem breekt, valt de opslag eruit."
+    vacuum-automatic: "<gray>Itemstofzuiger: de eigenaar kan hem in zijn menu op Automatisch zetten; dan verzamelt hij elke <white>{seconds}</white> s passende gevallen items in kisten, nooit in een inventaris (max. {max} per speler)."
+    chunk-loader: "<gray>Chunkloader: hij verbrandt XP (items in zijn brandstofslots, evenveel waard als de XP-brander geeft, of XP van je balk) en houdt 1×1 tot {side}×{side} chunks geladen zolang er XP over is, ook als niemand online is. Eén kool houdt één chunk een minuut vast. Maximaal {max} per speler."
+    xp-burner: "<gray>XP-brander: items die je erin stopt, verbranden tot opgeslagen XP, snel voor bulkblokken en gewassen; haal de XP uit zijn menu."
+    mega-torch: "<gray>Megafakkel: binnen {radius} blokken spawnen geen natuurlijke vijandige mobs (tot {max} met upgrades). Spawners, raids en spawn-eieren werken nog steeds."
+    mega-torch-fuel: "<gray>Megafakkel: zolang hij brandstof heeft, spawnen binnen {radius} blokken geen natuurlijke vijandige mobs (tot {max} met upgrades). Spawners, raids en spawn-eieren werken nog steeds."
+    item-lift: "<gray>Kettinglift (items): zet kettingen op een vat en plaats een kist, vat of trechter erbovenop; items in het vat reizen langs de kettingen omhoog erin (tot {max} kettingen). Niet de zweeflift voor spelers."
+    mob-gripper: "<gray>Mobgrijper: trekt vijandige mobs binnen {radius} blokken (tot {max} met upgrades) langzaam naar zich toe. Nooit spelers, dorpelingen, huisdieren, benoemde mobs of bazen."
+  heal-too-close: "<red>Het volgende genezingsblok is te dichtbij. <gray>Minimale afstand: <white>{distance} blokken<gray>."
+  claimed: "<gray>Deze blokcombo had nog geen eigenaar en is nu van jou (hij staat op je webpagina)."
+  claim-denied: "<gray>Deze blokcombo heeft nog geen eigenaar. Alleen wie hier mag bouwen, kan hem overnemen; tot die tijd kunnen alleen admins XP eruit halen of hem hernoemen."
+  recognized: "<green>{name} herkend. <gray>Sluip + rechtsklik op het bovenste blok om de upgrades te openen. "
+  no-use: "<red>Je mag geen blokcombo's gebruiken."
+  no-upgrade: "<red>Je mag geen blokcombo's upgraden."
+  incomplete: "<red>De blokcombo is niet meer compleet."
+  dialog:
+    title: "{name} upgrades"
+    header: "{name} | maximaal niveau {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "aura van {blocks} blokken"
+    hearts: "{hearts} harten per puls"
+    heal-cooldown: "{pulse} s puls / {damage} s na schade"
+    blocks: "{blocks} blokken"
+    velocity: "snelheid {value}"
+    seconds: "{value} seconden"
+    xp: "{points} XP-punten"
+    chunks: "{side}×{side} chunks"
+    fuel-percent: "{percent} % brandstofverbruik"
+    unlocked: "ontgrendeld"
+    locked: "vergrendeld"
+    items: "{items} items per cyclus"
+    items-trip: "{items} items per rit"
+    lift-speed: "elke {seconds} s een rit, {block} s per ketting"
+    pull: "{value} trekkracht per seconde"
+  chunk-loader:
+    name: "Chunkloader"
+    structure: "respawn-anker op huilend obsidiaan"
+  xp-burner:
+    name: "XP-brander"
+    structure: "slijpsteen op een lapis lazuliblok"
+  mega-torch:
+    name: "Megafakkel"
+    structure: "een ketel gevuld met lava op twee diamantblokken"
+  item-lift:
+    name: "Kettinglift (items)"
+    structure: "kettingen op een vat, een container erbovenop"
+  mob-gripper:
+    name: "Mobgrijper"
+    structure: "bliksemafleider op een magneetsteen"
+
+combo-upgrade:
+  range: "Bereik"
+  power: "Kracht"
+  duration: "Effectduur"
+  cooldown: "Afkoeltijd"
+  distance: "Afstand"
+  capacity: "Capaciteit"
+  efficiency: "Efficiëntie"
+  player-mode: "Spelermodus"
+  throughput: "Doorvoer"
+  inventory: "Inventariscapaciteit"
+  speed: "Snelheid"
+  items-per-trip: "Items per rit"
+  strength: "Sterkte"
+
+tower:
+  zombie-starter:
+    name: "Zombiewachttoren"
+  player-starter:
+    name: "Rekruteringstoren"
+  archer:
+    name: "Boogschuttertoren"
+  cannon:
+    name: "Kanontoren"
+  flame:
+    name: "Vlammentoren"
+  piglin:
+    name: "Piglin-goudtoren"
+  dragon:
+    name: "Drakentoren"
+  any-copper: "elk vol koperen blok"
+  guide:
+    header: "<gold><bold>BlockIntegrations-torens"
+    intro: "<gray>Bouw een van deze constructies en plaats de kop als laatste. Sluip + rechtsklik op de kop om de upgrades te openen."
+    structure: "{name}<gray>: {core} op {pedestal} op {foundation}, met 4× {ring} in een kruis eromheen{upgrades}"
+    upgradeable: "<dark_gray> [gevecht tot 10, plundering tot 3]"
+    starter: "<green> [goedkope starttoren, geen upgrades]"
+    levels: "<gray>De vijf gewone torens kunnen schade, bereik en aanvalssnelheid tot niveau <white>{max} <gray>en plundering tot niveau <white>{looting}<gray> upgraden. De twee goedkope starttorens kunnen niet worden geüpgraded."
+    loot: "<gray>Het torenmenu heeft een buitkist voor mobdrops en een knop om de verzamelde kill-XP op te nemen. Overtollige drops gaan verloren."
+    ring: "<gray>De ring bestaat uit vier blokken op funderingshoogte: noord, zuid, oost en west."
+  built: "<green>Aanvalstoren gebouwd en aan jou toegewezen. <gray>Sluip + rechtsklik op de kop om hem te openen. "
+  open-hover: "Klik: open de toren"
+  incomplete-structure: "<red>Geen complete torenconstructie herkend."
+  no-use: "<red>Je mag geen aanvalstorens gebruiken."
+  no-build: "<red>Je mag geen aanvalstorens bouwen."
+  no-upgrade-permission: "<red>Je mag geen torens upgraden."
+  not-complete: "<red>De toren is niet meer compleet."
+  starter-no-upgrades: "<yellow>Deze goedkope starttoren heeft geen upgrades."
+  owned-by: "<red>Deze toren is van {owner}."
+  nobody: "niemand"
+  claimed: "<gray>Deze toren had nog geen eigenaar en is nu van jou."
+  limit: "<red>Je bezit al {owned} torens (maximum {max}). "
+  my-towers: "Mijn torens"
+  my-towers-hover: "Klik: toon je torens met hun locatie"
+  loot-full: "<yellow>De buitkist van je {name} heeft geen ruimte voor drops. Nieuwe aanvallen pauzeren indien ingeschakeld; projectielen die al onderweg zijn, kunnen hem nog laten overlopen. "
+  loot-button: "Buitkist"
+  loot-hover: "Klik: open de buitkist"
+  loot-title: "{name}<dark_gray> | Buit"
+  no-xp: "<yellow>Deze toren heeft nog geen kill-XP verzameld."
+  withdrawn: "<green>Je hebt <yellow>{xp} XP-punten <green>uit de toren opgenomen."
+  list:
+    header: "<gold>Torens: <white>{count}"
+    unknown-player: "<red>Er heeft hier geen speler met de naam {player} gespeeld."
+    near-header: "Torens binnen 48 blokken: {count} ({shown} op deze pagina)"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>niet geladen"
+    active: "<green>actief"
+    incomplete: "<red>onvolledig"
+  remove:
+    look: "<yellow>Kijk naar de kop van een toren."
+    done: "<green>Toren verwijderd; zijn buit en XP zijn bij de kop gedropt."
+  dialog:
+    title: "{name} upgrades"
+    header: "{name} | Eigenaar: {owner} | Kill-XP: {xp}"
+    stats: "Schade {damage} | Bereik {range} blokken | Valt aan elke {ticks} ticks{xp_rule}"
+    xp-rule: " | XP alleen met een speler binnen {radius} blokken"
+    starter: "Goedkope starttoren zonder upgrades."
+    loot: "Buitkist openen"
+    withdraw: "Kill-XP opnemen"
+  value:
+    damage: "{value} schade"
+    range: "{value} blokken"
+    speed: "{ticks} ticks"
+    looting-none: "Geen extra buit"
+    looting: "0-{level} extra items per dropstapel"
+
+tower-upgrade:
+  damage: "Schade"
+  range: "Bereik"
+  speed: "Aanvalssnelheid"
+  looting: "Plundering"
+
+furnace:
+  name:
+    furnace: "Oven"
+    blast-furnace: "Hoogoven"
+    smoker: "Rookoven"
+  guide:
+    intro:
+      - "<gold><bold>Upgradebare ovens"
+      - "<gray>Ondersteund: <white>oven, hoogoven en rookoven<gray>."
+      - "<gray>De speler die er een plaatst, wordt zijn vaste eigenaar. Bestaande ovens neem je over met sluip + rechtsklik."
+      - "<gray>Met Vystorm Skills geïnstalleerd geeft automatisch smelten via trechters de eigenaar smelt-/kook-skill-XP en gebruikt het de smeltvaardigheden van de eigenaar."
+      - "<gray>Vanilla-XP die tijdens het draaien van de oven is verzameld, kun je in het ovenmenu opnemen met \"Opgeslagen XP opnemen\"."
+    paths: "<gray>Upgradepaden tot niveau {max}: <white>smeltsnelheid, brandstofefficiëntie, bonusopbrengst en multismelt<gray>."
+    outro:
+      - "<gray>De XP-boost heeft hooguit <white>5 niveaus <gray>en verhoogt zowel de opgeslagen vanilla-XP als smelt-/kook-skill-XP (Vystorm Skills)."
+      - "<gray>Elk multismelt-niveau verwerkt één extra item in dezelfde smeltcyclus en geeft er oven- en skill-XP voor."
+  placed: "<green>Deze {name} is nu voorgoed van jou. <gray>Sluip + rechtsklik om de upgrades te openen. "
+  no-use: "<red>Je mag geen upgradebare ovens gebruiken."
+  claimed: "<green>Oven overgenomen en voorgoed aan je skillprofiel gekoppeld."
+  owned-by: "<red>Deze oven is voorgoed van <white>{owner}<red>."
+  unknown-owner: "Onbekend"
+  gone: "<red>De oven bestaat niet meer."
+  no-upgrade-permission: "<red>Je mag geen ovens upgraden."
+  maxed: "<yellow>Dit ovenupgradepad is al maximaal."
+  no-owner: "<red>Deze oven heeft geen vaste eigenaar."
+  only-owner: "<red>Alleen de vaste eigenaar kan de opgeslagen XP opnemen."
+  no-xp: "<yellow>Deze oven heeft nog geen volledig XP-punt opgeslagen."
+  withdraw-failed: "<red>De oven-XP kon niet worden opgenomen."
+  withdrawn: "<green>Je hebt <yellow>{xp} XP-punten <green>uit de {name} opgenomen."
+  dialog:
+    title: "{name} upgrades"
+    header: "{name} | Eigenaar: {owner}"
+    withdraw: "Opgeslagen XP opnemen ({xp})"
+  metrics:
+    pending-skill: "<gray>In de wachtrij staande oven-skill-XP voor deze eigenaar (alle ovens): <white>{xp}<gray>. Los van de opneembare XP van de oven."
+    observed: "<gray>Waargenomen over ongeveer de laatste {seconds}s: <white>{smelts} voltooide smeltbeurten, {fuel} brandstofitems verbruikt, {outputs} uitvoeritems verwerkt; {yield} bonusopbrengst-items geactiveerd."
+    speed-preview: "<gray>Verwachte snelheidsvermenigvuldiger met deze upgrade: <white>{current}× → {next}×<gray>."
+    yield-preview: "<gray>Verwachte kans op bonusopbrengst met deze upgrade: <white>{current} → {next}<gray>."
+  value:
+    speed: "{value}× snelheid"
+    fuel: "{value}× brandduur"
+    yield: "{value} kans op bonusitem"
+    multismelt: "{items} items per smeltcyclus"
+    xp-boost: "{value}× oven- & skill-XP"
+
+furnace-upgrade:
+  speed: "Smeltsnelheid"
+  fuel: "Brandstofefficiëntie"
+  yield: "Bonusopbrengst"
+  multismelt: "Multismelt"
+  xp-boost: "XP-boost"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>Vaste eigenaar: <white>{owner}"
+  experience: "<gray>Opgeslagen bonus-XP: <white>{xp}"
+  footer: "<dark_gray>Upgrades worden toegepast bij het plaatsen."
+
+settings:
+  dialog:
+    title: "BlockIntegrations – Server"
+    body: "Wijzigingen worden opgeslagen in config.yml en direct opnieuw geladen."
+  section:
+    blocks:
+      title: "Basisblokken"
+      header: "BlockIntegrations: Basisblokken"
+      description: "Sorteerder, stofzuiger, lanceerder, sprintversneller en zweeflift"
+    combos:
+      title: "Blokcombo's"
+      header: "BlockIntegrations: Blokcombo's"
+      description: "Combo-upgrades, genezingsblok, warppads en XP-verzamelaar"
+    towers:
+      title: "Aanvalstorens"
+      header: "BlockIntegrations: Aanvalstorens"
+      description: "Torens, kill-XP en doelwitkeuze"
+    furnaces:
+      title: "Upgradebare ovens"
+      header: "BlockIntegrations: Upgradebare ovens"
+      description: "Ovenupgrades en bonussen per niveau"
+    anvils:
+      header: "BlockIntegrations: Aambeelden"
+      title: "Aambeelden"
+      description: "Aambeeldupgrades en prijzen"
+    traps:
+      title: "Vallen"
+      header: "BlockIntegrations: Vallen"
+      description: "Vallen inschakelen, standaardwaarden, werpkracht en schade"
+    fuel-machines:
+      title: "Brandstofmachines"
+      header: "BlockIntegrations: Brandstofmachines"
+      description: "Chunkloader, XP-brander en megafakkel"
+  option:
+    grenades-max-per-tick:
+      label: "Granaten per tick"
+      description: "Maximaal aantal geland granaten dat per servertick wordt verwerkt; de rest wacht op de volgende tick."
+    grenades-fill-blocks:
+      label: "Blokken vulgranaat"
+      description: "Blokken die één vulgranaat plaatst."
+    grenades-fill-radius:
+      label: "Straal vulgranaat"
+      description: "Hoe ver een vulgranaat zijn blokken uitstort."
+    grenades-fill-max-rise:
+      label: "Hoogte vulgranaat"
+      description: "Hoogste punt waartoe de stapel boven de omringende grond mag stijgen."
+    grenades-dig-blocks:
+      label: "Blokken graafgranaat"
+      description: "Blokken die één graafgranaat weghaalt."
+    grenades-dig-radius:
+      label: "Straal graafgranaat"
+      description: "Hoe ver een graafgranaat blokken weghaalt."
+    grenades-growth-applications:
+      label: "Stappen groeigranaat"
+      description: "Beendermeel-stappen en grondveranderingen die één groeigranaat geeft."
+    grenades-seeds-plants:
+      label: "Gewassen zaadgranaat"
+      description: "Gewassen die één zaadgranaat plant."
+    grenades-light-torches:
+      label: "Fakkels lichtgranaat"
+      description: "Fakkels die één lichtgranaat plaatst."
+    grenades-light-light-below:
+      label: "Duisternis lichtgranaat"
+      description: "Alleen plekken met een blokhelderheid onder deze waarde krijgen een fakkel."
+    workstations-extra-base-xp-cost:
+      label: "Basisprijs drankupgrade: extra"
+      description: "XP-punten vermenigvuldigd met het nieuwe niveau in het kwadraat."
+    workstations-strength-base-xp-cost:
+      label: "Basisprijs drankupgrade: sterkte"
+      description: "XP-punten vermenigvuldigd met het nieuwe niveau in het kwadraat."
+    workstations-duration-base-xp-cost:
+      label: "Basisprijs drankupgrade: duur"
+      description: "XP-punten vermenigvuldigd met het nieuwe niveau in het kwadraat."
+    traps-sling-power:
+      label: "Slingerkracht"
+      description: "Horizontale snelheid van de slingerval van 0,5 tot 3,0."
+    traps-sling-lift:
+      label: "Slingerlift"
+      description: "Verticale impuls van 0,2 tot 2,0; omlaag voor plafondvallen."
+    anvils-enabled:
+      label: "Aambeeldupgrades inschakelen"
+      description: "Schakel het menu en de bonussen in."
+    anvils-base-xp-cost:
+      label: "Basiskosten in XP-punten"
+      description: "Prijs vermenigvuldigd met het nieuwe niveau in het kwadraat."
+    anvils-unbreakable-xp-cost:
+      label: "Prijs onbreekbaar"
+      description: "Eenmalige prijs in XP-punten."
+    traps-enabled:
+      label: "Vallen inschakelen"
+      description: "Schakelt automatische en handmatige monstervallen in."
+    traps-default-automatic:
+      label: "Nieuwe vallen automatisch"
+      description: "Beginmodus voor nieuwe vallen; bestaande instellingen blijven behouden."
+    traps-default-cooldown-seconds:
+      label: "Standaard afkoeltijd"
+      description: "10 of 15 seconden voor nieuwe vallen. Bestaande vallen houden hun instellingen."
+    traps-throw-power:
+      label: "Werpkracht"
+      description: "Snelheid van de werpval, van 0,5 tot 3,0."
+    traps-spike-damage:
+      label: "Spijkerschade"
+      description: "Schadepunten per monster; 2 punten zijn één hart."
+    radius:
+      label: "Sorteerderstraal"
+      description: "Zoekstraal rond het koperen blok, in blokken"
+    cooldown-ticks:
+      label: "Afkoeltijd sorteerder"
+      description: "Ticks tussen twee activeringen (20 = 1 s)"
+    include-trapped-chests:
+      label: "Valstrikkisten"
+      description: "Ook in valstrikkisten sorteren"
+    messages-show-when-nothing-moved:
+      label: "Sorteerder: chatregel als er niets is gesorteerd"
+      description: "Bericht als er niets is gesorteerd"
+    vacuum-radius:
+      label: "Stofzuigerstraal"
+      description: "Oppakstraal in blokken"
+    vacuum-cooldown-ticks:
+      label: "Afkoeltijd stofzuiger"
+      description: "Ticks tussen twee activeringen"
+    vacuum-messages-show-when-nothing-moved:
+      label: "Stofzuiger: chatregel als er niets is opgepakt"
+      description: "Bericht als er niets is opgepakt"
+    launcher-velocity:
+      label: "Lanceerkracht"
+      description: "Lanceersnelheid van het slijmblok"
+    launcher-minimum-upward-velocity:
+      label: "Lanceerder: minimale lift"
+      description: "Minimale opwaartse snelheid"
+    launcher-cooldown-ticks:
+      label: "Afkoeltijd lanceerder"
+      description: "Ticks tussen twee lanceringen"
+    towers-play-sound:
+      label: "Geluiden van torenschoten"
+      description: "Speel geluiden in de buurt af, hooguit eens per seconde per luisteraar."
+    combos-harvester-play-sound:
+      label: "Oogstgeluiden"
+      description: "Speel geluiden in de buurt af, hooguit eens per seconde per luisteraar."
+    combos-xp-collector-play-sound:
+      label: "Geluiden XP-verzamelaar"
+      description: "Speel geluiden in de buurt af, hooguit eens per seconde per luisteraar."
+    launcher-play-sound:
+      label: "Lanceergeluid"
+      description: "Raketgeluid bij het lanceren"
+    booster-velocity:
+      label: "Versnellerkracht"
+      description: "Horizontale boost op ijs"
+    booster-cooldown-ticks:
+      label: "Afkoeltijd versneller"
+      description: "Ticks tussen twee boosts"
+    booster-play-sound:
+      label: "Versnellergeluid"
+      description: "Geluid bij een boost"
+    booster-prevent-ice-melting:
+      label: "Versnellerijs beschermen"
+      description: "IJs op redstone smelt niet"
+    float-launcher-velocity:
+      label: "Kracht zweeflift"
+      description: "Verticale lanceersnelheid"
+    float-launcher-levitation-duration-ticks:
+      label: "Zweeflift: zweeftijd"
+      description: "Ticks Zweven (20 = 1 s)"
+    float-launcher-levitation-amplifier:
+      label: "Zweeflift: versterker"
+      description: "0 = Zweven I"
+    float-launcher-cooldown-ticks:
+      label: "Afkoeltijd zweeflift"
+      description: "Ticks tussen twee lanceringen"
+    float-launcher-play-sound:
+      label: "Geluid zweeflift"
+      description: "Geluid bij het lanceren"
+    combos-enabled:
+      label: "Combo-upgrades"
+      description: "XP-upgrademenu's van de blokcombo's; genezingsblok, oogster, warppads en XP-verzamelaar hebben eigen schakelaars"
+    combos-upgrades-maximum-level:
+      label: "Maximaal niveau"
+      description: "Hoogste upgradeniveau per pad"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "Afkoeltijd per niveau"
+      description: "Relatieve vermindering per niveau (0.05 = 5 %)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "Minimale afkoeltijd"
+      description: "Ondergrens in ticks"
+    combos-heal-amount:
+      label: "Genezing per puls"
+      description: "Gezondheidspunten (2 = één hart)"
+    combos-heal-aura-radius:
+      label: "Genezingsaura"
+      description: "Straal in blokken"
+    combos-heal-pulse-cooldown-ticks:
+      label: "Genezingsinterval"
+      description: "Ticks tussen twee genezingspulsen"
+    combos-heal-damage-cooldown-ticks:
+      label: "Pauze na schade"
+      description: "Ticks zonder genezing na het oplopen van schade"
+    combos-heal-minimum-distance:
+      label: "Afstand genezingsblokken"
+      description: "Minimale afstand tussen genezingsblokken"
+    combos-heal-play-particles:
+      label: "Genezingsdeeltjes"
+      description: "Deeltjes bij het genezen"
+    combos-heal-play-sound:
+      label: "Genezingsgeluid"
+      description: "Geluid bij het genezen"
+    combos-warp-pad-enabled:
+      label: "Warppads"
+      description: "Magneetsteen op huilend obsidiaan teleporteert tussen pads"
+    combos-warp-pad-base-distance:
+      label: "Warpbereik"
+      description: "Blokken die een pad op niveau 0 bereikt"
+    combos-warp-pad-distance-per-level:
+      label: "Warpbereik per niveau"
+      description: "Extra blokken per afstandsupgrade"
+    combos-warp-pad-cooldown-ticks:
+      label: "Afkoeltijd warp"
+      description: "Ticks tussen twee warps van een speler"
+    combos-warp-pad-max-per-player:
+      label: "Warppads per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    combos-warp-pad-public-enabled:
+      label: "Openbare warppads"
+      description: "Eigenaars kunnen een pad openbaar maken; uit: openbare pads tellen als privé"
+    combos-warp-pad-public-max-per-player:
+      label: "Openbare pads per speler"
+      description: "-1 = geen limiet, 0 = geen; admins zijn uitgezonderd"
+    combos-warp-pad-play-particles:
+      label: "Warpdeeltjes"
+      description: "Portaaldeeltjes bij het warpen"
+    combos-xp-collector-enabled:
+      label: "XP-verzamelaars"
+      description: "Betoveringstafel op lapis verzamelt XP-orbs"
+    combos-xp-collector-radius:
+      label: "Straal XP-verzamelaar"
+      description: "Blokken op niveau 0"
+    combos-xp-collector-capacity:
+      label: "Capaciteit XP-verzamelaar"
+      description: "Opgeslagen XP-punten op niveau 0"
+    combos-xp-collector-capacity-per-level:
+      label: "Capaciteit per niveau"
+      description: "Extra XP-punten per capaciteitsupgrade"
+    combos-xp-collector-player-safe-radius:
+      label: "Orbs voor spelers laten liggen"
+      description: "Orbs zo dicht bij een speler blijven voor die speler"
+    combos-xp-collector-play-particles:
+      label: "Deeltjes XP-verzamelaar"
+      description: "Deeltjes als orbs worden binnengehaald"
+    towers-enabled:
+      label: "Torens ingeschakeld"
+      description: "Herken aanvalstorens en laat ze aanvallen"
+    towers-upgrades-maximum-level:
+      label: "Maximaal niveau"
+      description: "Hoogste niveau voor schade, bereik en snelheid"
+    towers-max-per-player:
+      label: "Torens per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    towers-attack-task-period-ticks:
+      label: "Aanvalsinterval"
+      description: "Ticks tussen twee doelcontroles"
+    towers-pause-when-loot-full:
+      label: "Aanvallen pauzeren bij volle buitkist"
+      description: "Start geen nieuwe aanvallen als elk buitslot op zijn stapellimiet zit; projectielen die al onderweg zijn, kunnen nog wel drops veroorzaken"
+    towers-experience-require-nearby-player:
+      label: "Kill-XP alleen met een speler"
+      description: "XP alleen als de eigenaar of een stadslid in de buurt is"
+    towers-experience-player-radius:
+      label: "Spelerstraal voor XP"
+      description: "Blokken"
+    towers-experience-spawner-mobs:
+      label: "XP van spawnermobs"
+      description: "Mobs uit spawners geven torens XP"
+    towers-targeting-line-of-sight:
+      label: "Zichtlijn vereist"
+      description: "Niet door muren schieten"
+    towers-targeting-ignore-named-mobs:
+      label: "Benoemde mobs negeren"
+      description: "Spaar huisdieren en evenementmobs"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "Plugin-drops opvangen"
+      description: "Verzamel ook drops die door mobplugins zijn gemaakt"
+    towers-loot-drop-contents-when-broken:
+      label: "Buit droppen bij breken"
+      description: "Opgeslagen items en XP gaan niet verloren"
+    furnaces-enabled:
+      label: "Ovenupgrades ingeschakeld"
+      description: "Eigenaarschap, upgrades en skill-XP van ovens"
+    furnaces-upgrades-maximum-level:
+      label: "Maximaal niveau"
+      description: "Hoogste niveau van de hoofdpaden"
+    furnaces-speed-multiplier-per-level:
+      label: "Snelheid per niveau"
+      description: "Extra smeltsnelheid (0.12 = +12 %)"
+    furnaces-fuel-efficiency-per-level:
+      label: "Brandduur per niveau"
+      description: "Extra brandduur (0.10 = +10 %)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "Bonusopbrengst per niveau"
+      description: "Kans op een extra resultaat (0.025 = 2,5 %)"
+    furnaces-xp-boost-per-level:
+      label: "XP-boost per niveau"
+      description: "Meer oven- en skill-XP (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "Automatische stofzuiger: interval"
+      description: "Ticks tussen twee runs van één automatische stofzuiger (20 = 1 seconde, het minimum)"
+    vacuum-automatic-max-per-player:
+      label: "Automatische stofzuigers per speler"
+      description: "Hoeveel stofzuigers één speler op automatisch mag zetten; admins zijn uitgezonderd; 0 = geen limiet"
+    vacuum-automatic-player-distance:
+      label: "Automatische stofzuiger: spelersafstand"
+      description: "0 = draai zodra de chunk geladen is; anders alleen als een speler binnen zoveel blokken is"
+    vacuum-automatic-max-millis-per-tick:
+      label: "Automatische stofzuiger: tijd per tick"
+      description: "Milliseconden die alle automatische stofzuigers samen per tick mogen gebruiken; de rest wacht op de volgende tick"
+    combos-harvester-storage-slots:
+      label: "Opslagslots oogster"
+      description: "Grootte van de eigen opslag van elke oogster (0 = geen, 9 tot 54); verlagen verwijdert nooit items"
+    fuel-slots:
+      label: "Brandstofslots"
+      description: "Slots van de brandstofinventaris van een machine (0 = geen)"
+    chunk-loader-enabled:
+      label: "Chunkloaders"
+      description: "Respawn-anker op huilend obsidiaan houdt chunks geladen zolang er brandstof brandt"
+    chunk-loader-max-per-player:
+      label: "Chunkloaders per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    chunk-loader-max-range:
+      label: "Grootste bereik"
+      description: "Zijde van het vierkant in chunks (1, 3, 5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "Chunks op de server"
+      description: "Chunks die alle loaders samen mogen vasthouden"
+    chunk-loader-tickets-per-tick:
+      label: "Nieuwe chunks per tick"
+      description: "Chunktickets die per gametick worden toegevoegd (elk laadt zijn chunk)"
+    chunk-loader-efficiency-per-level:
+      label: "Efficiëntie per niveau"
+      description: "Minder brandstofverbruik per efficiëntieniveau"
+    chunk-loader-efficiency-floor:
+      label: "Laagste brandstofverbruik"
+      description: "Efficiëntie verlaagt het verbruik nooit onder dit aandeel"
+    chunk-loader-play-particles:
+      label: "Deeltjes chunkloader"
+      description: "Portaaldeeltjes boven draaiende loaders"
+    chunk-loader-player-mode-enabled:
+      label: "Spelermodus"
+      description: "Loaders mogen vijandige mobs in hun chunks laten spawnen alsof er een speler staat"
+    chunk-loader-player-mode-fuel-factor:
+      label: "Brandstoffactor spelermodus"
+      description: "Vermenigvuldiger van het brandstofverbruik als de spelermodus aan staat"
+    chunk-loader-player-mode-unlock-cost:
+      label: "Prijs spelermodus"
+      description: "XP-punten voor de eenmalige ontgrendeling"
+    chunk-loader-player-mode-max-per-player:
+      label: "Loaders in spelermodus per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    chunk-loader-player-mode-server-cap:
+      label: "Loaders in spelermodus op de server"
+      description: "0 = onbeperkt"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "Mobs per vastgehouden chunk"
+      description: "Vijandige mobs die het vastgehouden gebied per chunk mag bevatten"
+    chunk-loader-player-mode-max-mobs:
+      label: "Mobs per loader"
+      description: "Harde limiet van vijandige mobs in het gebied van een loader"
+    xp-burner-enabled:
+      label: "XP-branders"
+      description: "Slijpsteen op een lapis lazuliblok verbrandt items tot XP"
+    xp-burner-input-slots:
+      label: "Invoerslots brander"
+      description: "Slots van de invoerinventaris (0 = geen)"
+    xp-burner-input-slots-per-level:
+      label: "Invoerslots per niveau"
+      description: "Extra invoerslots voor elk niveau Inventariscapaciteit"
+    xp-burner-xp-per-cycle:
+      label: "XP per cyclus"
+      description: "XP-waarde aan items die per cyclus op niveau nul wordt verwerkt"
+    xp-burner-xp-per-cycle-per-level:
+      label: "XP per niveau Doorvoer"
+      description: "Extra XP die per cyclus wordt verwerkt voor elk niveau Doorvoer"
+    xp-burner-cycle-ticks:
+      label: "Brandcyclus"
+      description: "Ticks tussen twee cycli op niveau 0"
+    xp-burner-capacity:
+      label: "Capaciteit brander"
+      description: "Opgeslagen XP-punten op niveau 0"
+    xp-burner-capacity-per-level:
+      label: "Capaciteit per niveau"
+      description: "Extra XP-punten per niveau Capaciteit"
+    xp-burner-default-value:
+      label: "XP voor items zonder vermelding"
+      description: "0 = items die niet in de tabel staan, worden geweigerd"
+    xp-burner-play-particles:
+      label: "Deeltjes brander"
+      description: "Deeltjes en een geluid terwijl hij brandt"
+    mega-torch-enabled:
+      label: "Megafakkels"
+      description: "Ketel met lava op diamantblokken houdt natuurlijke vijandige spawns weg"
+    mega-torch-radius:
+      label: "Fakkelstraal"
+      description: "Blokken op niveau 0"
+    mega-torch-radius-per-level:
+      label: "Straal per niveau"
+      description: "Extra blokken per niveau Bereik"
+    mega-torch-max-radius:
+      label: "Grootste fakkelstraal"
+      description: "Bereikupgrades stoppen hier"
+    mega-torch-max-per-player:
+      label: "Megafakkels per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    mega-torch-needs-fuel:
+      label: "Fakkel heeft brandstof nodig"
+      description: "Aan: de fakkel verbruikt brandstof en werkt alleen zolang hij die heeft"
+    mega-torch-block-animals:
+      label: "Fakkel blokkeert dieren"
+      description: "Houd ook natuurlijke dierenspawns weg"
+    chunk-loader-fuel-slots:
+      label: "Brandstofslots loader"
+      description: "Slots voor items om te verbranden (0 = geen)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "XP per chunk en minuut"
+      description: "XP die één vastgehouden chunk per minuut verbruikt (0.1 = één kool)"
+    chunk-loader-capacity:
+      label: "XP-voorraad loader"
+      description: "XP-punten die een loader op niveau 0 bevat"
+    chunk-loader-capacity-per-level:
+      label: "Voorraad per niveau"
+      description: "Extra XP-punten per niveau Capaciteit"
+    mega-torch-xp-per-minute:
+      label: "Fakkel-XP per minuut"
+      description: "XP die een fakkel met needs-fuel per minuut verbruikt"
+    float-launcher-chain-variant:
+      label: "Zweeflift met een ketting"
+      description: "Een ketting mag het koperen blok van de zweeflift vervangen"
+    item-lift-enabled:
+      label: "Kettingliften (items)"
+      description: "Vat, kettingkolom en een container erbovenop voeren items omhoog"
+    item-lift-max-height:
+      label: "Hoogte kettinglift"
+      description: "Maximaal aantal kettingen dat een lift gebruikt"
+    item-lift-items-per-trip:
+      label: "Items per rit"
+      description: "Items die één rit op niveau 0 vervoert"
+    item-lift-items-per-level:
+      label: "Items per niveau"
+      description: "Extra items per rit en niveau (maximaal 64)"
+    item-lift-trip-ticks:
+      label: "Ritinterval"
+      description: "Ticks tussen twee ritten op niveau 0"
+    item-lift-ticks-per-block:
+      label: "Klimtijd"
+      description: "Ticks per ketting op niveau 0"
+    item-lift-max-per-player:
+      label: "Kettingliften per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    item-lift-play-particles:
+      label: "Deeltjes kettinglift"
+      description: "Kleine deeltjes klimmen langs de ketting"
+    mob-gripper-enabled:
+      label: "Mobgrijpers"
+      description: "Bliksemafleider op een magneetsteen trekt vijandige mobs aan"
+    mob-gripper-radius:
+      label: "Grijperstraal"
+      description: "Blokken op niveau 0"
+    mob-gripper-radius-per-level:
+      label: "Straal per niveau"
+      description: "Extra blokken per niveau Bereik"
+    mob-gripper-max-radius:
+      label: "Grootste grijperstraal"
+      description: "Bereikupgrades stoppen hier"
+    mob-gripper-strength:
+      label: "Trekkracht"
+      description: "Duw per seconde op niveau 0"
+    mob-gripper-strength-per-level:
+      label: "Kracht per niveau"
+      description: "Extra duw per niveau Sterkte"
+    mob-gripper-max-upward:
+      label: "Opwaartse trek"
+      description: "Maximale opwaartse duw, zodat mobs niet worden opgetild"
+    mob-gripper-pull-animals:
+      label: "Grijper trekt dieren"
+      description: "Trek ook passieve dieren aan"
+    mob-gripper-max-per-player:
+      label: "Grijpers per speler"
+      description: "0 = onbeperkt; admins zijn uitgezonderd"
+    mob-gripper-player-distance:
+      label: "Spelersafstand grijper"
+      description: "Werkt alleen met een speler zo dichtbij (0 = altijd)"
+
+web:
+  module:
+    title: "Blokken & torens"
+    description: "Je torens, ovens en blokcombo's: upgrades, buit en bouwgidsen"
+  button:
+    label: "🌐 Openen op het web"
+    tooltip: "Open de pagina Blokken & torens in de browser of de overlay in het spel"
+  unavailable: "<yellow>De webpagina is op deze server op dit moment niet beschikbaar."
+  error:
+    unknown: "Deze constructie bestaat niet meer."
+    not-yours: "Deze constructie is niet van jou."
+    offline: "Ga het spel in om dit te doen."
+    not-loaded: "Het gebied van deze constructie is nu niet geladen. Ga erheen en probeer het opnieuw."
+    in-game-only: "Op deze server worden upgrades en torenbuit alleen in het spel afgehandeld."
+    bad-request: "Ongeldig verzoek."
+    loot-changed: "De buitkist is intussen veranderd. De lijst is opnieuw geladen."
+    inventory-full: "Je inventaris is vol."
+    loot-empty: "Er is niets om te nemen."
+  loot:
+    offline: "Ga het spel in om items te nemen. Je kunt de buit nog wel bekijken."
+    not-loaded: "De toren is niet geladen of onvolledig, dus je kunt de buit alleen bekijken."
+    too-far: "Items nemen kan binnen {range} blokken van de toren (zoals de buitknop in de chat). Je kunt de buit nog wel bekijken."
+    taken: "{moved} items naar je inventaris verplaatst."
+    taken-partly: "{moved} items naar je inventaris verplaatst, die nu vol is."
+  guide:
+    view:
+      side: "Zijaanzicht (van boven naar beneden)"
+      foundation: "Funderingslaag van bovenaf"
+      slime-field: "Optioneel 3×3 slijmveld van bovenaf"
+    any-ice: "ijs, samengeperst ijs of blauw ijs"
+    tower:
+      style:
+        precision: "Enkel doelwit: schiet op de dichtstbijzijnde vijandige mob."
+        area: "Explosieve schoten: raken ook vijandige mobs rond het doelwit (65 % schade)."
+        fire: "Vuurschoten: steken het doelwit ook in brand."
+      xp-rule: "Kill-XP wordt alleen verzameld zolang de eigenaar of een stadslid binnen {radius} blokken is."
+      limit: "Elke speler kan maximaal {max} torens bezitten."
+    combo:
+      sorter: "Spring op de plaat: items uit je hoofdinventaris gaan naar nabije kisten die al hetzelfde item bevatten."
+      vacuum: "Spring op de plaat: gevallen items in de buurt gaan naar passende kisten, of naar je inventaris als er geen kist in de buurt is. Door de eigenaar op Automatisch gezet, verzamelt hij zelf in passende kisten."
+      launcher: "Spring op het slijmblok om gelanceerd te worden in de richting waarin je kijkt."
+      booster: "Sprint over het ijs voor een snelheidsboost."
+      float-launcher: "Land op de terracotta om met Zweven omhoog te zweven."
+      heal: "Geneest spelers in zijn aura langzaam nadat ze een tijdje geen schade hebben opgelopen."
+      harvester: "Oogst rijpe tarwe, wortels, aardappels, rode bieten, netherwrat, cacao, meloenen, pompoenen, suikerriet en bamboe eromheen en plant opnieuw. De opbrengst vult eerst een aangrenzende kist, dan de eigen opslag van de oogster; hij wacht alleen als beide vol zijn."
+      warp-pad: "Ga erop staan en sluip: kies een van je andere pads (of een pad dat een vriend met je deelde) in dezelfde wereld en teleporteer erheen."
+      xp-collector: "Trekt ervaringsorbs eromheen in het blok tot het vol is. De eigenaar haalt de XP in het menu eruit."
+      chunk-loader: "Verbrandt XP om een vierkant van chunks geladen te houden (1×1, 3×3 of 5×5), ook als de eigenaar offline is: items in zijn slots tellen even zwaar als in de XP-brander, en de eigenaar kan XP van zijn balk erin stoppen. Eén kool houdt één chunk een minuut vast. Blokken, trechters, ovens en entiteiten blijven daar werken; natuurlijke mobspawns en spawners hebben nog steeds een echte speler in de buurt nodig, tenzij de dure spelermodus aan staat."
+      xp-burner: "Verbrandt de erin gestopte items tot opgeslagen XP-punten, een beetje per item: bulkblokken en gewassen geven heel weinig, kostbaarheden meer. De eigenaar haalt de XP in het menu eruit."
+      mega-torch: "Een ketel met lava op twee diamantblokken houdt natuurlijke vijandige mobspawns op grote afstand weg, zolang de lava er is. Spawners, raids, patrouilles, spawn-eieren en dieren worden niet beïnvloed."
+      item-lift: "Voert items uit een vat langs een kolom kettingen omhoog naar de container bovenop, een paar tegelijk, zonder item-entiteiten. Alleen wat bovenaan past, verlaat het vat."
+      mob-gripper: "Trekt vijandige mobs in zijn straal zachtjes naar zich toe, bijvoorbeeld naar een dodingsplek van een farm. Spelers, dorpelingen, huisdieren, benoemde mobs en bazen worden nooit getrokken."
+    furnace:
+      speed: "Kortere smelttijd."
+      fuel: "Elk brandstofitem brandt langer."
+      yield: "Kans op één extra resultaatitem."
+      multismelt: "Verwerkt extra items in dezelfde smeltcyclus."
+      xp-boost: "Meer opgeslagen vanilla-XP en meer smelt-/kook-skill-XP."
+  ui:
+    tab-mine: "Mijn constructies"
+    tab-guide: "Bouwgids"
+    tab-admin: "Alle constructies"
+    loading: "Laden…"
+    refresh: "Vernieuwen"
+    error: "Kon niet laden: {message}"
+    offline-note: "Je bent niet in het spel. Voor upgrades en het nemen van buit moet je online zijn."
+    unloaded-note: "Constructies in gebieden die niet geladen zijn, tonen hun laatst bekende waarden en kunnen niet worden geüpgraded totdat het gebied weer geladen is."
+    empty: "Je bezit nog geen torens, ovens of blokcombo's. De bouwgids laat zien hoe je ze bouwt."
+    towers: "Aanvalstorens"
+    furnaces: "Ovens"
+    combos: "Blokcombo's"
+    state-active: "Actief"
+    state-incomplete: "Onvolledig"
+    state-unloaded: "Niet geladen"
+    location: "{world} · {x} {y} {z}"
+    owner: "Eigenaar: {owner}"
+    no-owner: "geen eigenaar"
+    tower-xp: "Opgeslagen kill-XP: {xp}"
+    furnace-xp: "Opgeslagen XP: {xp}"
+    tower-stats: "Schade {damage} · Bereik {range} blokken · valt aan elke {ticks} ticks"
+    level: "Niveau {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "Upgraden ({cost} XP)"
+    upgrading: "Upgraden…"
+    maxed: "Maximum"
+    blocked-offline: "Ga het spel in om te upgraden."
+    blocked-state: "Alleen mogelijk zolang de constructie compleet is en zijn gebied geladen is."
+    starter: "Starttoren: geen upgrades."
+    tower-limit: "Torens: {owned} van {max}"
+    loot-show: "Buitkist ({stacks} stapels)"
+    loot-hide: "Buitkist verbergen"
+    loot-empty: "De buitkist is leeg."
+    loot-take: "Nemen"
+    loot-take-all: "Alles nemen"
+    loot-view-only: "Alleen bekijken: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "Alleen de eerste {limit} worden getoond."
+    in-game-hint: "Sluip + rechtsklik in het spel op een constructie voor alle opties (XP opnemen, buitkist)."
+    focus: "Geopend vanuit het spel"
+    guide-intro: "Hoe je elke constructie bouwt, wat hij doet en wat de upgrades kosten. Alle waarden volgen de instellingen van deze server. Geanimeerde bouwplaatjes: in het spel met /bi menu (Vystorm-resourcepack) en in /vmenu → Tutorials → BlockIntegrations."
+    guide-base: "Basiswaarden: {damage} schade · {range} blokken · elke {ticks} ticks"
+    guide-no-upgrades: "Geen upgrades (goedkope starttoren)."
+    guide-blocks: "Blokken"
+    guide-upgrades: "Upgradetabel"
+    guide-level: "Niveau"
+    guide-value: "Effect"
+    guide-cost: "Kosten van het volgende niveau"
+    guide-build: "Bouwen: {structure}"
+    guide-furnace-build: "Plaats een oven, hoogoven of rookoven. Je wordt de vaste eigenaar; sluip + rechtsklik erop om de upgrades te openen."
+    guide-empty-cell: "elk blok of lucht"
+    admin-filter: "Filter op eigenaar, naam, type of wereld"
+    admin-kind-all: "Alle soorten"
+    admin-search: "Zoeken"
+    admin-totals: "{shown} van {total}"
+    admin-hint: "Admins kunnen hier elke constructie upgraden; de kosten worden betaald met je eigen XP, precies zoals in het spel."
+    settings-link: "Serverinstellingen van BlockIntegrations"
+admin:
+  title: "BlockIntegrations"
+  status: "Status"
+  towers-all: "Alle torens"
+  towers-of: "Torens van een speler"
+  towers-near: "Torens bij mij in de buurt"
+  tower-remove: "De toren verwijderen waar ik naar kijk"
+  reload: "Opnieuw laden"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "Buitkist van de toren vol"
+  loot-full-text: "{name}: aanvallen pauzeren; projectielen onderweg kunnen nog overlopen"
+  loot-open: "Buit openen"
+  tooltip-title: "Draagbaar: {name}"
+  tooltip-tower: "Plaats hem op de bijbehorende constructie – de upgrades gaan mee"
+  tooltip-combo: "Plaats hem in de bijbehorende opstelling – de upgrades gaan mee"
+  tooltip-furnace: "Plaats hem – de ovenupgrades gaan mee"
+diagnostics:
+  storage-readonly: "Opslag is onleesbaar; opslaan is uitgeschakeld om het originele bestand te behouden."
+  storage-failed: "De laatste opslag is mislukt; huidige wijzigingen bestaan mogelijk alleen in het geheugen."
+  storage-active: "Opslag is leesbaar; er is geen opslagfout geregistreerd."
+
+tower-controls:
+  status: "Doelen: {profile}; besturing: {mode}. Aparte redstone-ingang: {x}, {y}, {z} (3 blokken ten oosten van de kop)."
+  change-profile: "Volgend doelprofiel"
+  change-redstone: "Volgende redstonemodus"
+  share: "Persoonlijke toegang beheren"
+  share-help: "Kies een speler en schakel dan zijn rechten om. Geef Gebruiken om het torenmenu te openen. Je kunt met maximaal 32 spelers delen. Toegang van de stad en admins blijft gelden. Persoonlijke rechten geven geen sloop- of eigendomsoverdracht."
+  member: "Naam of UUID van een online speler"
+  toggle-right: "Omschakelen: {right}"
+  revoke: "Alle persoonlijke rechten verwijderen"
+  invalid-member: "Je kunt met maximaal 32 spelers delen."
+  right:
+    use: "Gebruiken / menu openen"
+    loot: "Buit en opgeslagen XP verzamelen"
+    upgrade: "Upgrades kopen"
+  profile:
+    all: "Alle toegestane vijandige mobs"
+    undead: "Alleen ondoden"
+    arthropods: "Alleen geleedpotigen"
+    raiders: "Alleen raidmobs"
+    none: "Geen doelen"
+  redstone:
+    always: "Altijd aan"
+    powered: "Aan met signaal"
+    unpowered: "Aan zonder signaal"
+    disabled: "Uit"
+
+workstation:
+  potion-description: "Extra effect: 5 niveaus, elk +1% kans op een willekeurig positief effect (I, 30s). Sterkte: 10 niveaus, elk +10% kans op +1 effectniveau. Duur: 10 niveaus, elk +25s, sluit directe effecten uit. Eén worp per flesje; verder brouwen kan niet opnieuw worden gegooid."
+  brew-use: "Brouwstandaard gebruiken"
+  brew-upgrade: "Brouwstandaard upgraden"
+  name:
+    brewing_stand: "Brouwstandaard"
+    campfire: "Kampvuur"
+    soul_campfire: "Zielenkampvuur"
+  upgrade:
+    extra: "Willekeurig extra effect"
+    strength: "Drankkracht"
+    duration: "Effectduur"
+    speed: "Verwerkingssnelheid"
+    fuel: "Brouwbrandstofefficiëntie"
+    yield: "Extra gekookt resultaat"
+  description: "Elk niveau: +12% snelheid; brouwbrandstof +10%; kampvuurbonuskans +2,5%. Normale ingrediënten en recepten blijven gelden."
+  level: "{upgrade}: niveau {level}/{max}"
+  guide-title: "Brouwstandaarden & kampvuren"
+  guide:
+    - "Sluip-rechtsklik op een brouwstandaard of een van beide kampvuren om de upgrades te openen. Bestaande blokken zonder eigenaar worden bij het eerste gebruik overgenomen."
+    - "Brouwstandaarden: sneller brouwen en meer brouwbeurten per blaze powder. Kampvuren: sneller koken en kans op één extra resultaat."
+    - "Tot 10 niveaus: 2,2x snelheid, 2x brouwbrandstof en 25% extra kampvuuropbrengst. Elk niveau kost standaard 100 × nieuw niveau in het kwadraat XP-punten."
+    - "Alleen de eigenaar of een bevoegde admin kan upgraden, binnen 8 blokken. Normaal gebruik blijft beschikbaar voor andere spelers."
+    - "Eigendom en upgrades blijven op het gedropte werkstationitem. Kampvuren vereisen Zijdezachte aanraking; gewone kool/houtskool-drops kunnen geen upgrades dragen."
+    - "Upgrades gelden voor nieuw gestarte bewerkingen. Ze geven geen ingrediëntenterugbetaling en veranderen geen drankrecepten."
+  unavailable: "Het werkstation is niet beschikbaar, uitgeschakeld, te ver weg of kon niet worden opgeslagen."
+  not-owner: "Dit werkstation is van een andere speler."
+  denied: "Je kunt dit werkstation niet upgraden."
+  changed: "Dit upgradeaanbod is veranderd. Open het werkstationmenu opnieuw."
+  need-xp: "Je hebt niet genoeg XP-punten voor deze upgrade."
+  upgraded: "Werkstation geüpgraded."
+trap:
+  wait-remove: "Wacht tot de huidige afkoeltijd voorbij is voordat je de registratie opheft."
+  title: "Vallen"
+  status: "{type} · {mode} · Afkoeltijd {seconds} seconden"
+  auto: "Automatisch"
+  manual: "Alleen knop"
+  toggle: "Automatisch activeren omschakelen"
+  change-cooldown: "Wisselen tussen 10 / 15 seconden"
+  remove: "Registratie van val opheffen"
+  limit: "Maximaal 32 vallen per speler, 2048 per server; nieuwe registratie is uitgeschakeld na een leesfout van de opslag."
+  denied: "Deze val is van iemand anders of ligt in een beschermd gebied."
+  registered: "Val geregistreerd: {mode}, {seconds} seconden afkoeltijd. Sluip-rechtsklik op de knop voor instellingen."
+  cooldown: "Val klaar over {seconds} seconden."
+  no-target: "Geen geschikt monster binnen bereik."
+  guide:
+    - "Bouw een 3×3 obsidiaanframe (acht blokken) rond een zuiger (werpen), ijzerblok (spijkers) of honingblok (vertragen)."
+    - "Slingerval: slijmblok in het obsidiaanframe met precies één knop aan de voorkant. Vloeren/plafonds slingeren weg van de knop; muren slingeren naar voren en omhoog."
+    - "Richt de zuiger naar de lanceerrichting. Monteer op vloeren, muren of plafonds."
+    - "Plaats een knop aan de voorkant van een obsidiaanframeblok. De eerste rechtsklik registreert de val met automatisch activeren ingeschakeld."
+    - "Knop: handmatig afvuren. Sluip-rechtsklik op de knop: kies automatische modus en een afkoeltijd van 10/15 seconden. Beide modi delen dezelfde afkoeltijd."
+    - "Gebied: 3×3 breed, 3 blokken naar voren, met zichtlijn. Alleen vijandige monsters; geen spelers of huisdieren."
+    - "Spijkers richten standaard 6 schade aan; teer vertraagt 5 seconden. Beide modi vereisen een geschikt doelwit."
+    - "Een ontbrekend frame/ontbrekende knop pauzeert de val. Als je de kern weghaalt, wordt de registratie na de afkoeltijd opgeheven. Niet-geladen chunks blijven niet-geladen."
+  type:
+    sling: "Slingerval"
+    throw: "Werpval"
+    spikes: "Spijkerval"
+    tar: "Teerval"
+
+anvil:
+  title: "Aambeeld"
+  use: "Aambeeld gebruiken"
+  upgrade: "Aambeeld upgraden"
+  description: "Efficiëntie: 5% minder XP-niveaus per rang (max. 50%). Betoveringen: +1 op de normale limieten per rang (max. +5), verwijdert Te duur. Duurzaamheid: geen slijtage door gebruik. Upgrades kosten XP-punten."
+  denied: "Je kunt dit aambeeld niet upgraden."
+  unavailable: "Aambeeld niet beschikbaar of upgrade kon niet worden opgeslagen."
+  changed: "Aanbod veranderd. Open opnieuw."
+  need-xp: "Je hebt meer XP-punten nodig."
+  upgraded: "Aambeeld geüpgraded."
+  path:
+    efficiency: "XP-kostenverlaging"
+    enchantments: "Betoveringslimiet"
+    durability: "Onbeperkte duurzaamheid"
+
+# /blockintegrations (/bi) via Vystorm Core: beschrijving, hulp en tab-aanvulling per speler. "aliases" onder
+# commands.blockintegrations zijn extra rootcommando's (servergebreid, de admin kiest welke talen: Core-config
+# commands.localized-aliases); "name" en "aliases" van een subcommando worden in elke taal geaccepteerd, Engels werkt altijd.
+commands:
+  blockintegrations:
+    description: "Blokcombo's, torens, ovens en werkstations: gidsen, menu, warppads, kistensortering en status"
+    aliases: []
+    values:
+      guide: gids
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Open het menu met de blokgids"
+      web:
+        name: web
+        aliases: []
+        description: "Open de BlockIntegrations-webpagina (gids: de bouwgids)"
+        args:
+          page: "gids"
+      status:
+        name: status
+        aliases: []
+        description: "Torens, aanvallen, combo's en upgradelimieten van deze server"
+      combos:
+        name: combos
+        aliases: []
+        description: "Hoe je de blokcombo's bouwt"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "Je eigen blokcombo's met positie en afstand, dichtstbijzijnde eerst"
+            args:
+              page: PAGE
+      traps:
+        name: traps
+        aliases: []
+        description: "Hoe je monstervallen bouwt en gebruikt"
+      towers:
+        name: towers
+        aliases: []
+        description: "Hoe je aanvalstorens bouwt"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je torens (admins: alle, of die van één speler)"
+            args:
+              player: PLAYER
+              page: PAGE
+          near:
+            name: near
+            aliases: []
+            description: "Torens binnen 48 blokken, dichtstbijzijnde eerst"
+            args:
+              page: PAGE
+          remove:
+            name: remove
+            aliases: []
+            description: "Verwijder de toren waar je naar kijkt"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "Hoe upgradebare ovens werken"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "Upgrades voor brouwstandaard en kampvuur"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "Je warppads en de spelers met wie je ze deelt"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je warppads en gasten"
+          share:
+            name: share
+            aliases: []
+            description: "Laat een speler al je warppads gebruiken"
+            args:
+              player: PLAYER
+          unshare:
+            name: unshare
+            aliases: []
+            description: "Neem de toegang van een speler tot je warppads terug"
+            args:
+              player: PLAYER
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "Bescherm inventarisslots (9–35) of itemtypes tegen de sorteerder"
+        args:
+          slot: SLOT
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je vergrendelde slots"
+          clear:
+            name: clear
+            aliases: []
+            description: "Ontgrendel alle slots"
+          item:
+            name: item
+            aliases: []
+            description: "Het vastgehouden itemtype in elk slot behouden of vrijgeven"
+          items:
+            name: items
+            aliases: []
+            description: "Toon je vergrendelde itemtypes"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "Ontgrendel alle itemtypes"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "Kisten die de sorteerder eerst vult, en een overloopkist"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "Vul de kist waar je naar kijkt als eerste"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "Gebruik de kist waar je naar kijkt voor restanten"
+          remove:
+            name: remove
+            aliases: []
+            description: "Verwijder de kist waar je naar kijkt uit je lijst"
+          list:
+            name: list
+            aliases: []
+            description: "Toon je voorkeurskisten en overloopkist"
+          clear:
+            name: clear
+            aliases: []
+            description: "Vergeet alle kistvoorkeuren"
+      reload:
+        name: reload
+        aliases: []
+        description: "Config- en taalbestanden opnieuw laden"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "Machinedashboard"
+harvest-profile:
+  title: "Oogstprofielen"
+  open: "Oogstprofiel kiezen"
+  current: "Huidig profiel: {profile}"
+  help: "De eigenaar of een admin kiest de gewassen voor de volgende ronde. De composteerbak houdt dat profiel als hij wordt verplaatst."
+  unavailable: "Je kunt deze oogster nu niet wijzigen. Hij moet compleet en ingeschakeld zijn en van jou zijn (of je moet admin zijn)."
+  changed: "Oogstprofiel: {profile}"
+  names:
+    all: "Alle planten"
+    replanted: "Opnieuw geplante gewassen"
+    fruit: "Meloenen en pompoenen"
+    stalks: "Suikerriet en bamboe"
+    paused: "Gepauzeerd"
+  details:
+    all: "Oogst alle ondersteunde planten."
+    replanted: "Tarwe, wortels, aardappels, rode bieten, netherwrat en cacao; plant opnieuw zoals gewoonlijk."
+    fruit: "Alleen meloenen en pompoenen die aan een steel groeien."
+    stalks: "Alleen bovenste stukken suikerriet en bamboe; houd de basis."
+    paused: "Laat alle planten ongemoeid totdat je een ander profiel kiest."
+
+groups:
+  button: "⚙ Groepen ({count})"
+  title: "Machinegroepen"
+  intro: "Je machinegroepen (maximaal {max}). Kies er een om al zijn machines tegelijk te zien, oogsters te pauzeren of meldingen om te schakelen."
+  intro-empty: "Groepeer machines die bij elkaar horen – een farm, een smelterij, de basisverdediging – en zie in één oogopslag hun status. Maak een groep en voeg dan machines toe vanaf hun detailpagina."
+  row: "{group} ({count})"
+  empty-group: "nog geen machines"
+  count: "{count}× {state}"
+  new: "＋ Nieuwe groep"
+  new-title: "Nieuwe machinegroep"
+  rename-title: "Groep hernoemen"
+  name-hint: "Een korte naam, maximaal {max} tekens."
+  name: "Naam"
+  save: "Opslaan"
+  detail: "{group}: {count} machine(s)"
+  how-to-add: "Open een machine in het dashboard en gebruik \"Toevoegen aan …\"."
+  pause: "⏸ Oogsters pauzeren"
+  resume: "▶ Oogsters hervatten"
+  paused: "{count} oogster(s) gepauzeerd."
+  resumed: "{count} oogster(s) hervat met hun vorige profiel."
+  watch-all: "🔔 Meldingen voor alle"
+  unwatch-all: "🔕 Geen meldingen"
+  watched: "Meldingen aan voor {count} machine(s)."
+  unwatched: "Meldingen uit voor {count} machine(s)."
+  rename: "✎ Hernoemen"
+  delete: "🗑 Groep verwijderen"
+  deleted: "Groep {group} verwijderd (de machines blijven zoals ze zijn)."
+  add-to: "Toevoegen aan {group}"
+  remove-from: "Verwijderen uit {group}"
+  error-name: "Voer een naam in."
+  error-exists: "Je hebt al een groep met die naam."
+  error-limit: "Je kunt maximaal {max} groepen hebben."
+  error-unknown: "Die groep bestaat niet meer."
+  error-full: "Een groep bevat maximaal {max} machines."
+dashboard:
+  title: "Machinedashboard"
+  intro: "{count} machines in bezit. Pagina {page}. Kies een machine voor zijn knelpunt en optionele meldingen."
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{name} in {world} ({x}, {y}, {z}): {state}"
+  alert: "Machine-update: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "Oven"
+  previous: "Vorige"
+  next: "Volgende"
+  refresh: "Vernieuwen"
+  back: "Terug"
+  watch: "Meldingen voor deze machine inschakelen"
+  unwatch: "Meldingen voor deze machine uitschakelen"
+  limit: "Je kunt maximaal {count} machines volgen."
+  state-unloaded: "Chunk niet geladen"
+  state-incomplete: "Constructie onvolledig"
+  state-paused: "Gepauzeerd"
+  state-output: "Uitvoer vol"
+  state-ready: "Gereed"
+  state-idle: "Geen invoer"
+  state-running: "Draait"
+  state-fuel: "Geen brandstof"
+  state-waiting: "Wacht op voortgang"
+  hint-unloaded: "Bezoek het gebied; het dashboard laadt nooit chunks."
+  hint-incomplete: "Herstel de oorspronkelijke machineconstructie."
+  hint-paused: "Controleer het oogstprofiel of de redstone-/doelbesturing van de toren."
+  hint-output: "Leeg de buitkist van de toren, de uitvoer van de oogster of het resultaatslot van de oven."
+  hint-ready: "De constructie is gereed; activering of een passend doelwit kan nog nodig zijn."
+  hint-idle: "Voeg een compatibel invoeritem toe."
+  hint-running: "De verwerking vordert."
+  hint-fuel: "Voeg geschikte brandstof toe."
+  hint-waiting: "Controleer het recept, de brandstofcompatibiliteit en de beschikbare uitvoerruimte."
+
+blueprint:
+  save: "📋 Opslaan als blauwdruk"
+  save-hover: "Onthoud deze upgradeniveaus om ze naar andere machines van hetzelfde type te kopiëren"
+  saved: "<green>📋 Blauwdruk opgeslagen. Open een andere machine van hetzelfde type en kies \"Blauwdruk toepassen\"."
+  apply: "📋 Blauwdruk toepassen ({steps} upgrades, {cost} XP)"
+  apply-hover: "Koop de ontbrekende upgrades van je blauwdruk tegen de normale prijs; niets wordt verlaagd"
+  applied: "<green>📋 Blauwdruk toegepast: {steps} upgrades voor {cost} XP."
+  partial: "<yellow>📋 Blauwdruk gestopt na {steps} upgrades ({cost} XP): de volgende heeft {need} XP nodig."
+  stopped: "<yellow>📋 Blauwdruk gestopt na {steps} upgrades ({cost} XP)."
+feature-off: "<red>Deze functie is op deze server uitgeschakeld."
+feature-needs: "<red>Hiervoor is “{name}” ({switch}) nodig, dat op deze server is uitgeschakeld."
+spawner-delay: "Spawnvertraging in ticks: {ticks}"
+switch-names:
+  machine-guard: "Machinebewaker"
+  hive: "Bewakersbijen"
+  guard-survival: "Overleef bewakersteken"
+  guard-players: "Spelers aanvallen"
+  guard-pets: "Huisdieren aanvallen"
+  planter: "Dispenser-planter"
+  enchanting: "Betoveringstafel"
+  overenchant: "Hogere betoveringen"
+  spawner: "Draagbare spawner"
+  grenades: "Granaten"
+  grenades-fill: "Vulgranaten"
+  grenades-dig: "Graafgranaat"
+  grenades-growth: "Groeigranaat"
+  grenades-seeds: "Zaadgranaten"
+  grenades-light: "Lichtgranaat"
+  blocks: "BlockIntegrations"
+  sorter: "Inventarissorteerder"
+  sort-locks: "Sorteervergrendelingen en kistvolgorde"
+  vacuum: "Itemstofzuiger"
+  launcher: "Richtingslanceerder"
+  booster: "Sprintversneller"
+  float-lift: "Zweeflift"
+  combo-upgrades: "Combo-upgrades"
+  heal: "Genezingsblok"
+  harvester: "Oogster"
+  warp-pads: "Warppads"
+  warp-pads-public: "Openbare warppads"
+  xp-collector: "XP-verzamelaar"
+  towers: "Aanvalstorens"
+  tower-effects: "Toreneffecten"
+  traps: "Monstervallen"
+  furnaces: "Upgradebare ovens"
+  brewing: "Brouwstandaard-upgrades"
+  campfires: "Kampvuur-upgrades"
+  anvils: "Upgradebare aambeelden"
+  blueprints: "Machineblauwdrukken"
+  dashboard: "Dashboard"
+  menu: "Overzichtsmenu"
+  web: "Webpagina"
+  tower-markers: "Torenmarkeringen"
+  portable-tooltips: "Tooltips van draagbare machines"
+  rankings: "Ranglijsten"
+  tutorial: "Tutorial"
+  vacuum-auto: "Automatische stofzuiger"
+  chunk-loader: "Chunkloader"
+  chunk-loader-player-mode: "Spelermodus van de chunkloader"
+  xp-burner: "XP-brander"
+  mega-torch: "Megafakkel"
+  item-lift: "Kettinglift (items)"
+  mob-gripper: "Mobgrijper"
+switches:
+  machine-guard: "Machines overleven explosies, zuigers en water"
+  hive: "Eén bij bewaakt binnen zes blokken. Op niveau twee bewaken twee bijen binnen twaalf."
+  guard-survival: "Bewakersbijen houden hun angel nadat ze de kast hebben verdedigd."
+  guard-players: "Bewakersbijen mogen overlevings- en avontuurspelers aanvallen."
+  guard-pets: "Bewakersbijen mogen getemde dieren aanvallen."
+  planter: "Plant tarwe voor de dispenser. Niveau twee voegt wortels, aardappels en rode bieten toe. De eigenaar moet online zijn."
+  enchanting: "Extra boekenkasten op straal drie ontgrendelen aanbiedingen tot 50. Niveau twee bereikt straal vier en niveau 100."
+  overenchant: "Laat geüpgrade tafels vanilla-betoveringsniveaus overschrijden binnen de ingestelde limieten."
+  spawner: "Bekijk de spawntimer op niveau één. Op niveau twee kunnen spelers met toestemming de spawner afbreken en meenemen."
+  grenades: "Werpbare granaten die vullen, graven, laten groeien, planten of licht plaatsen waar ze landen"
+  grenades-fill: "Vulgranaten storten aarde, zand, steen, diepleisteen of gras waar ze landen"
+  grenades-dig: "Graafgranaat maakt een heuveltje van natuurlijke grond vlak"
+  grenades-growth: "Groeigranaat geeft beendermeel aan gewassen, jonge boompjes en gras in de buurt"
+  grenades-seeds: "Zaadgranaten planten gewassen op lege akkergrond"
+  grenades-light: "Lichtgranaat plaatst fakkels op donkere plekken"
+  blocks: "De hele plugin: combo's, torens, vallen, ovens, werkstations en aambeelden"
+  sorter: "Inventarissorteerder op de gouden drukplaat"
+  sort-locks: "Sorteervergrendelingen en persoonlijke kistvolgorde"
+  vacuum: "Itemstofzuiger op de ijzeren drukplaat"
+  launcher: "Richtingslanceerder op het slijmblok"
+  booster: "Sprintversneller op ijs"
+  float-lift: "Zweeflift op witte terracotta"
+  combo-upgrades: "XP-upgrades voor de blokcombo's"
+  heal: "Genezingsblok"
+  harvester: "Oogster die gewassen opnieuw plant"
+  warp-pads: "Warppads"
+  warp-pads-public: "Eigenaars kunnen warppads openbaar maken voor elke speler"
+  xp-collector: "XP-verzamelaar"
+  towers: "Aanvalstorens"
+  tower-effects: "Schotsporen en treffereffecten van torens"
+  traps: "Monstervallen"
+  furnaces: "Upgradebare ovens"
+  brewing: "Brouwstandaard-upgrades"
+  campfires: "Kampvuur-upgrades"
+  anvils: "Upgradebare aambeelden"
+  blueprints: "Machineblauwdrukken"
+  dashboard: "Dashboard met meldingen en groepen"
+  menu: "Overzichtsmenu met bouwgidsen"
+  web: "Webpagina Blokken en torens"
+  tower-markers: "Torenmarkeringen voor de client-mod"
+  portable-tooltips: "Tooltips van draagbare machines voor de client-mod"
+  rankings: "Ranglijst blocks:machines voor borden en placeholders (vereist Vystorm Core 0.67.0)"
+  tutorial: "Tutorial in het hoofdmenu"
+  vacuum-auto: "Stofzuigers waarvan de eigenaar Automatisch koos, verzamelen zelf gevallen items"
+  chunk-loader: "Chunkloader op het respawn-anker"
+  chunk-loader-player-mode: "Spelermodus van de chunkloader (eigen spawnronde, meer brandstof)"
+  xp-burner: "XP-brander op de slijpsteen"
+  mega-torch: "Megafakkel op de lavaketel"
+  item-lift: "Kettinglift die items langs een kettingkolom omhoog voert"
+  mob-gripper: "Mobgrijper op de bliksemafleider"
+placeholder:
+  combos_owned: "Blokcombo's die de speler heeft gebouwd"
+  warp_pads_owned: "Warppads die de speler bezit"
+  warp_pads_max: "Warppadlimiet van de speler, -1 voor geen"
+  warp_pads_shared: "Spelers met wie de warppads gedeeld zijn"
+  warp_pads_public: "Openbare warppads op de server"
+  towers_owned: "Aanvalstorens die de speler bezit"
+  furnaces_owned: "Geüpgrade ovens die de speler bezit"
+  combos_total: "Alle blokcombo's op de server"
+  towers_total: "Alle aanvalstorens op de server"
+  furnaces_total: "Alle geüpgrade ovens op de server"
+config-error: "<red>config.yml is niet geladen: YAML-fout bij {problem}. Het bestand is ongewijzigd gelaten en de laatste goede instellingen blijven actief."
+rankings:
+  machines:
+    label: "Machinebouwers"
+    description: "Blokcombo's, aanvalstorens en geüpgrade ovens die een speler bezit"
+harvester-storage:
+  title: "Opslag van {name}"
+  line: "<gray>Opslag: <white>{used}/{slots}</white> slots gebruikt"
+  button: "📦 Opslag ({used}/{slots})"
+  button-tooltip: "Open wat deze oogster heeft opgeslagen. Ook: rechtsklik met een lege hand op de composteerbak."
+  no-access: "<red>Alleen {owner}, admins en spelers met wie {owner} alle warppads deelt, kunnen de opslag van deze oogster openen."
+  unavailable: "<red>Deze oogster is onvolledig of uitgeschakeld, dus zijn opslag kan niet worden geopend."
+vacuum-auto:
+  line-on: "<gray>Automatisch: <green>aan</green> · verzamelt elke <white>{seconds}</white> s"
+  line-off: "<gray>Automatisch: <white>uit</white> (zou elke {seconds} s verzamelen)"
+  line-disabled: "<gray>De automatische modus is op deze server uitgeschakeld; de instelling blijft opgeslagen."
+  last: "<gray>Laatste automatische run: <white>{ago}</white> s geleden, <white>{moved}</white> item(s) verplaatst"
+  never: "<gray>Nog geen automatische run."
+  turn-on: "⚙ Automatisch: inschakelen"
+  turn-off: "⚙ Automatisch: uitschakelen"
+  tooltip: "Automatisch: verzamelt elke {seconds} s passende gevallen items in kisten die al hetzelfde item bevatten, ook als je weg bent. Nooit in je inventaris. Maximaal {max} per speler."
+  limit: "<red>Je gebruikt al <white>{max}</white> automatische stofzuigers. <gray>Schakel eerst een uit."
+  owner-only: "<gray>Alleen de eigenaar of een admin kan de automatische modus omschakelen."
+  no-owner: "<red>Deze stofzuiger heeft nog geen eigenaar. <gray>Iemand die hier mag bouwen, neemt hem eerst over met sluip + rechtsklik."
+fuel-machines:
+  fuel-title: "Brandstof"
+  input-title: "Invoer XP-brander"
+  owner-only: "<gray>Alleen de eigenaar (en spelers met wie de eigenaar alle warppads deelt) kan dit gebruiken."
+  limit: "<red>Je hebt al het maximum van deze ({name}: {max}). <gray>Breek er eerst een."
+  fuel-button: "Brandstof ({used}/{slots} slots)"
+  fuel-tooltip: "Stop items erin die de XP-brander accepteert (kool, hout, ertsen, staven ...): ze verbranden tot XP voor de loader. Een trechter die in het blok wijst, vult het ook."
+  fuel-line: "<gray>Brandstof: <white>{time}</white> over bij {chunks} chunk(s) · brandt: {burning} · {used}/{slots} slots"
+  nothing: "niets"
+  time-none: "geen"
+  time-hours: "{hours} u {minutes} min"
+  time-minutes: "{minutes} min {seconds} s"
+  status: "<gray>Brandstofmachines: {chunks}/{cap} chunks vastgehouden door loaders, {pending} wachtend · {torches} megafakkels, {blocked} spawns weggehouden · spelermodus liet {spawned} spawnen"
+chunk-loader:
+  status:
+    idle: "<gray>Nog niet gestart."
+    switched-off: "<red>Chunkloaders zijn op deze server uitgeschakeld."
+    incomplete: "<red>Onvolledig: het respawn-anker heeft huilend obsidiaan eronder nodig."
+    no-owner: "<red>Nog geen eigenaar: sluip + rechtsklik er één keer op om het over te nemen."
+    paused: "<yellow>Uitgeschakeld: houdt geen chunks vast."
+    fuel: "<red>Geen XP meer: houdt geen chunks vast."
+    capped: "<yellow>Houdt {held} van {wanted} chunks vast: de serverlimiet voor geladen chunks is bereikt."
+    starting: "<yellow>Starten: {held} chunk(s) laden…"
+    running: "<green>Houdt {held} chunk(s) geladen."
+    charged: "<red>Opgeladen anker: leeg het eerst; houdt geen chunks vast."
+  ticking-note: "<gray>Blokken, trechters, ovens en entiteiten blijven werken in vastgehouden chunks. Natuurlijke mobspawns en spawners hebben een echte speler in de buurt nodig (of de spelermodus)."
+  range-button: "Bereik: {side}×{side} (volgende: {next}×{next})"
+  range-tooltip: "Tot {max}×{max} chunks met je niveau Bereik. Meer chunks verbruiken meer brandstof (3×3 = 9 keer)."
+  turn-on: "Inschakelen"
+  turn-off: "Uitschakelen"
+  skipped: "<yellow>{count} chunk(s) worden overgeslagen: je mag daar niet bouwen (beschermd gebied of claim van iemand anders)."
+  player-mode:
+    line-on: "<light_purple>Spelermodus is aan: mobs spawnen in de vastgehouden chunks alsof er een speler staat ({factor}× brandstof)."
+    line-off: "<gray>Spelermodus is uit."
+    turn-on: "Spelermodus: inschakelen"
+    turn-off: "Spelermodus: uitschakelen"
+    tooltip: "Vijandige mobs spawnen in de vastgehouden chunks op donkere plekken alsof er een speler staat, tot een limiet. Gebruikt {factor} keer de brandstof. Gewassen en spawners worden niet beïnvloed. Maximaal {max} per speler."
+    limit: "<red>Je gebruikt al {max} loader(s) in spelermodus."
+    server-cap: "<red>De server gebruikt al {max} loaders in spelermodus."
+  charged: "<red>Het respawn-anker bevat nog een lading: het kan exploderen. Gebruik het op of breek en vervang het voordat het een chunkloader wordt."
+  no-charge: "<red>Een chunkloader kan niet met gloeisteen worden opgeladen."
+  xp-line: "<gray>XP-voorraad: <white>{xp}</white> / {capacity} punten"
+  deposit-level: "1 niveau erin stoppen"
+  deposit-all: "Al mijn XP erin stoppen"
+  deposit-tooltip: "Verplaatst XP van je eigen balk naar de loader. Hij verbrandt het daar alleen; je kunt het er niet meer uit halen (als hij wordt gebroken, dropt de loader het als orbs)."
+  deposit-none: "<red>Je hebt geen XP om erin te stoppen."
+  deposit-full: "<yellow>De XP-voorraad van de loader is vol."
+  deposited: "<green>Je hebt <white>{points}</white> XP-punten erin gestopt. <gray>Opgeslagen: {stored}."
+xp-burner:
+  nothing-to-take: "<gray>Nog niets om te nemen: {fraction} XP opgeslagen."
+  take-owner-only: "<gray>Alleen de eigenaar van de brander of een admin kan zijn XP nemen."
+  stored: "<gray>Opgeslagen: <white>{stored}</white> / {capacity} XP-punten <dark_gray>({fraction})"
+  slots: "<gray>Slots: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/min"
+  refused: "<yellow>Niet brandbaar: {item}"
+  full: "<yellow>Vol: hij pauzeert totdat je XP eruit haalt."
+  input-button: "Invoer ({used}/{slots} slots)"
+  input-tooltip: "Stop de items die moeten branden erin. Een trechter die in de slijpsteen wijst, vult hem ook. Items die geen XP geven, worden niet verbrand."
+mega-torch:
+  active: "<green>Actief: geen natuurlijke vijandige spawns binnen {radius} blokken."
+  inactive: "<red>Inactief (straal {radius} blokken)."
+  note: "<gray>Spawners, raids, patrouilles, trial spawners, spawn-eieren, commando's en spawns van andere plugins worden niet geblokkeerd."
+  lava-protected: "<red>Deze lava hoort bij een megafakkel. <gray>Alleen de eigenaar of iemand die hier mag bouwen, kan hem wijzigen."
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>Aardevulgranaat"
+    fill-sand: "<!italic><#e3d28f>Zandvulgranaat"
+    fill-stone: "<!italic><#a0a0a0>Steenvulgranaat"
+    fill-deepslate: "<!italic><#6b6b78>Diepleisteenvulgranaat"
+    fill-grass: "<!italic><#6fb33e>Grasvulgranaat"
+    dig: "<!italic><#c98a4b>Graafgranaat"
+    growth: "<!italic><#9be36f>Groeigranaat"
+    seed-wheat: "<!italic><#e8c84a>Tarwezaadgranaat"
+    seed-carrot: "<!italic><#f08a24>Wortelzaadgranaat"
+    seed-potato: "<!italic><#c9a35a>Aardappelzaadgranaat"
+    seed-beetroot: "<!italic><#c0304a>Rodebietzaadgranaat"
+    light: "<!italic><#ffd75a>Lichtgranaat"
+  lore:
+    fill:
+      - "<!italic><gray>Gooi hem: stort {blocks} blokken binnen {radius} blokken."
+      - "<!italic><gray>Vult eerst gaten, verhoogt dan de grond."
+    dig:
+      - "<!italic><gray>Gooi hem: haalt tot {blocks} blokken natuurlijke grond weg binnen {radius} blokken."
+      - "<!italic><gray>Maakt heuveltjes vlak; de blokken vallen waar hij landt."
+    growth:
+      - "<!italic><gray>Gooi hem: {blocks} beendermeelstappen binnen {radius} blokken."
+      - "<!italic><gray>Gewassen, jonge boompjes en gras groeien."
+    seeds:
+      - "<!italic><gray>Gooi hem: plant tot {blocks} gewassen op lege akkergrond"
+      - "<!italic><gray>binnen {radius} blokken."
+    light:
+      - "<!italic><gray>Gooi hem: tot {blocks} fakkels op donkere plekken"
+      - "<!italic><gray>binnen {radius} blokken."
+  no-permission: "<red>Je mag geen granaten gooien."
+
+item-lift:
+  status:
+    idle: "<gray>Nog niet gestart."
+    switched-off: "<red>Kettingliften zijn op deze server uitgeschakeld."
+    incomplete: "<red>Onvolledig: de onderste ketting moet op een vat staan."
+    no-target: "<red>Geen container boven de bovenste ketting (kist, vat, trechter ...)."
+    denied: "<red>Het vat of de container bovenop ligt in een beschermd gebied of op een plek die de eigenaar niet mag gebruiken."
+    waiting: "<gray>Wacht op items in het vat. Kettingen: {height}."
+    full: "<yellow>De container bovenop is vol: items wachten in het vat."
+    running: "<green>Draait: {height} kettingen, {moving} rit(ten) onderweg, {delivered} items afgeleverd."
+  note: "<gray>Items in het vat (met de hand of via een trechter) reizen omhoog naar de container boven de bovenste ketting, maximaal {max} kettingen. Als je een ketting breekt, gaan reizende items terug in het vat."
+mob-gripper:
+  line: "<gray>Trekt vijandige mobs binnen <white>{radius}</white> blokken één keer per seconde naar zich toe (alleen terwijl een speler binnen {distance} blokken is; 0 = altijd)."
+  note: "<gray>Nooit spelers, dorpelingen, handelaren, huisdieren, benoemde mobs, bazen, mobs in een voertuig of aan een lijn, en nooit uit beschermde gebieden."
+
+area-flag:
+  combos: "Blokcombo's"
+  combos-desc: "Spelers kunnen geen blokcombo's voltooien of combo-upgrades kopen."
+  sorter: "Sorteerderplaten"
+  sorter-desc: "Sorteerderplaten laten inventarissen ongemoeid."
+  vacuum: "Itemstofzuigers"
+  vacuum-desc: "Stofzuigerplaten en automatische stofzuigers laten gevallen items op de grond liggen."
+  launcher: "Springlanceerders"
+  launcher-desc: "Lanceerblokken stuwen spelers niet langer vooruit."
+  booster: "Grondversnellers"
+  booster-desc: "Versnellerblokken versnellen sprintende spelers niet langer."
+  float-lift: "Zweeflifts"
+  float-lift-desc: "Zweeflifts tillen spelers niet langer de lucht in."
+  heal-block: "Genezingsblokken"
+  heal-block-desc: "Genezingsblokken genezen spelers in de buurt niet meer."
+  harvester: "Oogsters"
+  harvester-desc: "Oogsters stoppen met oogsten en opnieuw planten van gewassen."
+  warp-pads: "Warppads"
+  warp-pads-desc: "Spelers kunnen hier geen reis starten vanaf een warppad."
+  xp-collector: "XP-verzamelaars"
+  xp-collector-desc: "Verzamelaars stoppen met het verzamelen van ervaringsorbs."
+  chunk-loader: "Chunkloaders"
+  chunk-loader-desc: "Chunkloaders geven hun chunks vrij en verbruiken geen brandstof meer."
+  xp-burner: "XP-branders"
+  xp-burner-desc: "XP-branders stoppen met het omzetten van items in ervaring."
+  mega-torch: "Megafakkels"
+  mega-torch-desc: "Megafakkels voorkomen spawns in de buurt niet meer."
+  item-lift: "Itemliften"
+  item-lift-desc: "Itemliften stoppen met het omhoog verplaatsen van items langs kettingen."
+  mob-gripper: "Mobgrijpers"
+  mob-gripper-desc: "Mobgrijpers trekken wezens in de buurt niet meer aan."
+  towers: "Torens"
+  towers-desc: "Nieuwe torens kunnen niet ontstaan en bestaande torens stoppen met schieten."
+  traps: "Vallen"
+  traps-desc: "Vallen reageren niet meer op knoppen en doelwitten in de buurt."
+  furnace-upgrades: "Ovenupgrades"
+  furnace-upgrades-desc: "Ovens verliezen hun smeltbonussen."
+  workstations: "Werkstationbonussen"
+  workstations-desc: "Brouwstandaarden en kampvuren verliezen hun upgradebonussen."
+  anvils: "Aambeeldregels"
+  anvils-desc: "Spelers gebruiken de standaard aambeeldregels."
+  grenades: "Granaten"
+  grenades-desc: "Spelers kunnen hier geen granaten gooien en granaatinslagen kunnen hier geen blokken veranderen."
+
+qol:
+  workstation-click: "Sluip-rechtsklik met een lege hand om upgrades te openen."
+  cancel: "Annuleren"
+  locks: "Sorteervergrendelingen"
+  slot: "Slot {slot} · {state}"
+  held: "Vastgehouden itemtype · {state}"
+  locked: "Vergrendeld"
+  unlocked: "Ontgrendeld"
+  clear-locks: "Vergrendelingen wissen"
+  clear-question: "Alle slot- en itemtypevergrendelingen wissen?"
+  clear-types: "Alle itemtypevergrendelingen wissen?"
+  clear-slots: "Alle slotvergrendelingen wissen?"
+  delete-group: "{group} en zijn lijst van {count} machines verwijderen?"
+  remove-title: "Toren verwijderen"
+  remove-drop: "De toren van {owner} bij {world} ({x}, {y}, {z}) verwijderen? Upgrades gaan verloren. Opgeslagen buit en XP vallen daar neer."
+  remove-loss: "De toren van {owner} bij {world} ({x}, {y}, {z}) verwijderen? Upgrades, opgeslagen buit en XP gaan verloren."
+  owner-permission: "Filteren op eigenaar vereist blockintegrations.admin."
+  overflow: "Gerichte kist voor overloop gebruiken"
+  my-machines: "Mijn machines"
+  overflow-short: "Overloopkist"
+
+warp-failed: "Reis mislukt. Je kunt het nu opnieuw proberen."
+upgrade-storage: "Upgrades zijn opgeschort totdat een beheerder de machineopslag repareert. Je XP is behouden."
+warp-one-way: "Enkele reis · terugbereik {blocks} blokken te kort"
+anvil-claim: "Dit aambeeld overnemen?"
+trap-storage: "Vraag een beheerder de valopslag te repareren."
+trap-server-limit: "Servervallen: {count}/2048. Vraag een beheerder een plek vrij te maken."
+trap-owner-limit: "Jouw vallen: {count}/32. Verwijder er een om een andere te registreren."
+break-upgraded: "Gebruik Zijdezachte aanraking om upgrades te behouden, of sluip tijdens het breken om ze weg te gooien."
+sort-no-items: "Geen ontgrendelde items om te sorteren in je hoofdinventaris."
+sort-no-space: "De passende kisten hebben geen ruimte."
+markers-hide: "Mijn torenmarkeringen verbergen"
+markers-show: "Mijn torenmarkeringen tonen"
+vacuum-result: "{moved} verplaatst; {left} op de grond achtergebleven."
+blueprint-partial: "{count} van {total} upgrades kopen voor {cost} XP?"
+restore-sharing: "Opgeslagen toegang herstellen? {details}"
+overflow-all: "Algemene overloopkist: {chest}"
+transfer-furnace: "Eigendom van de oven overdragen"
+transfer-nearby: "Kies een ontvanger binnen acht blokken."
+transfer-confirm: "Deze oven aan {name} geven? Je krijgt al zijn XP-punten."
+transfer-done: "Overgedragen aan {name}. Je hebt {xp} XP gekregen."
+clear-watches: "Stoppen met het volgen van niet-beschikbare machines ({count})"
+trap-incomplete: "Deze onvolledige valregistratie verwijderen?"
+blueprint-purchase: "Gedeeltelijke blauwdrukaankoop"

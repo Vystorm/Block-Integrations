@@ -1,0 +1,1856 @@
+# BlockIntegrations – 日本語テキスト (MiniMessage。{placeholders} はプラグインが埋めます)。
+# このファイルは上書きされません。足りないキーは jar 内のバージョンが使われます。
+# 言語を追加するには、このファイルを同じフォルダ内の fr.yml などにコピーして翻訳し、/bi reload を実行してください。
+
+general:
+  no-permission: "<red>その権限がありません。"
+  reloaded: "<green>BlockIntegrations を再読み込みしました。"
+  players-only: "<red>このコマンドはプレイヤーのみ使えます。"
+  settings-unavailable: "<red>この設定は利用できません。"
+
+menu:
+  title: "ブロックとアップグレード"
+  description: "ブロックコンボ、攻撃タワー、強化できるかまど"
+
+guide:
+  title: "ブロックとアップグレード"
+  body:
+    - "かまど、タワー、ブロックコンボは、その構造物で直接操作します。"
+    - "スニーク＋右クリックで、対応するブロックのアップグレードを開きます。"
+    - "ブロックコンボ: 一番上の機能ブロックをスニーク＋右クリック。"
+    - "攻撃タワー: タワーの頭をスニーク＋右クリック。"
+    - "強化できるかまど: かまどをスニーク＋右クリック。"
+  combos:
+    label: "ブロックコンボ"
+    tooltip: "構造、強化ルート、回復ブロック"
+  towers:
+    label: "攻撃タワー"
+    tooltip: "建て方、アップグレード、戦利品チェスト"
+  furnaces:
+    label: "強化できるかまど"
+    tooltip: "所有者、スキルXP、強化ルート"
+  settings:
+    label: "⚙ サーバー設定"
+    tooltip: "範囲、ランチャー、コンボ、タワー、かまど (管理者)"
+  pictures-note: "建築画像: Vystorm リソースパック使用中は /bi menu で各構造物のアニメ画像を表示します (Vystorm 画面)。チュートリアルにもあります: /vmenu → Tutorials → BlockIntegrations。パックなしではこの文章ガイドになります。"
+  pictures-screen:
+    label: "画像付き建築ガイド"
+    tooltip: "アニメ建築画像のガイド画面に戻ります"
+  tutorial:
+    label: "画像付きチュートリアル"
+    tooltip: "Core の BlockIntegrations チュートリアル (/vmenu → Tutorials) を開きます。各構造物をアニメ画像で表示"
+    unavailable: "<red>チュートリアルは利用できません。"
+  screen:
+    title: "ブロックとアップグレード · 建築ガイド"
+    close: "閉じる"
+    back: "戻る"
+    more: "その他"
+    up: "上へ"
+    down: "下へ"
+    picture-pinned-only: "建築画像には Vystorm リソースパックと固定画面が必要です (/screen settings)。"
+    tower-parts: "タワーの建て方"
+    upgrade: "{name}: {from} → {to} (最大{max}レベル)、レベルごとのXP: {costs}"
+    group-other: "かまどと作業台"
+    tab-combos: "コンボ"
+    tab-towers: "タワー"
+    tab-traps: "トラップ"
+    tab-other: "作業場"
+    tower-build: "{core} → {pedestal} → {foundation}、周囲に {ring} を4個、十字に配置"
+    picture-number: "画像内: 番号{number}"
+  legend:
+    title: "ブロック"
+    title-number: "番号{number}のブロック"
+    more: "ほか{count}個"
+    line: "ブロック: {blocks}"
+    label:
+      any-copper: "任意の銅ブロック"
+      copper-or-chain: "銅ブロックかチェーン"
+      any-ice: "任意の氷"
+      anchor-uncharged: "リスポーンアンカー (未充填)"
+      lava-cauldron: "溶岩入りの大釜"
+      any-chain: "任意のチェーン"
+      any-container: "任意のコンテナ (チェスト、樽…)"
+      any-button: "任意のボタン"
+    note:
+      optional: "任意の位置"
+      head: "頭"
+      pedestal: "台座"
+      foundation: "土台"
+      ring: "リング"
+
+status:
+  line: "<green>BlockIntegrations <gray>- タワー: <white>{towers} <gray>| 攻撃: <white>{attacks} <gray>| サイクル: <white>{cycles} <gray>| タワー最大: <white>{tower_max} <gray>| かまど最大: <white>{furnace_max} <gray>| コンボ: <white>{combos} <gray>| コンボ最大: <white>{combo_max}"
+  switches-on: "<gray>すべての機能が有効です。"
+  switches-off: "<gray>無効: <white>{features}"
+  next: "<gray>次: "
+  furnaces: "<gray>サーバー上の強化かまど: <white>{furnaces}"
+  towers-button: "タワー"
+  towers-hover: "クリック: 全タワーを場所付きで一覧"
+  settings-button: "サーバー設定"
+  settings-hover: "クリック: 設定を開く"
+  vacuum-auto: "<gray>自動吸引機: <white>{active}</white> 稼働、{runs} 回実行、{moved} 個移動、{deferred} 次のtickへ持越し、{skipped} スキップ (未読込または近くに人なし)、1回 {average} µs (最大 {max} µs)"
+  harvester-storage: "<gray>収穫機の貯蔵: ホッパーが <white>{moves}</white> 個取得"
+
+chat:
+  upgrades: "アップグレード"
+  upgrades-hover: "クリック: アップグレードを開く"
+  location: " <gray>場所: "
+  too-far:
+    combo: "<yellow>このブロックコンボから遠すぎます。"
+    tower: "<yellow>このタワーから遠すぎます。"
+    furnace: "<yellow>このかまどから遠すぎます。"
+
+sorter:
+  success: "<green>{moved} 個を {chests} 個のチェストに仕分けました。"
+  nothing: "<gray>近くに合う仕分け済みチェストがありません。"
+
+sort-locks:
+  hold-item: "<gray>先にメインハンドでアイテムを持ってください。"
+  item-locked: "<gray>仕分け機はこの種類のアイテムをすべて残します: "
+  item-unlocked: "<gray>仕分け機はこの種類のアイテムを再び移動できます: "
+  items-empty: "<gray>仕分けから除外しているアイテム種はありません。"
+  items-title: "<gray>仕分け機が残すアイテム種 (全バリエーション、全スロット):"
+  items-cleared: "<gray>仕分け機のアイテム種ロックをすべて解除しました。"
+  usage: "<yellow>使い方: /bi sortlock list|clear|slot|item|items|clearitems (スロット番号はメインインベントリの内部スロット 9–35)。"
+  invalid: "<red>メインインベントリの内部スロット 9～35 を選ぶか、list/clear を使ってください。"
+  list-empty: "<gray>ロック中のメインインベントリスロットはありません。スロット番号は Minecraft 内部の 9–35 です。"
+  list: "<gray>ロック中のメインインベントリスロット (Minecraft 内部番号 9–35): <white>{slots}"
+  locked: "<green>メインインベントリのスロット {slot} を仕分けからロックしました。"
+  unlocked: "<green>メインインベントリのスロット {slot} のロックを解除しました。"
+  cleared: "<green>仕分け機の個人スロットロックをすべて解除しました。"
+
+chest-priority:
+  menu:
+    title: "チェスト優先度"
+    button: "チェスト順"
+    tooltip: "仕分け機と吸引機が先に入れるチェスト"
+    intro: "優先チェストから先に入ります。スニークしながら溢れ用チェストを設定すると、残りをすべて受け取ります。"
+    row: "{number}. {chest}"
+    row-overflow: "溢れ用: {chest}"
+    empty: "チェスト優先度はまだありません。"
+    count: "優先チェスト {count}/{max}"
+    add: "チェストを追加"
+    remove: "削除"
+    remove-confirm: "このチェストを優先度から削除しますか？"
+    clear: "すべて削除"
+    clear-confirm: "チェスト優先度をすべて削除しますか？"
+    confirm-button: "はい"
+    chest-remove: "クリック: 削除"
+    pick-hint: "チェスト追加: クリックし、チェストを狙って左クリック。"
+    look-hint: "チェスト追加: 6ブロック以内のチェストを見てからボタンをクリック。"
+    look-again: "<red>6ブロック以内の読み込み済みチェストを見て、もう一度ボタンを押してください。"
+    select-first: "<red>先にリストからチェストを選んでください。"
+    pick-title: "優先度にチェストを追加"
+    pick-subtitle: "チェストを狙って左クリック"
+  usage: "<yellow>使い方: /bi chestpriority add|overflow|remove|list|clear。add/overflow/remove は6ブロック以内の読み込み済みチェストを見てください。overflow はスニークで残りをすべて受け取ります。"
+  look-at-chest: "<red>先に6ブロック以内の読み込み済みチェストを見てください。"
+  limit: "<red>保存できるのは優先チェスト最大8か所と溢れ用1か所です。"
+  add: "<green>優先チェストを追加: {chest}"
+  overflow: "<green>溢れ用チェストを設定: {chest}"
+  remove: "<green>チェストの優先設定を削除: {chest}"
+  cleared: "<green>個人のチェスト優先度を消去しました。"
+  list-empty: "<gray>個人のチェスト優先度はありません。"
+  list: "<gray>優先チェスト (順番): <white>{chests}<gray> | 溢れ用 (最後、合うアイテムのみ): <white>{overflow}"
+
+vacuum:
+  chests: "<green>落ちているアイテム {moved} 個を {chests} 個のチェストに吸引しました。"
+  inventory: "<green>落ちているアイテム {moved} 個をインベントリに吸引しました。"
+  nothing: "<gray>吸引できる該当アイテムはありません。"
+
+upgrade:
+  maxed: "<yellow>この強化ルートはすでに最大です。"
+  offer-changed: "<yellow>アップグレード内容が変わりました。"
+  need-xp: "<red>このアップグレードには {cost} XPが必要です。"
+  done: "<green>{upgrade} をレベル {level} に強化しました。 <gray>コスト: {cost} XP"
+  line: "{upgrade}: {level}/{max} | {value} -> {next} | {cost} XP"
+  line-max: "{upgrade}: {level}/{max} | {value} -> MAX | MAX"
+  button: "{upgrade} ({next}, {cost} XP)"
+
+machine-diagnostic:
+  header: "<gold>{machine}<gray> 建築レポート:"
+  unloaded: "<yellow>{machine}: 未読込チャンクの部品はまだ確認できません。"
+  finding: "<gray>• {part}: 期待 <white>{expected}<gray>、実際 <white>{actual}<gray> (<white>{x}, {y}, {z}<gray>)。"
+  part:
+    control: "制御ブロック"
+    base: "ベース"
+    lower-base: "下部ベース"
+    pedestal: "台座"
+    foundation: "土台"
+    ring: "リング"
+
+combo:
+  mine:
+    header: "<gold>あなたのブロックコンボ <gray>({count}):"
+    empty: "<gray>ブロックコンボはまだありません。/bi combos で作り方を確認できます。"
+    entry-here: "<gray>• {name} <gray>| {x} {y} {z} | {blocks} m先"
+    entry-elsewhere: "<gray>• {name} <gray>| {world} {x} {y} {z}"
+    more: "<gray>… ほか{count}件。"
+    hint: "<dark_gray>2.20.0より前に作ったコンボは、使うとここに表示されます。"
+  sorter:
+    name: "インベントリ仕分け機"
+    structure: "任意の銅ブロックの上に軽量 (金) 感圧板"
+  vacuum:
+    name: "アイテム吸引機"
+    structure: "任意の銅ブロックの上に重量 (鉄) 感圧板"
+  launcher:
+    name: "方向ランチャー"
+    structure: "レッドストーンブロックの上にスライムブロック。中心の周囲に3×3のスライムも可"
+  booster:
+    name: "ダッシュブースター"
+    structure: "レッドストーンブロックの上に氷、氷塊、または青氷"
+  float-launcher:
+    name: "浮遊リフト"
+    structure: "レッドストーンブロックの上に銅ブロックかチェーン、その上に白色のテラコッタ"
+  heal:
+    name: "回復ブロック"
+    structure: "レッドストーンブロックの上にハニーブロック"
+  harvester:
+    name: "収穫機"
+    structure: "干し草の俵の上にコンポスター"
+  warp-pad:
+    name: "ワープパッド"
+    structure: "泣く黒曜石の上にロードストーン"
+    unnamed: "パッド {x} {y} {z}"
+    limit: "<red>ワープパッドは上限の <white>{max}</white> 個をすでに所有しています。 <gray>先に1つ壊してください。"
+    disabled: "<red>このサーバーではワープパッドが無効です。"
+    no-access: "<red>このワープパッドは使えません。 <gray>所有者が共有できます。"
+    no-destinations: "<yellow>このワールドの <white>{blocks}</white> ブロック以内に使えるワープパッドがありません。 <gray>2つ目を作るか、友達に共有してもらってください。"
+    gone: "<red>そのワープパッドは消えたか未完成です。"
+    stand-on-pad: "<yellow>ワープパッドの上に立って移動します。"
+    too-far: "<red>そのパッドは範囲外です (<white>{blocks}</white> ブロック)。 <gray>このパッドの距離を強化してください。"
+    cooldown: "<yellow>ワープ再充電中: <white>{seconds}</white> 秒。"
+    blocked: "<red>{name} は塞がれています: <gray>上の2ブロックを空けてください。"
+    arrived: "<light_purple><white>{name}</white> にワープしました。"
+    not-yours: "<red>このワープパッドの所有者のみ可能です。"
+    usage: "<yellow>使い方: /bi warppads list | share NAME | unshare NAME"
+    dialog:
+      name: "<gray>名前: <white>{name}"
+      use: "<gray>パッドに立ってスニークで移動。全パッド共有 <white>{guests}</white> 人、このパッドのみ <white>{pad_guests}</white> 人。"
+      rename: "名前変更"
+      rename-tooltip: "移動メニュー用の名前を付けます (所有者のみ)"
+      public-yes: "<gray>公開: <green>はい</green>。ワープパッドを使える人は誰でもここへ移動できます。"
+      public-no: "<gray>公開: <white>いいえ</white>"
+      public-off: "<gray>公開: <yellow>このサーバーでは無効</yellow>。スイッチが入るまで非公開扱いです。"
+      owner-upgrades: "<gray>所有者または管理者のみ強化できます。"
+      make-public: "公開にする"
+      make-public-tooltip: "誰でもこのパッドへ移動できます。1人あたり公開パッドは最大 {max} 個。"
+      make-private: "非公開にする"
+      make-private-tooltip: "あなたと共有した人だけが再び移動できます。"
+      share: "共有"
+      share-tooltip: "このパッドのみ、または全パッドへ移動できる人を選びます"
+      distance-tooltip: "範囲 {from} → {to} ブロック (最大レベル: {max})。立っているパッドで移動できる距離が決まります。"
+    rename:
+      title: "ワープパッド名の変更"
+      question: "新しい名前 (文字、数字、スペース):"
+      invalid: "<red>その名前は空か無効です。 <gray>文字、数字、スペースを最大 {max} 文字まで使えます。"
+      done: "<green>ワープパッド名を <white>{name}</white> に変更しました。"
+    travel:
+      title: "ワープパッド"
+      body: "<gray><white>{name}</white> <gray>から | 範囲 <white>{blocks}</white> ブロック。行き先を選んでください:"
+      button: "{name} ({distance} m)"
+      tooltip: "{owner} | {x} {y} {z}"
+      own: "自分のパッド"
+      shared: "{owner} が共有"
+      page: "<gray>{page}/{pages} ページ ({count})"
+      button-public: "[公開] {name} ({distance} m)"
+      shared-pad: "{owner} が共有 (このパッド)"
+      public: "{owner} の公開パッド"
+      reach-note: "立っているパッドの範囲: {blocks} ブロック"
+    state:
+      active: "稼働中"
+      incomplete: "未完成"
+      unloaded: "未読込"
+    list:
+      header: "<light_purple>あなたのワープパッド <gray>({count}/{max}):"
+      empty: "<gray>まだありません。泣く黒曜石の上にロードストーンで作れます。"
+      entry: "<gray>• <white>{name}</white> <gray>| 範囲 {blocks} ブロック | {state}"
+      guests: "<gray>共有先: <white>{players}"
+      no-guests: "<gray>誰とも共有していません。"
+      hint: "<gray>プレイヤーと共有: そのプレイヤーをスニーク＋右クリック → ワープパッド、または /bi warppads share NAME。"
+      public: "<gray>  公開: 誰でも移動可"
+      pad-guests: "<gray>  このパッドのみ: <white>{players}"
+    share:
+      added: "<green>{player} があなたの全ワープパッドを使えるようになりました。"
+      removed: "<yellow>{player} はあなたのワープパッドを使えなくなりました。"
+      unchanged: "<gray>{player} は変更ありません。"
+      full: "<red>すでに {max} 人とパッドを共有しています。"
+      self: "<red>自分のパッドは常に自分のものです。"
+      unknown: "<red>{player} というプレイヤーはここで遊んだことがありません。"
+      pad-added: "<green>{player} が {name} へ移動できるようになりました。"
+      pad-removed: "<yellow>{player} は {name} へ移動できなくなりました。"
+      pad-full: "<red>このパッドはすでに {max} 人と共有しています。"
+    menu:
+      shared: "<light_purple>ワープパッド: 共有中"
+      not-shared: "<gray>ワープパッド: 未共有"
+      lore-shared: "<gray>{player} はあなたのワープパッド {pads} 個を使えます。\n<yellow>クリック: 共有を解除"
+      lore-not-shared: "<gray>{player} にワープパッド {pads} 個を使わせます。\n<yellow>クリック: 共有"
+    public:
+      confirm-public-title: "ワープパッドを公開しますか？"
+      confirm-public: "<white>{name}</white> <gray>を公開します。ワープパッドを使える人は、範囲内のパッドからここへ移動できます。名前変更、強化、破壊、非公開への変更は所有者か管理者のみです。"
+      confirm-public-button: "公開にする"
+      confirm-private-title: "ワープパッドを非公開にしますか？"
+      confirm-private: "<white>{name}</white> <gray>を非公開にします。あなたと共有した人だけが移動できます。"
+      confirm-private-button: "非公開にする"
+      now-public: "<green>{name} を公開しました。"
+      now-private: "<yellow>{name} を非公開に戻しました。"
+      switched-off: "<red>このサーバーでは公開ワープパッドが無効です。"
+      cap: "<red>公開ワープパッドはすでに {max} 個です。 <gray>先に1つを非公開にしてください。"
+      no-owner: "<red>このワープパッドにはまだ所有者がいません。 <gray>スニーク＋右クリックで引き継げます。"
+      protected: "<red>この公開ワープパッドは {owner} のものです。 <gray>所有者か管理者のみ壊せます。"
+    share-page:
+      title: "{name} を共有"
+      body: "<gray>左: <white>{name}</white> のみ移動可。右: {owner} の全ワープパッド (/bi warppads share と同じ)。クリックで切替。"
+      empty: "<gray>他にオンラインの人も、アクセス済みの人もいません。"
+      offline: "{player} (オフライン)"
+      pad-on: "<green>{player} | このパッド: はい"
+      pad-off: "<gray>{player} | このパッド: いいえ"
+      pad-on-tooltip: "{player} は {name} へ移動できます。クリック: 取り消し"
+      pad-off-tooltip: "クリック: {player} は {name} のみ移動可"
+      all-on: "<green>{player} | 全パッド: はい"
+      all-off: "<gray>{player} | 全パッド: いいえ"
+      all-on-tooltip: "{player} は {owner} の全パッドへ移動できます。クリック: 取り消し"
+      all-off-tooltip: "クリック: {player} は {owner} の全パッドへ移動可"
+  xp-collector:
+    name: "XP コレクター"
+    structure: "ラピスラズリブロックの上にエンチャントテーブル"
+    owner-only: "<red>このXPコレクターのXPは所有者のみ取り出せます。"
+    empty: "<gray>XPコレクターは空です。"
+    taken: "<green><white>{points}</white> XPを取り出しました。 <gray>残り: {left}。"
+    dialog:
+      stored: "<gray>貯蔵: <white>{stored}</white> / {capacity} XP"
+      take-level: "1レベル分取る"
+      take-all: "すべて取る ({stored} XP)"
+      owner-only: "<gray>貯蔵XPは所有者のみ取り出せます。"
+  slime-field:
+    name: "スライムフィールド 3×3"
+    info: "9個のスライムブロックで共通のアップグレード。中央ブロックを壊しても強化は残ります。"
+  guide:
+    header: "<gold><bold>ブロックコンボ</bold></gold> <gray>- アップグレード"
+    open: "<gray>一番上の機能ブロックをスニーク＋右クリックで強化メニューを開きます。"
+    structure: "{name}<gray>: {structure}"
+    paths: "<gray>構造により、範囲・威力・効果時間・クールダウンをレベル <white>{max}<gray> まで強化できます。"
+    float: "<gray>浮遊リフトはレベル0でも浮遊Iを5秒間付与します。"
+    heal: "<gray>回復ブロックはオーラ内のプレイヤーをゆっくり回復します。ダメージ後は {seconds} 秒待機。最小距離: <white>{distance} ブロック<gray>。"
+    warp: "<gray>ワープパッド: ロードストーンに立ちスニークで行き先を選択。パッドはプレイヤーメニューか /bi warppads で友達と共有できます。"
+    xp: "<gray>XPコレクター: 近くにプレイヤーがいないオーブを集めます。XPはメニューから取り出し。壊すと貯蔵XPが飛び散ります。"
+    harvester-storage: "<gray>収穫機: 隣接チェストが先に埋まり、次に自前の貯蔵 (<white>{slots}</white> スロット)。コンポスターに素手で右クリック、またはメニューの貯蔵ボタン。コンポスターか干し草に接するホッパーが空にします。両方満杯のときだけ待機。壊すと貯蔵がドロップします。"
+    vacuum-automatic: "<gray>アイテム吸引機: 所有者がメニューで自動に切り替えられます。<white>{seconds}</white> 秒ごとに合う落下アイテムをチェストへ集めます (インベントリへは入りません。1人最大 {max} 台)。"
+    chunk-loader: "<gray>チャンクローダー: XPを消費 (燃料スロットのアイテムはXPバーナー換算、またはあなたのXPバー) し、XPがある間 1×1 から {side}×{side} チャンクを読み込み続けます。誰もオンラインでなくても有効。石炭1個で1チャンクを1分。1人最大 {max} 台。"
+    xp-burner: "<gray>XPバーナー: 入れたアイテムが貯蔵XPに燃えます。ブロック類や作物は速い。XPはメニューから取り出し。"
+    mega-torch: "<gray>メガトーチ: {radius} ブロック以内で敵モブが自然スポーンしません (強化で最大 {max})。スポナー、襲撃、スポーンエッグは有効です。"
+    mega-torch-fuel: "<gray>メガトーチ: 燃料がある間、{radius} ブロック以内で敵モブが自然スポーンしません (強化で最大 {max})。スポナー、襲撃、スポーンエッグは有効です。"
+    item-lift: "<gray>チェーンリフト (アイテム): 樽の上にチェーンを立て、その上にチェスト・樽・ホッパーを置きます。樽のアイテムがチェーンを上って運ばれます (チェーン最大 {max} 本)。プレイヤー用の浮遊リフトではありません。"
+    mob-gripper: "<gray>モブグリッパー: {radius} ブロック以内の敵モブをゆっくり引き寄せます (強化で最大 {max})。プレイヤー、村人、ペット、名前付きモブ、ボスは対象外。"
+  heal-too-close: "<red>次の回復ブロックが近すぎます。 <gray>最小距離: <white>{distance} ブロック<gray>。"
+  claimed: "<gray>このブロックコンボに所有者はおらず、あなたのものになりました (Webページに表示されます)。"
+  claim-denied: "<gray>このブロックコンボには所有者がいません。ここで建築できる人だけが引き継げます。それまでは管理者のみXP取り出しと名前変更が可能です。"
+  recognized: "<green>{name} を認識しました。 <gray>一番上のブロックをスニーク＋右クリックで強化を開きます。 "
+  no-use: "<red>ブロックコンボは使用できません。"
+  no-upgrade: "<red>ブロックコンボは強化できません。"
+  incomplete: "<red>ブロックコンボが未完成になりました。"
+  dialog:
+    title: "{name} の強化"
+    header: "{name} | 最大レベル {max}"
+    line: "{upgrade}: {level}/{max} | {value} | {cost} XP"
+    line-max: "{upgrade}: {level}/{max} | {value} | MAX"
+    button: "{upgrade} ({cost} XP)"
+  value:
+    aura: "{blocks} ブロックのオーラ"
+    hearts: "1パルスで {hearts} ハート"
+    heal-cooldown: "{pulse} 秒パルス / ダメージ後 {damage} 秒"
+    blocks: "{blocks} ブロック"
+    velocity: "速度 {value}"
+    seconds: "{value} 秒"
+    xp: "{points} XP"
+    chunks: "{side}×{side} チャンク"
+    fuel-percent: "燃料消費 {percent} %"
+    unlocked: "解放済み"
+    locked: "未解放"
+    items: "1サイクル {items} 個"
+    items-trip: "1往復 {items} 個"
+    lift-speed: "{seconds} 秒ごとに1往復、チェーン1本 {block} 秒"
+    pull: "毎秒 {value} の引力"
+  chunk-loader:
+    name: "チャンクローダー"
+    structure: "泣く黒曜石の上にリスポーンアンカー"
+  xp-burner:
+    name: "XP バーナー"
+    structure: "ラピスラズリブロックの上に砥石"
+  mega-torch:
+    name: "メガトーチ"
+    structure: "ダイヤモンドブロック2個の上に溶岩入りの大釜"
+  item-lift:
+    name: "チェーンリフト (アイテム)"
+    structure: "樽の上にチェーン、その上にコンテナ"
+  mob-gripper:
+    name: "モブグリッパー"
+    structure: "ロードストーンの上に避雷針"
+
+combo-upgrade:
+  range: "範囲"
+  power: "威力"
+  duration: "効果時間"
+  cooldown: "クールダウン"
+  distance: "距離"
+  capacity: "容量"
+  efficiency: "効率"
+  player-mode: "プレイヤーモード"
+  throughput: "処理量"
+  inventory: "インベントリ容量"
+  speed: "速度"
+  items-per-trip: "1往復の個数"
+  strength: "強さ"
+
+tower:
+  zombie-starter:
+    name: "ゾンビ見張り塔"
+  player-starter:
+    name: "新兵の塔"
+  archer:
+    name: "アーチャータワー"
+  cannon:
+    name: "キャノンタワー"
+  flame:
+    name: "フレイムタワー"
+  piglin:
+    name: "ピグリン黄金タワー"
+  dragon:
+    name: "ドラゴンタワー"
+  any-copper: "任意の銅ブロック"
+  guide:
+    header: "<gold><bold>BlockIntegrations のタワー"
+    intro: "<gray>いずれかの構造を作り、頭を最後に置きます。頭をスニーク＋右クリックで強化を開きます。"
+    structure: "{name}<gray>: {core} → {pedestal} → {foundation}、周囲に {ring} を4個、十字に配置{upgrades}"
+    upgradeable: "<dark_gray> [戦闘は最大10、略奪は最大3]"
+    starter: "<green> [安価なスタータータワー、強化なし]"
+    levels: "<gray>通常の5種のタワーは、ダメージ・範囲・攻撃速度をレベル <white>{max} <gray>まで、略奪をレベル <white>{looting}<gray> まで強化できます。安価な2種のスタータータワーは強化できません。"
+    loot: "<gray>タワーメニューにはモブのドロップ用の戦利品チェストと、貯まったキルXPを引き出すボタンがあります。あふれたドロップは失われます。"
+    ring: "<gray>リングは土台と同じ高さの4ブロック (北・南・東・西) です。"
+  built: "<green>攻撃タワーを建ててあなたに割り当てました。 <gray>頭をスニーク＋右クリックで開きます。 "
+  open-hover: "クリック: タワーを開く"
+  incomplete-structure: "<red>完成したタワー構造が認識できません。"
+  no-use: "<red>攻撃タワーは使用できません。"
+  no-build: "<red>攻撃タワーは建築できません。"
+  no-upgrade-permission: "<red>タワーは強化できません。"
+  not-complete: "<red>タワーが未完成になりました。"
+  starter-no-upgrades: "<yellow>この安価なスタータータワーに強化はありません。"
+  owned-by: "<red>このタワーは {owner} のものです。"
+  nobody: "なし"
+  claimed: "<gray>このタワーに所有者はおらず、あなたのものになりました。"
+  limit: "<red>すでに {owned} 基のタワーを所有しています (最大 {max})。 "
+  my-towers: "自分のタワー"
+  my-towers-hover: "クリック: 自分のタワーを場所付きで一覧"
+  loot-full: "<yellow>{name} の戦利品チェストに空きがありません。有効なら新しい攻撃は停止します。飛行中の弾はまだあふれる場合があります。 "
+  loot-button: "戦利品チェスト"
+  loot-hover: "クリック: 戦利品チェストを開く"
+  loot-title: "{name}<dark_gray> | 戦利品"
+  no-xp: "<yellow>このタワーはまだキルXPを集めていません。"
+  withdrawn: "<green>タワーから <yellow>{xp} XP<green> を引き出しました。"
+  list:
+    header: "<gold>タワー: <white>{count}"
+    unknown-player: "<red>{player} というプレイヤーはここで遊んだことがありません。"
+    near-header: "48ブロック以内のタワー: {count} (このページ {shown})"
+    entry: "<gray> · {name} <dark_gray>@ <white>{location}{details}"
+    details: " <dark_gray>| <gray>{owner} <dark_gray>| <gray>D{damage} R{range} S{speed} L{looting} <dark_gray>| {state} <dark_gray>| <gray>XP {xp}"
+  state:
+    unloaded: "<dark_gray>未読込"
+    active: "<green>稼働中"
+    incomplete: "<red>未完成"
+  remove:
+    look: "<yellow>タワーの頭を見てください。"
+    done: "<green>タワーを撤去しました。戦利品とXPは頭の位置にドロップしました。"
+  dialog:
+    title: "{name} の強化"
+    header: "{name} | 所有者: {owner} | キルXP: {xp}"
+    stats: "ダメージ {damage} | 範囲 {range} ブロック | {ticks} tickごとに攻撃{xp_rule}"
+    xp-rule: " | XPは {radius} ブロック以内にプレイヤーがいる時のみ"
+    starter: "強化なしの安価なスタータータワー。"
+    loot: "戦利品チェストを開く"
+    withdraw: "キルXPを引き出す"
+  value:
+    damage: "ダメージ {value}"
+    range: "{value} ブロック"
+    speed: "{ticks} tick"
+    looting-none: "追加ドロップなし"
+    looting: "ドロップ1スタックにつき追加 0-{level} 個"
+
+tower-upgrade:
+  damage: "ダメージ"
+  range: "範囲"
+  speed: "攻撃速度"
+  looting: "略奪"
+
+furnace:
+  name:
+    furnace: "かまど"
+    blast-furnace: "溶鉱炉"
+    smoker: "燻製器"
+  guide:
+    intro:
+      - "<gold><bold>強化できるかまど"
+      - "<gray>対応: <white>かまど、溶鉱炉、燻製器<gray>。"
+      - "<gray>設置したプレイヤーが固定の所有者になります。既存のかまどはスニーク＋右クリックで引き継ぎます。"
+      - "<gray>Vystorm Skills があれば、ホッパー給電の自動製錬で所有者に製錬/調理スキルXPが入り、所有者の製錬アビリティが使われます。"
+      - "<gray>稼働中に貯まったバニラXPは、かまどメニューの「貯蔵XPを引き出す」で受け取れます。"
+    paths: "<gray>レベル {max} までの強化ルート: <white>製錬速度、燃料効率、ボーナス産出、マルチ製錬<gray>。"
+    outro:
+      - "<gray>XPブーストは最大 <white>5レベル <gray>で、貯蔵バニラXPと製錬/調理スキルXP (Vystorm Skills) を増やします。"
+      - "<gray>マルチ製錬は1レベルごとに同じ製錬サイクルで1個多く処理し、そのぶんのかまどXPとスキルXPも入ります。"
+  placed: "<green>この{name}は永久にあなたのものになりました。 <gray>スニーク＋右クリックで強化を開きます。 "
+  no-use: "<red>強化できるかまどは使用できません。"
+  claimed: "<green>かまどを引き継ぎ、あなたのスキルプロフィールに永久に紐付けました。"
+  owned-by: "<red>このかまどは永久に <white>{owner}<red> のものです。"
+  unknown-owner: "不明"
+  gone: "<red>かまどがもう存在しません。"
+  no-upgrade-permission: "<red>かまどは強化できません。"
+  maxed: "<yellow>このかまどの強化ルートはすでに最大です。"
+  no-owner: "<red>このかまどに固定の所有者はいません。"
+  only-owner: "<red>貯蔵XPを引き出せるのは固定の所有者のみです。"
+  no-xp: "<yellow>このかまどはまだ1XP分も貯まっていません。"
+  withdraw-failed: "<red>かまどのXPを引き出せませんでした。"
+  withdrawn: "<green>{name} から <yellow>{xp} XP<green> を引き出しました。"
+  dialog:
+    title: "{name} の強化"
+    header: "{name} | 所有者: {owner}"
+    withdraw: "貯蔵XPを引き出す ({xp})"
+  metrics:
+    pending-skill: "<gray>この所有者の待機中かまどスキルXP (全かまど合計): <white>{xp}<gray>。かまどの引き出せるXPとは別です。"
+    observed: "<gray>直近約 {seconds} 秒の実績: <white>製錬完了 {smelts} 回、燃料 {fuel} 個消費、出力 {outputs} 個処理、ボーナス産出 {yield} 回発動。"
+    speed-preview: "<gray>この強化での予想速度倍率: <white>{current}× → {next}×<gray>。"
+    yield-preview: "<gray>この強化での予想ボーナス産出率: <white>{current} → {next}<gray>。"
+  value:
+    speed: "速度 {value}×"
+    fuel: "燃焼時間 {value}×"
+    yield: "ボーナス確率 {value}"
+    multismelt: "1サイクル {items} 個"
+    xp-boost: "かまど＆スキルXP {value}×"
+
+furnace-upgrade:
+  speed: "製錬速度"
+  fuel: "燃料効率"
+  yield: "ボーナス産出"
+  multismelt: "マルチ製錬"
+  xp-boost: "XPブースト"
+
+portable:
+  header: "<gold>BlockIntegrations <gray>– {title}"
+  level: "<gray>{upgrade}: <white>{level}"
+  owner: "<gray>固定の所有者: <white>{owner}"
+  experience: "<gray>貯蔵ボーナスXP: <white>{xp}"
+  footer: "<dark_gray>強化は設置時に適用されます。"
+
+settings:
+  dialog:
+    title: "BlockIntegrations – サーバー"
+    body: "変更は config.yml に保存され、すぐに再読み込みされます。"
+  section:
+    blocks:
+      title: "基本ブロック"
+      header: "BlockIntegrations: 基本ブロック"
+      description: "仕分け機、吸引機、ランチャー、ダッシュブースター、浮遊リフト"
+    combos:
+      title: "ブロックコンボ"
+      header: "BlockIntegrations: ブロックコンボ"
+      description: "コンボ強化、回復ブロック、ワープパッド、XPコレクター"
+    towers:
+      title: "攻撃タワー"
+      header: "BlockIntegrations: 攻撃タワー"
+      description: "タワー、キルXP、ターゲット"
+    furnaces:
+      title: "強化できるかまど"
+      header: "BlockIntegrations: 強化できるかまど"
+      description: "かまどの強化とレベルごとのボーナス"
+    anvils:
+      header: "BlockIntegrations: 金床"
+      title: "金床"
+      description: "金床の強化と価格"
+    traps:
+      title: "トラップ"
+      header: "BlockIntegrations: トラップ"
+      description: "トラップの有効化、初期値、投擲力、ダメージ"
+    fuel-machines:
+      title: "燃料マシン"
+      header: "BlockIntegrations: 燃料マシン"
+      description: "チャンクローダー、XPバーナー、メガトーチ"
+  option:
+    grenades-max-per-tick:
+      label: "tickあたりのグレネード数"
+      description: "1サーバーtickで処理する着弾済みグレネードの最大数。残りは次のtickへ。"
+    grenades-fill-blocks:
+      label: "充填グレネードのブロック数"
+      description: "充填グレネード1個が置くブロック数。"
+    grenades-fill-radius:
+      label: "充填グレネードの半径"
+      description: "充填グレネードがブロックを撒く範囲。"
+    grenades-fill-max-rise:
+      label: "充填グレネードの高さ"
+      description: "周囲の地面から積み上がる最大の高さ。"
+    grenades-dig-blocks:
+      label: "掘削グレネードのブロック数"
+      description: "掘削グレネード1個が取り除くブロック数。"
+    grenades-dig-radius:
+      label: "掘削グレネードの半径"
+      description: "掘削グレネードがブロックを取り除く範囲。"
+    grenades-growth-applications:
+      label: "成長グレネードの回数"
+      description: "成長グレネード1個が行う骨粉と土変化の回数。"
+    grenades-seeds-plants:
+      label: "種グレネードの作物数"
+      description: "種グレネード1個が植える作物の数。"
+    grenades-light-torches:
+      label: "照明グレネードの松明数"
+      description: "照明グレネード1個が置く松明の数。"
+    grenades-light-light-below:
+      label: "照明グレネードの暗さ"
+      description: "ブロック光量がこの値未満の場所にだけ松明を置く。"
+    workstations-extra-base-xp-cost:
+      label: "ポーション強化の基本価格: 追加"
+      description: "XPポイント × 新ランクの2乗。"
+    workstations-strength-base-xp-cost:
+      label: "ポーション強化の基本価格: 強さ"
+      description: "XPポイント × 新ランクの2乗。"
+    workstations-duration-base-xp-cost:
+      label: "ポーション強化の基本価格: 持続時間"
+      description: "XPポイント × 新ランクの2乗。"
+    traps-sling-power:
+      label: "スリングの威力"
+      description: "スリングトラップの水平速度。0.5～3.0。"
+    traps-sling-lift:
+      label: "スリングの上昇力"
+      description: "垂直方向の勢い。0.2～2.0。天井トラップは下向き。"
+    anvils-enabled:
+      label: "金床強化を有効化"
+      description: "メニューとボーナスを有効にする。"
+    anvils-base-xp-cost:
+      label: "基本XPコスト"
+      description: "価格 × 新ランクの2乗。"
+    anvils-unbreakable-xp-cost:
+      label: "耐久無限の価格"
+      description: "XPポイントでの一度きりの価格。"
+    traps-enabled:
+      label: "トラップを有効化"
+      description: "自動・手動のモンストラップを有効にする。"
+    traps-default-automatic:
+      label: "新規トラップは自動"
+      description: "新しいトラップの初期モード。既存の設定は維持。"
+    traps-default-cooldown-seconds:
+      label: "標準クールダウン"
+      description: "新しいトラップは10秒か15秒。既存トラップは設定を維持。"
+    traps-throw-power:
+      label: "投擲力"
+      description: "投擲トラップの速度。0.5～3.0。"
+    traps-spike-damage:
+      label: "トゲのダメージ"
+      description: "モンスター1体あたりのダメージ。2で1ハート。"
+    radius:
+      label: "仕分け機の範囲"
+      description: "銅ブロックを中心にした検索半径 (ブロック)"
+    cooldown-ticks:
+      label: "仕分け機のクールダウン"
+      description: "2回の起動の間隔 (tick、20 = 1秒)"
+    include-trapped-chests:
+      label: "トラップチェスト"
+      description: "トラップチェストにも仕分ける"
+    messages-show-when-nothing-moved:
+      label: "仕分け機: 未仕分け時のチャット"
+      description: "何も仕分けなかった時のメッセージ"
+    vacuum-radius:
+      label: "吸引機の範囲"
+      description: "回収半径 (ブロック)"
+    vacuum-cooldown-ticks:
+      label: "吸引機のクールダウン"
+      description: "2回の起動の間隔 (tick)"
+    vacuum-messages-show-when-nothing-moved:
+      label: "吸引機: 未回収時のチャット"
+      description: "何も回収しなかった時のメッセージ"
+    launcher-velocity:
+      label: "ランチャーの威力"
+      description: "スライムブロックの発射速度"
+    launcher-minimum-upward-velocity:
+      label: "ランチャー: 最小上昇"
+      description: "最小の上向き速度"
+    launcher-cooldown-ticks:
+      label: "ランチャーのクールダウン"
+      description: "2回の発射の間隔 (tick)"
+    towers-play-sound:
+      label: "タワー射撃音"
+      description: "近くの音は聞く人ごとに1秒に最大1回再生。"
+    combos-harvester-play-sound:
+      label: "収穫音"
+      description: "近くの音は聞く人ごとに1秒に最大1回再生。"
+    combos-xp-collector-play-sound:
+      label: "XPコレクター音"
+      description: "近くの音は聞く人ごとに1秒に最大1回再生。"
+    launcher-play-sound:
+      label: "ランチャー音"
+      description: "発射時のロケット音"
+    booster-velocity:
+      label: "ブースターの威力"
+      description: "氷の上での水平加速"
+    booster-cooldown-ticks:
+      label: "ブースターのクールダウン"
+      description: "2回の加速の間隔 (tick)"
+    booster-play-sound:
+      label: "ブースター音"
+      description: "加速時の音"
+    booster-prevent-ice-melting:
+      label: "ブースターの氷を保護"
+      description: "レッドストーン上の氷は溶けない"
+    float-launcher-velocity:
+      label: "浮遊リフトの威力"
+      description: "垂直方向の発射速度"
+    float-launcher-levitation-duration-ticks:
+      label: "浮遊リフト: 浮遊時間"
+      description: "浮遊のtick数 (20 = 1秒)"
+    float-launcher-levitation-amplifier:
+      label: "浮遊リフト: 増幅"
+      description: "0 = 浮遊I"
+    float-launcher-cooldown-ticks:
+      label: "浮遊リフトのクールダウン"
+      description: "2回の発射の間隔 (tick)"
+    float-launcher-play-sound:
+      label: "浮遊リフト音"
+      description: "発射時の音"
+    combos-enabled:
+      label: "コンボ強化"
+      description: "ブロックコンボのXP強化メニュー。回復ブロック、収穫機、ワープパッド、XPコレクターは個別スイッチ"
+    combos-upgrades-maximum-level:
+      label: "最大レベル"
+      description: "ルートごとの最高強化レベル"
+    combos-scaling-cooldown-reduction-per-level:
+      label: "レベルごとのクールダウン"
+      description: "レベルごとの短縮率 (0.05 = 5 %)"
+    combos-scaling-minimum-cooldown-ticks:
+      label: "最小クールダウン"
+      description: "下限 (tick)"
+    combos-heal-amount:
+      label: "パルスごとの回復量"
+      description: "体力ポイント (2 = 1ハート)"
+    combos-heal-aura-radius:
+      label: "回復オーラ"
+      description: "半径 (ブロック)"
+    combos-heal-pulse-cooldown-ticks:
+      label: "回復間隔"
+      description: "回復パルスの間隔 (tick)"
+    combos-heal-damage-cooldown-ticks:
+      label: "ダメージ後の停止"
+      description: "ダメージを受けた後に回復しないtick数"
+    combos-heal-minimum-distance:
+      label: "回復ブロックの距離"
+      description: "回復ブロック同士の最小距離"
+    combos-heal-play-particles:
+      label: "回復パーティクル"
+      description: "回復時のパーティクル"
+    combos-heal-play-sound:
+      label: "回復音"
+      description: "回復時の音"
+    combos-warp-pad-enabled:
+      label: "ワープパッド"
+      description: "泣く黒曜石の上のロードストーンでパッド間をテレポート"
+    combos-warp-pad-base-distance:
+      label: "ワープ範囲"
+      description: "レベル0でパッドが届くブロック数"
+    combos-warp-pad-distance-per-level:
+      label: "レベルごとのワープ範囲"
+      description: "距離強化ごとの追加ブロック"
+    combos-warp-pad-cooldown-ticks:
+      label: "ワープのクールダウン"
+      description: "プレイヤーの2回のワープの間隔 (tick)"
+    combos-warp-pad-max-per-player:
+      label: "プレイヤーごとのワープパッド数"
+      description: "0 = 無制限。管理者は対象外"
+    combos-warp-pad-public-enabled:
+      label: "公開ワープパッド"
+      description: "所有者がパッドを公開可能。オフ: 公開パッドも非公開扱い"
+    combos-warp-pad-public-max-per-player:
+      label: "プレイヤーごとの公開パッド数"
+      description: "-1 = 無制限、0 = なし。管理者は対象外"
+    combos-warp-pad-play-particles:
+      label: "ワープパーティクル"
+      description: "ワープ時のポータルパーティクル"
+    combos-xp-collector-enabled:
+      label: "XPコレクター"
+      description: "ラピスの上のエンチャントテーブルがXPオーブを集める"
+    combos-xp-collector-radius:
+      label: "XPコレクターの範囲"
+      description: "レベル0のブロック数"
+    combos-xp-collector-capacity:
+      label: "XPコレクターの容量"
+      description: "レベル0の貯蔵XPポイント"
+    combos-xp-collector-capacity-per-level:
+      label: "レベルごとの容量"
+      description: "容量強化ごとの追加XPポイント"
+    combos-xp-collector-player-safe-radius:
+      label: "プレイヤー用にオーブを残す"
+      description: "プレイヤーにこれだけ近いオーブはそのプレイヤーのために残す"
+    combos-xp-collector-play-particles:
+      label: "XPコレクターのパーティクル"
+      description: "オーブを引き寄せる時のパーティクル"
+    towers-enabled:
+      label: "タワーを有効化"
+      description: "攻撃タワーを認識して攻撃させる"
+    towers-upgrades-maximum-level:
+      label: "最大レベル"
+      description: "ダメージ・範囲・速度の最高レベル"
+    towers-max-per-player:
+      label: "プレイヤーごとのタワー数"
+      description: "0 = 無制限。管理者は対象外"
+    towers-attack-task-period-ticks:
+      label: "攻撃間隔"
+      description: "ターゲット確認の間隔 (tick)"
+    towers-pause-when-loot-full:
+      label: "戦利品チェスト満杯で攻撃停止"
+      description: "全戦利品スロットがスタック上限なら新しい攻撃を始めない。飛行中の弾はドロップを生む場合あり"
+    towers-experience-require-nearby-player:
+      label: "キルXPはプレイヤー必須"
+      description: "所有者か町のメンバーが近くにいる時のみXP"
+    towers-experience-player-radius:
+      label: "XP用のプレイヤー半径"
+      description: "ブロック"
+    towers-experience-spawner-mobs:
+      label: "スポナーのモブからXP"
+      description: "スポナー産のモブもタワーにXPを与える"
+    towers-targeting-line-of-sight:
+      label: "視線が必要"
+      description: "壁越しに撃たない"
+    towers-targeting-ignore-named-mobs:
+      label: "名前付きモブを無視"
+      description: "ペットやイベントモブを守る"
+    towers-loot-capture-nearby-plugin-drops:
+      label: "プラグインのドロップを回収"
+      description: "モブ系プラグインが作るドロップも集める"
+    towers-loot-drop-contents-when-broken:
+      label: "壊れたら戦利品をドロップ"
+      description: "貯蔵アイテムとXPが失われない"
+    furnaces-enabled:
+      label: "かまど強化を有効化"
+      description: "かまどの所有、強化、スキルXP"
+    furnaces-upgrades-maximum-level:
+      label: "最大レベル"
+      description: "主要ルートの最高レベル"
+    furnaces-speed-multiplier-per-level:
+      label: "レベルごとの速度"
+      description: "製錬速度の加算 (0.12 = +12 %)"
+    furnaces-fuel-efficiency-per-level:
+      label: "レベルごとの燃焼時間"
+      description: "燃焼時間の加算 (0.10 = +10 %)"
+    furnaces-bonus-yield-chance-per-level:
+      label: "レベルごとのボーナス産出"
+      description: "追加産出の確率 (0.025 = 2.5 %)"
+    furnaces-xp-boost-per-level:
+      label: "レベルごとのXPブースト"
+      description: "かまどとスキルのXP増加 (0.20 = +20 %)"
+    vacuum-automatic-interval-ticks:
+      label: "自動吸引機: 間隔"
+      description: "自動吸引機1台の実行間隔 (tick、20 = 1秒が最小)"
+    vacuum-automatic-max-per-player:
+      label: "プレイヤーごとの自動吸引機数"
+      description: "1人が自動に切り替えられる台数。管理者は対象外。0 = 無制限"
+    vacuum-automatic-player-distance:
+      label: "自動吸引機: プレイヤー距離"
+      description: "0 = チャンク読込中は常に動作。それ以外はこのブロック数以内にプレイヤーがいる時のみ"
+    vacuum-automatic-max-millis-per-tick:
+      label: "自動吸引機: tickあたりの時間"
+      description: "全自動吸引機が合計で1tickに使える ミリ秒。残りは次のtickへ"
+    combos-harvester-storage-slots:
+      label: "収穫機の貯蔵スロット"
+      description: "各収穫機の貯蔵サイズ (0 = なし、9～54)。減らしてもアイテムは消えない"
+    fuel-slots:
+      label: "燃料スロット"
+      description: "機械の燃料インベントリのスロット数 (0 = なし)"
+    chunk-loader-enabled:
+      label: "チャンクローダー"
+      description: "泣く黒曜石の上のリスポーンアンカーが、燃料が燃える間チャンクを読み込み続ける"
+    chunk-loader-max-per-player:
+      label: "プレイヤーごとのチャンクローダー数"
+      description: "0 = 無制限。管理者は対象外"
+    chunk-loader-max-range:
+      label: "最大範囲"
+      description: "正方形の一辺 (チャンク、1、3、5 ...)"
+    chunk-loader-server-chunk-cap:
+      label: "サーバーのチャンク数"
+      description: "全ローダー合計で保持できるチャンク数"
+    chunk-loader-tickets-per-tick:
+      label: "tickあたりの新規チャンク"
+      description: "ゲームtickごとに追加するチャンクチケット数 (各々チャンクを読み込む)"
+    chunk-loader-efficiency-per-level:
+      label: "レベルごとの効率"
+      description: "効率レベルごとの燃料使用量の減少"
+    chunk-loader-efficiency-floor:
+      label: "最低燃料使用量"
+      description: "効率でもこの割合より下には減らない"
+    chunk-loader-play-particles:
+      label: "チャンクローダーのパーティクル"
+      description: "稼働中のローダー上のポータルパーティクル"
+    chunk-loader-player-mode-enabled:
+      label: "プレイヤーモード"
+      description: "プレイヤーがいるかのように、ローダーのチャンクで敵モブがスポーンする"
+    chunk-loader-player-mode-fuel-factor:
+      label: "プレイヤーモードの燃料係数"
+      description: "プレイヤーモード中の燃料使用量の倍率"
+    chunk-loader-player-mode-unlock-cost:
+      label: "プレイヤーモードの価格"
+      description: "一度きりの解放に必要なXPポイント"
+    chunk-loader-player-mode-max-per-player:
+      label: "プレイヤーごとのプレイヤーモードローダー数"
+      description: "0 = 無制限。管理者は対象外"
+    chunk-loader-player-mode-server-cap:
+      label: "サーバーのプレイヤーモードローダー数"
+      description: "0 = 無制限"
+    chunk-loader-player-mode-mobs-per-chunk:
+      label: "保持チャンクあたりのモブ数"
+      description: "保持エリアがチャンクごとに持てる敵モブ数"
+    chunk-loader-player-mode-max-mobs:
+      label: "ローダーあたりのモブ数"
+      description: "ローダーのエリア内の敵モブの上限"
+    xp-burner-enabled:
+      label: "XPバーナー"
+      description: "ラピスブロックの上の砥石がアイテムをXPに燃やす"
+    xp-burner-input-slots:
+      label: "バーナーの入力スロット"
+      description: "入力インベントリのスロット数 (0 = なし)"
+    xp-burner-input-slots-per-level:
+      label: "レベルごとの入力スロット"
+      description: "インベントリ容量の各レベルで増える入力スロット"
+    xp-burner-xp-per-cycle:
+      label: "サイクルあたりのXP"
+      description: "レベル0で1サイクルに処理するアイテムのXP価値"
+    xp-burner-xp-per-cycle-per-level:
+      label: "処理量レベルごとのXP"
+      description: "処理量の各レベルで1サイクルに増える処理XP"
+    xp-burner-cycle-ticks:
+      label: "燃焼サイクル"
+      description: "レベル0での2サイクルの間隔 (tick)"
+    xp-burner-capacity:
+      label: "バーナーの容量"
+      description: "レベル0の貯蔵XPポイント"
+    xp-burner-capacity-per-level:
+      label: "レベルごとの容量"
+      description: "容量の各レベルで増えるXPポイント"
+    xp-burner-default-value:
+      label: "未登録アイテムのXP"
+      description: "0 = 表にないアイテムは受け付けない"
+    xp-burner-play-particles:
+      label: "バーナーのパーティクル"
+      description: "燃焼中のパーティクルと音"
+    mega-torch-enabled:
+      label: "メガトーチ"
+      description: "ダイヤモンドブロックの上の溶岩入り大釜が自然な敵スポーンを防ぐ"
+    mega-torch-radius:
+      label: "トーチの範囲"
+      description: "レベル0のブロック数"
+    mega-torch-radius-per-level:
+      label: "レベルごとの範囲"
+      description: "範囲の各レベルで増えるブロック数"
+    mega-torch-max-radius:
+      label: "最大トーチ範囲"
+      description: "範囲強化はここで止まる"
+    mega-torch-max-per-player:
+      label: "プレイヤーごとのメガトーチ数"
+      description: "0 = 無制限。管理者は対象外"
+    mega-torch-needs-fuel:
+      label: "トーチに燃料が必要"
+      description: "オン: 燃料を燃やし、燃料がある間だけ動作"
+    mega-torch-block-animals:
+      label: "トーチが動物も防ぐ"
+      description: "自然な動物のスポーンも防ぐ"
+    chunk-loader-fuel-slots:
+      label: "ローダーの燃料スロット"
+      description: "燃やすアイテム用のスロット (0 = なし)"
+    chunk-loader-xp-per-chunk-minute:
+      label: "チャンク・分あたりのXP"
+      description: "保持チャンク1つが1分に使うXP (0.1 = 石炭1個)"
+    chunk-loader-capacity:
+      label: "ローダーのXP貯蔵"
+      description: "レベル0でローダーが持てるXPポイント"
+    chunk-loader-capacity-per-level:
+      label: "レベルごとの貯蔵"
+      description: "容量の各レベルで増えるXPポイント"
+    mega-torch-xp-per-minute:
+      label: "トーチの毎分XP"
+      description: "needs-fuel のトーチが毎分使うXP"
+    float-launcher-chain-variant:
+      label: "チェーン式浮遊リフト"
+      description: "浮遊リフトの銅ブロックをチェーンで代用できる"
+    item-lift-enabled:
+      label: "チェーンリフト (アイテム)"
+      description: "樽、チェーンの柱、上のコンテナでアイテムを上へ運ぶ"
+    item-lift-max-height:
+      label: "チェーンリフトの高さ"
+      description: "リフトが使うチェーンの最大数"
+    item-lift-items-per-trip:
+      label: "1往復のアイテム数"
+      description: "レベル0で1往復が運ぶアイテム数"
+    item-lift-items-per-level:
+      label: "レベルごとのアイテム数"
+      description: "レベルごとの1往復の追加アイテム (最大64)"
+    item-lift-trip-ticks:
+      label: "往復の間隔"
+      description: "レベル0での2往復の間隔 (tick)"
+    item-lift-ticks-per-block:
+      label: "上昇時間"
+      description: "レベル0でのチェーン1本あたりのtick"
+    item-lift-max-per-player:
+      label: "プレイヤーごとのチェーンリフト数"
+      description: "0 = 無制限。管理者は対象外"
+    item-lift-play-particles:
+      label: "チェーンリフトのパーティクル"
+      description: "小さなパーティクルがチェーンを登る"
+    mob-gripper-enabled:
+      label: "モブグリッパー"
+      description: "ロードストーンの上の避雷針が敵モブを引き寄せる"
+    mob-gripper-radius:
+      label: "グリッパーの範囲"
+      description: "レベル0のブロック数"
+    mob-gripper-radius-per-level:
+      label: "レベルごとの範囲"
+      description: "範囲の各レベルで増えるブロック数"
+    mob-gripper-max-radius:
+      label: "最大グリッパー範囲"
+      description: "範囲強化はここで止まる"
+    mob-gripper-strength:
+      label: "引力"
+      description: "レベル0の毎秒の押し出し"
+    mob-gripper-strength-per-level:
+      label: "レベルごとの強さ"
+      description: "強さの各レベルで増える押し出し"
+    mob-gripper-max-upward:
+      label: "上向きの引力"
+      description: "モブが持ち上がらないよう上向きの最大押し出し"
+    mob-gripper-pull-animals:
+      label: "グリッパーが動物も引く"
+      description: "おとなしい動物も引き寄せる"
+    mob-gripper-max-per-player:
+      label: "プレイヤーごとのグリッパー数"
+      description: "0 = 無制限。管理者は対象外"
+    mob-gripper-player-distance:
+      label: "グリッパーのプレイヤー距離"
+      description: "これだけ近くにプレイヤーがいる時のみ動作 (0 = 常時)"
+
+web:
+  module:
+    title: "ブロックとタワー"
+    description: "あなたのタワー、かまど、ブロックコンボ: 強化、戦利品、建築ガイド"
+  button:
+    label: "🌐 Webで開く"
+    tooltip: "ブロックとタワーのページをブラウザかゲーム内オーバーレイで開きます"
+  unavailable: "<yellow>このサーバーでは今Webページを利用できません。"
+  error:
+    unknown: "この構造物はもう存在しません。"
+    not-yours: "この構造物はあなたのものではありません。"
+    offline: "これを行うにはゲームに参加してください。"
+    not-loaded: "この構造物のエリアは今読み込まれていません。近づいてからもう一度お試しください。"
+    in-game-only: "このサーバーでは、強化とタワーの戦利品はゲーム内でのみ扱えます。"
+    bad-request: "無効なリクエストです。"
+    loot-changed: "その間に戦利品チェストが変わりました。リストを再読み込みしました。"
+    inventory-full: "インベントリがいっぱいです。"
+    loot-empty: "取れるものがありません。"
+  loot:
+    offline: "アイテムを取るにはゲームに参加してください。戦利品は見られます。"
+    not-loaded: "タワーが未読込か未完成のため、戦利品は見るだけです。"
+    too-far: "アイテムはタワーから {range} ブロック以内で取れます (チャットの戦利品ボタンと同じ)。戦利品は見られます。"
+    taken: "{moved} 個をインベントリに移しました。"
+    taken-partly: "{moved} 個をインベントリに移しました。インベントリは満杯です。"
+  guide:
+    view:
+      side: "側面図 (上から下)"
+      foundation: "土台の層を上から"
+      slime-field: "任意の3×3スライムフィールドを上から"
+    any-ice: "氷、氷塊、または青氷"
+    tower:
+      style:
+        precision: "単体: 最も近い敵モブを撃ちます。"
+        area: "爆発弾: 対象の周囲の敵モブにも命中 (ダメージ65 %)。"
+        fire: "火炎弾: 対象を発火させます。"
+      xp-rule: "キルXPは、所有者か町のメンバーが {radius} ブロック以内にいる間だけ集まります。"
+      limit: "1人が所有できるタワーは最大 {max} 基です。"
+    combo:
+      sorter: "板に飛び乗ると、メインインベントリのアイテムが、同じアイテムが入った近くのチェストへ入ります。"
+      vacuum: "板に飛び乗ると、近くの落下アイテムが合うチェストへ、近くにチェストがなければインベントリへ入ります。所有者が自動に切り替えると、自動で合うチェストへ集めます。"
+      launcher: "スライムブロックに飛び乗ると、向いている方向へ飛ばされます。"
+      booster: "氷の上をダッシュすると加速します。"
+      float-launcher: "テラコッタに着地すると浮遊で上昇します。"
+      heal: "しばらくダメージを受けていないオーラ内のプレイヤーをゆっくり回復します。"
+      harvester: "周囲の熟した小麦、ニンジン、ジャガイモ、ビートルート、ネザーウォート、カカオ、スイカ、カボチャ、サトウキビ、竹を収穫して植え直します。収穫物はまず隣接チェスト、次に収穫機自身の貯蔵へ。両方満杯の時だけ待機します。"
+      warp-pad: "乗ってスニーク: 同じワールドの自分の他のパッド (または友達が共有したパッド) を選んでテレポートします。"
+      xp-collector: "周囲の経験値オーブを満杯までブロックに引き込みます。所有者はメニューでXPを取り出します。"
+      chunk-loader: "XPを燃やして、チャンクの正方形 (1×1、3×3、5×5) を読み込み続けます。所有者がオフラインでも有効。スロット内のアイテムはXPバーナーと同じXP価値で、所有者は自分のXPバーからも入れられます。石炭1個で1チャンクを1分。ブロック、ホッパー、かまど、エンティティはそこで動き続けます。自然スポーンとスポナーは、高価なプレイヤーモードがない限り、近くに本物のプレイヤーが必要です。"
+      xp-burner: "入れたアイテムを貯蔵XPに燃やします。1個あたりはわずか: 大量ブロックや作物はごく少量、貴重品は多め。所有者はメニューでXPを取り出します。"
+      mega-torch: "ダイヤモンドブロック2個の上の溶岩入り大釜が、溶岩がある限り、広い範囲で自然な敵モブのスポーンを防ぎます。スポナー、襲撃、パトロール、スポーンエッグ、動物は影響を受けません。"
+      item-lift: "樽のアイテムをチェーンの柱で上のコンテナへ、数個ずつ、アイテムエンティティなしで運びます。上に入る分だけ樽から出ます。"
+      mob-gripper: "範囲内の敵モブをやさしく引き寄せます (例: ファームの処理場所へ)。プレイヤー、村人、ペット、名前付きモブ、ボスは引きません。"
+    furnace:
+      speed: "製錬時間が短くなります。"
+      fuel: "燃料アイテムが長く燃えます。"
+      yield: "追加の結果アイテムが1個出る確率。"
+      multismelt: "同じ製錬サイクルで追加のアイテムを処理します。"
+      xp-boost: "貯蔵バニラXPと製錬/調理スキルXPが増えます。"
+  ui:
+    tab-mine: "自分の構造物"
+    tab-guide: "建築ガイド"
+    tab-admin: "すべての構造物"
+    loading: "読み込み中…"
+    refresh: "更新"
+    error: "読み込めません: {message}"
+    offline-note: "ゲームにいません。強化と戦利品の取得にはオンラインが必要です。"
+    unloaded-note: "未読込エリアの構造物は最後に分かっている値を表示し、エリアが再び読み込まれるまで強化できません。"
+    empty: "タワー、かまど、ブロックコンボをまだ所有していません。建築ガイドで作り方を確認できます。"
+    towers: "攻撃タワー"
+    furnaces: "かまど"
+    combos: "ブロックコンボ"
+    state-active: "稼働中"
+    state-incomplete: "未完成"
+    state-unloaded: "未読込"
+    location: "{world} · {x} {y} {z}"
+    owner: "所有者: {owner}"
+    no-owner: "所有者なし"
+    tower-xp: "貯蔵キルXP: {xp}"
+    furnace-xp: "貯蔵XP: {xp}"
+    tower-stats: "ダメージ {damage} · 範囲 {range} ブロック · {ticks} tickごとに攻撃"
+    level: "レベル {level}/{max}"
+    value-next: "{value} → {next}"
+    upgrade-button: "強化 ({cost} XP)"
+    upgrading: "強化中…"
+    maxed: "最大"
+    blocked-offline: "強化するにはゲームに参加してください。"
+    blocked-state: "構造物が完成していて、エリアが読み込まれている間のみ可能です。"
+    starter: "スタータータワー: 強化なし。"
+    tower-limit: "タワー: {owned}/{max}"
+    loot-show: "戦利品チェスト ({stacks} スタック)"
+    loot-hide: "戦利品チェストを隠す"
+    loot-empty: "戦利品チェストは空です。"
+    loot-take: "取る"
+    loot-take-all: "すべて取る"
+    loot-view-only: "閲覧のみ: {hint}"
+    loot-count: "{amount}× {name}"
+    truncated: "最初の {limit} 件のみ表示しています。"
+    in-game-hint: "ゲーム内で構造物をスニーク＋右クリックすると全オプション (XP引き出し、戦利品チェスト)。"
+    focus: "ゲームから開きました"
+    guide-intro: "各構造物の作り方、効果、強化コスト。値はすべてこのサーバーの設定に従います。アニメ建築画像: ゲーム内の /bi menu (Vystorm リソースパック) と /vmenu → Tutorials → BlockIntegrations。"
+    guide-base: "基本値: ダメージ {damage} · {range} ブロック · {ticks} tickごと"
+    guide-no-upgrades: "強化なし (安価なスタータータワー)。"
+    guide-blocks: "ブロック"
+    guide-upgrades: "強化表"
+    guide-level: "レベル"
+    guide-value: "効果"
+    guide-cost: "次のレベルのコスト"
+    guide-build: "建築: {structure}"
+    guide-furnace-build: "かまど、溶鉱炉、燻製器を置くと、あなたが固定の所有者になります。スニーク＋右クリックで強化を開きます。"
+    guide-empty-cell: "任意のブロックか空気"
+    admin-filter: "所有者、名前、種類、ワールドで絞り込み"
+    admin-kind-all: "すべての種類"
+    admin-search: "検索"
+    admin-totals: "{shown}/{total}"
+    admin-hint: "管理者はここで任意の構造物を強化できます。コストはゲーム内と同じく自分のXPで支払います。"
+    settings-link: "BlockIntegrations のサーバー設定"
+admin:
+  title: "BlockIntegrations"
+  status: "状態"
+  towers-all: "全タワー"
+  towers-of: "プレイヤーのタワー"
+  towers-near: "近くのタワー"
+  tower-remove: "見ているタワーを撤去"
+  reload: "再読み込み"
+
+client:
+  tower-marker: "{name}"
+  tower-marker-xp: "{name} · {xp} XP"
+  loot-full-title: "タワーの戦利品チェストが満杯"
+  loot-full-text: "{name}: 攻撃停止。飛行中の弾はまだあふれる場合があります"
+  loot-open: "戦利品を開く"
+  tooltip-title: "持ち運び: {name}"
+  tooltip-tower: "対応する構造物に置くと強化が引き継がれます"
+  tooltip-combo: "対応する構成に置くと強化が引き継がれます"
+  tooltip-furnace: "置くとかまどの強化が引き継がれます"
+diagnostics:
+  storage-readonly: "ストレージを読み取れません。元のファイルを守るため保存は無効です。"
+  storage-failed: "直近の保存に失敗しました。現在の変更はメモリ上にしかない可能性があります。"
+  storage-active: "ストレージは読み取り可能です。保存失敗の記録はありません。"
+
+tower-controls:
+  status: "ターゲット: {profile}、制御: {mode}。別のレッドストーン入力: {x}, {y}, {z} (頭の東3ブロック)。"
+  change-profile: "次のターゲット設定"
+  change-redstone: "次のレッドストーンモード"
+  share: "個人アクセスを管理"
+  share-help: "プレイヤーを選び、権限を切り替えます。「使用」でタワーメニューを開けます。最大32人と共有できます。町と管理者のアクセスはそのまま有効です。個人権限では解体や所有権の移譲はできません。"
+  member: "オンラインのプレイヤー名かUUID"
+  toggle-right: "切替: {right}"
+  revoke: "個人権限をすべて削除"
+  invalid-member: "共有できるのは最大32人です。"
+  right:
+    use: "使用 / メニューを開く"
+    loot: "戦利品と貯蔵XPの回収"
+    upgrade: "アップグレードの購入"
+  profile:
+    all: "許可されたすべての敵モブ"
+    undead: "アンデッドのみ"
+    arthropods: "節足動物のみ"
+    raiders: "襲撃モブのみ"
+    none: "ターゲットなし"
+  redstone:
+    always: "常にオン"
+    powered: "信号ありでオン"
+    unpowered: "信号なしでオン"
+    disabled: "オフ"
+
+workstation:
+  potion-description: "追加効果: 5ランク、各+1%で良い効果をランダム付与 (I、30秒)。強さ: 10ランク、各+10%で効果レベル+1。持続時間: 10ランク、各+25秒、即時効果は対象外。1本につき1回の抽選で、以降の醸造では再抽選できません。"
+  brew-use: "醸造台を使う"
+  brew-upgrade: "醸造台を強化"
+  name:
+    brewing_stand: "醸造台"
+    campfire: "焚き火"
+    soul_campfire: "ソウルの焚き火"
+  upgrade:
+    extra: "ランダム追加効果"
+    strength: "ポーションの強さ"
+    duration: "効果時間"
+    speed: "処理速度"
+    fuel: "醸造燃料効率"
+    yield: "追加の調理結果"
+  description: "1レベルごとに速度+12%、醸造燃料+10%、焚き火のボーナス確率+2.5%。通常の材料とレシピは変わりません。"
+  level: "{upgrade}: レベル {level}/{max}"
+  guide-title: "醸造台と焚き火"
+  guide:
+    - "醸造台か焚き火をスニーク＋右クリックで強化を開きます。所有者のいない既存ブロックは初回使用時に引き継がれます。"
+    - "醸造台: 醸造が速くなり、ブレイズパウダー1個あたりの醸造回数が増えます。焚き火: 調理が速くなり、追加結果が1個出る確率があります。"
+    - "最大10レベル: 速度2.2倍、醸造燃料2倍、焚き火の追加産出25%。1レベルのコストは標準で 100 × 新レベルの2乗 のXPポイントです。"
+    - "強化できるのは所有者か許可された管理者のみ、8ブロック以内。他のプレイヤーも通常どおり使えます。"
+    - "所有権と強化はドロップした作業台アイテムに残ります。焚き火にはシルクタッチが必要で、通常の石炭/木炭ドロップには強化を持たせられません。"
+    - "強化は新しく始めた作業に適用されます。材料の返金やポーションのレシピ変更はありません。"
+  unavailable: "作業台が利用できない、無効、遠すぎる、または保存できませんでした。"
+  not-owner: "この作業台は他のプレイヤーのものです。"
+  denied: "この作業台は強化できません。"
+  changed: "この強化の内容が変わりました。作業台メニューを開き直してください。"
+  need-xp: "この強化に必要なXPポイントが足りません。"
+  upgraded: "作業台を強化しました。"
+trap:
+  wait-remove: "登録を解除する前に現在のクールダウンを待ってください。"
+  title: "トラップ"
+  status: "{type} · {mode} · クールダウン {seconds} 秒"
+  auto: "自動"
+  manual: "ボタンのみ"
+  toggle: "自動発動の切替"
+  change-cooldown: "10秒 / 15秒を切替"
+  remove: "トラップの登録解除"
+  limit: "1人最大32個、サーバー全体で2048個。ストレージ読み取り失敗後は新規登録が無効です。"
+  denied: "このトラップは他人のものか、保護領域内にあります。"
+  registered: "トラップを登録: {mode}、クールダウン {seconds} 秒。設定はボタンをスニーク＋右クリック。"
+  cooldown: "トラップは {seconds} 秒後に使えます。"
+  no-target: "範囲内に対象のモンスターがいません。"
+  guide:
+    - "ピストン (投擲)、鉄ブロック (トゲ)、ハニーブロック (減速) の周囲に、黒曜石の3×3の枠 (8ブロック) を作ります。"
+    - "スリングトラップ: 黒曜石の枠の中にスライムブロック、前面にボタンをちょうど1つ。床と天井はボタンから離れる向きに、壁は前方と上へ飛ばします。"
+    - "ピストンを発射方向に向けます。床、壁、天井に設置できます。"
+    - "黒曜石の枠のブロックの前面にボタンを付けます。最初の右クリックで自動発動が有効な状態で登録されます。"
+    - "ボタン: 手動で発動。ボタンをスニーク＋右クリック: 自動モードと10/15秒のクールダウンを選択。両モードは同じクールダウンを共有します。"
+    - "範囲: 幅3×3、前方3ブロック、視線が必要。敵モンスターのみ。プレイヤーとペットは対象外。"
+    - "トゲは標準で6ダメージ、タールは5秒間減速。どちらのモードも対象が必要です。"
+    - "枠やボタンがないとトラップは停止します。コアを外すとクールダウン後に登録解除。未読込チャンクは未読込のままです。"
+  type:
+    sling: "スリングトラップ"
+    throw: "投擲トラップ"
+    spikes: "トゲトラップ"
+    tar: "タールトラップ"
+
+anvil:
+  title: "金床"
+  use: "金床を使う"
+  upgrade: "金床を強化"
+  description: "効率: ランクごとにXPレベル5%減 (最大50%)。エンチャント: ランクごとに通常の上限+1 (最大+5)、「高すぎる」を解除。耐久: 使用で摩耗しません。強化にはXPポイントが必要です。"
+  denied: "この金床は強化できません。"
+  unavailable: "金床が利用できないか、強化を保存できませんでした。"
+  changed: "内容が変わりました。開き直してください。"
+  need-xp: "XPポイントが足りません。"
+  upgraded: "金床を強化しました。"
+  path:
+    efficiency: "XPコスト軽減"
+    enchantments: "エンチャント上限"
+    durability: "無限の耐久"
+
+# /blockintegrations (/bi) を Vystorm Core 経由で提供: 説明、ヘルプ、プレイヤーごとのタブ補完。commands.blockintegrations の "aliases" は
+# 追加のルートコマンド (サーバー全体、使う言語は管理者が決定: Core 設定
+# commands.localized-aliases)。サブコマンドの "name" と "aliases" はどの言語でも使え、英語は常に有効です。
+commands:
+  blockintegrations:
+    description: "ブロックコンボ、タワー、かまど、作業台: ガイド、メニュー、ワープパッド、チェスト仕分け、状態"
+    aliases: []
+    values:
+      guide: ガイド
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "ブロックガイドメニューを開く"
+      web:
+        name: web
+        aliases: []
+        description: "BlockIntegrations のWebページを開く (ガイド: 建築ガイド)"
+        args:
+          page: "ガイド"
+      status:
+        name: status
+        aliases: []
+        description: "このサーバーのタワー、攻撃、コンボ、強化の上限"
+      combos:
+        name: combos
+        aliases: []
+        description: "ブロックコンボの作り方"
+        sub:
+          mine:
+            name: mine
+            aliases: []
+            description: "自分のブロックコンボを位置と距離付きで、近い順に表示"
+            args:
+              page: PAGE
+      traps:
+        name: traps
+        aliases: []
+        description: "モンストラップの作り方と使い方"
+      towers:
+        name: towers
+        aliases: []
+        description: "攻撃タワーの作り方"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "自分のタワーを一覧 (管理者: 全員分または特定プレイヤー分)"
+            args:
+              player: PLAYER
+              page: PAGE
+          near:
+            name: near
+            aliases: []
+            description: "48ブロック以内のタワーを近い順に表示"
+            args:
+              page: PAGE
+          remove:
+            name: remove
+            aliases: []
+            description: "見ているタワーを撤去"
+      furnaces:
+        name: furnaces
+        aliases: []
+        description: "強化できるかまどの仕組み"
+      workstations:
+        name: workstations
+        aliases: []
+        description: "醸造台と焚き火の強化"
+      warppads:
+        name: warppads
+        aliases: []
+        description: "自分のワープパッドと共有相手"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "自分のワープパッドとゲストを一覧"
+          share:
+            name: share
+            aliases: []
+            description: "プレイヤーに自分の全ワープパッドを使わせる"
+            args:
+              player: PLAYER
+          unshare:
+            name: unshare
+            aliases: []
+            description: "プレイヤーのワープパッド利用を取り消す"
+            args:
+              player: PLAYER
+      sortlock:
+        name: sortlock
+        aliases: []
+        description: "インベントリスロット (9–35) やアイテム種を仕分け機から保護"
+        args:
+          slot: SLOT
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "ロック中のスロットを表示"
+          clear:
+            name: clear
+            aliases: []
+            description: "すべてのスロットのロックを解除"
+          item:
+            name: item
+            aliases: []
+            description: "持っているアイテム種を全スロットで残す/解除"
+          items:
+            name: items
+            aliases: []
+            description: "ロック中のアイテム種を一覧"
+          clearitems:
+            name: clearitems
+            aliases: []
+            description: "すべてのアイテム種のロックを解除"
+      chestpriority:
+        name: chestpriority
+        aliases: []
+        description: "仕分け機が先に入れるチェストと、溢れ用チェスト"
+        sub:
+          add:
+            name: add
+            aliases: []
+            description: "見ているチェストを最初に満たす"
+          overflow:
+            name: overflow
+            aliases: []
+            description: "見ているチェストを余り用にする"
+          remove:
+            name: remove
+            aliases: []
+            description: "見ているチェストをリストから外す"
+          list:
+            name: list
+            aliases: []
+            description: "優先チェストと溢れ用チェストを表示"
+          clear:
+            name: clear
+            aliases: []
+            description: "チェストの優先設定をすべて忘れる"
+      reload:
+        name: reload
+        aliases: []
+        description: "設定と言語ファイルを再読み込み"
+
+      dashboard:
+        name: "dashboard"
+        aliases: []
+        description: "マシンダッシュボード"
+harvest-profile:
+  title: "収穫機プロファイル"
+  open: "収穫プロファイルを選ぶ"
+  current: "現在のプロファイル: {profile}"
+  help: "所有者か管理者が次回の収穫対象を選びます。コンポスターを移動してもプロファイルは保持されます。"
+  unavailable: "この収穫機は今は変更できません。完成していて有効で、あなたの所有 (または管理者) である必要があります。"
+  changed: "収穫プロファイル: {profile}"
+  names:
+    all: "すべての植物"
+    replanted: "植え直す作物"
+    fruit: "スイカとカボチャ"
+    stalks: "サトウキビと竹"
+    paused: "停止中"
+  details:
+    all: "対応するすべての植物を収穫します。"
+    replanted: "小麦、ニンジン、ジャガイモ、ビートルート、ネザーウォート、カカオ。通常どおり植え直します。"
+    fruit: "茎から育つスイカとカボチャのみ。"
+    stalks: "サトウキビと竹の上の部分のみ。根元は残します。"
+    paused: "別のプロファイルを選ぶまで植物に手を付けません。"
+
+groups:
+  button: "⚙ グループ ({count})"
+  title: "マシングループ"
+  intro: "あなたのマシングループ (最大 {max})。1つ選ぶと全マシンを一度に確認でき、収穫機の停止やアラートの切替ができます。"
+  intro-empty: "ファーム、製錬所、基地防衛など、まとまるマシンをグループ化して状態を一目で確認できます。グループを作り、詳細ページからマシンを追加してください。"
+  row: "{group} ({count})"
+  empty-group: "マシンはまだありません"
+  count: "{count}× {state}"
+  new: "＋ 新しいグループ"
+  new-title: "新しいマシングループ"
+  rename-title: "グループ名の変更"
+  name-hint: "短い名前、最大 {max} 文字。"
+  name: "名前"
+  save: "保存"
+  detail: "{group}: マシン {count} 台"
+  how-to-add: "ダッシュボードでマシンを開き、「追加先…」を使ってください。"
+  pause: "⏸ 収穫機を停止"
+  resume: "▶ 収穫機を再開"
+  paused: "収穫機 {count} 台を停止しました。"
+  resumed: "収穫機 {count} 台を以前のプロファイルで再開しました。"
+  watch-all: "🔔 全てアラート"
+  unwatch-all: "🔕 アラートなし"
+  watched: "{count} 台のアラートをオンにしました。"
+  unwatched: "{count} 台のアラートをオフにしました。"
+  rename: "✎ 名前変更"
+  delete: "🗑 グループ削除"
+  deleted: "グループ {group} を削除しました (マシンはそのまま)。"
+  add-to: "{group} に追加"
+  remove-from: "{group} から外す"
+  error-name: "名前を入力してください。"
+  error-exists: "その名前のグループはすでにあります。"
+  error-limit: "グループは最大 {max} 個までです。"
+  error-unknown: "そのグループはもう存在しません。"
+  error-full: "1グループに入れるマシンは最大 {max} 台です。"
+dashboard:
+  title: "マシンダッシュボード"
+  intro: "所有マシン {count} 台。{page} ページ。マシンを選ぶとボトルネックとアラート設定を確認できます。"
+  row: "{name} ({x}, {y}, {z}): {state}"
+  detail: "{world} の {name} ({x}, {y}, {z}): {state}"
+  alert: "マシン更新: {name} ({world} {x}, {y}, {z}) — {state}"
+  furnace: "かまど"
+  previous: "前へ"
+  next: "次へ"
+  refresh: "更新"
+  back: "戻る"
+  watch: "このマシンのアラートを有効化"
+  unwatch: "このマシンのアラートを無効化"
+  limit: "監視できるのは最大 {count} 台です。"
+  state-unloaded: "チャンク未読込"
+  state-incomplete: "構造が未完成"
+  state-paused: "停止中"
+  state-output: "出力が満杯"
+  state-ready: "準備完了"
+  state-idle: "入力なし"
+  state-running: "稼働中"
+  state-fuel: "燃料なし"
+  state-waiting: "進行待ち"
+  hint-unloaded: "エリアを訪れてください。ダッシュボードはチャンクを読み込みません。"
+  hint-incomplete: "元のマシン構造を修復してください。"
+  hint-paused: "収穫プロファイルか、タワーのレッドストーン/ターゲット設定を確認してください。"
+  hint-output: "タワーの戦利品チェスト、収穫機の出力、かまどの結果スロットを空にしてください。"
+  hint-ready: "構造は準備完了です。起動や該当ターゲットがまだ必要かもしれません。"
+  hint-idle: "対応する入力アイテムを追加してください。"
+  hint-running: "処理が進んでいます。"
+  hint-fuel: "適した燃料を追加してください。"
+  hint-waiting: "レシピ、燃料の適合、出力の空きを確認してください。"
+
+blueprint:
+  save: "📋 設計図として保存"
+  save-hover: "この強化レベルを記憶し、同じ種類の他のマシンにコピーできます"
+  saved: "<green>📋 設計図を保存しました。同じ種類の別のマシンを開き、「設計図を適用」を選んでください。"
+  apply: "📋 設計図を適用 ({steps} 強化、{cost} XP)"
+  apply-hover: "設計図で足りない強化を通常価格で購入します。下げることはありません"
+  applied: "<green>📋 設計図を適用: {steps} 強化、{cost} XP。"
+  partial: "<yellow>📋 {steps} 強化 ({cost} XP) で設計図が停止: 次は {need} XP が必要です。"
+  stopped: "<yellow>📋 {steps} 強化 ({cost} XP) で設計図が停止しました。"
+feature-off: "<red>この機能はこのサーバーでは無効です。"
+feature-needs: "<red>「{name}」({switch}) が必要ですが、このサーバーでは無効です。"
+spawner-delay: "スポーン遅延 (tick): {ticks}"
+switch-names:
+  machine-guard: "マシンガード"
+  hive: "ガードビー"
+  guard-survival: "ガードの毒針に耐える"
+  guard-players: "プレイヤーを狙う"
+  guard-pets: "ペットを狙う"
+  planter: "ディスペンサー植栽機"
+  enchanting: "エンチャントテーブル"
+  overenchant: "高レベルエンチャント"
+  spawner: "携帯スポナー"
+  grenades: "グレネード"
+  grenades-fill: "充填グレネード"
+  grenades-dig: "掘削グレネード"
+  grenades-growth: "成長グレネード"
+  grenades-seeds: "種グレネード"
+  grenades-light: "照明グレネード"
+  blocks: "BlockIntegrations"
+  sorter: "インベントリ仕分け機"
+  sort-locks: "仕分けロックとチェスト順"
+  vacuum: "アイテム吸引機"
+  launcher: "方向ランチャー"
+  booster: "ダッシュブースター"
+  float-lift: "浮遊リフト"
+  combo-upgrades: "コンボ強化"
+  heal: "回復ブロック"
+  harvester: "収穫機"
+  warp-pads: "ワープパッド"
+  warp-pads-public: "公開ワープパッド"
+  xp-collector: "XPコレクター"
+  towers: "攻撃タワー"
+  tower-effects: "タワー効果"
+  traps: "モンストラップ"
+  furnaces: "強化できるかまど"
+  brewing: "醸造台の強化"
+  campfires: "焚き火の強化"
+  anvils: "強化できる金床"
+  blueprints: "マシン設計図"
+  dashboard: "ダッシュボード"
+  menu: "概要メニュー"
+  web: "Webページ"
+  tower-markers: "タワーマーカー"
+  portable-tooltips: "携帯マシンのツールチップ"
+  rankings: "ランキング"
+  tutorial: "チュートリアル"
+  vacuum-auto: "自動吸引機"
+  chunk-loader: "チャンクローダー"
+  chunk-loader-player-mode: "チャンクローダーのプレイヤーモード"
+  xp-burner: "XPバーナー"
+  mega-torch: "メガトーチ"
+  item-lift: "チェーンリフト (アイテム)"
+  mob-gripper: "モブグリッパー"
+switches:
+  machine-guard: "マシンが爆発、ピストン、水に耐える"
+  hive: "6ブロック以内を蜂1匹が守る。ティア2では12ブロック以内を蜂2匹が守る。"
+  guard-survival: "ガードビーは巣を守った後も針を失わない。"
+  guard-players: "ガードビーがサバイバル/アドベンチャーのプレイヤーを攻撃することがある。"
+  guard-pets: "ガードビーが手懐けた動物を攻撃することがある。"
+  planter: "ディスペンサーの前に小麦を植える。ティア2でニンジン、ジャガイモ、ビートルートも。所有者のオンラインが必要。"
+  enchanting: "半径3の追加本棚で50までの候補を解放。ティア2は半径4でレベル100。"
+  overenchant: "強化したテーブルが、設定した上限内でバニラのエンチャントレベルを超えられる。"
+  spawner: "ティア1でスポーンタイマーを確認。ティア2では権限のあるプレイヤーがスポナーを採掘して運べる。"
+  grenades: "着地点で充填、掘削、成長、植え付け、照明を行う投擲グレネード"
+  grenades-fill: "充填グレネードは着地点に土、砂、石、深層岩、草を流し込む"
+  grenades-dig: "掘削グレネードは自然地形の小山をならす"
+  grenades-growth: "成長グレネードは近くの作物、苗木、草に骨粉を与える"
+  grenades-seeds: "種グレネードは空の農地に作物を植える"
+  grenades-light: "照明グレネードは暗い場所に松明を置く"
+  blocks: "プラグイン全体: コンボ、タワー、トラップ、かまど、作業台、金床"
+  sorter: "金の感圧板のインベントリ仕分け機"
+  sort-locks: "仕分けロックと個人のチェスト順"
+  vacuum: "鉄の感圧板のアイテム吸引機"
+  launcher: "スライムブロックの方向ランチャー"
+  booster: "氷の上のダッシュブースター"
+  float-lift: "白色のテラコッタの浮遊リフト"
+  combo-upgrades: "ブロックコンボのXP強化"
+  heal: "回復ブロック"
+  harvester: "作物を植え直す収穫機"
+  warp-pads: "ワープパッド"
+  warp-pads-public: "所有者がワープパッドを全プレイヤーに公開できる"
+  xp-collector: "XPコレクター"
+  towers: "攻撃タワー"
+  tower-effects: "タワーの弾道と着弾エフェクト"
+  traps: "モンストラップ"
+  furnaces: "強化できるかまど"
+  brewing: "醸造台の強化"
+  campfires: "焚き火の強化"
+  anvils: "強化できる金床"
+  blueprints: "マシン設計図"
+  dashboard: "アラートとグループ付きダッシュボード"
+  menu: "建築ガイド付き概要メニュー"
+  web: "ブロックとタワーのWebページ"
+  tower-markers: "クライアントMod用のタワーマーカー"
+  portable-tooltips: "クライアントMod用の携帯マシンのツールチップ"
+  rankings: "ボードとプレースホルダー用ランキング blocks:machines (Vystorm Core 0.67.0 が必要)"
+  tutorial: "メインメニューのチュートリアル"
+  vacuum-auto: "所有者が自動を選んだ吸引機が自力で落下アイテムを集める"
+  chunk-loader: "リスポーンアンカーのチャンクローダー"
+  chunk-loader-player-mode: "チャンクローダーのプレイヤーモード (専用スポーン処理、燃料増)"
+  xp-burner: "砥石のXPバーナー"
+  mega-torch: "溶岩入り大釜のメガトーチ"
+  item-lift: "チェーンの柱でアイテムを上へ運ぶチェーンリフト"
+  mob-gripper: "避雷針のモブグリッパー"
+placeholder:
+  combos_owned: "プレイヤーが建てたブロックコンボ"
+  warp_pads_owned: "プレイヤーが所有するワープパッド"
+  warp_pads_max: "プレイヤーのワープパッド上限、-1は無制限"
+  warp_pads_shared: "ワープパッドを共有しているプレイヤー"
+  warp_pads_public: "サーバー上の公開ワープパッド"
+  towers_owned: "プレイヤーが所有する攻撃タワー"
+  furnaces_owned: "プレイヤーが所有する強化かまど"
+  combos_total: "サーバー上のすべてのブロックコンボ"
+  towers_total: "サーバー上のすべての攻撃タワー"
+  furnaces_total: "サーバー上のすべての強化かまど"
+config-error: "<red>config.yml を読み込めませんでした: {problem} でYAMLエラー。ファイルは変更せず、直前の正常な設定が有効のままです。"
+rankings:
+  machines:
+    label: "マシン建築家"
+    description: "プレイヤーが所有するブロックコンボ、攻撃タワー、強化かまど"
+harvester-storage:
+  title: "{name} の貯蔵"
+  line: "<gray>貯蔵: <white>{used}/{slots}</white> スロット使用中"
+  button: "📦 貯蔵 ({used}/{slots})"
+  button-tooltip: "この収穫機が貯めた物を開く。コンポスターに素手で右クリックでも可。"
+  no-access: "<red>この収穫機の貯蔵を開けるのは、{owner}、管理者、{owner} が全ワープパッドを共有したプレイヤーのみです。"
+  unavailable: "<red>この収穫機は未完成か無効のため、貯蔵を開けません。"
+vacuum-auto:
+  line-on: "<gray>自動: <green>オン</green> · <white>{seconds}</white> 秒ごとに回収"
+  line-off: "<gray>自動: <white>オフ</white> ({seconds} 秒ごとに回収する設定)"
+  line-disabled: "<gray>このサーバーでは自動モードが無効です。設定は保存されたままです。"
+  last: "<gray>前回の自動実行: <white>{ago}</white> 秒前、<white>{moved}</white> 個移動"
+  never: "<gray>自動実行はまだありません。"
+  turn-on: "⚙ 自動: オンにする"
+  turn-off: "⚙ 自動: オフにする"
+  tooltip: "自動: 合う落下アイテムを {seconds} 秒ごとに、同じアイテムが入ったチェストへ集めます。留守中も動作。インベントリへは入りません。1人最大 {max} 台。"
+  limit: "<red>自動吸引機はすでに <white>{max}</white> 台稼働中です。 <gray>先に1台オフにしてください。"
+  owner-only: "<gray>自動モードを切り替えられるのは所有者か管理者のみです。"
+  no-owner: "<red>この吸引機にはまだ所有者がいません。 <gray>ここで建築できる人が、スニーク＋右クリックで先に引き継ぎます。"
+fuel-machines:
+  fuel-title: "燃料"
+  input-title: "XPバーナーの入力"
+  owner-only: "<gray>所有者 (と所有者が全ワープパッドを共有したプレイヤー) のみ使えます。"
+  limit: "<red>これらはすでに上限です ({name}: {max})。 <gray>先に1つ壊してください。"
+  fuel-button: "燃料 ({used}/{slots} スロット)"
+  fuel-tooltip: "XPバーナーが受け付けるアイテム (石炭、木材、鉱石、インゴット ...) を入れます。ローダー用のXPとして燃えます。ブロックに向けたホッパーでも補充できます。"
+  fuel-line: "<gray>燃料: {chunks} チャンクで残り <white>{time}</white> · 燃焼中: {burning} · {used}/{slots} スロット"
+  nothing: "なし"
+  time-none: "なし"
+  time-hours: "{hours} 時間 {minutes} 分"
+  time-minutes: "{minutes} 分 {seconds} 秒"
+  status: "<gray>燃料マシン: ローダーが保持 {chunks}/{cap} チャンク、待機 {pending} · メガトーチ {torches} 基、スポーン阻止 {blocked} 回 · プレイヤーモードでスポーン {spawned} 回"
+chunk-loader:
+  status:
+    idle: "<gray>まだ開始していません。"
+    switched-off: "<red>このサーバーではチャンクローダーが無効です。"
+    incomplete: "<red>未完成: リスポーンアンカーの下に泣く黒曜石が必要です。"
+    no-owner: "<red>所有者なし: スニーク＋右クリックで1回引き継ぎます。"
+    paused: "<yellow>オフ: チャンクを保持しません。"
+    fuel: "<red>XP切れ: チャンクを保持しません。"
+    capped: "<yellow>{wanted} チャンク中 {held} を保持: サーバーの読み込みチャンク上限に達しました。"
+    starting: "<yellow>開始中: {held} チャンクを読み込み中…"
+    running: "<green>{held} チャンクを読み込み保持中。"
+    charged: "<red>充填済みアンカー: 先に空にしてください。チャンクは保持しません。"
+  ticking-note: "<gray>保持チャンクではブロック、ホッパー、かまど、エンティティが動き続けます。自然スポーンとスポナーには近くに本物のプレイヤー (またはプレイヤーモード) が必要です。"
+  range-button: "範囲: {side}×{side} (次: {next}×{next})"
+  range-tooltip: "範囲レベルで最大 {max}×{max} チャンク。チャンクが増えるほど燃料も増えます (3×3 = 9倍)。"
+  turn-on: "オンにする"
+  turn-off: "オフにする"
+  skipped: "<yellow>{count} チャンクを除外: そこでは建築できません (保護領域か他人の領地)。"
+  player-mode:
+    line-on: "<light_purple>プレイヤーモードがオン: プレイヤーがいるかのように保持チャンクでモブがスポーンします (燃料 {factor}×)。"
+    line-off: "<gray>プレイヤーモードはオフです。"
+    turn-on: "プレイヤーモード: オンにする"
+    turn-off: "プレイヤーモード: オフにする"
+    tooltip: "プレイヤーがいるかのように、保持チャンクの暗い場所で敵モブが上限までスポーンします。燃料は {factor} 倍。作物とスポナーは影響なし。1人最大 {max} 台。"
+    limit: "<red>プレイヤーモードのローダーはすでに {max} 台稼働中です。"
+    server-cap: "<red>サーバーではすでに {max} 台のローダーがプレイヤーモードで稼働中です。"
+  charged: "<red>リスポーンアンカーにまだ充填が残っています。爆発するおそれがあります。使い切るか、壊して置き直してからチャンクローダーにしてください。"
+  no-charge: "<red>チャンクローダーにグロウストーンは充填できません。"
+  xp-line: "<gray>XP貯蔵: <white>{xp}</white> / {capacity} ポイント"
+  deposit-level: "1レベル分入れる"
+  deposit-all: "自分のXPを全部入れる"
+  deposit-tooltip: "自分のXPバーからローダーへXPを移します。そこで燃えるだけで、取り戻せません (壊すとローダーがオーブとしてドロップします)。"
+  deposit-none: "<red>入れるXPがありません。"
+  deposit-full: "<yellow>ローダーのXP貯蔵が満杯です。"
+  deposited: "<green><white>{points}</white> XPを入れました。 <gray>貯蔵: {stored}。"
+xp-burner:
+  nothing-to-take: "<gray>まだ取れるものがありません: 貯蔵XP {fraction}。"
+  take-owner-only: "<gray>バーナーのXPを取れるのは所有者か管理者のみです。"
+  stored: "<gray>貯蔵: <white>{stored}</white> / {capacity} XP <dark_gray>({fraction})"
+  slots: "<gray>スロット: {slots}"
+  rate: "<gray>{item} · {percent}% · {rate} XP/分"
+  refused: "<yellow>燃やせません: {item}"
+  full: "<yellow>満杯: XPを取り出すまで停止します。"
+  input-button: "入力 ({used}/{slots} スロット)"
+  input-tooltip: "燃やすアイテムを入れます。砥石に向けたホッパーでも補充できます。XPにならないアイテムは燃えません。"
+mega-torch:
+  active: "<green>稼働中: {radius} ブロック以内で自然な敵スポーンなし。"
+  inactive: "<red>停止中 (範囲 {radius} ブロック)。"
+  note: "<gray>スポナー、襲撃、パトロール、試練のスポナー、スポーンエッグ、コマンド、他プラグインのスポーンは防げません。"
+  lava-protected: "<red>この溶岩はメガトーチのものです。 <gray>所有者か、ここで建築できる人のみ変更できます。"
+
+grenade:
+  name:
+    fill-dirt: "<!italic><#9b6a3c>土の充填グレネード"
+    fill-sand: "<!italic><#e3d28f>砂の充填グレネード"
+    fill-stone: "<!italic><#a0a0a0>石の充填グレネード"
+    fill-deepslate: "<!italic><#6b6b78>深層岩の充填グレネード"
+    fill-grass: "<!italic><#6fb33e>草の充填グレネード"
+    dig: "<!italic><#c98a4b>掘削グレネード"
+    growth: "<!italic><#9be36f>成長グレネード"
+    seed-wheat: "<!italic><#e8c84a>小麦の種グレネード"
+    seed-carrot: "<!italic><#f08a24>ニンジンの種グレネード"
+    seed-potato: "<!italic><#c9a35a>ジャガイモの種グレネード"
+    seed-beetroot: "<!italic><#c0304a>ビートルートの種グレネード"
+    light: "<!italic><#ffd75a>照明グレネード"
+  lore:
+    fill:
+      - "<!italic><gray>投げる: {radius} ブロック以内に {blocks} ブロックを流し込む。"
+      - "<!italic><gray>穴を先に埋め、その後地面を盛る。"
+    dig:
+      - "<!italic><gray>投げる: {radius} ブロック以内の自然地形を最大 {blocks} ブロック取る。"
+      - "<!italic><gray>小山をならし、ブロックは着地点にドロップ。"
+    growth:
+      - "<!italic><gray>投げる: {radius} ブロック以内で骨粉 {blocks} 回分。"
+      - "<!italic><gray>作物、苗木、草が育つ。"
+    seeds:
+      - "<!italic><gray>投げる: 空の農地に最大 {blocks} 個の作物を植える"
+      - "<!italic><gray>範囲 {radius} ブロック以内。"
+    light:
+      - "<!italic><gray>投げる: 暗い場所に最大 {blocks} 本の松明"
+      - "<!italic><gray>範囲 {radius} ブロック以内。"
+  no-permission: "<red>グレネードを投げる権限がありません。"
+
+item-lift:
+  status:
+    idle: "<gray>まだ開始していません。"
+    switched-off: "<red>このサーバーではチェーンリフトが無効です。"
+    incomplete: "<red>未完成: 一番下のチェーンは樽の上に立てる必要があります。"
+    no-target: "<red>一番上のチェーンの上にコンテナがありません (チェスト、樽、ホッパー ...)。"
+    denied: "<red>樽か上のコンテナが保護領域内、または所有者が使えない場所にあります。"
+    waiting: "<gray>樽のアイテム待ち。チェーン: {height}。"
+    full: "<yellow>上のコンテナが満杯: アイテムは樽で待機します。"
+    running: "<green>稼働中: チェーン {height} 本、移動中 {moving} 件、搬送済み {delivered} 個。"
+  note: "<gray>樽のアイテム (手動かホッパー) は、一番上のチェーンの上のコンテナまで運ばれます (チェーン最大 {max} 本)。チェーンを壊すと、移動中のアイテムは樽に戻ります。"
+mob-gripper:
+  line: "<gray><white>{radius}</white> ブロック以内の敵モブを毎秒1回引き寄せます (プレイヤーが {distance} ブロック以内にいる間のみ。0 = 常時)。"
+  note: "<gray>プレイヤー、村人、行商人、ペット、名前付きモブ、ボス、乗り物に乗った/リードで繋いだモブは引かず、保護領域からも引きません。"
+
+area-flag:
+  combos: "ブロックコンボ"
+  combos-desc: "プレイヤーはブロックコンボを完成させたり、コンボ強化を購入したりできません。"
+  sorter: "仕分け機の板"
+  sorter-desc: "仕分け機の板はインベントリに手を加えません。"
+  vacuum: "アイテム吸引機"
+  vacuum-desc: "吸引板と自動吸引機は落下アイテムを地面に残します。"
+  launcher: "ジャンプランチャー"
+  launcher-desc: "ランチャーブロックはプレイヤーを前方へ飛ばしません。"
+  booster: "地面ブースター"
+  booster-desc: "ブースターブロックはダッシュ中のプレイヤーを加速しません。"
+  float-lift: "浮遊リフト"
+  float-lift-desc: "浮遊リフトはプレイヤーを空中へ持ち上げません。"
+  heal-block: "回復ブロック"
+  heal-block-desc: "回復ブロックは近くのプレイヤーを回復しなくなります。"
+  harvester: "収穫機"
+  harvester-desc: "収穫機は作物の収穫と植え直しを止めます。"
+  warp-pads: "ワープパッド"
+  warp-pads-desc: "ここではワープパッドから移動を始められません。"
+  xp-collector: "XPコレクター"
+  xp-collector-desc: "コレクターは経験値オーブを集めなくなります。"
+  chunk-loader: "チャンクローダー"
+  chunk-loader-desc: "チャンクローダーはチャンクを解放し、燃料を消費しなくなります。"
+  xp-burner: "XPバーナー"
+  xp-burner-desc: "XPバーナーはアイテムを経験値に変換しなくなります。"
+  mega-torch: "メガトーチ"
+  mega-torch-desc: "メガトーチは近くのスポーンを防がなくなります。"
+  item-lift: "アイテムリフト"
+  item-lift-desc: "アイテムリフトはチェーンでアイテムを運ばなくなります。"
+  mob-gripper: "モブグリッパー"
+  mob-gripper-desc: "モブグリッパーは近くの生き物を引き寄せなくなります。"
+  towers: "タワー"
+  towers-desc: "新しいタワーは作れず、既存のタワーは射撃を止めます。"
+  traps: "トラップ"
+  traps-desc: "トラップはボタンと近くのターゲットに反応しなくなります。"
+  furnace-upgrades: "かまど強化"
+  furnace-upgrades-desc: "かまどは製錬ボーナスを失います。"
+  workstations: "作業台ボーナス"
+  workstations-desc: "醸造台と焚き火は強化ボーナスを失います。"
+  anvils: "金床ルール"
+  anvils-desc: "プレイヤーは標準の金床ルールを使います。"
+  grenades: "グレネード"
+  grenades-desc: "ここではグレネードを投げられず、グレネードの着弾でブロックも変わりません。"
+
+qol:
+  workstation-click: "素手でスニーク＋右クリックすると強化を開きます。"
+  cancel: "キャンセル"
+  locks: "仕分けロック"
+  slot: "スロット {slot} · {state}"
+  held: "持っているアイテム種 · {state}"
+  locked: "ロック中"
+  unlocked: "解除済み"
+  clear-locks: "ロックを解除"
+  clear-question: "スロットとアイテム種のロックをすべて解除しますか？"
+  clear-types: "アイテム種のロックをすべて解除しますか？"
+  clear-slots: "スロットのロックをすべて解除しますか？"
+  delete-group: "{group} と {count} 台のリストを削除しますか？"
+  remove-title: "タワーを撤去"
+  remove-drop: "{world} ({x}, {y}, {z}) の {owner} のタワーを撤去しますか？ 強化は失われます。貯蔵した戦利品とXPはそこにドロップします。"
+  remove-loss: "{world} ({x}, {y}, {z}) の {owner} のタワーを撤去しますか？ 強化、貯蔵した戦利品、XPは失われます。"
+  owner-permission: "所有者での絞り込みには blockintegrations.admin が必要です。"
+  overflow: "狙ったチェストを溢れ用にする"
+  my-machines: "自分のマシン"
+  overflow-short: "溢れ用チェスト"
+
+warp-failed: "移動に失敗しました。もう一度お試しください。"
+upgrade-storage: "管理者がマシンの保存領域を修復するまで強化は停止中です。XPは保持されています。"
+warp-one-way: "片道 · 帰りの範囲が {blocks} ブロック不足"
+anvil-claim: "この金床を引き継ぎますか？"
+trap-storage: "管理者にトラップの保存領域の修復を依頼してください。"
+trap-server-limit: "サーバーのトラップ: {count}/2048。管理者に枠の解放を依頼してください。"
+trap-owner-limit: "あなたのトラップ: {count}/32。別のを登録するには1つ外してください。"
+break-upgraded: "強化を残すにはシルクタッチ。スニークで壊すと強化は破棄されます。"
+sort-no-items: "メインインベントリに仕分けできるロック解除済みアイテムがありません。"
+sort-no-space: "合うチェストに空きがありません。"
+markers-hide: "自分のタワーマーカーを隠す"
+markers-show: "自分のタワーマーカーを表示"
+vacuum-result: "{moved} 個移動、{left} 個は地面に残りました。"
+blueprint-partial: "{total} 個中 {count} 個の強化を {cost} XP で購入しますか？"
+restore-sharing: "保存したアクセスを復元しますか？ {details}"
+overflow-all: "何でも受ける溢れ用チェスト: {chest}"
+transfer-furnace: "かまどの所有権を譲渡"
+transfer-nearby: "8ブロック以内の受取人を選んでください。"
+transfer-confirm: "このかまどを {name} に渡しますか？ 貯蔵XPはすべて受け取れます。"
+transfer-done: "{name} に譲渡しました。{xp} XPを受け取りました。"
+clear-watches: "利用できないマシンの監視をやめる ({count})"
+trap-incomplete: "この未完成のトラップ登録を削除しますか？"
+blueprint-purchase: "設計図の一部購入"
